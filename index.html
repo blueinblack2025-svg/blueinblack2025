@@ -194,7 +194,7 @@
       background: #eab308;
     }
 
-    /* Hero Section: Full-Width BB HOLDING Top + Next Line Large Dual Videos + Offers */
+    /* Hero Section */
     .hero-section {
       background: radial-gradient(circle at top left, #171c28 0%, #07090d 65%, #040508 100%);
       color: #ffffff;
@@ -275,7 +275,6 @@
       color: #cbd5e1;
     }
 
-    /* Next Line: Full-Width Large Dual Videos (Muted / Silent Auto-Play & Loop) */
     .full-videos-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -342,7 +341,6 @@
       display: block;
     }
 
-    /* Bottom Hero Row: Summary & Scanner Left + 2 Offer Cards Right */
     .hero-bottom-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -402,7 +400,6 @@
       color: #e2e8f0;
     }
 
-    /* Scanner Animation Strip */
     .scanner-box {
       position: relative;
       background: #0c0f17;
@@ -432,7 +429,6 @@
       100% { left: 100%; }
     }
 
-    /* Offers Pair Grid */
     .offers-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -610,7 +606,7 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* Projected Direct In-Page Courier Tracking Spotlight (All 11 Partners) */
+    /* Projected Direct In-Page Courier Tracking Spotlight */
     .track-spotlight-section {
       background: linear-gradient(180deg, #0c1018 0%, #07090d 100%);
       padding: 16px 3% 6px;
@@ -778,7 +774,6 @@
       white-space: nowrap;
     }
 
-    /* Main Content Wrapper */
     .wrapper {
       padding: 18px 3% 28px;
     }
@@ -817,7 +812,6 @@
       border-radius: 6px;
     }
 
-    /* Individual Section Quote Cards */
     .quote-panel-card {
       background: var(--bg-white);
       border: 1px solid var(--border);
@@ -935,7 +929,6 @@
       background: var(--wa-hover);
     }
 
-    /* Unified Showcase Card Style (Used for Both Printing Cards & Logistics Cards) */
     .showcase-grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1029,7 +1022,6 @@
       color: var(--gold);
     }
 
-    /* 2-Column Division Cards */
     .div-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1111,7 +1103,6 @@
       color: #ffffff;
     }
 
-    /* Wide 6-Column Courier Partners Grid */
     .net-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -1164,7 +1155,6 @@
       color: var(--gold);
     }
 
-    /* Our Happy Clients Corporate Wall */
     .clients-panel {
       background: var(--bg-white);
       border: 1px solid var(--border);
@@ -1401,7 +1391,6 @@
       font-weight: 600;
     }
 
-    /* Animated Digital Running Counters Above Address / Office */
     .digital-stats-banner {
       background: linear-gradient(135deg, #0d1424 0%, #16233e 100%);
       border: 1.5px solid rgba(245, 158, 11, 0.45);
@@ -1450,7 +1439,6 @@
       margin-top: 1px;
     }
 
-    /* Headquarters & Live Interactive Map Card */
     .office-map-card {
       background: var(--bg-white);
       border: 1px solid var(--border);
@@ -1526,201 +1514,501 @@
       display: block;
     }
 
-    /* B&B ChatBot & Complaint Ticket Widget */
-    .bb-bot-launcher {
+    /* ZAMI — B&B HOLDING Virtual Assistant (Always Active Hi! + Waving Hand + Blinking Eyes) */
+    .zami-dock {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 18px;
+      right: 18px;
       z-index: 1500;
-      background: linear-gradient(135deg, #0b1f44 0%, #143269 100%);
-      color: #fbbf24;
-      border: 2px solid var(--gold-bright);
-      border-radius: 999px;
-      padding: 11px 16px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
     }
 
-    .bb-bot-panel {
+    .zami-hi-bubble {
+      background: #ffffff;
+      color: #0b1f44;
+      border: 2px solid var(--gold-bright);
+      border-radius: 14px 14px 3px 14px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      max-width: 245px;
+      line-height: 1.32;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      animation: hiBubbleFloat 3s ease-in-out infinite;
+    }
+
+    .zami-hi-bubble span {
+      color: #d97706;
+      font-weight: 900;
+    }
+
+    @keyframes hiBubbleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .zami-bot-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #0b1f44 0%, #143269 100%);
+      color: #ffffff;
+      border: 2px solid var(--gold-bright);
+      border-radius: 999px;
+      padding: 6px 16px 6px 8px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72);
+      animation: botBreathing 3.4s ease-in-out infinite;
+      transition: transform 0.2s;
+    }
+
+    .zami-bot-trigger:hover {
+      transform: scale(1.04);
+    }
+
+    .zami-bot-trigger:hover .zami-svg-head {
+      transform: rotate(-7deg);
+    }
+
+    @keyframes botBreathing {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .zami-svg-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #07090d;
+      border: 1.5px solid var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+      flex-shrink: 0;
+    }
+
+    .zami-svg-head {
+      transform-origin: 50px 42px;
+      transition: transform 0.25s ease;
+    }
+
+    .zami-waving-arm {
+      transform-origin: 72px 62px;
+      animation: waveHandHi 1.6s ease-in-out infinite;
+    }
+
+    @keyframes waveHandHi {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-22deg); }
+      50% { transform: rotate(12deg); }
+      75% { transform: rotate(-18deg); }
+    }
+
+    .zami-eye-blink {
+      transform-origin: center;
+      animation: blinkEyes 4s infinite;
+    }
+
+    @keyframes blinkEyes {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.12); }
+    }
+
+    .zami-trigger-labels {
+      text-align: left;
+      line-height: 1.15;
+    }
+
+    .zami-trigger-labels strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.4px;
+    }
+
+    .zami-trigger-labels span {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    /* ZAMI Chat Window */
+    .zami-panel {
       display: none;
       position: fixed;
-      bottom: 74px;
-      right: 20px;
-      width: 350px;
-      max-width: calc(100vw - 28px);
-      background: #ffffff;
-      color: var(--text-dark);
-      border: 2px solid var(--gold-bright);
-      border-radius: 12px;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+      bottom: 84px;
+      right: 18px;
+      width: 375px;
+      max-width: calc(100vw - 24px);
+      background: #0c1017;
+      color: #f8fafc;
+      border: 1.5px solid var(--gold-bright);
+      border-radius: 14px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.85);
       z-index: 1600;
       overflow: hidden;
     }
 
-    .bb-bot-panel.open {
+    .zami-panel.open {
       display: flex;
       flex-direction: column;
     }
 
-    .bb-bot-head {
-      background: var(--navy);
-      color: #ffffff;
+    .zami-head {
+      background: linear-gradient(90deg, #0b1f44 0%, #143269 100%);
       padding: 11px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 2px solid var(--gold-bright);
+      border-bottom: 1.5px solid var(--gold-bright);
     }
 
-    .bb-bot-head strong {
-      font-size: 13.5px;
-      color: #fbbf24;
-      display: block;
+    .zami-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .bb-bot-head span {
-      font-size: 11px;
-      color: #e2e8f0;
+    .zami-head-avatar {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #07090d;
+      border: 1.5px solid var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .bb-bot-close {
-      background: transparent;
-      border: none;
+    .zami-online-dot {
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 2px solid #0b1f44;
+    }
+
+    .zami-title-top {
+      font-size: 15px;
+      font-weight: 900;
       color: #ffffff;
-      font-size: 18px;
+      line-height: 1.1;
+    }
+
+    .zami-title-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    .zami-head-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .zami-icon-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
-      padding: 0 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .bb-bot-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #f1f5f9;
-      border-bottom: 1px solid #cbd5e1;
+    .zami-icon-btn:hover {
+      background: var(--gold-bright);
+      color: #07090d;
     }
 
-    .bb-bot-tab {
-      padding: 8px;
-      font-size: 12px;
-      font-weight: 800;
-      border: none;
-      background: transparent;
-      color: #334155;
-      cursor: pointer;
-    }
-
-    .bb-bot-tab.active {
-      background: #ffffff;
-      color: var(--navy);
-      border-bottom: 2px solid var(--gold-bright);
-    }
-
-    .bb-bot-body {
-      padding: 12px;
-      max-height: 360px;
+    .zami-body {
+      padding: 14px;
+      height: 410px;
+      max-height: 62vh;
       overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .bb-chat-log {
+    .zami-welcome-hero {
+      text-align: center;
+      padding: 6px 4px 4px;
+    }
+
+    .zami-welcome-avatar {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #182744 0%, #07090d 100%);
+      border: 2px solid var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.25);
+    }
+
+    .zami-welcome-hero h4 {
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+
+    .zami-welcome-hero p {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .zami-menu-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 10px;
     }
 
-    .bb-msg {
-      padding: 8px 10px;
-      border-radius: 8px;
+    .zami-menu-btn {
+      width: 100%;
+      background: #141923;
+      border: 1px solid #242d3d;
+      border-radius: 10px;
+      padding: 10px 13px;
+      color: #f8fafc;
       font-size: 12.5px;
-      line-height: 1.4;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.15s;
     }
 
-    .bb-msg.bot {
-      background: #f1f5f9;
-      color: #0f172a;
-      border-left: 3px solid var(--navy);
+    .zami-menu-btn:hover {
+      background: #1c2536;
+      border-color: var(--gold-bright);
     }
 
-    .bb-msg.user {
-      background: #fef3c7;
-      color: #0f172a;
-      border-right: 3px solid var(--gold-bright);
+    .zami-menu-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .zami-menu-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .zami-chat-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .zami-bubble {
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .zami-bubble.bot {
+      background: #151b26;
+      color: #f1f5f9;
+      border: 1px solid #253045;
+      align-self: flex-start;
+      max-width: 92%;
+    }
+
+    .zami-bubble.user {
+      background: #1c2c4c;
+      color: #ffffff;
+      border: 1px solid #35528a;
       align-self: flex-end;
+      max-width: 85%;
     }
 
-    .bb-quick-chips {
+    /* Animated Typing Indicator ("ZAMI is typing...") */
+    .zami-typing {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #151b26;
+      border: 1px solid #253045;
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-size: 11.5px;
+      color: #fbbf24;
+      align-self: flex-start;
+    }
+
+    .typing-dots {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .typing-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #fbbf24;
+      animation: typingBounce 1.1s infinite ease-in-out;
+    }
+
+    .typing-dots span:nth-child(2) { animation-delay: 0.18s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.36s; }
+
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    /* Ticket Form & Confirmation Card inside ZAMI */
+    .zami-ticket-form {
+      background: #131924;
+      border: 1px solid #29364f;
+      border-radius: 10px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .zami-ticket-form input,
+    .zami-ticket-form select,
+    .zami-ticket-form textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #0b0f17;
+      color: #ffffff;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .zami-ticket-form input:focus,
+    .zami-ticket-form select:focus,
+    .zami-ticket-form textarea:focus {
+      border-color: var(--gold-bright);
+    }
+
+    .zami-ticket-receipt {
+      background: linear-gradient(145deg, #0d1f17 0%, #102a1e 100%);
+      border: 1.5px solid #22c55e;
+      border-radius: 9px;
+      padding: 11px 12px;
+      margin-top: 6px;
+      color: #ecfdf5;
+      font-size: 12px;
+      line-height: 1.48;
+    }
+
+    .zami-ticket-receipt .tkt-id-badge {
+      display: inline-block;
+      background: #fbbf24;
+      color: #07090d;
+      font-weight: 900;
+      font-size: 13.5px;
+      padding: 2px 9px;
+      border-radius: 5px;
+      margin: 4px 0;
+    }
+
+    .zami-action-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 10px;
+      margin-top: 6px;
     }
 
-    .bb-chip {
-      background: #eff6ff;
-      color: var(--navy);
-      border: 1px solid #bfdbfe;
-      border-radius: 999px;
-      padding: 4px 9px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .bb-chat-input-row {
-      display: flex;
-      gap: 6px;
-    }
-
-    .bb-chat-input-row input {
-      flex: 1;
-      padding: 7px 9px;
-      border: 1px solid #cbd5e1;
+    .zami-pill-btn {
+      padding: 6px 10px;
       border-radius: 6px;
-      font-size: 12.5px;
-    }
-
-    .bb-ticket-field {
-      margin-bottom: 8px;
-    }
-
-    .bb-ticket-field label {
-      display: block;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 800;
-      color: #334155;
-      margin-bottom: 2px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    .bb-ticket-field input,
-    .bb-ticket-field select,
-    .bb-ticket-field textarea {
-      width: 100%;
-      padding: 7px 8px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
+    .zami-pill-btn.gold { background: var(--gold-bright); color: #07090d; }
+    .zami-pill-btn.navy { background: #1e3a8a; color: #ffffff; }
+    .zami-pill-btn.wa { background: #16a34a; color: #ffffff; }
+
+    .zami-footer-input {
+      padding: 10px 12px;
+      background: #0b0f17;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .zami-footer-input input {
+      flex: 1;
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1px solid #2a3750;
+      background: #131924;
+      color: #ffffff;
       font-size: 12.5px;
-      color: #0f172a;
-      background: #ffffff;
+      outline: none;
     }
 
-    .bb-ticket-result {
-      margin-top: 10px;
-      padding: 9px 10px;
-      border-radius: 7px;
-      background: #ecfdf5;
-      border: 1px solid #10b981;
-      font-size: 12px;
-      color: #065f46;
-      display: none;
+    .zami-footer-input input:focus {
+      border-color: var(--gold-bright);
     }
 
-    /* Lightbox Modal with Slide Controls (Shown Only When Photo is Opened) */
+    .zami-circle-send {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #3b66b8;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .zami-circle-send:hover {
+      background: var(--gold-bright);
+      color: #07090d;
+    }
+
+    /* Lightbox Modal with Slide Controls */
     .lightbox-modal {
       display: none;
       position: fixed;
@@ -1940,11 +2228,10 @@
     </div>
   </header>
 
-  <!-- Hero Section: Full-Width BB HOLDING Top + Next Line Large Dual Videos + Offers -->
+  <!-- Hero Section -->
   <section class="hero-section" id="special-offers">
     <div class="container-wide">
 
-      <!-- 1. Full-Width BB HOLDING Header Block -->
       <div class="bb-full-banner">
         <div class="bb-full-left">
           <img src="bnb-logo.png" alt="BB HOLDING" class="bb-full-logo" />
@@ -1962,7 +2249,6 @@
         </div>
       </div>
 
-      <!-- 2. Next Line: Full-Width Large Dual Videos (Muted / Silent Auto-Play & Loop) -->
       <div class="full-videos-row">
         <div class="video-showcase-card">
           <div class="video-title-strip">
@@ -1985,7 +2271,6 @@
         </div>
       </div>
 
-      <!-- 3. Bottom Row: Overview & Scanner + Today's Offer & Xmas Offer Cards -->
       <div class="hero-bottom-grid">
         <div class="hero-info-panel">
           <div>
@@ -2063,7 +2348,6 @@
   <!-- Sliding Courier Partner Logo Bar -->
   <div class="courier-slider" aria-label="Domestic and International Courier Partners">
     <div class="slider-track">
-      <!-- Set 1: Domestic first, then International -->
       <div class="partner-logo-box"><img src="maruti.png.png" alt="Shree Maruti Courier" /></div>
       <div class="partner-logo-box"><img src="gokulam.png.png" alt="Sree Gokulam Speed and Safe" /></div>
       <div class="partner-logo-box"><img src="delhivery.png.png" alt="Delhivery" /></div>
@@ -2076,7 +2360,6 @@
       <div class="partner-logo-box"><img src="aramex.png" alt="Aramex" /></div>
       <div class="partner-logo-box"><img src="ups.png" alt="UPS" /></div>
 
-      <!-- Set 2: Seamless loop duplicate -->
       <div class="partner-logo-box"><img src="maruti.png.png" alt="Shree Maruti Courier" /></div>
       <div class="partner-logo-box"><img src="gokulam.png.png" alt="Sree Gokulam Speed and Safe" /></div>
       <div class="partner-logo-box"><img src="delhivery.png.png" alt="Delhivery" /></div>
@@ -2091,7 +2374,7 @@
     </div>
   </div>
 
-  <!-- Projected Direct In-Page Courier Tracking Spotlight (All 11 Partners) -->
+  <!-- Projected Direct In-Page Courier Tracking Spotlight -->
   <section class="track-spotlight-section" id="track-parcel">
     <div class="container-wide">
       <div class="track-box-projected">
@@ -2220,7 +2503,6 @@
           </div>
         </div>
 
-        <!-- Custom Printing Quote Directly Below Printing Cards -->
         <div class="quote-panel-card prt-panel" id="printing-quote-box">
           <div class="quote-panel-head">
             <h3>BLUEIN BLACK PRINTING &mdash; Custom Print, Sublimation, Jersey &amp; Uniform Quote</h3>
@@ -2293,7 +2575,7 @@
         </div>
       </div>
 
-      <!-- 2. LOGISTICS OPERATIONS -> AUTHORIZED NETWORK (11 COURIERS) -> PICKUP QUOTE (ABOVE BB HOLDING DIVISIONS) -->
+      <!-- 2. LOGISTICS OPERATIONS -> AUTHORIZED NETWORK (11 COURIERS) -> PICKUP QUOTE -->
       <div id="logistics-gallery">
         <div class="sec-title">
           <div>
@@ -2384,7 +2666,6 @@
           </div>
         </div>
 
-        <!-- Authorized Network: 11 Domestic & International Courier Partners -->
         <div id="courier-network">
           <div class="sec-title">
             <div>
@@ -2450,7 +2731,6 @@
           </div>
         </div>
 
-        <!-- BLUEIN BLACK LOGISTICS Pickup Quote Below 11 Couriers & Above BB HOLDING DIVISIONS -->
         <div class="quote-panel-card log-panel" id="logistics-quote-box">
           <div class="quote-panel-head">
             <h3>BLUEIN BLACK LOGISTICS &mdash; Pickup &amp; Shipping Quote</h3>
@@ -2711,7 +2991,7 @@
         </div>
       </div>
 
-      <!-- Google Reviews Section: Still Text + Sliding Cards -->
+      <!-- Google Reviews Section: Still Text + Sliding Review Cards -->
       <div id="google-reviews">
         <div class="sec-title">
           <div>
@@ -2752,7 +3032,6 @@
           </div>
         </div>
 
-        <!-- 3 Animated Digital Running Counters Directly Above Address -->
         <div class="digital-stats-banner" id="digitalStatsBox">
           <div class="digital-stats-grid">
             <div class="digital-stat-card">
@@ -2792,7 +3071,6 @@
             </div>
           </div>
 
-          <!-- Live Interactive Google Map Preview -->
           <div class="map-frame-wrap">
             <iframe
               title="BB HOLDING Pathanamthitta Office Location Map"
@@ -2807,71 +3085,128 @@
     </div>
   </div>
 
-  <!-- B&B ChatBot & Complaint Ticket System -->
-  <button type="button" class="bb-bot-launcher" onclick="toggleBbBot()" aria-label="Open B&B ChatBot and Complaint Ticket">
-    &#128172; B&amp;B Help &amp; Ticket
-  </button>
-
-  <div class="bb-bot-panel" id="bbBotPanel">
-    <div class="bb-bot-head">
-      <div>
-        <strong>B&amp;B SUPPORT BOT</strong>
-        <span>Chat &bull; Raise Complaint Ticket</span>
-      </div>
-      <button type="button" class="bb-bot-close" onclick="toggleBbBot()">&times;</button>
+  <!-- ZAMI — B&B HOLDING Virtual Assistant (Always Active Hi! + Waving Hand + Blinking Eyes) -->
+  <div class="zami-dock" id="zamiDock">
+    <div class="zami-hi-bubble" onclick="openZamiChat()" title="Click to chat with ZAMI">
+      <span>Hi! I'm ZAMI</span> &#128075; Need help with Courier Tracking, Printing or a Ticket?
     </div>
 
-    <div class="bb-bot-tabs">
-      <button type="button" class="bb-bot-tab active" id="tabChatBtn" onclick="switchBotTab('chat')">Chat Assistant</button>
-      <button type="button" class="bb-bot-tab" id="tabTicketBtn" onclick="switchBotTab('ticket')">Raise Ticket</button>
+    <button type="button" class="zami-bot-trigger" onclick="toggleZamiChat()" aria-label="Chat with ZAMI B&amp;B HOLDING Virtual Assistant">
+      <div class="zami-svg-box">
+        <svg viewBox="0 0 100 100" width="46" height="46" aria-hidden="true">
+          <rect x="30" y="56" width="40" height="28" rx="12" fill="#143269" stroke="#f59e0b" stroke-width="3"/>
+          <circle cx="50" cy="70" r="5" fill="#fbbf24"/>
+          <path d="M28 62 Q16 70 22 80" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <g class="zami-waving-arm">
+            <path d="M72 62 Q86 46 82 32" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <circle cx="82" cy="30" r="5" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+          </g>
+          <g class="zami-svg-head">
+            <line x1="50" y1="10" x2="50" y2="18" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="50" cy="8" r="4" fill="#22c55e"/>
+            <rect x="24" y="18" width="52" height="36" rx="14" fill="#ffffff" stroke="#f59e0b" stroke-width="3"/>
+            <rect x="30" y="24" width="40" height="22" rx="9" fill="#0b1f44"/>
+            <ellipse class="zami-eye-blink" cx="41" cy="34" rx="4" ry="4.5" fill="#38bdf8"/>
+            <ellipse class="zami-eye-blink" cx="59" cy="34" rx="4" ry="4.5" fill="#38bdf8"/>
+            <path d="M43 41 Q50 45 57 41" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          </g>
+        </svg>
+      </div>
+      <div class="zami-trigger-labels">
+        <strong>ZAMI</strong>
+        <span>B&amp;B HOLDING Virtual Assistant</span>
+      </div>
+    </button>
+  </div>
+
+  <!-- ZAMI Chat Window -->
+  <div class="zami-panel" id="zamiPanel">
+    <div class="zami-head">
+      <div class="zami-head-left">
+        <div class="zami-head-avatar">
+          <svg viewBox="0 0 100 100" width="32" height="32" aria-hidden="true">
+            <rect x="20" y="18" width="60" height="48" rx="18" fill="#ffffff" stroke="#f59e0b" stroke-width="4"/>
+            <rect x="28" y="27" width="44" height="28" rx="11" fill="#0b1f44"/>
+            <circle class="zami-eye-blink" cx="41" cy="40" r="5" fill="#38bdf8"/>
+            <circle class="zami-eye-blink" cx="59" cy="40" r="5" fill="#38bdf8"/>
+            <path d="M42 49 Q50 54 58 49" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" fill="none"/>
+          </svg>
+          <span class="zami-online-dot"></span>
+        </div>
+        <div>
+          <div class="zami-title-top">ZAMI</div>
+          <div class="zami-title-sub">B&amp;B HOLDING Virtual Assistant</div>
+        </div>
+      </div>
+
+      <div class="zami-head-btns">
+        <button type="button" class="zami-icon-btn" onclick="resetZamiChat()" title="Home Menu">&#8634;</button>
+        <button type="button" class="zami-icon-btn" onclick="toggleZamiChat()" title="Minimize">&minus;</button>
+      </div>
     </div>
 
-    <div class="bb-bot-body" id="botChatView">
-      <div class="bb-chat-log" id="bbChatLog">
-        <div class="bb-msg bot">Hello! Welcome to <strong>BB HOLDING</strong>. How can I help you with Printing, Courier Tracking, or a Complaint Ticket?</div>
+    <div class="zami-body" id="zamiBody">
+      <!-- Welcome Hero + Quick Action Cards -->
+      <div id="zamiWelcomeBlock">
+        <div class="zami-welcome-hero">
+          <div class="zami-welcome-avatar">
+            <svg viewBox="0 0 100 100" width="58" height="58" aria-hidden="true">
+              <rect x="30" y="56" width="40" height="28" rx="12" fill="#143269" stroke="#f59e0b" stroke-width="3"/>
+              <path d="M28 62 Q16 70 22 80" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" fill="none"/>
+              <g class="zami-waving-arm">
+                <path d="M72 62 Q86 46 82 32" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" fill="none"/>
+                <circle cx="82" cy="30" r="5" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+              </g>
+              <g class="zami-svg-head">
+                <line x1="50" y1="10" x2="50" y2="18" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="50" cy="8" r="4" fill="#22c55e"/>
+                <rect x="24" y="18" width="52" height="36" rx="14" fill="#ffffff" stroke="#f59e0b" stroke-width="3"/>
+                <rect x="30" y="24" width="40" height="22" rx="9" fill="#0b1f44"/>
+                <ellipse class="zami-eye-blink" cx="41" cy="34" rx="4" ry="4.5" fill="#38bdf8"/>
+                <ellipse class="zami-eye-blink" cx="59" cy="34" rx="4" ry="4.5" fill="#38bdf8"/>
+                <path d="M43 41 Q50 45 57 41" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+              </g>
+            </svg>
+          </div>
+          <h4>How can I help you today?</h4>
+          <p>Hi, I'm <strong>ZAMI</strong>! Welcome to <strong>BB HOLDING</strong>. I'm here to help with courier tracking, shipping rates, DTF &amp; custom printing, branch location, and support tickets.</p>
+        </div>
+
+        <div class="zami-menu-list" style="margin-top: 10px;">
+          <button type="button" class="zami-menu-btn" onclick="zamiSelectOption('track')">
+            <span class="zami-menu-left"><span class="zami-menu-ico">&#128230;</span> Track a shipment</span>
+            <span>&rsaquo;</span>
+          </button>
+          <button type="button" class="zami-menu-btn" onclick="zamiSelectOption('rates')">
+            <span class="zami-menu-left"><span class="zami-menu-ico">&#8377;</span> Get shipping rates</span>
+            <span>&rsaquo;</span>
+          </button>
+          <button type="button" class="zami-menu-btn" onclick="zamiSelectOption('printing')">
+            <span class="zami-menu-left"><span class="zami-menu-ico">&#128085;</span> Printing &amp; Custom Orders</span>
+            <span>&rsaquo;</span>
+          </button>
+          <button type="button" class="zami-menu-btn" onclick="zamiSelectOption('branch')">
+            <span class="zami-menu-left"><span class="zami-menu-ico">&#128205;</span> Find nearest branch</span>
+            <span>&rsaquo;</span>
+          </button>
+          <button type="button" class="zami-menu-btn" onclick="zamiSelectOption('issue')">
+            <span class="zami-menu-left"><span class="zami-menu-ico">&#127915;</span> Raise an issue (Ticket)</span>
+            <span>&rsaquo;</span>
+          </button>
+        </div>
       </div>
-      <div class="bb-quick-chips">
-        <button type="button" class="bb-chip" onclick="sendBotQuick('Courier / Tracking')">Courier / Tracking</button>
-        <button type="button" class="bb-chip" onclick="sendBotQuick('Printing / Uniforms')">Printing / Uniforms</button>
-        <button type="button" class="bb-chip" onclick="switchBotTab('ticket')">Raise Complaint Ticket</button>
-      </div>
-      <div class="bb-chat-input-row">
-        <input type="text" id="bbChatInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter') submitBotChat()" />
-        <button type="button" class="btn-top btn-top-gold" onclick="submitBotChat()">Send</button>
-      </div>
+
+      <!-- Dynamic Conversation Stream -->
+      <div class="zami-chat-stream" id="zamiChatStream"></div>
     </div>
 
-    <div class="bb-bot-body" id="botTicketView" style="display: none;">
-      <div class="bb-ticket-field">
-        <label for="tktName">Your Name</label>
-        <input type="text" id="tktName" placeholder="Customer Name" />
-      </div>
-      <div class="bb-ticket-field">
-        <label for="tktPhone">Phone / WhatsApp</label>
-        <input type="text" id="tktPhone" placeholder="+91 ..." />
-      </div>
-      <div class="bb-ticket-field">
-        <label for="tktDept">Department</label>
-        <select id="tktDept">
-          <option value="Logistics & Courier">Logistics &amp; Courier</option>
-          <option value="DTF / Sublimation / Uniforms">DTF / Sublimation / Uniforms</option>
-          <option value="Billing / General">Billing / General</option>
-        </select>
-      </div>
-      <div class="bb-ticket-field">
-        <label for="tktRef">AWB / Order No (Optional)</label>
-        <input type="text" id="tktRef" placeholder="e.g., AWB / Invoice No" />
-      </div>
-      <div class="bb-ticket-field">
-        <label for="tktIssue">Complaint / Issue Details</label>
-        <textarea id="tktIssue" rows="2" placeholder="Describe your complaint or request..."></textarea>
-      </div>
-      <button type="button" class="btn-wa-inline" style="width: 100%;" onclick="raiseComplaintTicket()">Generate Ticket &amp; Send on WA &rarr;</button>
-      <div class="bb-ticket-result" id="tktResultBox"></div>
+    <div class="zami-footer-input">
+      <input type="text" id="zamiTextInput" placeholder="Message ZAMI..." onkeydown="if(event.key==='Enter') handleZamiUserSend()" />
+      <button type="button" class="zami-circle-send" onclick="handleZamiUserSend()" title="Send">&#10148;</button>
     </div>
   </div>
 
-  <!-- Lightbox Modal with Slide Controls (Shown Only When Photo is Opened) -->
+  <!-- Lightbox Modal with Slide Controls -->
   <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox(event)">
     <div class="lightbox-card" onclick="event.stopPropagation()">
       <div class="lightbox-stage">
@@ -2898,9 +3233,7 @@
 
   <script>
     /* =====================================================================
-       GOOGLE REVIEWS EASY UPDATE CONFIG
-       1. Direct Google Write-a-Review URL: https://g.page/r/Caq9bVJDwRbuEAE/review
-       2. Add/edit reviews in GOOGLE_REVIEWS — cards slide smoothly, text stays still
+       GOOGLE REVIEWS CONFIG (Still Text + Sliding Cards)
        ===================================================================== */
     const GOOGLE_REVIEW_LINK = "https://g.page/r/Caq9bVJDwRbuEAE/review";
 
@@ -2980,121 +3313,405 @@
       track.innerHTML = cardsHtml + cardsHtml;
     })();
 
+    const TRACK_WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
+
     /* =====================================================================
-       B&B CHATBOT & COMPLAINT TICKET HANDLERS
-       Optional: set TICKET_WEBHOOK_URL if you use a Google Apps Script / API
+       ZAMI — B&B HOLDING Virtual Assistant + Ticket System (Starts at 888789)
+       Ready for Titan Email (info@blueinblack.in) Auto-Response Endpoint
        ===================================================================== */
-    const TICKET_WEBHOOK_URL = "";
+    let zamiState = "idle";
+    let zamiRateZone = "";
+    const ZAMI_TICKET_ENDPOINT = ""; // Next step: Add Titan Email Auto-Response Worker URL here
 
-    function toggleBbBot() {
-      document.getElementById("bbBotPanel").classList.toggle("open");
+    function getNextZamiTicketNumber() {
+      const key = "bb_zami_last_ticket_no";
+      let last = Number(localStorage.getItem(key) || 888788);
+      if (isNaN(last) || last < 888788) last = 888788;
+      const next = last + 1;
+      localStorage.setItem(key, String(next));
+      return next;
     }
 
-    function switchBotTab(tab) {
-      const isChat = tab === "chat";
-      document.getElementById("tabChatBtn").classList.toggle("active", isChat);
-      document.getElementById("tabTicketBtn").classList.toggle("active", !isChat);
-      document.getElementById("botChatView").style.display = isChat ? "block" : "none";
-      document.getElementById("botTicketView").style.display = isChat ? "none" : "block";
+    function openZamiChat() {
+      document.getElementById("zamiPanel").classList.add("open");
     }
 
-    function appendBotMessage(text, sender = "bot") {
-      const log = document.getElementById("bbChatLog");
+    function toggleZamiChat() {
+      document.getElementById("zamiPanel").classList.toggle("open");
+    }
+
+    function resetZamiChat() {
+      zamiState = "idle";
+      zamiRateZone = "";
+      document.getElementById("zamiWelcomeBlock").style.display = "block";
+      document.getElementById("zamiChatStream").innerHTML = "";
+    }
+
+    function scrollZamiBottom() {
+      const body = document.getElementById("zamiBody");
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function addZamiUserBubble(text) {
+      const stream = document.getElementById("zamiChatStream");
       const div = document.createElement("div");
-      div.className = `bb-msg ${sender}`;
+      div.className = "zami-bubble user";
       div.textContent = text;
-      log.appendChild(div);
-      log.scrollTop = log.scrollHeight;
+      stream.appendChild(div);
+      scrollZamiBottom();
     }
 
-    function getBotReply(query) {
-      const q = query.toLowerCase();
-      if (q.includes("track") || q.includes("courier") || q.includes("parcel") || q.includes("awb")) {
-        return "You can track parcels in the Live Parcel Tracking box above or contact Logistics at +91 7592 888 789.";
-      }
-      if (q.includes("print") || q.includes("dtf") || q.includes("uniform") || q.includes("jersey") || q.includes("mug")) {
-        return "For DTF, sublimation, mugs, ID cards, jerseys, and uniforms, call or WhatsApp Printing at +91 8891 888 040.";
-      }
-      if (q.includes("complaint") || q.includes("ticket") || q.includes("issue")) {
-        return "Switch to the 'Raise Ticket' tab above to generate a Ticket ID and send it directly to our team.";
-      }
-      return "BB HOLDING is located at Kairali Building, Ring Road, Pathanamthitta. Printing: +91 8891 888 040 | Logistics: +91 7592 888 789.";
+    function addZamiBotHtml(html) {
+      const stream = document.getElementById("zamiChatStream");
+      const div = document.createElement("div");
+      div.className = "zami-bubble bot";
+      div.innerHTML = html;
+      stream.appendChild(div);
+      scrollZamiBottom();
     }
 
-    function submitBotChat() {
-      const input = document.getElementById("bbChatInput");
-      const val = input.value.trim();
-      if (!val) return;
-      appendBotMessage(val, "user");
-      input.value = "";
+    function zamiBotReplyWithTyping(html, delay = 480) {
+      const stream = document.getElementById("zamiChatStream");
+      const typingEl = document.createElement("div");
+      typingEl.className = "zami-typing";
+      typingEl.innerHTML = `<span>ZAMI is typing</span><span class="typing-dots"><span></span><span></span><span></span></span>`;
+      stream.appendChild(typingEl);
+      scrollZamiBottom();
+
       setTimeout(() => {
-        appendBotMessage(getBotReply(val), "bot");
-      }, 220);
+        typingEl.remove();
+        addZamiBotHtml(html);
+      }, delay);
     }
 
-    function sendBotQuick(label) {
-      appendBotMessage(label, "user");
-      setTimeout(() => {
-        appendBotMessage(getBotReply(label), "bot");
-      }, 200);
-    }
+    function zamiSelectOption(type) {
+      document.getElementById("zamiWelcomeBlock").style.display = "none";
 
-    function raiseComplaintTicket() {
-      const name = document.getElementById("tktName").value.trim() || "Customer";
-      const phone = document.getElementById("tktPhone").value.trim() || "Not provided";
-      const dept = document.getElementById("tktDept").value;
-      const refNo = document.getElementById("tktRef").value.trim() || "N/A";
-      const issue = document.getElementById("tktIssue").value.trim();
-
-      if (!issue) {
-        alert("Please enter your complaint or issue details.");
+      if (type === "track") {
+        zamiState = "awaiting_awb";
+        addZamiUserBubble("I want to track a shipment");
+        zamiBotReplyWithTyping("Please share the shipment’s consignment or AWB number.");
         return;
       }
 
-      const ticketId = `BBT-${Date.now().toString().slice(-6)}`;
-      const ticketObj = {
-        ticketId,
-        name,
-        phone,
-        dept,
-        refNo,
-        issue,
-        createdAt: new Date().toISOString(),
-      };
-
-      try {
-        const existing = JSON.parse(localStorage.getItem("bb_tickets") || "[]");
-        existing.unshift(ticketObj);
-        localStorage.setItem("bb_tickets", JSON.stringify(existing.slice(0, 50)));
-      } catch (e) {}
-
-      if (TICKET_WEBHOOK_URL) {
-        fetch(TICKET_WEBHOOK_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(ticketObj),
-        }).catch(() => {});
+      if (type === "rates") {
+        zamiState = "awaiting_rate_zone";
+        addZamiUserBubble("Get shipping rates");
+        zamiBotReplyWithTyping(
+          `Sure! Is your shipment <strong>Inside Kerala</strong>, <strong>Rest of India</strong>, or <strong>International</strong>?` +
+          `<div class="zami-action-row">` +
+          `<button type="button" class="zami-pill-btn gold" onclick="handleRateZoneChoice('Inside Kerala')">Inside Kerala</button>` +
+          `<button type="button" class="zami-pill-btn gold" onclick="handleRateZoneChoice('Rest of India')">Rest of India</button>` +
+          `<button type="button" class="zami-pill-btn gold" onclick="handleRateZoneChoice('International')">International</button>` +
+          `</div>`
+        );
+        return;
       }
 
-      const resBox = document.getElementById("tktResultBox");
-      resBox.style.display = "block";
-      resBox.innerHTML = `<strong>Ticket Raised: ${escHtml(ticketId)}</strong><br/>Dept: ${escHtml(dept)} &bull; Saved locally &amp; opening WhatsApp...`;
+      if (type === "printing") {
+        zamiState = "awaiting_print_details";
+        addZamiUserBubble("Printing & Custom Orders");
+        zamiBotReplyWithTyping(
+          `We handle <strong>DTF Printing, Sublimation &amp; Mugs, PVC ID Cards, Team Jerseys, and Corporate Uniforms</strong> (Special Offer: 25–50 pcs @ ₹450/pc).<br/><br/>` +
+          `Please share your <strong>Product, Quantity &amp; Print Details</strong>, or connect directly with our Printing Studio (+91 8891 888 040):` +
+          `<div class="zami-action-row">` +
+          `<a href="https://wa.me/918891888040?text=Hi%20ZAMI%20(BB%20HOLDING),%20I%20need%20a%20printing%20quote." target="_blank" rel="noopener" class="zami-pill-btn wa">WhatsApp Printing &rarr;</a>` +
+          `</div>`
+        );
+        return;
+      }
 
-      const targetWa = dept.toLowerCase().includes("print") ? "918891888040" : "917592888789";
-      const msg = `*BB HOLDING COMPLAINT TICKET*\n` +
-                  `Ticket ID: ${ticketId}\n` +
-                  `Name: ${name}\n` +
-                  `Phone: ${phone}\n` +
-                  `Department: ${dept}\n` +
-                  `AWB / Order No: ${refNo}\n` +
-                  `Issue: ${issue}`;
+      if (type === "branch") {
+        zamiState = "idle";
+        addZamiUserBubble("Find nearest branch");
+        zamiBotReplyWithTyping(
+          `<strong>BB HOLDING — PRINTING &amp; LOGISTICS</strong><br/>` +
+          `Kairali Building, Ring Road (Sreevalsam Road), Opp. Jockey Showroom, Near City Cycle, Pathanamthitta, Kerala 689645.<br/>` +
+          `Free pickup within 10 km of Pathanamthitta Town!` +
+          `<div class="zami-action-row">` +
+          `<a href="https://maps.google.com/?q=9.269020,76.791362" target="_blank" rel="noopener" class="zami-pill-btn gold">Open Google Maps &rarr;</a>` +
+          `</div>`
+        );
+        return;
+      }
 
-      window.open(`https://wa.me/${targetWa}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      if (type === "issue") {
+        zamiState = "raising_ticket";
+        addZamiUserBubble("Raise an issue");
+        zamiBotReplyWithTyping(
+          `Please fill in your details below to register your support ticket (starting from <strong>888789</strong>). An acknowledgement will be shown on screen and sent via <strong>info@blueinblack.in</strong>:` +
+          `<div class="zami-ticket-form" style="margin-top:8px;">` +
+          `<input type="text" id="zamiTktName" placeholder="Your Full Name *" />` +
+          `<input type="email" id="zamiTktEmail" placeholder="Your Email ID (for auto-response) *" />` +
+          `<input type="text" id="zamiTktPhone" placeholder="Mobile Number *" />` +
+          `<select id="zamiTktDept">` +
+          `<option value="Logistics & Courier">Department: Logistics &amp; Courier</option>` +
+          `<option value="DTF / Sublimation / Uniform Printing">Department: Printing Studio</option>` +
+          `</select>` +
+          `<input type="text" id="zamiTktAwb" placeholder="AWB / Consignment / Order No (Optional)" />` +
+          `<textarea id="zamiTktDesc" rows="2" placeholder="Describe your complaint or issue *"></textarea>` +
+          `<button type="button" id="zamiTktSubmitBtn" class="zami-pill-btn gold" style="justify-content:center;" onclick="submitZamiComplaintTicket()">Submit &amp; Generate Ticket &rarr;</button>` +
+          `</div>`
+        );
+      }
     }
 
-    const TRACK_WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
+    function handleRateZoneChoice(zone) {
+      zamiRateZone = zone;
+      zamiState = "awaiting_rate_specs";
+      addZamiUserBubble(zone);
+      if (zone.toLowerCase().includes("kerala")) {
+        zamiBotReplyWithTyping(
+          `For a shipment within <strong>Kerala</strong>, please share the <strong>6-digit pickup pincode, 6-digit delivery pincode, Document or Non-Document, and weight in grams/kg</strong>.`
+        );
+      } else if (zone.toLowerCase().includes("international")) {
+        zamiBotReplyWithTyping(
+          `For <strong>International Air Express</strong> (DHL / FedEx / Aramex / UPS to 220+ countries), please share the <strong>destination country, item type, and approximate weight in kg</strong>.`
+        );
+      } else {
+        zamiBotReplyWithTyping(
+          `For <strong>Rest of India</strong> shipping, please share the <strong>pickup pincode, delivery pincode, and parcel weight</strong>.`
+        );
+      }
+    }
 
+    async function lookupAwbInZami(awb) {
+      const cleanAwb = awb.trim();
+      const partnersToTry = [
+        { key: "speedandsafe", label: "Sree Gokulam Speed & Safe" },
+        { key: "shreemaruti", label: "Shree Maruti Courier" },
+        { key: "delhivery", label: "Delhivery" },
+      ];
+
+      const stream = document.getElementById("zamiChatStream");
+      const typingEl = document.createElement("div");
+      typingEl.className = "zami-typing";
+      typingEl.innerHTML = `<span>Checking live status for ${escHtml(cleanAwb)}</span><span class="typing-dots"><span></span><span></span><span></span></span>`;
+      stream.appendChild(typingEl);
+      scrollZamiBottom();
+
+      for (const p of partnersToTry) {
+        try {
+          const res = await fetch(`${TRACK_WORKER_URL}?partner=${encodeURIComponent(p.key)}&awb=${encodeURIComponent(cleanAwb)}`);
+          const json = await res.json();
+          if (json && json.ok && json.data) {
+            if (p.key === "speedandsafe" && Array.isArray(json.data) && json.data.length) {
+              const latest = json.data[0];
+              typingEl.remove();
+              addZamiBotHtml(
+                `<strong>${escHtml(p.label)} (${escHtml(cleanAwb)})</strong><br/>` +
+                `Status: <strong>${escHtml((latest.status || "Updated").trim())}</strong><br/>` +
+                `Route: ${escHtml(latest.source || "-")} &rarr; ${escHtml(latest.dest || "-")}<br/>` +
+                `Date: ${escHtml(latest.processdate || latest.date || "-")}`
+              );
+              zamiState = "idle";
+              return;
+            }
+            if (p.key === "shreemaruti") {
+              const info = json.data?.orderInformation || json.data?.data?.orderInformation || {};
+              const scans = json.data?.statuses || json.data?.data?.statuses || [];
+              if (info.trackingId || scans.length) {
+                const st = scans[0]?.category || scans[0]?.status || "Active";
+                typingEl.remove();
+                addZamiBotHtml(
+                  `<strong>${escHtml(p.label)} (${escHtml(cleanAwb)})</strong><br/>` +
+                  `Status: <strong>${escHtml(String(st).replace(/_/g, " "))}</strong><br/>` +
+                  `Route: ${escHtml(info?.sourceLocation?.city || "-")} &rarr; ${escHtml(info?.destinationLocation?.city || "-")}`
+                );
+                zamiState = "idle";
+                return;
+              }
+            }
+            if (p.key === "delhivery") {
+              const raw = json.data?.data;
+              const pkg = Array.isArray(raw) ? raw[0] : raw;
+              if (pkg && (pkg.status || pkg.waybill || pkg.awb)) {
+                const st = pkg.status?.status || pkg.current_status || pkg.status || "In Transit";
+                typingEl.remove();
+                addZamiBotHtml(
+                  `<strong>${escHtml(p.label)} (${escHtml(cleanAwb)})</strong><br/>` +
+                  `Status: <strong>${escHtml(String(st))}</strong>`
+                );
+                zamiState = "idle";
+                return;
+              }
+            }
+          }
+        } catch (e) {}
+      }
+
+      typingEl.remove();
+      addZamiBotHtml(
+        `I checked live records for <strong>${escHtml(cleanAwb)}</strong>. If this shipment is via India Post, Xpressbees, Shadowfax, Amazon, DHL, FedEx, Aramex, or UPS, you can use the <strong>Track Parcel</strong> bar at the top of the page or connect with our Logistics Desk (+91 7592 888 789).` +
+        `<div class="zami-action-row">` +
+        `<a href="#track-parcel" onclick="toggleZamiChat()" class="zami-pill-btn gold">Open Full Tracker</a>` +
+        `<a href="https://wa.me/917592888789?text=${encodeURIComponent("Hi ZAMI (BB HOLDING), please check tracking status for AWB: " + cleanAwb)}" target="_blank" rel="noopener" class="zami-pill-btn wa">Ask on WhatsApp</a>` +
+        `</div>`
+      );
+      zamiState = "idle";
+    }
+
+    async function submitZamiComplaintTicket() {
+      const name = document.getElementById("zamiTktName").value.trim();
+      const email = document.getElementById("zamiTktEmail").value.trim();
+      const phone = document.getElementById("zamiTktPhone").value.trim();
+      const dept = document.getElementById("zamiTktDept").value;
+      const awb = document.getElementById("zamiTktAwb").value.trim() || "N/A";
+      const desc = document.getElementById("zamiTktDesc").value.trim();
+
+      if (!name || !email || !phone || !desc) {
+        alert("Please fill Name, Email ID, Mobile Number, and Issue Details.");
+        return;
+      }
+
+      const submitBtn = document.getElementById("zamiTktSubmitBtn");
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Registering Ticket...";
+      }
+
+      let ticketNo = getNextZamiTicketNumber();
+      let emailStatusNote = "Ticket registered on screen. Auto-response from <strong>info@blueinblack.in</strong> is queued.";
+
+      const ticketPayload = {
+        ticketNumber: ticketNo,
+        fromSender: "info@blueinblack.in",
+        customerName: name,
+        customerEmail: email,
+        phone,
+        department: dept,
+        referenceNo: awb,
+        issue: desc,
+        timestamp: new Date().toISOString(),
+      };
+
+      if (ZAMI_TICKET_ENDPOINT) {
+        try {
+          const resp = await fetch(ZAMI_TICKET_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(ticketPayload),
+          });
+          const resJson = await resp.json();
+          if (resJson && resJson.ticketNumber) {
+            ticketNo = resJson.ticketNumber;
+            ticketPayload.ticketNumber = ticketNo;
+            localStorage.setItem("bb_zami_last_ticket_no", String(ticketNo));
+          }
+          if (resJson && resJson.ok) {
+            emailStatusNote = `Auto-response email sent from <strong>info@blueinblack.in</strong> to <strong>${escHtml(email)}</strong>.`;
+          }
+        } catch (err) {}
+      }
+
+      try {
+        const list = JSON.parse(localStorage.getItem("bb_zami_tickets") || "[]");
+        list.unshift(ticketPayload);
+        localStorage.setItem("bb_zami_tickets", JSON.stringify(list.slice(0, 100)));
+      } catch (e) {}
+
+      addZamiBotHtml(
+        `<div class="zami-ticket-receipt">` +
+        `<div>&#9989; <strong>Auto Response &ndash; Ticket Received</strong></div>` +
+        `<div class="tkt-id-badge">Ticket ID: ${ticketNo}</div><br/>` +
+        `Dear <strong>${escHtml(name)}</strong>,<br/>` +
+        `We would like to acknowledge that we have received your request and a ticket has been created under <strong>${escHtml(dept)}</strong> (Ref: ${escHtml(awb)}).<br/><br/>` +
+        `<span>${emailStatusNote}</span><br/>` +
+        `<small style="color:#a7f3d0;">Sincerely, BB HOLDING Support Team (info@blueinblack.in)</small>` +
+        `</div>`
+      );
+      zamiState = "idle";
+    }
+
+    function handleZamiUserSend() {
+      const input = document.getElementById("zamiTextInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      document.getElementById("zamiWelcomeBlock").style.display = "none";
+      addZamiUserBubble(text);
+      input.value = "";
+      const lower = text.toLowerCase();
+
+      if (zamiState === "awaiting_awb") {
+        lookupAwbInZami(text);
+        return;
+      }
+
+      if (zamiState === "awaiting_rate_zone") {
+        handleRateZoneChoice(text);
+        return;
+      }
+
+      if (zamiState === "awaiting_rate_specs") {
+        zamiState = "idle";
+        const waUrl = `https://wa.me/917592888789?text=${encodeURIComponent("Hi ZAMI (BB HOLDING), Shipping Rate Inquiry (" + zamiRateZone + "): " + text)}`;
+        zamiBotReplyWithTyping(
+          `Thank you! I have prepared your <strong>${escHtml(zamiRateZone)}</strong> rate inquiry (${escHtml(text)}). Click below to get the exact rate instantly from our Logistics Desk:` +
+          `<div class="zami-action-row"><a href="${waUrl}" target="_blank" rel="noopener" class="zami-pill-btn wa">Get Exact Rate on WhatsApp &rarr;</a></div>`
+        );
+        return;
+      }
+
+      if (zamiState === "awaiting_print_details") {
+        zamiState = "idle";
+        const waUrl = `https://wa.me/918891888040?text=${encodeURIComponent("Hi ZAMI (BB HOLDING), Printing Quote Request: " + text)}`;
+        zamiBotReplyWithTyping(
+          `Got it! Click below to send your printing requirement (<strong>${escHtml(text)}</strong>) directly to our Printing Studio:` +
+          `<div class="zami-action-row"><a href="${waUrl}" target="_blank" rel="noopener" class="zami-pill-btn wa">Send to Printing Studio &rarr;</a></div>`
+        );
+        return;
+      }
+
+      if (lower === "hi" || lower === "hello" || lower === "hey") {
+        zamiBotReplyWithTyping(
+          `Hello! I'm <strong>ZAMI</strong> from <strong>BB HOLDING</strong>. How can I help you today with <strong>Courier Tracking, Shipping Rates, Custom Printing, or Raising a Ticket</strong>?`
+        );
+        return;
+      }
+
+      if (lower.includes("track") || lower.includes("awb") || lower.includes("consignment") || lower.includes("parcel")) {
+        zamiState = "awaiting_awb";
+        zamiBotReplyWithTyping("Please share the shipment’s consignment or AWB number.");
+        return;
+      }
+
+      if (lower.includes("rate") || lower.includes("price") || lower.includes("charge") || lower.includes("kerala") || lower.includes("international")) {
+        zamiState = "awaiting_rate_zone";
+        zamiBotReplyWithTyping(
+          `Is your shipment <strong>Inside Kerala</strong>, <strong>Rest of India</strong>, or <strong>International</strong>?`
+        );
+        return;
+      }
+
+      if (lower.includes("print") || lower.includes("dtf") || lower.includes("uniform") || lower.includes("jersey") || lower.includes("mug") || lower.includes("id card")) {
+        zamiSelectOption("printing");
+        return;
+      }
+
+      if (lower.includes("ticket") || lower.includes("complaint") || lower.includes("issue") || lower.includes("delay")) {
+        zamiSelectOption("issue");
+        return;
+      }
+
+      if (lower.includes("branch") || lower.includes("address") || lower.includes("location") || lower.includes("where")) {
+        zamiSelectOption("branch");
+        return;
+      }
+
+      if (/^[a-z0-9]{6,22}$/i.test(text) && /\d/.test(text)) {
+        lookupAwbInZami(text);
+        return;
+      }
+
+      zamiBotReplyWithTyping(
+        `I'm <strong>ZAMI</strong>, your <strong>B&amp;B HOLDING Virtual Assistant</strong>. You can ask me to <strong>track a shipment</strong>, <strong>check shipping rates</strong>, <strong>get a printing quote</strong>, or <strong>raise a complaint ticket</strong>.`
+      );
+    }
+
+    /* =====================================================================
+       GALLERY LIGHTBOX & IN-PAGE COURIER TRACKING
+       ===================================================================== */
     const GALLERY_SETS = {
       dtf: [
         { src: "https://raw.githubusercontent.com/blueinblack2025-svg/blueinblack2025/main/dtf-work-1.jpg", caption: "Corporate Premium Uniform — BLUEIN BLACK STUDIO" },

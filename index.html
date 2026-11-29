@@ -1738,7 +1738,7 @@
         <div class="track-grid">
           <div class="q-field">
             <label for="awbInput">Enter Consignment / AWB / Docket Number</label>
-            <input type="text" id="awbInput" placeholder="e.g., 4718971 or 26020340022440" />
+            <input type="text" id="awbInput" placeholder="e.g., 4718971 or CL686239627IN" />
           </div>
           <div class="q-field">
             <label for="courierSelect">Select Courier Network</label>
@@ -2516,8 +2516,8 @@
         label: "India Post",
         mode: "direct_redirect",
         copyFirst: true,
-        note: "Consignment number copied! Redirecting directly to official India Post portal...",
-        getUrl: () => "https://www.indiapost.gov.in/",
+        note: "Consignment number copied! Redirecting to India Post tracking page...",
+        getUrl: (awb) => `https://www.track91.com/india-post/track?n=${encodeURIComponent(awb)}`,
       },
       xpressbees: {
         label: "Xpressbees",

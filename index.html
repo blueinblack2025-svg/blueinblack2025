@@ -1231,26 +1231,48 @@
       color: var(--text-muted);
     }
 
-    /* Google Reviews Sliding Section (Below Happy Clients, Above Digital Stats & Address) */
-    .reviews-panel {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--gold-bright);
-      border-radius: 10px;
-      padding: 16px 18px;
+    /* Dedicated Dark Projected Google Reviews Theme Section */
+    .reviews-panel.dark-projected-theme {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, #0b0e14 0%, #131824 55%, #090c12 100%);
+      color: #f8fafc;
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      border-top: 4px solid var(--gold-bright);
+      border-radius: 12px;
+      padding: 18px 20px;
       margin-bottom: 22px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.12), 0 18px 42px rgba(0, 0, 0, 0.75);
+    }
+
+    .reviews-proj-beam {
+      position: absolute;
+      top: 0;
+      left: -45%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.08), rgba(251, 191, 36, 0.14), transparent);
+      transform: skewX(-18deg);
+      animation: projBeamSweep 5.5s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes projBeamSweep {
+      0% { left: -45%; }
+      100% { left: 115%; }
     }
 
     .reviews-top-bar {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 13px;
+      margin-bottom: 15px;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.22);
     }
 
     .google-score-box {
@@ -1261,37 +1283,39 @@
     }
 
     .google-g-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 8px;
-      background: #0b1f44;
+      width: 44px;
+      height: 44px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #161d2e 0%, #0b1f44 100%);
       color: #fbbf24;
       border: 1.5px solid var(--gold-bright);
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.25);
     }
 
     .google-score-text strong {
       display: block;
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 900;
-      color: var(--navy);
+      color: #ffffff;
     }
 
     .google-score-text span {
       font-size: 12px;
-      color: var(--text-muted);
+      color: #cbd5e1;
       font-weight: 600;
     }
 
     .stars-gold {
-      color: #f59e0b;
-      letter-spacing: 1px;
+      color: #fbbf24;
+      letter-spacing: 1.5px;
       font-size: 14px;
+      text-shadow: 0 0 10px rgba(251, 191, 36, 0.35);
     }
 
     .reviews-actions {
@@ -1302,35 +1326,37 @@
     }
 
     .btn-write-review {
-      background: linear-gradient(135deg, #0b1f44 0%, #143269 100%);
-      color: #fbbf24;
-      border: 1px solid #0b1f44;
-      padding: 8px 14px;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #07090d;
+      border: 1px solid #fbbf24;
+      padding: 9px 15px;
       border-radius: 6px;
       font-size: 12.5px;
-      font-weight: 800;
+      font-weight: 900;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28);
       transition: 0.15s;
     }
 
     .btn-write-review:hover {
-      background: #07090d;
-      color: #ffffff;
+      background: #fbbf24;
+      transform: translateY(-1px);
     }
 
     .reviews-marquee-wrap {
+      position: relative;
+      z-index: 1;
       overflow: hidden;
       width: 100%;
-      position: relative;
     }
 
     .reviews-marquee-track {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       width: max-content;
-      animation: slideReviews 34s linear infinite;
+      animation: slideReviews 30s linear infinite;
     }
 
     .reviews-marquee-wrap:hover .reviews-marquee-track {
@@ -1343,24 +1369,26 @@
     }
 
     .review-slide-card {
-      width: 310px;
+      width: 330px;
       flex-shrink: 0;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-left: 3px solid var(--gold-bright);
-      border-radius: 8px;
-      padding: 13px 14px;
+      background: linear-gradient(160deg, rgba(22, 29, 46, 0.96) 0%, rgba(11, 15, 24, 0.98) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      border-left: 4px solid var(--gold-bright);
+      border-radius: 9px;
+      padding: 14px 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 9px;
       cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
 
     .review-slide-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--navy);
+      transform: translateY(-3px);
+      border-color: #fbbf24;
+      box-shadow: 0 14px 30px rgba(245, 158, 11, 0.18);
     }
 
     .review-card-head {
@@ -1371,29 +1399,50 @@
     }
 
     .reviewer-name {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 800;
-      color: var(--navy);
+      color: #ffffff;
     }
 
     .review-service-tag {
       font-size: 10px;
-      font-weight: 700;
-      background: #fef3c7;
-      color: #92400e;
-      padding: 2px 6px;
+      font-weight: 800;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fde68a;
+      padding: 2px 7px;
       border-radius: 4px;
       white-space: nowrap;
     }
 
-    .review-quote-text {
-      font-size: 12.5px;
-      color: #334155;
-      line-height: 1.45;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
+    /* Sliding Letters / Projected Text Stream Inside Review Card */
+    .review-letter-stream {
       overflow: hidden;
+      white-space: nowrap;
+      background: rgba(5, 7, 12, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+
+    .review-letter-ticker {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      letter-spacing: 0.4px;
+      padding-left: 100%;
+      animation: letterSlideStream 14s linear infinite;
+    }
+
+    .review-slide-card:hover .review-letter-ticker {
+      animation-play-state: paused;
+      color: #fde68a;
+    }
+
+    @keyframes letterSlideStream {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-200%); }
     }
 
     .review-card-foot {
@@ -1401,8 +1450,12 @@
       justify-content: space-between;
       align-items: center;
       font-size: 11px;
-      color: #64748b;
-      font-weight: 600;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    .review-card-foot .proj-link-txt {
+      color: #fbbf24;
     }
 
     /* Animated Digital Running Counters Above Address / Office */
@@ -1704,7 +1757,7 @@
         flex-direction: column;
       }
       .review-slide-card {
-        width: 270px;
+        width: 280px;
       }
     }
   </style>
@@ -2521,27 +2574,29 @@
         </div>
       </div>
 
-      <!-- Google Reviews Sliding Section (Below Happy Clients, Above Digital Stats & Address) -->
+      <!-- Dedicated Dark Projected Google Reviews Theme Section -->
       <div id="google-reviews">
         <div class="sec-title">
           <div>
-            <span>CUSTOMER FEEDBACK ON GOOGLE MAPS</span>
+            <span>PROJECTED GOOGLE REVIEWS STREAM</span>
             <h2>Google Reviews &mdash; BB HOLDING</h2>
           </div>
         </div>
 
-        <div class="reviews-panel">
+        <div class="reviews-panel dark-projected-theme">
+          <div class="reviews-proj-beam"></div>
+
           <div class="reviews-top-bar">
             <div class="google-score-box">
               <div class="google-g-badge">G</div>
               <div class="google-score-text">
                 <strong>4.9 / 5.0 Verified Google Rating &nbsp;<span class="stars-gold">&#9733;&#9733;&#9733;&#9733;&#9733;</span></strong>
-                <span>Printing &amp; Multi-Brand Courier Hub &bull; Pathanamthitta</span>
+                <span>Projected Live Stream &bull; BB HOLDING, Pathanamthitta</span>
               </div>
             </div>
 
             <div class="reviews-actions">
-              <a id="googleWriteReviewBtn" href="https://www.google.com/maps/search/?api=1&query=BB+HOLDING+Pathanamthitta" target="_blank" rel="noopener" class="btn-write-review">
+              <a id="googleWriteReviewBtn" href="https://g.page/r/Caq9bVJDwRbuEAE/review" target="_blank" rel="noopener" class="btn-write-review">
                 &#9733; Write a Review on Google &rarr;
               </a>
             </div>
@@ -2645,12 +2700,10 @@
   <script>
     /* =====================================================================
        GOOGLE REVIEWS EASY UPDATE CONFIG
-       1. Put your direct Google Write-a-Review URL in GOOGLE_REVIEW_LINK
-       2. Add/edit reviews in GOOGLE_REVIEWS — carousel updates automatically
-       3. Optional: paste third-party widget HTML inside CUSTOM_WIDGET_HTML
+       1. Direct Google Write-a-Review URL set to https://g.page/r/Caq9bVJDwRbuEAE/review
+       2. Add/edit reviews in GOOGLE_REVIEWS — carousel & sliding letters update automatically
        ===================================================================== */
-    const GOOGLE_REVIEW_LINK = "https://www.google.com/maps/search/?api=1&query=BB+HOLDING+Pathanamthitta";
-    const CUSTOM_WIDGET_HTML = "";
+    const GOOGLE_REVIEW_LINK = "https://g.page/r/Caq9bVJDwRbuEAE/review";
 
     const GOOGLE_REVIEWS = [
       {
@@ -2699,32 +2752,29 @@
 
     (function renderGoogleReviews() {
       const reviewBtn = document.getElementById("googleWriteReviewBtn");
-      const container = document.getElementById("reviewsMarqueeContainer");
       const track = document.getElementById("reviewsMarqueeTrack");
       if (reviewBtn && GOOGLE_REVIEW_LINK) {
         reviewBtn.href = GOOGLE_REVIEW_LINK;
       }
-      if (!container || !track) return;
-
-      if (CUSTOM_WIDGET_HTML && CUSTOM_WIDGET_HTML.trim()) {
-        container.innerHTML = CUSTOM_WIDGET_HTML;
-        return;
-      }
+      if (!track) return;
 
       function buildCard(item) {
         const count = Math.max(1, Math.min(5, Number(item.stars || 5)));
         const starStr = "&#9733;".repeat(count);
+        const safeComment = escHtml(item.comment);
         return `
-          <div class="review-slide-card" onclick="window.open('${GOOGLE_REVIEW_LINK}', '_blank', 'noopener')" title="Open on Google Maps">
+          <div class="review-slide-card" onclick="window.open('${GOOGLE_REVIEW_LINK}', '_blank', 'noopener')" title="Write or View Review on Google">
             <div class="review-card-head">
               <span class="reviewer-name">${escHtml(item.name)}</span>
               <span class="review-service-tag">${escHtml(item.service)}</span>
             </div>
             <div class="stars-gold">${starStr}</div>
-            <p class="review-quote-text">"${escHtml(item.comment)}"</p>
+            <div class="review-letter-stream">
+              <span class="review-letter-ticker">&ldquo;${safeComment}&rdquo; &nbsp;&bull;&nbsp; &#9733;&#9733;&#9733;&#9733;&#9733; &nbsp;&bull;&nbsp; &ldquo;${safeComment}&rdquo;</span>
+            </div>
             <div class="review-card-foot">
               <span>${escHtml(item.date)}</span>
-              <span>Google &rarr;</span>
+              <span class="proj-link-txt">Google Review &rarr;</span>
             </div>
           </div>
         `;

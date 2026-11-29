@@ -3468,6 +3468,8 @@
       }
     }
 
+    let selectedZamiCourier = "speedandsafe";
+
     function submitZamiCourierTrack() {
       const partnerEl = document.getElementById("zamiCourierSelect");
       const awbEl = document.getElementById("zamiAwbInput");
@@ -3479,6 +3481,7 @@
         return;
       }
 
+      selectedZamiCourier = partner;
       const meta = PARTNER_META[partner] || { label: partner };
       addZamiUserBubble(`${meta.label} — AWB: ${awb}`);
 
@@ -3491,7 +3494,8 @@
       } else {
         const targetUrl = meta.getUrl(awb);
         addZamiBotHtml(
-          `<strong>${escHtml(meta.label)} (${escHtml(awb)})</strong><br/>` +
+          `<strong>Courier Provider:</strong> ${escHtml(meta.label)}<br/>` +
+          `<strong>AWB / Tracking No.:</strong> ${escHtml(awb)}<br/>` +
           `${escHtml(meta.note)}` +
           `<div class="zami-action-row">` +
           `<a href="${escHtml(targetUrl)}" target="_blank" rel="noopener" class="zami-pill-btn gold">Open ${escHtml(meta.label)} &rarr;</a>` +
@@ -3520,10 +3524,11 @@
           if (partnerKey === "speedandsafe" && Array.isArray(json.data) && json.data.length) {
             const latest = json.data[0];
             addZamiBotHtml(
-              `<strong>${escHtml(meta.label)} (${escHtml(cleanAwb)})</strong><br/>` +
-              `Status: <strong>${escHtml((latest.status || "Updated").trim())}</strong><br/>` +
-              `Route: ${escHtml(latest.source || "-")} &rarr; ${escHtml(latest.dest || "-")}<br/>` +
-              `Date: ${escHtml(latest.processdate || latest.date || "-")}`
+              `<strong>Courier Provider:</strong> Sree Gokulam Speed &amp; Safe<br/>` +
+              `<strong>AWB / Consignment:</strong> ${escHtml(latest.consignmentno || cleanAwb)}<br/>` +
+              `<strong>Status:</strong> ${escHtml((latest.status || "Updated").trim())}<br/>` +
+              `<strong>Route:</strong> ${escHtml(latest.source || "-")} &rarr; ${escHtml(latest.dest || "-")}<br/>` +
+              `<strong>Date:</strong> ${escHtml(latest.processdate || latest.date || "-")}`
             );
             zamiState = "idle";
             return;
@@ -3534,9 +3539,10 @@
             if (info.trackingId || scans.length) {
               const st = scans[0]?.category || scans[0]?.status || "Active";
               addZamiBotHtml(
-                `<strong>${escHtml(meta.label)} (${escHtml(cleanAwb)})</strong><br/>` +
-                `Status: <strong>${escHtml(String(st).replace(/_/g, " "))}</strong><br/>` +
-                `Route: ${escHtml(info?.sourceLocation?.city || "-")} &rarr; ${escHtml(info?.destinationLocation?.city || "-")}`
+                `<strong>Courier Provider:</strong> Shree Maruti Courier<br/>` +
+                `<strong>AWB / Tracking ID:</strong> ${escHtml(info.trackingId || cleanAwb)}<br/>` +
+                `<strong>Status:</strong> ${escHtml(String(st).replace(/_/g, " "))}<br/>` +
+                `<strong>Route:</strong> ${escHtml(info?.sourceLocation?.city || "-")} &rarr; ${escHtml(info?.destinationLocation?.city || "-")}`
               );
               zamiState = "idle";
               return;
@@ -3545,11 +3551,12 @@
           if (partnerKey === "delhivery") {
             const raw = json.data?.data;
             const pkg = Array.isArray(raw) ? raw[0] : raw;
-            if (pkg && (pkg.status || pkg.waybill || pkg.awb)) {
+            if (pkg && (pkg.waybill || pkg.awb || pkg.wbn) && (pkg.status || pkg.current_status)) {
               const st = pkg.status?.status || pkg.current_status || pkg.status || "In Transit";
               addZamiBotHtml(
-                `<strong>${escHtml(meta.label)} (${escHtml(cleanAwb)})</strong><br/>` +
-                `Status: <strong>${escHtml(String(st))}</strong>`
+                `<strong>Courier Provider:</strong> Delhivery<br/>` +
+                `<strong>AWB / Waybill:</strong> ${escHtml(String(pkg.waybill || pkg.awb || cleanAwb))}<br/>` +
+                `<strong>Status:</strong> ${escHtml(String(st))}`
               );
               zamiState = "idle";
               return;
@@ -3561,7 +3568,9 @@
       }
 
       addZamiBotHtml(
-        `No instant scan found on <strong>${escHtml(meta.label)}</strong> for <strong>${escHtml(cleanAwb)}</strong>. You can check with our Logistics Desk on WhatsApp:` +
+        `<strong>Courier Provider:</strong> ${escHtml(meta.label)}<br/>` +
+        `<strong>AWB / Tracking No.:</strong> ${escHtml(cleanAwb)}<br/>` +
+        `No instant scan found right now. Check directly with our Logistics Desk on WhatsApp:` +
         `<div class="zami-action-row">` +
         `<a href="https://wa.me/917592888789?text=${encodeURIComponent("Hi ZAMI (BB HOLDING), please check " + meta.label + " status for AWB: " + cleanAwb)}" target="_blank" rel="noopener" class="zami-pill-btn wa">Ask Logistics WA &rarr;</a>` +
         `</div>`
@@ -3590,16 +3599,28 @@
 
     async function lookupAwbInZami(awb) {
       const cleanAwb = awb.trim();
-      const partnersToTry = [
-        { key: "speedandsafe", label: "Sree Gokulam Speed & Safe" },
-        { key: "shreemaruti", label: "Shree Maruti Courier" },
-        { key: "delhivery", label: "Delhivery" },
-      ];
+      const dropdownEl = document.getElementById("zamiCourierSelect");
+      const chosenPartner = dropdownEl ? dropdownEl.value : selectedZamiCourier;
+
+      if (chosenPartner && chosenPartner !== "speedandsafe" && chosenPartner !== "shreemaruti") {
+        await lookupAwbInZamiByPartner(chosenPartner, cleanAwb);
+        return;
+      }
+
+      const partnersToTry = chosenPartner === "shreemaruti"
+        ? [
+            { key: "shreemaruti", label: "Shree Maruti Courier" },
+            { key: "speedandsafe", label: "Sree Gokulam Speed & Safe" },
+          ]
+        : [
+            { key: "speedandsafe", label: "Sree Gokulam Speed & Safe" },
+            { key: "shreemaruti", label: "Shree Maruti Courier" },
+          ];
 
       const stream = document.getElementById("zamiChatStream");
       const typingEl = document.createElement("div");
       typingEl.className = "zami-typing";
-      typingEl.innerHTML = `<span>Checking live status for ${escHtml(cleanAwb)}</span><span class="typing-dots"><span></span><span></span><span></span></span>`;
+      typingEl.innerHTML = `<span>Checking Sree Gokulam Speed &amp; Safe &amp; Shree Maruti for ${escHtml(cleanAwb)}</span><span class="typing-dots"><span></span><span></span><span></span></span>`;
       stream.appendChild(typingEl);
       scrollZamiBottom();
 
@@ -3611,11 +3632,15 @@
             if (p.key === "speedandsafe" && Array.isArray(json.data) && json.data.length) {
               const latest = json.data[0];
               typingEl.remove();
+              document.getElementById("courierSelect").value = "speedandsafe";
+              document.getElementById("awbInput").value = cleanAwb;
+              trackInPage();
               addZamiBotHtml(
-                `<strong>${escHtml(p.label)} (${escHtml(cleanAwb)})</strong><br/>` +
-                `Status: <strong>${escHtml((latest.status || "Updated").trim())}</strong><br/>` +
-                `Route: ${escHtml(latest.source || "-")} &rarr; ${escHtml(latest.dest || "-")}<br/>` +
-                `Date: ${escHtml(latest.processdate || latest.date || "-")}`
+                `<strong>Courier Provider:</strong> Sree Gokulam Speed &amp; Safe<br/>` +
+                `<strong>AWB / Consignment:</strong> ${escHtml(latest.consignmentno || cleanAwb)}<br/>` +
+                `<strong>Status:</strong> ${escHtml((latest.status || "Updated").trim())}<br/>` +
+                `<strong>Route:</strong> ${escHtml(latest.source || "-")} &rarr; ${escHtml(latest.dest || "-")}<br/>` +
+                `<strong>Date:</strong> ${escHtml(latest.processdate || latest.date || "-")}`
               );
               zamiState = "idle";
               return;
@@ -3626,24 +3651,14 @@
               if (info.trackingId || scans.length) {
                 const st = scans[0]?.category || scans[0]?.status || "Active";
                 typingEl.remove();
+                document.getElementById("courierSelect").value = "shreemaruti";
+                document.getElementById("awbInput").value = cleanAwb;
+                trackInPage();
                 addZamiBotHtml(
-                  `<strong>${escHtml(p.label)} (${escHtml(cleanAwb)})</strong><br/>` +
-                  `Status: <strong>${escHtml(String(st).replace(/_/g, " "))}</strong><br/>` +
-                  `Route: ${escHtml(info?.sourceLocation?.city || "-")} &rarr; ${escHtml(info?.destinationLocation?.city || "-")}`
-                );
-                zamiState = "idle";
-                return;
-              }
-            }
-            if (p.key === "delhivery") {
-              const raw = json.data?.data;
-              const pkg = Array.isArray(raw) ? raw[0] : raw;
-              if (pkg && (pkg.status || pkg.waybill || pkg.awb)) {
-                const st = pkg.status?.status || pkg.current_status || pkg.status || "In Transit";
-                typingEl.remove();
-                addZamiBotHtml(
-                  `<strong>${escHtml(p.label)} (${escHtml(cleanAwb)})</strong><br/>` +
-                  `Status: <strong>${escHtml(String(st))}</strong>`
+                  `<strong>Courier Provider:</strong> Shree Maruti Courier<br/>` +
+                  `<strong>AWB / Tracking ID:</strong> ${escHtml(info.trackingId || cleanAwb)}<br/>` +
+                  `<strong>Status:</strong> ${escHtml(String(st).replace(/_/g, " "))}<br/>` +
+                  `<strong>Route:</strong> ${escHtml(info?.sourceLocation?.city || "-")} &rarr; ${escHtml(info?.destinationLocation?.city || "-")}`
                 );
                 zamiState = "idle";
                 return;
@@ -3654,11 +3669,14 @@
       }
 
       typingEl.remove();
+      const activeMeta = PARTNER_META[chosenPartner] || { label: "Sree Gokulam Speed & Safe / Shree Maruti" };
       addZamiBotHtml(
-        `I checked live records for <strong>${escHtml(cleanAwb)}</strong>. Please select your exact courier provider in <strong>Track Parcel</strong> or ask our Logistics Desk (+91 7592 888 789):` +
+        `<strong>Courier Provider:</strong> ${escHtml(activeMeta.label)}<br/>` +
+        `<strong>AWB / Tracking No.:</strong> ${escHtml(cleanAwb)}<br/>` +
+        `No instant scan found on Sree Gokulam Speed &amp; Safe or Shree Maruti for <strong>${escHtml(cleanAwb)}</strong>. Please check with our Logistics Desk on WhatsApp:` +
         `<div class="zami-action-row">` +
         `<a href="#track-parcel" onclick="toggleZamiChat()" class="zami-pill-btn gold">Open Full Tracker</a>` +
-        `<a href="https://wa.me/917592888789?text=${encodeURIComponent("Hi ZAMI (BB HOLDING), please check tracking status for AWB: " + cleanAwb)}" target="_blank" rel="noopener" class="zami-pill-btn wa">Ask on WhatsApp</a>` +
+        `<a href="https://wa.me/917592888789?text=${encodeURIComponent("Hi ZAMI (BB HOLDING), please check " + activeMeta.label + " tracking status for AWB: " + cleanAwb)}" target="_blank" rel="noopener" class="zami-pill-btn wa">Ask on WhatsApp</a>` +
         `</div>`
       );
       zamiState = "idle";

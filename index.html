@@ -2514,10 +2514,10 @@
       delhivery: { label: "Delhivery", mode: "inpage" },
       indiapost: {
         label: "India Post",
-        mode: "redirect",
+        mode: "direct_redirect",
         copyFirst: true,
-        note: "Consignment number copied to clipboard! Paste it on the India Post portal and complete CAPTCHA.",
-        getUrl: () => "https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx",
+        note: "Consignment number copied! Redirecting directly to official India Post portal...",
+        getUrl: () => "https://www.indiapost.gov.in/",
       },
       xpressbees: {
         label: "Xpressbees",
@@ -2859,6 +2859,25 @@
       if (!awb) {
         outBox.style.display = "block";
         outBox.innerHTML = `<strong style="color:#dc2626;">Please enter a Consignment / AWB / Docket Number.</strong>`;
+        return;
+      }
+
+      if (meta.mode === "direct_redirect") {
+        const targetUrl = meta.getUrl(awb);
+        if (meta.copyFirst && navigator.clipboard) {
+          navigator.clipboard.writeText(awb).catch(() => {});
+        }
+        outBox.style.display = "block";
+        outBox.innerHTML = `
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <strong style="color:#0b1f44; font-size:14.5px;">${escHtml(meta.label)} &mdash; ${escHtml(awb)}</strong>
+              <p style="font-size:13px; color:#334155; margin-top:3px;">${escHtml(meta.note)}</p>
+            </div>
+            <a href="${escHtml(targetUrl)}" class="btn-top btn-top-navy">Open ${escHtml(meta.label)} Now &rarr;</a>
+          </div>
+        `;
+        window.location.href = targetUrl;
         return;
       }
 

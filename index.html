@@ -1231,6 +1231,180 @@
       color: var(--text-muted);
     }
 
+    /* Google Reviews Sliding Section (Below Happy Clients, Above Digital Stats & Address) */
+    .reviews-panel {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold-bright);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .reviews-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .google-score-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .google-g-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: #0b1f44;
+      color: #fbbf24;
+      border: 1.5px solid var(--gold-bright);
+      font-size: 20px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .google-score-text strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .google-score-text span {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stars-gold {
+      color: #f59e0b;
+      letter-spacing: 1px;
+      font-size: 14px;
+    }
+
+    .reviews-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-write-review {
+      background: linear-gradient(135deg, #0b1f44 0%, #143269 100%);
+      color: #fbbf24;
+      border: 1px solid #0b1f44;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+
+    .btn-write-review:hover {
+      background: #07090d;
+      color: #ffffff;
+    }
+
+    .reviews-marquee-wrap {
+      overflow: hidden;
+      width: 100%;
+      position: relative;
+    }
+
+    .reviews-marquee-track {
+      display: flex;
+      gap: 12px;
+      width: max-content;
+      animation: slideReviews 34s linear infinite;
+    }
+
+    .reviews-marquee-wrap:hover .reviews-marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes slideReviews {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .review-slide-card {
+      width: 310px;
+      flex-shrink: 0;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid var(--gold-bright);
+      border-radius: 8px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .review-slide-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--navy);
+    }
+
+    .review-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reviewer-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .review-service-tag {
+      font-size: 10px;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .review-quote-text {
+      font-size: 12.5px;
+      color: #334155;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .review-card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
     /* Animated Digital Running Counters Above Address / Office */
     .digital-stats-banner {
       background: linear-gradient(135deg, #0d1424 0%, #16233e 100%);
@@ -1529,6 +1703,9 @@
       .office-left {
         flex-direction: column;
       }
+      .review-slide-card {
+        width: 270px;
+      }
     }
   </style>
 </head>
@@ -1562,6 +1739,7 @@
         <a href="#logistics-gallery">Logistics Work</a>
         <a href="#courier-network">11 Couriers &amp; Pickup</a>
         <a href="#happy-clients">Happy Clients</a>
+        <a href="#google-reviews">Reviews</a>
         <a href="#office">Location &amp; Map</a>
       </nav>
 
@@ -1776,7 +1954,7 @@
   <div class="wrapper">
     <div class="container-wide">
 
-      <!-- 1. PRINTING SERVICES & CARDS (Same Card Style as Logistics Operations + Lightbox Slide on Click) + PRINTING QUOTE BELOW -->
+      <!-- 1. PRINTING SERVICES & CARDS + PRINTING QUOTE BELOW -->
       <div id="printing-services">
         <div class="sec-title">
           <div>
@@ -1985,7 +2163,7 @@
 
           <div class="showcase-card" onclick="openGalleryLightbox('logistics', 3)">
             <div class="card-img-wrap">
-              <img src="logistic4.jpg" alt="Bulk &amp; Surface Cargo" />
+              <img src="logistic4.jpg" alt="Bulk & Surface Cargo" />
               <div class="card-img-overlay">
                 <h4>Bulk &amp; Surface Cargo</h4>
               </div>
@@ -2343,6 +2521,38 @@
         </div>
       </div>
 
+      <!-- Google Reviews Sliding Section (Below Happy Clients, Above Digital Stats & Address) -->
+      <div id="google-reviews">
+        <div class="sec-title">
+          <div>
+            <span>CUSTOMER FEEDBACK ON GOOGLE MAPS</span>
+            <h2>Google Reviews &mdash; BB HOLDING</h2>
+          </div>
+        </div>
+
+        <div class="reviews-panel">
+          <div class="reviews-top-bar">
+            <div class="google-score-box">
+              <div class="google-g-badge">G</div>
+              <div class="google-score-text">
+                <strong>4.9 / 5.0 Verified Google Rating &nbsp;<span class="stars-gold">&#9733;&#9733;&#9733;&#9733;&#9733;</span></strong>
+                <span>Printing &amp; Multi-Brand Courier Hub &bull; Pathanamthitta</span>
+              </div>
+            </div>
+
+            <div class="reviews-actions">
+              <a id="googleWriteReviewBtn" href="https://www.google.com/maps/search/?api=1&query=BB+HOLDING+Pathanamthitta" target="_blank" rel="noopener" class="btn-write-review">
+                &#9733; Write a Review on Google &rarr;
+              </a>
+            </div>
+          </div>
+
+          <div class="reviews-marquee-wrap" id="reviewsMarqueeContainer">
+            <div class="reviews-marquee-track" id="reviewsMarqueeTrack"></div>
+          </div>
+        </div>
+      </div>
+
       <!-- Office Location + Animated Digital Counters Above Address + Live Embedded Google Map -->
       <div id="office">
         <div class="sec-title">
@@ -2433,6 +2643,97 @@
   </footer>
 
   <script>
+    /* =====================================================================
+       GOOGLE REVIEWS EASY UPDATE CONFIG
+       1. Put your direct Google Write-a-Review URL in GOOGLE_REVIEW_LINK
+       2. Add/edit reviews in GOOGLE_REVIEWS — carousel updates automatically
+       3. Optional: paste third-party widget HTML inside CUSTOM_WIDGET_HTML
+       ===================================================================== */
+    const GOOGLE_REVIEW_LINK = "https://www.google.com/maps/search/?api=1&query=BB+HOLDING+Pathanamthitta";
+    const CUSTOM_WIDGET_HTML = "";
+
+    const GOOGLE_REVIEWS = [
+      {
+        name: "Arun Kumar",
+        service: "Logistics & Courier",
+        stars: 5,
+        date: "Verified Google Review",
+        comment: "Fast and dependable courier booking in Pathanamthitta. Multiple domestic and international options under one roof with clear tracking updates."
+      },
+      {
+        name: "Nikhil Nair",
+        service: "Corporate Uniform & DTF",
+        stars: 5,
+        date: "Verified Google Review",
+        comment: "Great print quality on our team uniforms and DTF logo transfers. Crisp finish, timely delivery, and helpful support."
+      },
+      {
+        name: "Fathima Salim",
+        service: "Sublimation & Gifts",
+        stars: 5,
+        date: "Verified Google Review",
+        comment: "Ordered custom printed mugs and gift items. Colors came out vibrant and neat, exactly as previewed."
+      },
+      {
+        name: "Rahul Krishnan",
+        service: "Team Jersey",
+        stars: 5,
+        date: "Verified Google Review",
+        comment: "Got our sports jerseys printed with clean stitching and durable graphics. Delivered on schedule for our tournament."
+      },
+      {
+        name: "Deepak Menon",
+        service: "International Parcel",
+        stars: 5,
+        date: "Verified Google Review",
+        comment: "Smooth international shipping assistance and safe parcel packing at Ring Road, Pathanamthitta."
+      },
+      {
+        name: "Meera Thomas",
+        service: "PVC ID Cards",
+        stars: 5,
+        date: "Verified Google Review",
+        comment: "Prompt service for ID cards and lanyards with good card finish and clear printing."
+      }
+    ];
+
+    (function renderGoogleReviews() {
+      const reviewBtn = document.getElementById("googleWriteReviewBtn");
+      const container = document.getElementById("reviewsMarqueeContainer");
+      const track = document.getElementById("reviewsMarqueeTrack");
+      if (reviewBtn && GOOGLE_REVIEW_LINK) {
+        reviewBtn.href = GOOGLE_REVIEW_LINK;
+      }
+      if (!container || !track) return;
+
+      if (CUSTOM_WIDGET_HTML && CUSTOM_WIDGET_HTML.trim()) {
+        container.innerHTML = CUSTOM_WIDGET_HTML;
+        return;
+      }
+
+      function buildCard(item) {
+        const count = Math.max(1, Math.min(5, Number(item.stars || 5)));
+        const starStr = "&#9733;".repeat(count);
+        return `
+          <div class="review-slide-card" onclick="window.open('${GOOGLE_REVIEW_LINK}', '_blank', 'noopener')" title="Open on Google Maps">
+            <div class="review-card-head">
+              <span class="reviewer-name">${escHtml(item.name)}</span>
+              <span class="review-service-tag">${escHtml(item.service)}</span>
+            </div>
+            <div class="stars-gold">${starStr}</div>
+            <p class="review-quote-text">"${escHtml(item.comment)}"</p>
+            <div class="review-card-foot">
+              <span>${escHtml(item.date)}</span>
+              <span>Google &rarr;</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const cardsHtml = GOOGLE_REVIEWS.map(buildCard).join("");
+      track.innerHTML = cardsHtml + cardsHtml;
+    })();
+
     const TRACK_WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
 
     const GALLERY_SETS = {

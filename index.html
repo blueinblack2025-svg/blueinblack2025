@@ -3506,6 +3506,20 @@
       }
     }
 
+    function extractGokulamRows(payload) {
+      if (!payload) return [];
+      if (Array.isArray(payload)) return payload;
+      if (Array.isArray(payload.data)) return payload.data;
+      if (payload.data && Array.isArray(payload.data.data)) return payload.data.data;
+      if (payload.data && typeof payload.data === "object" && (payload.data.status || payload.data.consignmentno)) {
+        return [payload.data];
+      }
+      if (typeof payload === "object" && (payload.status || payload.consignmentno)) {
+        return [payload];
+      }
+      return [];
+    }
+
     async function lookupAwbInZamiByPartner(partnerKey, cleanAwb) {
       const meta = PARTNER_META[partnerKey] || { label: partnerKey };
       const stream = document.getElementById("zamiChatStream");
@@ -3521,17 +3535,20 @@
         typingEl.remove();
 
         if (json && json.ok && json.data) {
-          if (partnerKey === "speedandsafe" && Array.isArray(json.data) && json.data.length) {
-            const latest = json.data[0];
-            addZamiBotHtml(
-              `<strong>Courier Provider:</strong> Sree Gokulam Speed &amp; Safe<br/>` +
-              `<strong>AWB / Consignment:</strong> ${escHtml(latest.consignmentno || cleanAwb)}<br/>` +
-              `<strong>Status:</strong> ${escHtml((latest.status || "Updated").trim())}<br/>` +
-              `<strong>Route:</strong> ${escHtml(latest.source || "-")} &rarr; ${escHtml(latest.dest || "-")}<br/>` +
-              `<strong>Date:</strong> ${escHtml(latest.processdate || latest.date || "-")}`
-            );
-            zamiState = "idle";
-            return;
+          if (partnerKey === "speedandsafe") {
+            const gRows = extractGokulamRows(json.data);
+            if (gRows.length) {
+              const latest = gRows[0];
+              addZamiBotHtml(
+                `<strong>Courier Provider:</strong> Sree Gokulam Speed &amp; Safe<br/>` +
+                `<strong>AWB / Consignment:</strong> ${escHtml(latest.consignmentno || cleanAwb)}<br/>` +
+                `<strong>Status:</strong> ${escHtml((latest.status || "Updated").trim())}<br/>` +
+                `<strong>Route:</strong> ${escHtml(latest.source || "-")} &rarr; ${escHtml(latest.dest || "-")}<br/>` +
+                `<strong>Date:</strong> ${escHtml(latest.processdate || latest.date || "-")}`
+              );
+              zamiState = "idle";
+              return;
+            }
           }
           if (partnerKey === "shreemaruti") {
             const info = json.data?.orderInformation || json.data?.data?.orderInformation || {};
@@ -3600,7 +3617,14 @@
     async function lookupAwbInZami(awb) {
       const cleanAwb = awb.trim();
       const dropdownEl = document.getElementById("zamiCourierSelect");
-      const chosenPartner = dropdownEl ? dropdownEl.value : selectedZamiCourier;
+      let chosenPartner = dropdownEl ? dropdownEl.value : selectedZamiCourier;
+
+      // Auto-detect based on AWB length if user typed directly in ZAMI input
+      if (/^\d{12,16}$/.test(cleanAwb)) {
+        chosenPartner = "shreemaruti";
+      } else if (/^\d{7,10}$/.test(cleanAwb)) {
+        chosenPartner = "speedandsafe";
+      }
 
       if (chosenPartner && chosenPartner !== "speedandsafe" && chosenPartner !== "shreemaruti") {
         await lookupAwbInZamiByPartner(chosenPartner, cleanAwb);
@@ -3629,21 +3653,24 @@
           const res = await fetch(`${TRACK_WORKER_URL}?partner=${encodeURIComponent(p.key)}&awb=${encodeURIComponent(cleanAwb)}`);
           const json = await res.json();
           if (json && json.ok && json.data) {
-            if (p.key === "speedandsafe" && Array.isArray(json.data) && json.data.length) {
-              const latest = json.data[0];
-              typingEl.remove();
-              document.getElementById("courierSelect").value = "speedandsafe";
-              document.getElementById("awbInput").value = cleanAwb;
-              trackInPage();
-              addZamiBotHtml(
-                `<strong>Courier Provider:</strong> Sree Gokulam Speed &amp; Safe<br/>` +
-                `<strong>AWB / Consignment:</strong> ${escHtml(latest.consignmentno || cleanAwb)}<br/>` +
-                `<strong>Status:</strong> ${escHtml((latest.status || "Updated").trim())}<br/>` +
-                `<strong>Route:</strong> ${escHtml(latest.source || "-")} &rarr; ${escHtml(latest.dest || "-")}<br/>` +
-                `<strong>Date:</strong> ${escHtml(latest.processdate || latest.date || "-")}`
-              );
-              zamiState = "idle";
-              return;
+            if (p.key === "speedandsafe") {
+              const gRows = extractGokulamRows(json.data);
+              if (gRows.length) {
+                const latest = gRows[0];
+                typingEl.remove();
+                document.getElementById("courierSelect").value = "speedandsafe";
+                document.getElementById("awbInput").value = cleanAwb;
+                trackInPage();
+                addZamiBotHtml(
+                  `<strong>Courier Provider:</strong> Sree Gokulam Speed &amp; Safe<br/>` +
+                  `<strong>AWB / Consignment:</strong> ${escHtml(latest.consignmentno || cleanAwb)}<br/>` +
+                  `<strong>Status:</strong> ${escHtml((latest.status || "Updated").trim())}<br/>` +
+                  `<strong>Route:</strong> ${escHtml(latest.source || "-")} &rarr; ${escHtml(latest.dest || "-")}<br/>` +
+                  `<strong>Date:</strong> ${escHtml(latest.processdate || latest.date || "-")}`
+                );
+                zamiState = "idle";
+                return;
+              }
             }
             if (p.key === "shreemaruti") {
               const info = json.data?.orderInformation || json.data?.data?.orderInformation || {};
@@ -4021,7 +4048,7 @@
     }
 
     function formatGokulamResponse(awb, payload) {
-      const rows = Array.isArray(payload?.data) ? payload.data : [];
+      const rows = extractGokulamRows(payload);
       if (!rows.length) {
         return `<div style="color:#b45309; font-weight:700;">No tracking records found for AWB: ${escHtml(awb)}</div>`;
       }

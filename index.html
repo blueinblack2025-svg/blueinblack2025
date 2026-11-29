@@ -1231,48 +1231,26 @@
       color: var(--text-muted);
     }
 
-    /* Dedicated Dark Projected Google Reviews Theme Section */
-    .reviews-panel.dark-projected-theme {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(145deg, #0b0e14 0%, #131824 55%, #090c12 100%);
-      color: #f8fafc;
-      border: 1.5px solid rgba(245, 158, 11, 0.55);
-      border-top: 4px solid var(--gold-bright);
-      border-radius: 12px;
-      padding: 18px 20px;
+    /* Google Reviews Section: Still Text + Sliding Review Cards */
+    .reviews-panel {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold-bright);
+      border-radius: 10px;
+      padding: 16px 18px;
       margin-bottom: 22px;
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.12), 0 18px 42px rgba(0, 0, 0, 0.75);
-    }
-
-    .reviews-proj-beam {
-      position: absolute;
-      top: 0;
-      left: -45%;
-      width: 45%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.08), rgba(251, 191, 36, 0.14), transparent);
-      transform: skewX(-18deg);
-      animation: projBeamSweep 5.5s linear infinite;
-      pointer-events: none;
-    }
-
-    @keyframes projBeamSweep {
-      0% { left: -45%; }
-      100% { left: 115%; }
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     }
 
     .reviews-top-bar {
-      position: relative;
-      z-index: 1;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding-bottom: 13px;
-      margin-bottom: 15px;
-      border-bottom: 1px solid rgba(251, 191, 36, 0.22);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
     }
 
     .google-score-box {
@@ -1283,39 +1261,37 @@
     }
 
     .google-g-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #161d2e 0%, #0b1f44 100%);
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: #0b1f44;
       color: #fbbf24;
       border: 1.5px solid var(--gold-bright);
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 0 16px rgba(245, 158, 11, 0.25);
     }
 
     .google-score-text strong {
       display: block;
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 900;
-      color: #ffffff;
+      color: var(--navy);
     }
 
     .google-score-text span {
       font-size: 12px;
-      color: #cbd5e1;
+      color: var(--text-muted);
       font-weight: 600;
     }
 
     .stars-gold {
-      color: #fbbf24;
-      letter-spacing: 1.5px;
+      color: #f59e0b;
+      letter-spacing: 1px;
       font-size: 14px;
-      text-shadow: 0 0 10px rgba(251, 191, 36, 0.35);
     }
 
     .reviews-actions {
@@ -1326,37 +1302,35 @@
     }
 
     .btn-write-review {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: #07090d;
-      border: 1px solid #fbbf24;
-      padding: 9px 15px;
+      background: linear-gradient(135deg, #0b1f44 0%, #143269 100%);
+      color: #fbbf24;
+      border: 1px solid #0b1f44;
+      padding: 8px 14px;
       border-radius: 6px;
       font-size: 12.5px;
-      font-weight: 900;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28);
       transition: 0.15s;
     }
 
     .btn-write-review:hover {
-      background: #fbbf24;
-      transform: translateY(-1px);
+      background: #07090d;
+      color: #ffffff;
     }
 
     .reviews-marquee-wrap {
-      position: relative;
-      z-index: 1;
       overflow: hidden;
       width: 100%;
+      position: relative;
     }
 
     .reviews-marquee-track {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       width: max-content;
-      animation: slideReviews 30s linear infinite;
+      animation: slideReviews 34s linear infinite;
     }
 
     .reviews-marquee-wrap:hover .reviews-marquee-track {
@@ -1369,26 +1343,24 @@
     }
 
     .review-slide-card {
-      width: 330px;
+      width: 315px;
       flex-shrink: 0;
-      background: linear-gradient(160deg, rgba(22, 29, 46, 0.96) 0%, rgba(11, 15, 24, 0.98) 100%);
-      border: 1px solid rgba(251, 191, 36, 0.32);
-      border-left: 4px solid var(--gold-bright);
-      border-radius: 9px;
-      padding: 14px 15px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid var(--gold-bright);
+      border-radius: 8px;
+      padding: 13px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 9px;
+      gap: 8px;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      transition: transform 0.15s, border-color 0.15s;
     }
 
     .review-slide-card:hover {
-      transform: translateY(-3px);
-      border-color: #fbbf24;
-      box-shadow: 0 14px 30px rgba(245, 158, 11, 0.18);
+      transform: translateY(-2px);
+      border-color: var(--navy);
     }
 
     .review-card-head {
@@ -1399,50 +1371,25 @@
     }
 
     .reviewer-name {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
-      color: #ffffff;
+      color: var(--navy);
     }
 
     .review-service-tag {
       font-size: 10px;
-      font-weight: 800;
-      background: rgba(245, 158, 11, 0.18);
-      border: 1px solid rgba(251, 191, 36, 0.4);
-      color: #fde68a;
-      padding: 2px 7px;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 6px;
       border-radius: 4px;
       white-space: nowrap;
     }
 
-    /* Sliding Letters / Projected Text Stream Inside Review Card */
-    .review-letter-stream {
-      overflow: hidden;
-      white-space: nowrap;
-      background: rgba(5, 7, 12, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 6px;
-      padding: 8px 10px;
-    }
-
-    .review-letter-ticker {
-      display: inline-block;
+    .review-quote-text {
       font-size: 12.5px;
-      font-weight: 600;
-      color: #e2e8f0;
-      letter-spacing: 0.4px;
-      padding-left: 100%;
-      animation: letterSlideStream 14s linear infinite;
-    }
-
-    .review-slide-card:hover .review-letter-ticker {
-      animation-play-state: paused;
-      color: #fde68a;
-    }
-
-    @keyframes letterSlideStream {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-200%); }
+      color: #334155;
+      line-height: 1.45;
     }
 
     .review-card-foot {
@@ -1450,12 +1397,8 @@
       justify-content: space-between;
       align-items: center;
       font-size: 11px;
-      color: #94a3b8;
-      font-weight: 700;
-    }
-
-    .review-card-foot .proj-link-txt {
-      color: #fbbf24;
+      color: #64748b;
+      font-weight: 600;
     }
 
     /* Animated Digital Running Counters Above Address / Office */
@@ -1581,6 +1524,200 @@
       height: 100%;
       border: 0;
       display: block;
+    }
+
+    /* B&B ChatBot & Complaint Ticket Widget */
+    .bb-bot-launcher {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1500;
+      background: linear-gradient(135deg, #0b1f44 0%, #143269 100%);
+      color: #fbbf24;
+      border: 2px solid var(--gold-bright);
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .bb-bot-panel {
+      display: none;
+      position: fixed;
+      bottom: 74px;
+      right: 20px;
+      width: 350px;
+      max-width: calc(100vw - 28px);
+      background: #ffffff;
+      color: var(--text-dark);
+      border: 2px solid var(--gold-bright);
+      border-radius: 12px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+      z-index: 1600;
+      overflow: hidden;
+    }
+
+    .bb-bot-panel.open {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bb-bot-head {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--gold-bright);
+    }
+
+    .bb-bot-head strong {
+      font-size: 13.5px;
+      color: #fbbf24;
+      display: block;
+    }
+
+    .bb-bot-head span {
+      font-size: 11px;
+      color: #e2e8f0;
+    }
+
+    .bb-bot-close {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .bb-bot-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f1f5f9;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .bb-bot-tab {
+      padding: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      border: none;
+      background: transparent;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .bb-bot-tab.active {
+      background: #ffffff;
+      color: var(--navy);
+      border-bottom: 2px solid var(--gold-bright);
+    }
+
+    .bb-bot-body {
+      padding: 12px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .bb-chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .bb-msg {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .bb-msg.bot {
+      background: #f1f5f9;
+      color: #0f172a;
+      border-left: 3px solid var(--navy);
+    }
+
+    .bb-msg.user {
+      background: #fef3c7;
+      color: #0f172a;
+      border-right: 3px solid var(--gold-bright);
+      align-self: flex-end;
+    }
+
+    .bb-quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .bb-chip {
+      background: #eff6ff;
+      color: var(--navy);
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bb-chat-input-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .bb-chat-input-row input {
+      flex: 1;
+      padding: 7px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 12.5px;
+    }
+
+    .bb-ticket-field {
+      margin-bottom: 8px;
+    }
+
+    .bb-ticket-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 2px;
+    }
+
+    .bb-ticket-field input,
+    .bb-ticket-field select,
+    .bb-ticket-field textarea {
+      width: 100%;
+      padding: 7px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: #0f172a;
+      background: #ffffff;
+    }
+
+    .bb-ticket-result {
+      margin-top: 10px;
+      padding: 9px 10px;
+      border-radius: 7px;
+      background: #ecfdf5;
+      border: 1px solid #10b981;
+      font-size: 12px;
+      color: #065f46;
+      display: none;
     }
 
     /* Lightbox Modal with Slide Controls (Shown Only When Photo is Opened) */
@@ -1757,7 +1894,7 @@
         flex-direction: column;
       }
       .review-slide-card {
-        width: 280px;
+        width: 270px;
       }
     }
   </style>
@@ -2574,24 +2711,22 @@
         </div>
       </div>
 
-      <!-- Dedicated Dark Projected Google Reviews Theme Section -->
+      <!-- Google Reviews Section: Still Text + Sliding Cards -->
       <div id="google-reviews">
         <div class="sec-title">
           <div>
-            <span>PROJECTED GOOGLE REVIEWS STREAM</span>
+            <span>CUSTOMER FEEDBACK ON GOOGLE MAPS</span>
             <h2>Google Reviews &mdash; BB HOLDING</h2>
           </div>
         </div>
 
-        <div class="reviews-panel dark-projected-theme">
-          <div class="reviews-proj-beam"></div>
-
+        <div class="reviews-panel">
           <div class="reviews-top-bar">
             <div class="google-score-box">
               <div class="google-g-badge">G</div>
               <div class="google-score-text">
                 <strong>4.9 / 5.0 Verified Google Rating &nbsp;<span class="stars-gold">&#9733;&#9733;&#9733;&#9733;&#9733;</span></strong>
-                <span>Projected Live Stream &bull; BB HOLDING, Pathanamthitta</span>
+                <span>Printing &amp; Multi-Brand Courier Hub &bull; Pathanamthitta</span>
               </div>
             </div>
 
@@ -2672,6 +2807,70 @@
     </div>
   </div>
 
+  <!-- B&B ChatBot & Complaint Ticket System -->
+  <button type="button" class="bb-bot-launcher" onclick="toggleBbBot()" aria-label="Open B&B ChatBot and Complaint Ticket">
+    &#128172; B&amp;B Help &amp; Ticket
+  </button>
+
+  <div class="bb-bot-panel" id="bbBotPanel">
+    <div class="bb-bot-head">
+      <div>
+        <strong>B&amp;B SUPPORT BOT</strong>
+        <span>Chat &bull; Raise Complaint Ticket</span>
+      </div>
+      <button type="button" class="bb-bot-close" onclick="toggleBbBot()">&times;</button>
+    </div>
+
+    <div class="bb-bot-tabs">
+      <button type="button" class="bb-bot-tab active" id="tabChatBtn" onclick="switchBotTab('chat')">Chat Assistant</button>
+      <button type="button" class="bb-bot-tab" id="tabTicketBtn" onclick="switchBotTab('ticket')">Raise Ticket</button>
+    </div>
+
+    <div class="bb-bot-body" id="botChatView">
+      <div class="bb-chat-log" id="bbChatLog">
+        <div class="bb-msg bot">Hello! Welcome to <strong>BB HOLDING</strong>. How can I help you with Printing, Courier Tracking, or a Complaint Ticket?</div>
+      </div>
+      <div class="bb-quick-chips">
+        <button type="button" class="bb-chip" onclick="sendBotQuick('Courier / Tracking')">Courier / Tracking</button>
+        <button type="button" class="bb-chip" onclick="sendBotQuick('Printing / Uniforms')">Printing / Uniforms</button>
+        <button type="button" class="bb-chip" onclick="switchBotTab('ticket')">Raise Complaint Ticket</button>
+      </div>
+      <div class="bb-chat-input-row">
+        <input type="text" id="bbChatInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter') submitBotChat()" />
+        <button type="button" class="btn-top btn-top-gold" onclick="submitBotChat()">Send</button>
+      </div>
+    </div>
+
+    <div class="bb-bot-body" id="botTicketView" style="display: none;">
+      <div class="bb-ticket-field">
+        <label for="tktName">Your Name</label>
+        <input type="text" id="tktName" placeholder="Customer Name" />
+      </div>
+      <div class="bb-ticket-field">
+        <label for="tktPhone">Phone / WhatsApp</label>
+        <input type="text" id="tktPhone" placeholder="+91 ..." />
+      </div>
+      <div class="bb-ticket-field">
+        <label for="tktDept">Department</label>
+        <select id="tktDept">
+          <option value="Logistics & Courier">Logistics &amp; Courier</option>
+          <option value="DTF / Sublimation / Uniforms">DTF / Sublimation / Uniforms</option>
+          <option value="Billing / General">Billing / General</option>
+        </select>
+      </div>
+      <div class="bb-ticket-field">
+        <label for="tktRef">AWB / Order No (Optional)</label>
+        <input type="text" id="tktRef" placeholder="e.g., AWB / Invoice No" />
+      </div>
+      <div class="bb-ticket-field">
+        <label for="tktIssue">Complaint / Issue Details</label>
+        <textarea id="tktIssue" rows="2" placeholder="Describe your complaint or request..."></textarea>
+      </div>
+      <button type="button" class="btn-wa-inline" style="width: 100%;" onclick="raiseComplaintTicket()">Generate Ticket &amp; Send on WA &rarr;</button>
+      <div class="bb-ticket-result" id="tktResultBox"></div>
+    </div>
+  </div>
+
   <!-- Lightbox Modal with Slide Controls (Shown Only When Photo is Opened) -->
   <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox(event)">
     <div class="lightbox-card" onclick="event.stopPropagation()">
@@ -2700,8 +2899,8 @@
   <script>
     /* =====================================================================
        GOOGLE REVIEWS EASY UPDATE CONFIG
-       1. Direct Google Write-a-Review URL set to https://g.page/r/Caq9bVJDwRbuEAE/review
-       2. Add/edit reviews in GOOGLE_REVIEWS — carousel & sliding letters update automatically
+       1. Direct Google Write-a-Review URL: https://g.page/r/Caq9bVJDwRbuEAE/review
+       2. Add/edit reviews in GOOGLE_REVIEWS — cards slide smoothly, text stays still
        ===================================================================== */
     const GOOGLE_REVIEW_LINK = "https://g.page/r/Caq9bVJDwRbuEAE/review";
 
@@ -2761,7 +2960,6 @@
       function buildCard(item) {
         const count = Math.max(1, Math.min(5, Number(item.stars || 5)));
         const starStr = "&#9733;".repeat(count);
-        const safeComment = escHtml(item.comment);
         return `
           <div class="review-slide-card" onclick="window.open('${GOOGLE_REVIEW_LINK}', '_blank', 'noopener')" title="Write or View Review on Google">
             <div class="review-card-head">
@@ -2769,12 +2967,10 @@
               <span class="review-service-tag">${escHtml(item.service)}</span>
             </div>
             <div class="stars-gold">${starStr}</div>
-            <div class="review-letter-stream">
-              <span class="review-letter-ticker">&ldquo;${safeComment}&rdquo; &nbsp;&bull;&nbsp; &#9733;&#9733;&#9733;&#9733;&#9733; &nbsp;&bull;&nbsp; &ldquo;${safeComment}&rdquo;</span>
-            </div>
+            <p class="review-quote-text">"${escHtml(item.comment)}"</p>
             <div class="review-card-foot">
               <span>${escHtml(item.date)}</span>
-              <span class="proj-link-txt">Google Review &rarr;</span>
+              <span style="color: var(--navy); font-weight: 800;">Google Review &rarr;</span>
             </div>
           </div>
         `;
@@ -2783,6 +2979,119 @@
       const cardsHtml = GOOGLE_REVIEWS.map(buildCard).join("");
       track.innerHTML = cardsHtml + cardsHtml;
     })();
+
+    /* =====================================================================
+       B&B CHATBOT & COMPLAINT TICKET HANDLERS
+       Optional: set TICKET_WEBHOOK_URL if you use a Google Apps Script / API
+       ===================================================================== */
+    const TICKET_WEBHOOK_URL = "";
+
+    function toggleBbBot() {
+      document.getElementById("bbBotPanel").classList.toggle("open");
+    }
+
+    function switchBotTab(tab) {
+      const isChat = tab === "chat";
+      document.getElementById("tabChatBtn").classList.toggle("active", isChat);
+      document.getElementById("tabTicketBtn").classList.toggle("active", !isChat);
+      document.getElementById("botChatView").style.display = isChat ? "block" : "none";
+      document.getElementById("botTicketView").style.display = isChat ? "none" : "block";
+    }
+
+    function appendBotMessage(text, sender = "bot") {
+      const log = document.getElementById("bbChatLog");
+      const div = document.createElement("div");
+      div.className = `bb-msg ${sender}`;
+      div.textContent = text;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function getBotReply(query) {
+      const q = query.toLowerCase();
+      if (q.includes("track") || q.includes("courier") || q.includes("parcel") || q.includes("awb")) {
+        return "You can track parcels in the Live Parcel Tracking box above or contact Logistics at +91 7592 888 789.";
+      }
+      if (q.includes("print") || q.includes("dtf") || q.includes("uniform") || q.includes("jersey") || q.includes("mug")) {
+        return "For DTF, sublimation, mugs, ID cards, jerseys, and uniforms, call or WhatsApp Printing at +91 8891 888 040.";
+      }
+      if (q.includes("complaint") || q.includes("ticket") || q.includes("issue")) {
+        return "Switch to the 'Raise Ticket' tab above to generate a Ticket ID and send it directly to our team.";
+      }
+      return "BB HOLDING is located at Kairali Building, Ring Road, Pathanamthitta. Printing: +91 8891 888 040 | Logistics: +91 7592 888 789.";
+    }
+
+    function submitBotChat() {
+      const input = document.getElementById("bbChatInput");
+      const val = input.value.trim();
+      if (!val) return;
+      appendBotMessage(val, "user");
+      input.value = "";
+      setTimeout(() => {
+        appendBotMessage(getBotReply(val), "bot");
+      }, 220);
+    }
+
+    function sendBotQuick(label) {
+      appendBotMessage(label, "user");
+      setTimeout(() => {
+        appendBotMessage(getBotReply(label), "bot");
+      }, 200);
+    }
+
+    function raiseComplaintTicket() {
+      const name = document.getElementById("tktName").value.trim() || "Customer";
+      const phone = document.getElementById("tktPhone").value.trim() || "Not provided";
+      const dept = document.getElementById("tktDept").value;
+      const refNo = document.getElementById("tktRef").value.trim() || "N/A";
+      const issue = document.getElementById("tktIssue").value.trim();
+
+      if (!issue) {
+        alert("Please enter your complaint or issue details.");
+        return;
+      }
+
+      const ticketId = `BBT-${Date.now().toString().slice(-6)}`;
+      const ticketObj = {
+        ticketId,
+        name,
+        phone,
+        dept,
+        refNo,
+        issue,
+        createdAt: new Date().toISOString(),
+      };
+
+      try {
+        const existing = JSON.parse(localStorage.getItem("bb_tickets") || "[]");
+        existing.unshift(ticketObj);
+        localStorage.setItem("bb_tickets", JSON.stringify(existing.slice(0, 50)));
+      } catch (e) {}
+
+      if (TICKET_WEBHOOK_URL) {
+        fetch(TICKET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(ticketObj),
+        }).catch(() => {});
+      }
+
+      const resBox = document.getElementById("tktResultBox");
+      resBox.style.display = "block";
+      resBox.innerHTML = `<strong>Ticket Raised: ${escHtml(ticketId)}</strong><br/>Dept: ${escHtml(dept)} &bull; Saved locally &amp; opening WhatsApp...`;
+
+      const targetWa = dept.toLowerCase().includes("print") ? "918891888040" : "917592888789";
+      const msg = `*BB HOLDING COMPLAINT TICKET*\n` +
+                  `Ticket ID: ${ticketId}\n` +
+                  `Name: ${name}\n` +
+                  `Phone: ${phone}\n` +
+                  `Department: ${dept}\n` +
+                  `AWB / Order No: ${refNo}\n` +
+                  `Issue: ${issue}`;
+
+      window.open(`https://wa.me/${targetWa}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    }
 
     const TRACK_WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
 

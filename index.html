@@ -50,7 +50,7 @@
       margin: 0 auto;
     }
 
-    /* Top Strip */
+    /* Top Strip — Phone Numbers Only on Right */
     .top-strip {
       background: #05070a;
       color: #e2e8f0;
@@ -62,23 +62,13 @@
     .top-strip-inner {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       gap: 8px;
     }
 
     .top-strip strong {
       color: #fbbf24;
-    }
-
-    .iso-top-pill {
-      background: rgba(251, 191, 36, 0.16);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: #fde68a;
-      padding: 1px 7px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 11px;
     }
 
     /* Sticky Navbar */
@@ -1899,6 +1889,13 @@
       gap: 7px;
     }
 
+    .zami-ticket-form label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fbbf24;
+      margin-bottom: -3px;
+    }
+
     .zami-ticket-form input,
     .zami-ticket-form select,
     .zami-ticket-form textarea {
@@ -2189,13 +2186,9 @@
 </head>
 <body>
 
-  <!-- Top Strip with ISO 9001:2015 Certification -->
+  <!-- Top Strip — Phone Numbers Only on Right -->
   <div class="top-strip">
     <div class="container-wide top-strip-inner">
-      <div>
-        <strong>BB HOLDING</strong> &bull; Kairali Building, Ring Road, Pathanamthitta &nbsp;
-        <span class="iso-top-pill">ISO 9001:2015 CERTIFIED (No: 25-07-2015606)</span>
-      </div>
       <div>Printing: <a href="tel:+918891888040"><strong>+91 8891 888 040</strong></a> &nbsp;|&nbsp; Logistics: <a href="tel:+917592888789"><strong>+91 7592 888 789</strong></a></div>
     </div>
   </div>
@@ -2651,7 +2644,7 @@
 
           <div class="showcase-card" onclick="openGalleryLightbox('logistics', 4)">
             <div class="card-img-wrap">
-              <img src="lgistic5.jpg" alt="Secure Packing &amp; Support" />
+              <img src="lgistic5.jpg" alt="Secure Packing & Support" />
               <div class="card-img-overlay">
                 <h4>Secure Packing &amp; Support</h4>
               </div>
@@ -3314,14 +3307,14 @@
     })();
 
     const TRACK_WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
+    const ZAMI_TICKET_ENDPOINT = "https://bib-ticket.blueinblack2025.workers.dev";
 
     /* =====================================================================
        ZAMI — B&B HOLDING Virtual Assistant + Ticket System (Starts at 888789)
-       Ready for Titan Email (info@blueinblack.in) Auto-Response Endpoint
+       Shows Ticket ID on screen & sends details directly to WhatsApp
        ===================================================================== */
     let zamiState = "idle";
     let zamiRateZone = "";
-    const ZAMI_TICKET_ENDPOINT = ""; // Next step: Add Titan Email Auto-Response Worker URL here
 
     function getNextZamiTicketNumber() {
       const key = "bb_zami_last_ticket_no";
@@ -3390,7 +3383,27 @@
       if (type === "track") {
         zamiState = "awaiting_awb";
         addZamiUserBubble("I want to track a shipment");
-        zamiBotReplyWithTyping("Please share the shipment’s consignment or AWB number.");
+        zamiBotReplyWithTyping(
+          `Please select the <strong>Courier Service Provider</strong> and enter your <strong>AWB / Tracking Number</strong>:` +
+          `<div class="zami-ticket-form" style="margin-top:8px;">` +
+          `<label for="zamiCourierSelect">Courier Service Provider</label>` +
+          `<select id="zamiCourierSelect">` +
+          `<option value="speedandsafe">Sree Gokulam Speed &amp; Safe</option>` +
+          `<option value="shreemaruti">Shree Maruti Courier</option>` +
+          `<option value="delhivery">Delhivery</option>` +
+          `<option value="indiapost">India Post (Speed Post / Parcel)</option>` +
+          `<option value="xpressbees">Xpressbees</option>` +
+          `<option value="amazon">Amazon Shipping</option>` +
+          `<option value="shadowfax">Shadowfax</option>` +
+          `<option value="dhl">DHL Express</option>` +
+          `<option value="fedex">FedEx Express</option>` +
+          `<option value="aramex">Aramex</option>` +
+          `<option value="ups">UPS</option>` +
+          `</select>` +
+          `<input type="text" id="zamiAwbInput" placeholder="Enter Consignment / AWB Number *" />` +
+          `<button type="button" class="zami-pill-btn gold" style="justify-content:center;" onclick="submitZamiCourierTrack()">Check Live Status &rarr;</button>` +
+          `</div>`
+        );
         return;
       }
 
@@ -3439,21 +3452,121 @@
         zamiState = "raising_ticket";
         addZamiUserBubble("Raise an issue");
         zamiBotReplyWithTyping(
-          `Please fill in your details below to register your support ticket (starting from <strong>888789</strong>). An acknowledgement will be shown on screen and sent via <strong>info@blueinblack.in</strong>:` +
+          `Please fill in your details below to generate your Ticket ID (starting from <strong>888789</strong>) and send it directly to WhatsApp:` +
           `<div class="zami-ticket-form" style="margin-top:8px;">` +
           `<input type="text" id="zamiTktName" placeholder="Your Full Name *" />` +
-          `<input type="email" id="zamiTktEmail" placeholder="Your Email ID (for auto-response) *" />` +
-          `<input type="text" id="zamiTktPhone" placeholder="Mobile Number *" />` +
+          `<input type="text" id="zamiTktPhone" placeholder="Mobile / WhatsApp Number *" />` +
           `<select id="zamiTktDept">` +
           `<option value="Logistics & Courier">Department: Logistics &amp; Courier</option>` +
           `<option value="DTF / Sublimation / Uniform Printing">Department: Printing Studio</option>` +
           `</select>` +
           `<input type="text" id="zamiTktAwb" placeholder="AWB / Consignment / Order No (Optional)" />` +
           `<textarea id="zamiTktDesc" rows="2" placeholder="Describe your complaint or issue *"></textarea>` +
-          `<button type="button" id="zamiTktSubmitBtn" class="zami-pill-btn gold" style="justify-content:center;" onclick="submitZamiComplaintTicket()">Submit &amp; Generate Ticket &rarr;</button>` +
+          `<button type="button" id="zamiTktSubmitBtn" class="zami-pill-btn gold" style="justify-content:center;" onclick="submitZamiComplaintTicket()">Generate Ticket &amp; Send WhatsApp &rarr;</button>` +
           `</div>`
         );
       }
+    }
+
+    function submitZamiCourierTrack() {
+      const partnerEl = document.getElementById("zamiCourierSelect");
+      const awbEl = document.getElementById("zamiAwbInput");
+      const partner = partnerEl ? partnerEl.value : "speedandsafe";
+      const awb = awbEl ? awbEl.value.trim() : "";
+
+      if (!awb) {
+        alert("Please enter a valid Consignment / AWB Number.");
+        return;
+      }
+
+      const meta = PARTNER_META[partner] || { label: partner };
+      addZamiUserBubble(`${meta.label} — AWB: ${awb}`);
+
+      document.getElementById("courierSelect").value = partner;
+      document.getElementById("awbInput").value = awb;
+      trackInPage();
+
+      if (meta.mode === "inpage") {
+        lookupAwbInZamiByPartner(partner, awb);
+      } else {
+        const targetUrl = meta.getUrl(awb);
+        addZamiBotHtml(
+          `<strong>${escHtml(meta.label)} (${escHtml(awb)})</strong><br/>` +
+          `${escHtml(meta.note)}` +
+          `<div class="zami-action-row">` +
+          `<a href="${escHtml(targetUrl)}" target="_blank" rel="noopener" class="zami-pill-btn gold">Open ${escHtml(meta.label)} &rarr;</a>` +
+          `<a href="https://wa.me/917592888789?text=${encodeURIComponent("Hi ZAMI (BB HOLDING), please check " + meta.label + " tracking status for AWB: " + awb)}" target="_blank" rel="noopener" class="zami-pill-btn wa">Ask Logistics WA</a>` +
+          `</div>`
+        );
+        zamiState = "idle";
+      }
+    }
+
+    async function lookupAwbInZamiByPartner(partnerKey, cleanAwb) {
+      const meta = PARTNER_META[partnerKey] || { label: partnerKey };
+      const stream = document.getElementById("zamiChatStream");
+      const typingEl = document.createElement("div");
+      typingEl.className = "zami-typing";
+      typingEl.innerHTML = `<span>Checking ${escHtml(meta.label)} for ${escHtml(cleanAwb)}</span><span class="typing-dots"><span></span><span></span><span></span></span>`;
+      stream.appendChild(typingEl);
+      scrollZamiBottom();
+
+      try {
+        const res = await fetch(`${TRACK_WORKER_URL}?partner=${encodeURIComponent(partnerKey)}&awb=${encodeURIComponent(cleanAwb)}`);
+        const json = await res.json();
+        typingEl.remove();
+
+        if (json && json.ok && json.data) {
+          if (partnerKey === "speedandsafe" && Array.isArray(json.data) && json.data.length) {
+            const latest = json.data[0];
+            addZamiBotHtml(
+              `<strong>${escHtml(meta.label)} (${escHtml(cleanAwb)})</strong><br/>` +
+              `Status: <strong>${escHtml((latest.status || "Updated").trim())}</strong><br/>` +
+              `Route: ${escHtml(latest.source || "-")} &rarr; ${escHtml(latest.dest || "-")}<br/>` +
+              `Date: ${escHtml(latest.processdate || latest.date || "-")}`
+            );
+            zamiState = "idle";
+            return;
+          }
+          if (partnerKey === "shreemaruti") {
+            const info = json.data?.orderInformation || json.data?.data?.orderInformation || {};
+            const scans = json.data?.statuses || json.data?.data?.statuses || [];
+            if (info.trackingId || scans.length) {
+              const st = scans[0]?.category || scans[0]?.status || "Active";
+              addZamiBotHtml(
+                `<strong>${escHtml(meta.label)} (${escHtml(cleanAwb)})</strong><br/>` +
+                `Status: <strong>${escHtml(String(st).replace(/_/g, " "))}</strong><br/>` +
+                `Route: ${escHtml(info?.sourceLocation?.city || "-")} &rarr; ${escHtml(info?.destinationLocation?.city || "-")}`
+              );
+              zamiState = "idle";
+              return;
+            }
+          }
+          if (partnerKey === "delhivery") {
+            const raw = json.data?.data;
+            const pkg = Array.isArray(raw) ? raw[0] : raw;
+            if (pkg && (pkg.status || pkg.waybill || pkg.awb)) {
+              const st = pkg.status?.status || pkg.current_status || pkg.status || "In Transit";
+              addZamiBotHtml(
+                `<strong>${escHtml(meta.label)} (${escHtml(cleanAwb)})</strong><br/>` +
+                `Status: <strong>${escHtml(String(st))}</strong>`
+              );
+              zamiState = "idle";
+              return;
+            }
+          }
+        }
+      } catch (e) {
+        typingEl.remove();
+      }
+
+      addZamiBotHtml(
+        `No instant scan found on <strong>${escHtml(meta.label)}</strong> for <strong>${escHtml(cleanAwb)}</strong>. You can check with our Logistics Desk on WhatsApp:` +
+        `<div class="zami-action-row">` +
+        `<a href="https://wa.me/917592888789?text=${encodeURIComponent("Hi ZAMI (BB HOLDING), please check " + meta.label + " status for AWB: " + cleanAwb)}" target="_blank" rel="noopener" class="zami-pill-btn wa">Ask Logistics WA &rarr;</a>` +
+        `</div>`
+      );
+      zamiState = "idle";
     }
 
     function handleRateZoneChoice(zone) {
@@ -3542,7 +3655,7 @@
 
       typingEl.remove();
       addZamiBotHtml(
-        `I checked live records for <strong>${escHtml(cleanAwb)}</strong>. If this shipment is via India Post, Xpressbees, Shadowfax, Amazon, DHL, FedEx, Aramex, or UPS, you can use the <strong>Track Parcel</strong> bar at the top of the page or connect with our Logistics Desk (+91 7592 888 789).` +
+        `I checked live records for <strong>${escHtml(cleanAwb)}</strong>. Please select your exact courier provider in <strong>Track Parcel</strong> or ask our Logistics Desk (+91 7592 888 789):` +
         `<div class="zami-action-row">` +
         `<a href="#track-parcel" onclick="toggleZamiChat()" class="zami-pill-btn gold">Open Full Tracker</a>` +
         `<a href="https://wa.me/917592888789?text=${encodeURIComponent("Hi ZAMI (BB HOLDING), please check tracking status for AWB: " + cleanAwb)}" target="_blank" rel="noopener" class="zami-pill-btn wa">Ask on WhatsApp</a>` +
@@ -3553,31 +3666,27 @@
 
     async function submitZamiComplaintTicket() {
       const name = document.getElementById("zamiTktName").value.trim();
-      const email = document.getElementById("zamiTktEmail").value.trim();
       const phone = document.getElementById("zamiTktPhone").value.trim();
       const dept = document.getElementById("zamiTktDept").value;
       const awb = document.getElementById("zamiTktAwb").value.trim() || "N/A";
       const desc = document.getElementById("zamiTktDesc").value.trim();
 
-      if (!name || !email || !phone || !desc) {
-        alert("Please fill Name, Email ID, Mobile Number, and Issue Details.");
+      if (!name || !phone || !desc) {
+        alert("Please fill Name, Mobile Number, and Issue Details.");
         return;
       }
 
       const submitBtn = document.getElementById("zamiTktSubmitBtn");
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = "Registering Ticket...";
+        submitBtn.textContent = "Generating Ticket...";
       }
 
       let ticketNo = getNextZamiTicketNumber();
-      let emailStatusNote = "Ticket registered on screen. Auto-response from <strong>info@blueinblack.in</strong> is queued.";
 
       const ticketPayload = {
         ticketNumber: ticketNo,
-        fromSender: "info@blueinblack.in",
         customerName: name,
-        customerEmail: email,
         phone,
         department: dept,
         referenceNo: awb,
@@ -3585,7 +3694,7 @@
         timestamp: new Date().toISOString(),
       };
 
-      if (ZAMI_TICKET_ENDPOINT) {
+      if (ZAMI_TICKET_ENDPOINT && window.location.protocol !== "file:") {
         try {
           const resp = await fetch(ZAMI_TICKET_ENDPOINT, {
             method: "POST",
@@ -3598,9 +3707,6 @@
             ticketPayload.ticketNumber = ticketNo;
             localStorage.setItem("bb_zami_last_ticket_no", String(ticketNo));
           }
-          if (resJson && resJson.ok) {
-            emailStatusNote = `Auto-response email sent from <strong>info@blueinblack.in</strong> to <strong>${escHtml(email)}</strong>.`;
-          }
         } catch (err) {}
       }
 
@@ -3610,16 +3716,41 @@
         localStorage.setItem("bb_zami_tickets", JSON.stringify(list.slice(0, 100)));
       } catch (e) {}
 
+      const targetWa = dept.toLowerCase().includes("print") ? "918891888040" : "917592888789";
+      const waMsg =
+        `*BB HOLDING — SUPPORT TICKET*
+` +
+        `Ticket ID: *${ticketNo}*
+` +
+        `Name: ${name}
+` +
+        `Mobile: ${phone}
+` +
+        `Department: ${dept}
+` +
+        `Ref / AWB: ${awb}
+` +
+        `Issue: ${desc}`;
+      const waUrl = `https://wa.me/${targetWa}?text=${encodeURIComponent(waMsg)}`;
+
       addZamiBotHtml(
         `<div class="zami-ticket-receipt">` +
-        `<div>&#9989; <strong>Auto Response &ndash; Ticket Received</strong></div>` +
         `<div class="tkt-id-badge">Ticket ID: ${ticketNo}</div><br/>` +
-        `Dear <strong>${escHtml(name)}</strong>,<br/>` +
-        `We would like to acknowledge that we have received your request and a ticket has been created under <strong>${escHtml(dept)}</strong> (Ref: ${escHtml(awb)}).<br/><br/>` +
-        `<span>${emailStatusNote}</span><br/>` +
-        `<small style="color:#a7f3d0;">Sincerely, BB HOLDING Support Team (info@blueinblack.in)</small>` +
+        `<strong>Name:</strong> ${escHtml(name)}<br/>` +
+        `<strong>Mobile:</strong> ${escHtml(phone)}<br/>` +
+        `<strong>Department:</strong> ${escHtml(dept)}<br/>` +
+        `<strong>Ref / AWB:</strong> ${escHtml(awb)}<br/>` +
+        `<strong>Issue:</strong> ${escHtml(desc)}` +
+        `<div class="zami-action-row" style="margin-top:8px;">` +
+        `<a href="${waUrl}" target="_blank" rel="noopener" class="zami-pill-btn wa">Send Ticket on WhatsApp &rarr;</a>` +
+        `</div>` +
         `</div>`
       );
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Generate Ticket & Send WhatsApp →";
+      }
       zamiState = "idle";
     }
 
@@ -3671,8 +3802,7 @@
       }
 
       if (lower.includes("track") || lower.includes("awb") || lower.includes("consignment") || lower.includes("parcel")) {
-        zamiState = "awaiting_awb";
-        zamiBotReplyWithTyping("Please share the shipment’s consignment or AWB number.");
+        zamiSelectOption("track");
         return;
       }
 

@@ -2472,7 +2472,7 @@
 
           <div class="showcase-card" onclick="openGalleryLightbox('idcard', 0)">
             <div class="card-img-wrap">
-              <img src="work-idcard1.jpg" alt="PVC Card &amp; Lanyard" />
+              <img src="work-idcard1.jpg" alt="PVC Card & Lanyard" />
               <div class="card-img-overlay">
                 <h4>PVC Card &amp; Lanyard</h4>
               </div>
@@ -2651,7 +2651,7 @@
 
           <div class="showcase-card" onclick="openGalleryLightbox('logistics', 4)">
             <div class="card-img-wrap">
-              <img src="lgistic5.jpg" alt="Secure Packing &amp; Support" />
+              <img src="lgistic5.jpg" alt="Secure Packing & Support" />
               <div class="card-img-overlay">
                 <h4>Secure Packing &amp; Support</h4>
               </div>
@@ -3317,11 +3317,11 @@
 
     /* =====================================================================
        ZAMI — B&B HOLDING Virtual Assistant + Ticket System (Starts at 888789)
-       Ready for Titan Email (info@blueinblack.in) Auto-Response Endpoint
+       Auto-Response Email from info@blueinblack.in
        ===================================================================== */
     let zamiState = "idle";
     let zamiRateZone = "";
-    const ZAMI_TICKET_ENDPOINT = ""; // Next step: Add Titan Email Auto-Response Worker URL here
+    const ZAMI_TICKET_ENDPOINT = "https://bib-trac.blueinblack2025.workers.dev/ticket";
 
     function getNextZamiTicketNumber() {
       const key = "bb_zami_last_ticket_no";
@@ -3439,7 +3439,7 @@
         zamiState = "raising_ticket";
         addZamiUserBubble("Raise an issue");
         zamiBotReplyWithTyping(
-          `Please fill in your details below to register your support ticket (starting from <strong>888789</strong>). An acknowledgement will be shown on screen and sent via <strong>info@blueinblack.in</strong>:` +
+          `Please fill in your details below to register your support ticket. An auto-response acknowledgement will be shown on screen and sent via <strong>info@blueinblack.in</strong>:` +
           `<div class="zami-ticket-form" style="margin-top:8px;">` +
           `<input type="text" id="zamiTktName" placeholder="Your Full Name *" />` +
           `<input type="email" id="zamiTktEmail" placeholder="Your Email ID (for auto-response) *" />` +
@@ -3475,6 +3475,78 @@
       }
     }
 
+    function extractCarrierMatchFromData(partnerKey, data) {
+      if (!data || typeof data !== "object") return null;
+
+      if (partnerKey === "speedandsafe") {
+        const rows = Array.isArray(data?.data) ? data.data : Array.isArray(data) ? data : [];
+        if (rows.length > 0) {
+          const latest = rows[0] || {};
+          const st = (latest.status || "").trim() || "Updated";
+          const route = `${latest.source || "-"} → ${latest.dest || "-"}`;
+          const dt = latest.processdate || latest.date || "-";
+          return {
+            carrierName: "Sree Gokulam Speed & Safe",
+            status: st,
+            route,
+            date: dt,
+          };
+        }
+      }
+
+      if (partnerKey === "shreemaruti") {
+        const info = data?.orderInformation || data?.data?.orderInformation || null;
+        const scans = Array.isArray(data?.statuses)
+          ? data.statuses
+          : Array.isArray(data?.data?.statuses)
+          ? data.data.statuses
+          : [];
+        if (info && (info.trackingId || info.sourceLocation || info.destinationLocation || scans.length > 0)) {
+          const latest = scans[0] || {};
+          const rawSt = latest.category || latest.status || "Active";
+          const st = String(rawSt).replace(/_/g, " ");
+          const src = info?.sourceLocation?.city || "-";
+          const dst = info?.destinationLocation?.city || "-";
+          const dt = latest.createdAt || latest.updatedAt || "-";
+          return {
+            carrierName: "Shree Maruti Courier",
+            status: st,
+            route: `${src} → ${dst}`,
+            date: dt,
+          };
+        }
+      }
+
+      if (partnerKey === "delhivery") {
+        const raw = data?.data;
+        const pkg = Array.isArray(raw)
+          ? raw[0]
+          : raw && typeof raw === "object"
+          ? raw.shipment || raw.package || raw
+          : null;
+        if (pkg && (pkg.waybill || pkg.awb || pkg.wbn || pkg.status || pkg.current_status || (Array.isArray(pkg.scans) && pkg.scans.length > 0))) {
+          const rawSt =
+            pkg.status?.status ||
+            pkg.current_status ||
+            (typeof pkg.status === "string" ? pkg.status : "") ||
+            pkg.scans?.[0]?.ScanDetail?.Scan ||
+            pkg.scans?.[0]?.status ||
+            "In Transit";
+          const src = pkg.origin || pkg.origin_city || pkg.source || "-";
+          const dst = pkg.destination || pkg.destination_city || pkg.dest || "-";
+          const dt = pkg.status?.statusDateTime || pkg.scans?.[0]?.ScanDetail?.ScanDateTime || pkg.updated_at || "-";
+          return {
+            carrierName: "Delhivery",
+            status: String(rawSt),
+            route: `${src} → ${dst}`,
+            date: String(dt),
+          };
+        }
+      }
+
+      return null;
+    }
+
     async function lookupAwbInZami(awb) {
       const cleanAwb = awb.trim();
       const partnersToTry = [
@@ -3495,46 +3567,17 @@
           const res = await fetch(`${TRACK_WORKER_URL}?partner=${encodeURIComponent(p.key)}&awb=${encodeURIComponent(cleanAwb)}`);
           const json = await res.json();
           if (json && json.ok && json.data) {
-            if (p.key === "speedandsafe" && Array.isArray(json.data) && json.data.length) {
-              const latest = json.data[0];
+            const match = extractCarrierMatchFromData(p.key, json.data);
+            if (match) {
               typingEl.remove();
               addZamiBotHtml(
-                `<strong>${escHtml(p.label)} (${escHtml(cleanAwb)})</strong><br/>` +
-                `Status: <strong>${escHtml((latest.status || "Updated").trim())}</strong><br/>` +
-                `Route: ${escHtml(latest.source || "-")} &rarr; ${escHtml(latest.dest || "-")}<br/>` +
-                `Date: ${escHtml(latest.processdate || latest.date || "-")}`
+                `<strong>${escHtml(match.carrierName)} (${escHtml(cleanAwb)})</strong><br/>` +
+                `Status: <strong>${escHtml(match.status)}</strong><br/>` +
+                `Route: ${escHtml(match.route)}<br/>` +
+                `Date: ${escHtml(match.date)}`
               );
               zamiState = "idle";
               return;
-            }
-            if (p.key === "shreemaruti") {
-              const info = json.data?.orderInformation || json.data?.data?.orderInformation || {};
-              const scans = json.data?.statuses || json.data?.data?.statuses || [];
-              if (info.trackingId || scans.length) {
-                const st = scans[0]?.category || scans[0]?.status || "Active";
-                typingEl.remove();
-                addZamiBotHtml(
-                  `<strong>${escHtml(p.label)} (${escHtml(cleanAwb)})</strong><br/>` +
-                  `Status: <strong>${escHtml(String(st).replace(/_/g, " "))}</strong><br/>` +
-                  `Route: ${escHtml(info?.sourceLocation?.city || "-")} &rarr; ${escHtml(info?.destinationLocation?.city || "-")}`
-                );
-                zamiState = "idle";
-                return;
-              }
-            }
-            if (p.key === "delhivery") {
-              const raw = json.data?.data;
-              const pkg = Array.isArray(raw) ? raw[0] : raw;
-              if (pkg && (pkg.status || pkg.waybill || pkg.awb)) {
-                const st = pkg.status?.status || pkg.current_status || pkg.status || "In Transit";
-                typingEl.remove();
-                addZamiBotHtml(
-                  `<strong>${escHtml(p.label)} (${escHtml(cleanAwb)})</strong><br/>` +
-                  `Status: <strong>${escHtml(String(st))}</strong>`
-                );
-                zamiState = "idle";
-                return;
-              }
             }
           }
         } catch (e) {}
@@ -3542,7 +3585,7 @@
 
       typingEl.remove();
       addZamiBotHtml(
-        `I checked live records for <strong>${escHtml(cleanAwb)}</strong>. If this shipment is via India Post, Xpressbees, Shadowfax, Amazon, DHL, FedEx, Aramex, or UPS, you can use the <strong>Track Parcel</strong> bar at the top of the page or connect with our Logistics Desk (+91 7592 888 789).` +
+        `I checked live records for <strong>${escHtml(cleanAwb)}</strong> across Sree Gokulam Speed &amp; Safe, Shree Maruti Courier, and Delhivery. If this shipment is via another courier network or needs manual verification, please select the exact provider in the <strong>Track Parcel</strong> section or contact our Logistics Desk (+91 7592 888 789).` +
         `<div class="zami-action-row">` +
         `<a href="#track-parcel" onclick="toggleZamiChat()" class="zami-pill-btn gold">Open Full Tracker</a>` +
         `<a href="https://wa.me/917592888789?text=${encodeURIComponent("Hi ZAMI (BB HOLDING), please check tracking status for AWB: " + cleanAwb)}" target="_blank" rel="noopener" class="zami-pill-btn wa">Ask on WhatsApp</a>` +
@@ -3571,17 +3614,20 @@
       }
 
       let ticketNo = getNextZamiTicketNumber();
-      let emailStatusNote = "Ticket registered on screen. Auto-response from <strong>info@blueinblack.in</strong> is queued.";
+      let emailStatusNote = "Ticket registered. Auto-response email from <strong>info@blueinblack.in</strong> is being dispatched.";
 
       const ticketPayload = {
         ticketNumber: ticketNo,
         fromSender: "info@blueinblack.in",
+        replyTo: "info@blueinblack.in",
         customerName: name,
         customerEmail: email,
         phone,
         department: dept,
         referenceNo: awb,
         issue: desc,
+        autoReplySubject: `Ticket Confirmation #${ticketNo} — BB HOLDING (${dept})`,
+        autoReplyBody: `Dear ${name},\n\nWe would like to acknowledge that we have received your request and Ticket #${ticketNo} has been created under ${dept} (Ref: ${awb}).\n\nIssue Details:\n${desc}\n\nSincerely,\nBB HOLDING Support Team\ninfo@blueinblack.in`,
         timestamp: new Date().toISOString(),
       };
 
@@ -3592,22 +3638,26 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(ticketPayload),
           });
-          const resJson = await resp.json();
+          const resJson = await resp.json().catch(() => ({}));
           if (resJson && resJson.ticketNumber) {
             ticketNo = resJson.ticketNumber;
             ticketPayload.ticketNumber = ticketNo;
             localStorage.setItem("bb_zami_last_ticket_no", String(ticketNo));
           }
-          if (resJson && resJson.ok) {
+          if (resJson && (resJson.ok || resJson.mailSent || resJson.emailSent)) {
             emailStatusNote = `Auto-response email sent from <strong>info@blueinblack.in</strong> to <strong>${escHtml(email)}</strong>.`;
+          } else if (resJson && resJson.error) {
+            emailStatusNote = `Ticket saved. Email dispatch note: <strong>${escHtml(resJson.error)}</strong> (Sender: info@blueinblack.in).`;
           }
-        } catch (err) {}
+        } catch (err) {
+          emailStatusNote = `Ticket saved locally. Could not reach email worker — verify <strong>${escHtml(ZAMI_TICKET_ENDPOINT)}</strong>.`;
+        }
       }
 
       try {
         const list = JSON.parse(localStorage.getItem("bb_zami_tickets") || "[]");
         list.unshift(ticketPayload);
-        localStorage.setItem("bb_zami_tickets", JSON.stringify(list.slice(0, 100)));
+        localStorage.setItem("bb_zami_tickets", JSON.stringify(list.slice(0, 200)));
       } catch (e) {}
 
       addZamiBotHtml(

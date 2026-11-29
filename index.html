@@ -812,72 +812,6 @@
       border-radius: 6px;
     }
 
-    .quote-panel-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 14px 18px;
-      margin-top: 14px;
-      margin-bottom: 22px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-    }
-
-    .quote-panel-card.log-panel {
-      border-top: 3px solid #22c55e;
-    }
-
-    .quote-panel-card.prt-panel {
-      border-top: 3px solid var(--gold-bright);
-    }
-
-    .quote-panel-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      padding-bottom: 7px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .quote-panel-head h3 {
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--navy);
-    }
-
-    .quote-panel-badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
-
-    .quote-panel-badge.log-b {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .quote-panel-badge.prt-b {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .q-row-log {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr)) auto;
-      gap: 8px;
-      align-items: end;
-    }
-
-    .q-row-prt {
-      display: grid;
-      grid-template-columns: repeat(8, minmax(0, 1fr)) auto;
-      gap: 8px;
-      align-items: end;
-    }
-
     .q-field label {
       display: block;
       font-size: 11px;
@@ -905,121 +839,6 @@
     .q-field input:focus,
     .q-field select:focus {
       border-color: var(--navy);
-    }
-
-    .btn-wa-inline {
-      height: 35px;
-      padding: 0 14px;
-      border: none;
-      border-radius: 6px;
-      background: var(--wa-green);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: 0.15s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      white-space: nowrap;
-    }
-
-    .btn-wa-inline:hover {
-      background: var(--wa-hover);
-    }
-
-    .showcase-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .log-showcase-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .showcase-card {
-      background: var(--bg-white);
-      border: 1px solid #e2e8f0;
-      border-radius: 9px;
-      overflow: hidden;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .showcase-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold-bright);
-    }
-
-    .card-img-wrap {
-      position: relative;
-      width: 100%;
-      height: 150px;
-      background: #0b1f44;
-      overflow: hidden;
-    }
-
-    .card-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card-img-overlay {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: linear-gradient(to top, rgba(7, 9, 13, 0.94), rgba(7, 9, 13, 0.45), transparent);
-      padding: 20px 11px 8px;
-    }
-
-    .card-img-overlay h4 {
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .card-body {
-      padding: 11px 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-    }
-
-    .card-body p {
-      font-size: 12px;
-      color: #334155;
-      line-height: 1.4;
-      margin-bottom: 8px;
-    }
-
-    .card-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--navy);
-      border-top: 1px solid #f1f5f9;
-      padding-top: 6px;
-    }
-
-    .card-foot span.zoom-hint {
-      color: var(--gold);
     }
 
     .div-grid {
@@ -1092,15 +911,6 @@
       color: var(--navy);
       background: transparent;
       cursor: pointer;
-    }
-
-    .btn-sm-wa {
-      padding: 6px 12px;
-      border-radius: 5px;
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--wa-green);
-      color: #ffffff;
     }
 
     .net-grid {
@@ -1302,6 +1112,7 @@
       align-items: center;
       gap: 6px;
       transition: 0.15s;
+      cursor: pointer;
     }
 
     .btn-write-review:hover {
@@ -1525,23 +1336,6 @@
       gap: 10px;
     }
 
-    .wa-float {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 999;
-      background: var(--wa-green);
-      color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 13px;
-      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.45);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
     /* ZAMI Chatbot Widget */
     .zami-launcher {
       position: fixed;
@@ -1574,7 +1368,7 @@
       position: fixed;
       left: 18px;
       bottom: 66px;
-      width: 350px;
+      width: 360px;
       max-width: calc(100vw - 36px);
       background: #0d1320;
       color: #f8fafc;
@@ -1637,6 +1431,23 @@
       line-height: 1.4;
     }
 
+    .zami-quick-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .zami-chip {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fbbf24;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .zami-form-box {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(245, 158, 11, 0.35);
@@ -1689,16 +1500,10 @@
       .digital-stats-grid {
         grid-template-columns: 1fr;
       }
-      .showcase-grid-4 {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .log-showcase-grid,
       .net-grid,
       .clients-wall {
         grid-template-columns: repeat(2, 1fr);
       }
-      .q-row-log,
-      .q-row-prt,
       .track-grid {
         grid-template-columns: 1fr 1fr;
       }
@@ -1709,12 +1514,8 @@
 
     @media (max-width: 600px) {
       .offers-pair,
-      .showcase-grid-4,
-      .log-showcase-grid,
       .net-grid,
       .clients-wall,
-      .q-row-log,
-      .q-row-prt,
       .track-grid {
         grid-template-columns: 1fr;
       }
@@ -1889,10 +1690,10 @@
         <form class="track-grid" onsubmit="handleTrackSubmit(event)">
           <div class="q-field">
             <label for="awbInput">Air Waybill / Tracking Number</label>
-            <input id="awbInput" type="text" placeholder="Enter AWB number (e.g. BBH888789)" required />
+            <input id="awbInput" type="text" placeholder="Enter AWB number (e.g. 24935822)" required />
           </div>
           <div class="q-field">
-            <label for="carrierSelect">Courier Partner</label>
+            <label for="carrierSelect">Courier / Service Provider</label>
             <select id="carrierSelect">
               <option value="Auto Detect">Auto Detect</option>
               <option value="Shree Maruti">Shree Maruti</option>
@@ -2142,33 +1943,54 @@
     <div class="zami-header">
       <div>
         <strong>ZAMI</strong>
-        <small>BB HOLDING Ticket &amp; Support Desk</small>
+        <small>BB HOLDING Virtual Assistant</small>
       </div>
       <button type="button" class="zami-close" onclick="toggleZamiPanel(false)" aria-label="Close">×</button>
     </div>
 
     <div id="zamiBody" class="zami-body">
       <div class="zami-msg">
-        നമസ്കാരം! നിങ്ങളുടെ പരാതി / ടിക്കറ്റ് രജിസ്റ്റർ ചെയ്യാൻ പേരും ഇമെയിലും വിവരങ്ങളും നൽകുക. <strong>info@blueinblack.in</strong> വഴി ഓട്ടോ റെസ്പോൺസ് മെയിൽ ലഭിക്കും.
+        നമസ്കാരം! AWB track ചെയ്യാനും ടിക്കറ്റ് രജിസ്റ്റർ ചെയ്യാനും താഴെ select ചെയ്യുക.
+      </div>
+
+      <div class="zami-quick-row">
+        <button type="button" class="zami-chip" onclick="startZamiTrackFlow()">Track Shipment</button>
+        <button type="button" class="zami-chip" onclick="focusZamiTicketForm()">Raise Ticket</button>
+      </div>
+
+      <div id="zamiTrackBox" style="display:none;" class="zami-form-box">
+        <input id="zamiAwbInput" type="text" placeholder="Enter AWB number" />
+        <select id="zamiCarrierSelect" style="display:none;">
+          <option value="">Select Service Provider...</option>
+          <option value="Shree Maruti">Shree Maruti</option>
+          <option value="Gokulam Speed & Safe">Gokulam Speed &amp; Safe</option>
+          <option value="Delhivery">Delhivery</option>
+          <option value="India Post">India Post</option>
+          <option value="Xpressbees">Xpressbees</option>
+          <option value="DHL / FedEx / UPS">DHL / FedEx / UPS</option>
+        </select>
+        <button type="button" class="zami-submit-btn" onclick="handleZamiQuickTrack()">Check AWB</button>
       </div>
 
       <form id="zamiTicketForm" class="zami-form-box" onsubmit="handleZamiTicketSubmit(event)">
         <input id="zamiCustomerName" type="text" placeholder="നിങ്ങളുടെ പേര് (Customer Name)" required />
         <input id="zamiCustomerEmail" type="email" placeholder="നിങ്ങളുടെ ഇമെയിൽ (Customer Email)" required />
-        <select id="zamiDivision">
+        <input id="zamiPhone" type="tel" placeholder="ഫോൺ നമ്പർ (Phone - Optional)" />
+        <select id="zamiDepartment">
           <option value="Logistics & Courier">Logistics &amp; Courier</option>
           <option value="Printing & Branding">Printing &amp; Branding</option>
         </select>
-        <input id="zamiRefNo" type="text" placeholder="AWB / Order Ref No (Optional)" />
-        <textarea id="zamiComplaint" placeholder="പരാതിയുടെ വിവരങ്ങൾ (Complaint details)" required></textarea>
+        <input id="zamiReferenceNo" type="text" placeholder="AWB / Order Ref No (Optional)" />
+        <textarea id="zamiIssue" placeholder="പരാതിയുടെ വിവരങ്ങൾ (Issue details)" required></textarea>
         <button id="zamiSubmitBtn" type="submit" class="zami-submit-btn">Submit Ticket</button>
       </form>
     </div>
   </aside>
 
   <script>
-    const ZAMI_WORKER_URL = "https://YOUR_WORKER_URL/api/ticket"; // നിങ്ങളുടെ Cloudflare Worker URL ഇവിടെ നൽകുക
+    const ZAMI_WORKER_URL = "https://YOUR_WORKER_URL/"; // നിങ്ങളുടെ Cloudflare Worker URL ഇവിടെ നൽകുക
     const ZAMI_COOLDOWN_MINUTES = 10; // ടിക്കറ്റുകൾ തമ്മിലുള്ള സമയപരിധി (മിനിറ്റിൽ)
+    let pendingZamiAwb = "";
 
     function toggleZamiPanel(forceState) {
       const panel = document.getElementById("zamiPanel");
@@ -2188,10 +2010,79 @@
         .replace(/"/g, "&quot;");
     }
 
-    function buildReceiptCard({ ticketId, customerName, division, refNo, mailSent }) {
-      const safeName = escapeHtml((customerName || "Customer").trim());
-      const safeDiv = escapeHtml((division || "Logistics & Courier").trim());
-      const safeRef = escapeHtml((refNo || "N/A").trim() || "N/A");
+    function detectCarrierFromAwb(awbRaw = "") {
+      const awb = String(awbRaw || "").trim().toUpperCase().replace(/\s+/g, "");
+      if (!awb) return null;
+      if (/^SM\d{6,}$/.test(awb) || /^MARUTI/i.test(awb)) return "Shree Maruti";
+      if (/^GS\d{6,}$/.test(awb) || /^GOK/i.test(awb)) return "Gokulam Speed & Safe";
+      if (/^E[A-Z]\d{9}[A-Z]{2}$/.test(awb) || /^I[A-Z]\d{9}[A-Z]{2}$/.test(awb)) return "India Post";
+      if (/^XB\d{7,}$/.test(awb)) return "Xpressbees";
+      if (/^1Z[A-Z0-9]{16}$/.test(awb)) return "DHL / FedEx / UPS";
+      if (/^DL\d{7,}$/.test(awb)) return "Delhivery";
+      return null;
+    }
+
+    function startZamiTrackFlow() {
+      toggleZamiPanel(true);
+      const box = document.getElementById("zamiTrackBox");
+      const sel = document.getElementById("zamiCarrierSelect");
+      const inp = document.getElementById("zamiAwbInput");
+      pendingZamiAwb = "";
+      if (sel) {
+        sel.value = "";
+        sel.style.display = "none";
+      }
+      if (box) box.style.display = "flex";
+      if (inp) inp.focus();
+    }
+
+    function focusZamiTicketForm() {
+      toggleZamiPanel(true);
+      const nameInp = document.getElementById("zamiCustomerName");
+      if (nameInp) nameInp.focus();
+    }
+
+    function appendZamiHtml(htmlStr) {
+      const body = document.getElementById("zamiBody");
+      const form = document.getElementById("zamiTicketForm");
+      if (!body) return;
+      const div = document.createElement("div");
+      div.className = "zami-msg";
+      div.innerHTML = htmlStr;
+      body.insertBefore(div, form || null);
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function handleZamiQuickTrack() {
+      const inp = document.getElementById("zamiAwbInput");
+      const sel = document.getElementById("zamiCarrierSelect");
+      const awb = (inp?.value || "").trim().toUpperCase();
+      if (!awb) return;
+
+      let carrier = sel && sel.style.display !== "none" && sel.value ? sel.value : detectCarrierFromAwb(awb);
+      if (!carrier) {
+        pendingZamiAwb = awb;
+        if (sel) sel.style.display = "block";
+        appendZamiHtml(
+          `AWB <strong>${escapeHtml(awb)}</strong> ഏത് courier / service provider വഴിയാണ് അയച്ചത്? മുകളിലെ list-ൽ നിന്ന് service provider select ചെയ്ത് വീണ്ടും <strong>Check AWB</strong> ക്ലിക്ക് ചെയ്യുക.`
+        );
+        return;
+      }
+
+      if (sel) {
+        sel.value = "";
+        sel.style.display = "none";
+      }
+      pendingZamiAwb = "";
+      appendZamiHtml(
+        `<strong>${escapeHtml(carrier)}</strong> (${escapeHtml(awb)})<br>Status: Dispatched / In Transit`
+      );
+    }
+
+    function buildReceiptCard({ ticketId, customerName, department, referenceNo, mailSent }) {
+      const safeName = escapeHtml((customerName || "Valued Customer").trim());
+      const safeDept = escapeHtml((department || "Logistics & Courier").trim());
+      const safeRef = escapeHtml((referenceNo || "N/A").trim() || "N/A");
       const safeId = escapeHtml(String(ticketId || "888789"));
 
       return `
@@ -2201,7 +2092,7 @@
             Ticket ID: ${safeId}
           </div>
           <p style="margin:4px 0;"><strong>Dear ${safeName},</strong></p>
-          <p style="margin:4px 0;">We would like to acknowledge that we have received your request and a ticket has been created under <strong>${safeDiv}</strong> (Ref: ${safeRef}).</p>
+          <p style="margin:4px 0;">We would like to acknowledge that we have received your request and a ticket has been created under <strong>${safeDept}</strong> (Ref: ${safeRef}).</p>
           <p style="margin:8px 0 4px;font-size:11.5px;color:#a7f3d0;">
             ${mailSent
               ? "Confirmation email sent from <strong>info@blueinblack.in</strong>."
@@ -2232,19 +2123,21 @@
 
       const nameEl = document.getElementById("zamiCustomerName");
       const emailEl = document.getElementById("zamiCustomerEmail");
-      const divEl = document.getElementById("zamiDivision");
-      const refEl = document.getElementById("zamiRefNo");
-      const compEl = document.getElementById("zamiComplaint");
+      const phoneEl = document.getElementById("zamiPhone");
+      const deptEl = document.getElementById("zamiDepartment");
+      const refEl = document.getElementById("zamiReferenceNo");
+      const issueEl = document.getElementById("zamiIssue");
       const btnEl = document.getElementById("zamiSubmitBtn");
       const bodyEl = document.getElementById("zamiBody");
 
       const customerName = (nameEl?.value || "").trim();
       const customerEmail = (emailEl?.value || "").trim();
-      const division = (divEl?.value || "Logistics & Courier").trim();
-      const refNo = (refEl?.value || "").trim();
-      const complaint = (compEl?.value || "").trim();
+      const phone = (phoneEl?.value || "").trim();
+      const department = (deptEl?.value || "Logistics & Courier").trim();
+      const referenceNo = (refEl?.value || "").trim();
+      const issue = (issueEl?.value || "").trim();
 
-      if (!customerName || !customerEmail || complaint.length < 4) {
+      if (!customerName || !customerEmail || issue.length < 4) {
         appendZamiNotice("ദയവായി നിങ്ങളുടെ പേര്, ഇമെയിൽ, പരാതി വിവരങ്ങൾ എന്നിവ കൃത്യമായി നൽകുക.", true);
         return;
       }
@@ -2258,15 +2151,14 @@
         return;
       }
 
-      localStorage.setItem("zami_last_ticket_ts", String(now));
       if (btnEl) {
         btnEl.disabled = true;
         btnEl.textContent = "Registering Ticket...";
       }
 
       let ticketId = String(Number(localStorage.getItem("zami_local_ticket_seq") || "888788") + 1);
-      localStorage.setItem("zami_local_ticket_seq", ticketId);
       let mailSent = false;
+      let workerAccepted = false;
 
       try {
         if (ZAMI_WORKER_URL && !ZAMI_WORKER_URL.includes("YOUR_WORKER_URL")) {
@@ -2276,33 +2168,48 @@
             body: JSON.stringify({
               customerName,
               customerEmail,
-              division,
-              refNo,
-              complaint
+              phone,
+              department,
+              referenceNo,
+              issue
             })
           });
-          if (response.ok) {
-            const data = await response.json();
-            if (data.ticketId) ticketId = String(data.ticketId);
-            mailSent = Boolean(data.mailSent);
+          const data = await response.json().catch(() => ({}));
+          if (response.ok && data.ok !== false) {
+            workerAccepted = true;
+            if (data.ticketNumber) ticketId = String(data.ticketNumber);
+            else if (data.ticketId) ticketId = String(data.ticketId);
+            mailSent = Boolean(data.mailSent ?? true);
+          } else if (data.error) {
+            appendZamiNotice(data.error, true);
+            if (btnEl) {
+              btnEl.disabled = false;
+              btnEl.textContent = "Submit Ticket";
+            }
+            return;
           }
         }
       } catch (err) {
         mailSent = false;
       }
 
+      localStorage.setItem("zami_last_ticket_ts", String(now));
+      if (!workerAccepted) {
+        localStorage.setItem("zami_local_ticket_seq", ticketId);
+      }
+
       const wrapper = document.createElement("div");
       wrapper.innerHTML = buildReceiptCard({
         ticketId,
         customerName,
-        division,
-        refNo,
+        department,
+        referenceNo,
         mailSent
       });
       bodyEl.insertBefore(wrapper.firstElementChild, event.target);
       bodyEl.scrollTop = bodyEl.scrollHeight;
 
-      compEl.value = "";
+      issueEl.value = "";
       refEl.value = "";
 
       if (btnEl) {
@@ -2314,7 +2221,10 @@
     function handleTrackSubmit(event) {
       event.preventDefault();
       const awb = (document.getElementById("awbInput")?.value || "").trim().toUpperCase();
-      const carrier = document.getElementById("carrierSelect")?.value || "Auto Detect";
+      const selVal = document.getElementById("carrierSelect")?.value || "Auto Detect";
+      const carrier = selVal === "Auto Detect"
+        ? (detectCarrierFromAwb(awb) || "Select Service Provider")
+        : selVal;
       const out = document.getElementById("trackOutput");
       if (!out || !awb) return;
 
@@ -2322,7 +2232,7 @@
       out.innerHTML = `
         <div class="track-meta-grid">
           <div class="track-meta-card"><small>AWB Number</small><strong>${escapeHtml(awb)}</strong></div>
-          <div class="track-meta-card"><small>Carrier</small><strong>${escapeHtml(carrier)}</strong></div>
+          <div class="track-meta-card"><small>Service Provider</small><strong>${escapeHtml(carrier)}</strong></div>
           <div class="track-meta-card"><small>Status</small><span class="status-pill">Active / In Transit</span></div>
         </div>
         <table class="history-table">

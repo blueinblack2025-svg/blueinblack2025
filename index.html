@@ -2391,6 +2391,7 @@
                 <option value="speedandsafe">Sree Gokulam Speed &amp; Safe</option>
                 <option value="shreemaruti">Shree Maruti Courier</option>
                 <option value="delhivery">Delhivery</option>
+                <option value="delhiveryb2b">Delhivery B2B</option>
                 <option value="indiapost">India Post (Speed Post / Parcel)</option>
                 <option value="xpressbees">Xpressbees</option>
                 <option value="amazon">Amazon Shipping</option>
@@ -3391,6 +3392,7 @@
           `<option value="speedandsafe">Sree Gokulam Speed &amp; Safe</option>` +
           `<option value="shreemaruti">Shree Maruti Courier</option>` +
           `<option value="delhivery">Delhivery</option>` +
+          `<option value="delhiveryb2b">Delhivery B2B</option>` +
           `<option value="indiapost">India Post (Speed Post / Parcel)</option>` +
           `<option value="xpressbees">Xpressbees</option>` +
           `<option value="amazon">Amazon Shipping</option>` +
@@ -3565,6 +3567,19 @@
               return;
             }
           }
+          const daakiaInfo = extractDaakiaPayload(json.data);
+          if (daakiaInfo && (daakiaInfo.awbNumber || daakiaInfo.trackingList.length)) {
+            const latestEv = daakiaInfo.trackingList[0] || {};
+            addZamiBotHtml(
+              `<strong>Courier Provider:</strong> ${escHtml(meta.label)}<br/>` +
+              `<strong>AWB / Consignment:</strong> ${escHtml(daakiaInfo.awbNumber || cleanAwb)}<br/>` +
+              `<strong>Status:</strong> ${escHtml(daakiaInfo.lastStatus)}<br/>` +
+              `<strong>Location:</strong> ${escHtml(latestEv.location || meta.label + " Hub")}<br/>` +
+              `<strong>Date &amp; Time:</strong> ${escHtml(daakiaInfo.lastStatusDate)}`
+            );
+            zamiState = "idle";
+            return;
+          }
           if (partnerKey === "delhivery") {
             const raw = json.data?.data;
             const pkg = Array.isArray(raw) ? raw[0] : raw;
@@ -3619,8 +3634,10 @@
       const dropdownEl = document.getElementById("zamiCourierSelect");
       let chosenPartner = dropdownEl ? dropdownEl.value : selectedZamiCourier;
 
-      // Auto-detect based on AWB length if user typed directly in ZAMI input
-      if (/^\d{12,16}$/.test(cleanAwb)) {
+      // Auto-detect based on AWB format if user typed directly in ZAMI input
+      if (/^[A-Z]{2}\d{9}IN$/i.test(cleanAwb)) {
+        chosenPartner = "indiapost";
+      } else if (/^\d{12,16}$/.test(cleanAwb)) {
         chosenPartner = "shreemaruti";
       } else if (/^\d{7,10}$/.test(cleanAwb)) {
         chosenPartner = "speedandsafe";
@@ -3964,33 +3981,30 @@
       speedandsafe: { label: "Sree Gokulam Speed & Safe", mode: "inpage" },
       shreemaruti: { label: "Shree Maruti Courier", mode: "inpage" },
       delhivery: { label: "Delhivery", mode: "inpage" },
+      delhiveryb2b: {
+        label: "Delhivery B2B",
+        mode: "inpage",
+        fallbackUrl: (awb) => `https://www.delhivery.com/track-v2/package/${encodeURIComponent(awb)}`
+      },
       indiapost: {
         label: "India Post",
-        mode: "direct_redirect",
-        copyFirst: true,
-        note: "Consignment number copied! Redirecting to India Post tracking page...",
-        getUrl: (awb) => `https://www.track91.com/india-post/track?n=${encodeURIComponent(awb)}`,
+        mode: "inpage",
+        fallbackUrl: (awb) => `https://www.track91.com/india-post/track?n=${encodeURIComponent(awb)}`
       },
       xpressbees: {
         label: "Xpressbees",
-        mode: "redirect",
-        copyFirst: true,
-        note: "AWB number copied to clipboard! Paste it on the official Xpressbees tracking portal.",
-        getUrl: () => "https://www.xpressbees.com/shipment/tracking",
+        mode: "inpage",
+        fallbackUrl: () => "https://www.xpressbees.com/shipment/tracking"
       },
       amazon: {
         label: "Amazon Shipping",
-        mode: "redirect",
-        copyFirst: true,
-        note: "Tracking ID copied to clipboard! Paste it on the official Amazon Shipping portal.",
-        getUrl: () => "https://track.amazon.in/",
+        mode: "inpage",
+        fallbackUrl: () => "https://track.amazon.in/"
       },
       shadowfax: {
         label: "Shadowfax",
-        mode: "redirect",
-        copyFirst: true,
-        note: "AWB number copied to clipboard! Paste it on the official Shadowfax tracking portal.",
-        getUrl: () => "https://tracker.shadowfax.in/#/",
+        mode: "inpage",
+        fallbackUrl: () => "https://tracker.shadowfax.in/#/"
       },
       dhl: {
         label: "DHL Express",
@@ -4045,6 +4059,87 @@
           hour12: true,
         })
       );
+    }
+
+    function extractDaakiaPayload(payload) {
+      if (!payload || typeof payload !== "object") return null;
+      const root = payload.data && (payload.data.Data || payload.data.data || payload.data);
+      const d = root && (root.Data || root.data || root);
+      if (!d || typeof d !== "object") return null;
+      const list = Array.isArray(d.TrackingList) ? d.TrackingList : (Array.isArray(d.trackingList) ? d.trackingList : []);
+      return {
+        awbNumber: d.awbNumber || d.awb || "",
+        vendorName: d.vendorName || "",
+        leadId: d.leadId || "-",
+        lastStatus: d.lastStatus || (list[0] && list[0].shipStatus) || "Updated",
+        lastStatusDate: d.lastStatusDate || (list[0] && list[0].eventTime) || "-",
+        trackingList: list
+      };
+    }
+
+    function formatDaakiaResponse(awb, payload, partnerLabel = "Courier") {
+      const info = extractDaakiaPayload(payload);
+      if (!info || (!info.awbNumber && !info.trackingList.length)) {
+        return `<div style="color:#b45309; font-weight:700;">No ${escHtml(partnerLabel)} tracking records found for AWB: ${escHtml(awb)}</div>`;
+      }
+
+      const list = info.trackingList;
+      const latestScan = list[0] || {};
+      const tableRows = list.length
+        ? list.map((ev) => {
+            const dt = escHtml(ev.eventTime || info.lastStatusDate || "-");
+            const st = escHtml((ev.shipStatus || info.lastStatus || "Updated").trim());
+            const loc = escHtml((ev.location || "-").trim());
+            const msg = escHtml((ev.message || "-").trim());
+            return `
+              <tr>
+                <td>${dt}</td>
+                <td><span class="status-pill">${st}</span></td>
+                <td>${loc}</td>
+                <td>${msg}</td>
+              </tr>
+            `;
+          }).join("")
+        : `
+          <tr>
+            <td>${escHtml(info.lastStatusDate)}</td>
+            <td><span class="status-pill">${escHtml(info.lastStatus)}</span></td>
+            <td>${escHtml(latestScan.location || partnerLabel + " Hub")}</td>
+            <td>${escHtml(latestScan.message || "Shipment tracked via " + partnerLabel)}</td>
+          </tr>
+        `;
+
+      return `
+        <div class="track-meta-grid">
+          <div class="track-meta-card">
+            <small>Consignment / AWB</small>
+            <strong>${escHtml(info.awbNumber || awb)}</strong>
+          </div>
+          <div class="track-meta-card">
+            <small>Latest Status</small>
+            <strong>${escHtml(info.lastStatus)}</strong>
+          </div>
+          <div class="track-meta-card">
+            <small>Last Updated</small>
+            <strong>${escHtml(info.lastStatusDate)}</strong>
+          </div>
+          <div class="track-meta-card">
+            <small>Lead / Reference ID</small>
+            <strong>${escHtml(info.leadId)}</strong>
+          </div>
+        </div>
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Date &amp; Time</th>
+              <th>Status</th>
+              <th>Location / Hub</th>
+              <th>Activity / Message</th>
+            </tr>
+          </thead>
+          <tbody>${tableRows}</tbody>
+        </table>
+      `;
     }
 
     function formatGokulamResponse(awb, payload) {
@@ -4360,16 +4455,32 @@
         const json = await res.json();
 
         if (!json.ok) {
+          if (meta.fallbackUrl) {
+            const fbUrl = meta.fallbackUrl(awb);
+            if (navigator.clipboard) navigator.clipboard.writeText(awb).catch(() => {});
+            outBox.innerHTML = `
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+                <div>
+                  <strong style="color:#0b1f44; font-size:14px;">${escHtml(meta.label)} &mdash; ${escHtml(awb)}</strong>
+                  <p style="font-size:12.5px; color:#334155; margin-top:3px;">AWB copied! Direct Daakia scan unavailable for this consignment — open official ${escHtml(meta.label)} portal below:</p>
+                </div>
+                <a href="${escHtml(fbUrl)}" target="_blank" rel="noopener" class="btn-top btn-top-navy">Open ${escHtml(meta.label)} Portal &rarr;</a>
+              </div>
+            `;
+            return;
+          }
           outBox.innerHTML = `<strong style="color:#dc2626;">${escHtml(json.error || "Unable to fetch tracking details right now.")}</strong>`;
           return;
         }
 
-        const content =
-          partner === "shreemaruti"
-            ? formatMarutiResponse(awb, json.data)
-            : partner === "delhivery"
-            ? formatDelhiveryResponse(awb, json.data)
-            : formatGokulamResponse(awb, json.data);
+        const isDaakiaPayload = json.source === "daakia" || Boolean(extractDaakiaPayload(json.data));
+        const content = isDaakiaPayload
+          ? formatDaakiaResponse(awb, json.data, meta.label)
+          : partner === "shreemaruti"
+          ? formatMarutiResponse(awb, json.data)
+          : partner === "delhivery"
+          ? formatDelhiveryResponse(awb, json.data)
+          : formatGokulamResponse(awb, json.data);
 
         outBox.innerHTML = `
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">

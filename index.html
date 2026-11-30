@@ -3614,7 +3614,14 @@
     async function lookupAwbInZami(awb) {
       const cleanAwb = awb.trim();
       const dropdownEl = document.getElementById("zamiCourierSelect");
-      const chosenPartner = dropdownEl ? dropdownEl.value : selectedZamiCourier;
+      let chosenPartner = dropdownEl ? dropdownEl.value : selectedZamiCourier;
+
+      if (/^\d{12,16}$/.test(cleanAwb)) {
+        chosenPartner = "shreemaruti";
+      } else if (/^[A-Z]{2}\d{9}IN$/i.test(cleanAwb)) {
+        chosenPartner = "indiapost";
+      }
+
       await lookupAwbInZamiByPartner(chosenPartner || "speedandsafe", cleanAwb);
     }
 

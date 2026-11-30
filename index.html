@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BB HOLDING | BLUEIN BLACK PRINTING, GIFTS &amp; LOGISTICS — Pathanamthitta</title>
+  <title>BB HOLDING | PRINTING &amp; LOGISTICS — ISO 9001:2015 Certified</title>
+  <meta name="description" content="BB HOLDING in Pathanamthitta — PRINTING &amp; LOGISTICS. ISO 9001:2015 Certified (No: 25-07-2015606). Multi-brand parcel tracking for Sree Gokulam Speed &amp; Safe, Shree Maruti, Delhivery, India Post, Xpressbees, Amazon Shipping, Shadowfax, DHL, FedEx, Aramex &amp; UPS." />
   <style>
     :root {
       --navy: #0b1f44;
@@ -44,7 +45,6 @@
       margin: 0 auto;
     }
 
-    /* Top Strip — Phone Numbers Only on Right */
     .top-strip {
       background: #05070a;
       color: #e2e8f0;
@@ -63,7 +63,6 @@
 
     .top-strip strong { color: #fbbf24; }
 
-    /* Header */
     header {
       background: #0d1017;
       border-bottom: 1px solid #1e293b;
@@ -94,7 +93,7 @@
     }
 
     .brand-titles { display: flex; flex-direction: column; }
-    .brand-titles .b-main { font-size: 16px; font-weight: 800; color: #ffffff; line-height: 1.1; }
+    .brand-titles .b-main { font-size: 16px; font-weight: 800; color: #ffffff; line-height: 1.1; letter-spacing: 0.4px; }
     .brand-titles .b-sub { font-size: 10.5px; font-weight: 700; color: #fbbf24; letter-spacing: 0.8px; }
 
     .nav-links {
@@ -127,14 +126,16 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      transition: 0.15s;
       cursor: pointer;
       border: none;
     }
 
-    .btn-top-navy { background: var(--navy); color: #ffffff; border: 1px solid rgba(255,255,255,0.18); }
+    .btn-top-navy { background: var(--navy); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.18); }
+    .btn-top-navy:hover { background: var(--navy-mid); }
     .btn-top-gold { background: var(--gold-bright); color: #07090d; }
+    .btn-top-gold:hover { background: #eab308; }
 
-    /* Hero & Videos */
     .hero-section {
       background: radial-gradient(circle at top left, #171c28 0%, #07090d 65%, #040508 100%);
       color: #ffffff;
@@ -153,14 +154,15 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
 
     .bb-full-left { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-    .bb-full-logo { height: 54px; width: auto; object-fit: contain; background: #0b1f44; padding: 5px 10px; border-radius: 7px; }
-    .hero-brand-main { font-size: clamp(28px, 3.6vw, 42px); font-weight: 900; color: #ffffff; line-height: 1.02; }
-    .hero-brand-sub { font-size: clamp(12px, 1.4vw, 15px); font-weight: 800; color: #fbbf24; letter-spacing: 2.8px; margin-top: 3px; }
+    .bb-full-logo { height: 54px; width: auto; object-fit: contain; background: #0b1f44; padding: 5px 10px; border-radius: 7px; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .hero-brand-main { font-size: clamp(28px, 3.6vw, 42px); font-weight: 900; color: #ffffff; line-height: 1.02; letter-spacing: 1px; text-transform: uppercase; }
+    .hero-brand-sub { font-size: clamp(12px, 1.4vw, 15px); font-weight: 800; color: #fbbf24; letter-spacing: 2.8px; text-transform: uppercase; margin-top: 3px; }
     .bb-full-meta { display: flex; flex-direction: column; gap: 5px; align-items: flex-end; }
-    .hero-badge.iso-badge { background: rgba(34,197,94,0.14); border: 1px solid rgba(74,222,128,0.5); color: #bbf7d0; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 4px; }
+    .hero-badge.iso-badge { display: inline-block; background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(74, 222, 128, 0.5); color: #bbf7d0; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 4px; letter-spacing: 0.3px; }
     .bb-full-subline { font-size: 12.5px; color: #cbd5e1; }
 
     .full-videos-row {
@@ -175,6 +177,7 @@
       border: 1.5px solid rgba(245, 158, 11, 0.45);
       border-radius: 10px;
       overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
       display: flex;
       flex-direction: column;
     }
@@ -186,9 +189,10 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.35);
     }
 
-    .video-title-strip strong { font-size: 12.5px; font-weight: 900; color: #ffffff; }
+    .video-title-strip strong { font-size: 12.5px; font-weight: 900; color: #ffffff; letter-spacing: 0.5px; text-transform: uppercase; }
 
     .video-sound-btn {
       background: var(--gold-bright);
@@ -203,272 +207,191 @@
 
     .video-frame-wide {
       width: 100%;
-      height: 300px;
-      background: #0b1220;
+      height: 310px;
+      background: #040508;
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .video-frame-wide video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .video-fallback-banner {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, #0b1f44 0%, #111827 100%);
-      color: #f8fafc;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 18px;
-      gap: 8px;
-    }
-
-    .video-fallback-banner.show { display: flex; }
-
-    /* Tracking Section */
-    .track-spotlight-section {
-      background: linear-gradient(180deg, #0c1018 0%, #07090d 100%);
-      padding: 16px 3% 6px;
-    }
-
-    .track-box-projected {
-      background: linear-gradient(145deg, #ffffff 0%, #fffbeb 100%);
-      border: 2.5px solid var(--gold-bright);
-      border-radius: 11px;
-      padding: 16px 20px;
-    }
-
-    .track-grid {
-      display: grid;
-      grid-template-columns: 1.6fr 1.3fr 0.8fr;
-      gap: 12px;
-      align-items: end;
-      margin-top: 10px;
-    }
-
-    .q-field label { display: block; font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 3px; }
-    .q-field input, .q-field select {
-      width: 100%;
-      padding: 7px 9px;
-      border: 1px solid #cbd5e1;
-      border-radius: 5px;
-      font-size: 12.5px;
-      height: 36px;
-      background: #ffffff;
-      color: #0f172a;
-    }
-
-    .btn-track-projected {
-      width: 100%;
-      height: 36px;
-      border: none;
-      border-radius: 6px;
-      background: linear-gradient(135deg, #0b1f44 0%, #153775 100%);
-      color: #fbbf24;
-      font-size: 13px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .inpage-track-output {
-      display: none;
-      margin-top: 12px;
-      padding: 14px;
-      border-radius: 8px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      font-size: 13px;
-    }
-
-    .track-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .track-meta-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-left: 3px solid var(--navy);
-      border-radius: 6px;
-      padding: 8px 10px;
-    }
-
-    .track-meta-card small { display: block; font-size: 10px; font-weight: 700; color: #64748b; text-transform: uppercase; }
-    .track-meta-card strong { font-size: 13px; color: var(--navy); }
-
-    .history-table {
-      width: 100%;
-      border-collapse: collapse;
-      background: #ffffff;
-      border-radius: 6px;
       overflow: hidden;
-      border: 1px solid #e2e8f0;
     }
 
-    .history-table th { background: var(--navy); color: #ffffff; text-align: left; padding: 8px 10px; font-size: 12px; }
-    .history-table td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; font-size: 12.5px; }
+    .video-frame-wide video { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .status-pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: #dcfce7;
-      color: #166534;
-    }
+    .hero-bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
+    .hero-info-panel { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .hero-info-panel h1 { font-size: clamp(19px, 2vw, 24px); font-weight: 800; line-height: 1.2; color: #f8fafc; }
+    .hero-info-panel h1 span { color: #fbbf24; }
+    .hero-info-panel p { font-size: 13px; color: #cbd5e1; }
+    .mini-divisions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mini-div { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 8px; padding: 8px 11px; }
+    .mini-div strong { display: block; font-size: 12px; color: #fbbf24; margin-bottom: 2px; }
+    .mini-div span { font-size: 11.5px; color: #e2e8f0; }
+
+    .scanner-box { position: relative; background: #0c0f17; border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 8px; padding: 8px 12px; overflow: hidden; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #fde68a; }
+    .scanner-line { position: absolute; top: 0; left: -30%; width: 30%; height: 100%; background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.25), transparent); animation: scanSweep 2.8s linear infinite; }
+    @keyframes scanSweep { 0% { left: -30%; } 100% { left: 100%; } }
+
+    .offers-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .offer-spotlight { position: relative; background: linear-gradient(145deg, #ffffff 0%, #fffbeb 100%); color: var(--navy); border-radius: 9px; padding: 12px 14px; border: 2px solid var(--gold-bright); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; justify-content: space-between; }
+    .offer-spotlight.xmas-card { background: linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%); border-color: #22c55e; }
+    .offer-ribbon { display: inline-flex; align-items: center; gap: 4px; background: #dc2626; color: #ffffff; font-size: 9.5px; font-weight: 800; letter-spacing: 0.5px; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; margin-bottom: 4px; }
+    .offer-ribbon.xmas-badge { background: #15803d; }
+    .offer-spotlight h2 { font-size: 13px; font-weight: 900; color: var(--navy); line-height: 1.25; margin-bottom: 6px; }
+    .offer-highlight-box { background: #fef3c7; border: 1px dashed #d97706; border-radius: 6px; padding: 5px 9px; margin-bottom: 7px; display: flex; align-items: baseline; gap: 6px; }
+    .offer-highlight-box.xmas-box { background: #dcfce7; border-color: #16a34a; }
+    .offer-highlight-box .only-txt { font-size: 10px; font-weight: 800; color: #92400e; text-transform: uppercase; }
+    .offer-highlight-box .amount { font-size: 17px; font-weight: 900; color: #b45309; line-height: 1; }
+    .offer-highlight-box.xmas-box .amount { font-size: 15.5px; color: #15803d; }
+    .offer-highlight-box .per-pc { font-size: 10.5px; font-weight: 700; color: #78350f; }
+    .offer-highlight-box.xmas-box .per-pc { color: #14532d; }
+    .offer-bottom-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .btn-offer-wa { background: var(--wa-green); color: #ffffff; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 5px; display: inline-flex; align-items: center; gap: 4px; }
+    .tc-small { font-size: 9.5px; color: #64748b; font-style: italic; }
+
+    .courier-slider { background: #10141d; border-bottom: 1px solid #1e293b; padding: 10px 0; overflow: hidden; white-space: nowrap; }
+    .slider-track { display: inline-flex; align-items: center; animation: slideCouriers 28s linear infinite; }
+    .partner-logo-box { width: 88px; height: 60px; margin: 0 8px; padding: 6px; border-radius: 7px; background: #ffffff; border: 1px solid #cbd5e1; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+    .partner-logo-box img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+    @keyframes slideCouriers { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    .track-spotlight-section { background: linear-gradient(180deg, #0c1018 0%, #07090d 100%); padding: 16px 3% 6px; }
+    .track-box-projected { background: linear-gradient(145deg, #ffffff 0%, #fffbeb 100%); border: 2.5px solid var(--gold-bright); border-radius: 11px; padding: 16px 20px; box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.16), 0 14px 32px rgba(0, 0, 0, 0.65); }
+    .track-projected-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed #cbd5e1; }
+    .track-projected-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .track-live-pill { background: #dc2626; color: #ffffff; font-size: 10.5px; font-weight: 900; padding: 3px 9px; border-radius: 4px; letter-spacing: 0.6px; text-transform: uppercase; }
+    .track-projected-title h3 { font-size: 17.5px; font-weight: 900; color: var(--navy); }
+    .track-grid { display: grid; grid-template-columns: 1.6fr 1.3fr 0.8fr; gap: 12px; align-items: end; }
+    .q-field label { display: block; font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 2px; }
+    .q-field input, .q-field select { width: 100%; padding: 7px 8px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 12.5px; color: #0f172a; background: #ffffff; height: 35px; }
+
+    .btn-track-projected { width: 100%; height: 38px; border: none; border-radius: 6px; background: linear-gradient(135deg, #0b1f44 0%, #153775 100%); color: #fbbf24; font-size: 13.5px; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-track-projected:hover { background: #07090d; color: #ffffff; }
+
+    .inpage-track-output { display: none; margin-top: 12px; padding: 14px; border-radius: 8px; background: #f8fafc; border: 1px solid #cbd5e1; font-size: 13px; color: var(--text-dark); overflow-x: auto; }
+    .track-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .track-meta-card { background: #ffffff; border: 1px solid #e2e8f0; border-left: 3px solid var(--navy); border-radius: 6px; padding: 8px 11px; }
+    .track-meta-card small { display: block; font-size: 10.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .track-meta-card strong { font-size: 13px; color: var(--navy); }
+    .history-table { width: 100%; border-collapse: collapse; background: #ffffff; border-radius: 6px; overflow: hidden; border: 1px solid #e2e8f0; }
+    .history-table th { background: var(--navy); color: #ffffff; text-align: left; padding: 8px 11px; font-size: 12px; font-weight: 700; }
+    .history-table td { padding: 8px 11px; border-bottom: 1px solid #e2e8f0; font-size: 12.5px; color: var(--text-dark); }
+    .status-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #dcfce7; color: #166534; }
 
     .wrapper { padding: 18px 3% 28px; }
     .sec-title { margin-bottom: 11px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px; }
-    .sec-title span { display: block; font-size: 11px; font-weight: 800; color: #fbbf24; text-transform: uppercase; }
+    .sec-title span { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; color: #fbbf24; letter-spacing: 0.8px; }
     .sec-title h2 { font-size: 20px; font-weight: 800; color: #ffffff; }
+    .iso-cert-tag { background: #ecfdf5; border: 1px solid #10b981; color: #065f46; font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 6px; }
 
     .showcase-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
-    .showcase-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 9px; overflow: hidden; display: flex; flex-direction: column; }
+    .log-showcase-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 18px; }
+    .showcase-card { background: var(--bg-white); border: 1px solid #e2e8f0; border-radius: 9px; overflow: hidden; cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; justify-content: space-between; }
     .card-img-wrap { position: relative; width: 100%; height: 150px; background: #0b1f44; overflow: hidden; }
     .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card-img-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(7,9,13,0.92), transparent); padding: 16px 11px 8px; }
+    .card-img-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(7, 9, 13, 0.94), rgba(7, 9, 13, 0.45), transparent); padding: 20px 11px 8px; }
     .card-img-overlay h4 { color: #ffffff; font-size: 14px; font-weight: 800; }
-    .card-body { padding: 11px 12px; font-size: 12px; color: #334155; }
+    .card-body { padding: 11px 12px; }
+    .card-body p { font-size: 12px; color: #334155; }
 
-    /* Integrated Gift & Custom Order Section */
-    .gift-app-section {
+    .gift-app-box {
       background: #101520;
       border: 1.5px solid rgba(245, 158, 11, 0.45);
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 20px;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
       color: #f8fafc;
     }
 
-    .gift-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 16px; }
-    .gift-box-card {
-      background: #171e2e;
-      border: 1px solid #2b3854;
-      border-radius: 9px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .gift-box-card h4 { color: #fbbf24; font-size: 14px; }
-    .gift-box-card p { font-size: 12px; color: #cbd5e1; }
-    .btn-gift-pick {
-      background: var(--gold-bright);
-      color: #07090d;
-      border: none;
-      border-radius: 5px;
-      padding: 6px 10px;
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .gift-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 14px; }
+    .gift-card { background: #171f30; border: 1px solid #2b3854; border-radius: 8px; padding: 13px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .gift-card h4 { color: #fbbf24; font-size: 14px; }
+    .gift-card p { font-size: 12px; color: #cbd5e1; }
+    .btn-gift-sel { background: var(--gold-bright); color: #07090d; border: none; border-radius: 5px; padding: 6px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
 
-    .gift-order-form {
-      background: #ffffff;
-      color: #0f172a;
-      border-radius: 9px;
-      padding: 14px 16px;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
-      gap: 10px;
-      align-items: end;
-    }
+    .gift-form-row { background: #ffffff; color: #0f172a; border-radius: 8px; padding: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 10px; align-items: end; }
+    .btn-wa-inline { height: 35px; padding: 0 14px; border: none; border-radius: 6px; background: var(--wa-green); color: #ffffff; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
 
-    .office-map-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 18px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 18px;
-      align-items: center;
-    }
+    .clients-panel { background: var(--bg-white); border: 1px solid var(--border); border-top: 3px solid var(--gold-bright); border-radius: 10px; padding: 14px 16px; margin-bottom: 22px; }
+    .clients-wall { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px; }
+    .client-badge-item { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 7px; background: #f8fafc; border: 1px solid #e2e8f0; }
+    .c-logo-box { width: 44px; height: 34px; border-radius: 5px; background: #ffffff; border: 1px solid #cbd5e1; padding: 3px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+    .c-logo-box img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+    .c-info strong { display: block; font-size: 12px; font-weight: 800; color: var(--navy); line-height: 1.15; }
+    .c-info span { font-size: 10px; font-weight: 600; color: var(--text-muted); }
 
+    .digital-stats-banner { background: linear-gradient(135deg, #0d1424 0%, #16233e 100%); border: 1.5px solid rgba(245, 158, 11, 0.45); border-radius: 10px; padding: 14px 18px; margin-bottom: 14px; }
+    .digital-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .digital-stat-card { background: rgba(7, 9, 13, 0.72); border: 1px solid rgba(251, 191, 36, 0.28); border-left: 4px solid var(--gold-bright); border-radius: 8px; padding: 12px 14px; }
+    .digital-stat-num { font-size: clamp(22px, 2.4vw, 30px); font-weight: 900; color: #fbbf24; line-height: 1.1; }
+    .digital-stat-label { font-size: 12.5px; font-weight: 800; color: #ffffff; margin-top: 3px; }
+    .digital-stat-sub { font-size: 11px; color: #cbd5e1; margin-top: 1px; }
+
+    .office-map-card { background: var(--bg-white); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; align-items: center; }
+    .office-left { display: flex; align-items: flex-start; gap: 14px; }
+    .office-logo { width: 96px; height: 96px; border: 2px solid var(--gold-bright); border-radius: 9px; padding: 8px; background: var(--navy); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+    .office-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .office-text h3 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .office-text p { font-size: 12.5px; color: var(--text-muted); margin-bottom: 4px; }
     .map-frame-wrap { width: 100%; height: 170px; border-radius: 8px; overflow: hidden; border: 1px solid #cbd5e1; }
     .map-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
 
-    /* ZAMI Assistant */
     .zami-dock { position: fixed; bottom: 18px; right: 18px; z-index: 1500; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-    .zami-bot-trigger {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: linear-gradient(135deg, #0b1f44 0%, #143269 100%);
-      color: #ffffff; border: 2px solid var(--gold-bright); border-radius: 999px;
-      padding: 8px 16px; cursor: pointer; box-shadow: 0 12px 28px rgba(0,0,0,0.7);
-    }
-
-    .zami-panel {
-      display: none; position: fixed; bottom: 80px; right: 18px;
-      width: 370px; max-width: calc(100vw - 24px);
-      background: #0c1017; color: #f8fafc; border: 1.5px solid var(--gold-bright);
-      border-radius: 14px; box-shadow: 0 22px 54px rgba(0,0,0,0.85); z-index: 1600; overflow: hidden;
-    }
-
+    .zami-bot-trigger { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #0b1f44 0%, #143269 100%); color: #ffffff; border: 2px solid var(--gold-bright); border-radius: 999px; padding: 8px 16px; cursor: pointer; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72); }
+    .zami-panel { display: none; position: fixed; bottom: 84px; right: 18px; width: 375px; max-width: calc(100vw - 24px); background: #0c1017; color: #f8fafc; border: 1.5px solid var(--gold-bright); border-radius: 14px; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.85); z-index: 1600; overflow: hidden; }
     .zami-panel.open { display: flex; flex-direction: column; }
     .zami-head { background: linear-gradient(90deg, #0b1f44 0%, #143269 100%); padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid var(--gold-bright); }
     .zami-body { padding: 14px; height: 390px; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; }
-    .zami-menu-btn { width: 100%; background: #141923; border: 1px solid #242d3d; border-radius: 10px; padding: 10px 12px; color: #f8fafc; font-size: 12.5px; font-weight: 700; text-align: left; cursor: pointer; margin-bottom: 7px; }
-    .zami-menu-btn:hover { border-color: var(--gold-bright); }
+    .zami-menu-btn { width: 100%; background: #141923; border: 1px solid #242d3d; border-radius: 10px; padding: 10px 13px; color: #f8fafc; font-size: 12.5px; font-weight: 700; text-align: left; cursor: pointer; margin-bottom: 7px; }
     .zami-bubble { padding: 10px 12px; border-radius: 11px; font-size: 12.5px; line-height: 1.45; }
     .zami-bubble.bot { background: #151b26; color: #f1f5f9; border: 1px solid #253045; align-self: flex-start; max-width: 92%; }
     .zami-bubble.user { background: #1c2c4c; color: #ffffff; border: 1px solid #35528a; align-self: flex-end; max-width: 85%; }
-    .zami-ticket-form { background: #131924; border: 1px solid #29364f; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 7px; margin-top: 6px; }
+    .zami-ticket-form { background: #131924; border: 1px solid #29364f; border-radius: 10px; padding: 11px; display: flex; flex-direction: column; gap: 7px; }
     .zami-ticket-form input, .zami-ticket-form select, .zami-ticket-form textarea { width: 100%; padding: 7px 9px; border-radius: 6px; border: 1px solid #334155; background: #0b0f17; color: #ffffff; font-size: 12px; }
-    .zami-ticket-receipt { background: #0d1f17; border: 1.5px solid #22c55e; border-radius: 9px; padding: 11px; color: #ecfdf5; font-size: 12px; }
-    .tkt-id-badge { display: inline-block; background: #fbbf24; color: #07090d; font-weight: 900; font-size: 13px; padding: 2px 9px; border-radius: 5px; margin-bottom: 5px; }
+    .zami-ticket-receipt { background: linear-gradient(145deg, #0d1f17 0%, #102a1e 100%); border: 1.5px solid #22c55e; border-radius: 9px; padding: 11px 12px; color: #ecfdf5; font-size: 12px; }
+    .tkt-id-badge { display: inline-block; background: #fbbf24; color: #07090d; font-weight: 900; font-size: 13.5px; padding: 2px 9px; border-radius: 5px; margin: 4px 0; }
     .zami-pill-btn { padding: 6px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 800; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; }
     .zami-pill-btn.gold { background: var(--gold-bright); color: #07090d; }
-    .zami-pill-btn.wa { background: var(--wa-green); color: #ffffff; }
-    .zami-footer-input { padding: 10px 12px; background: #0b0f17; border-top: 1px solid #1e293b; display: flex; gap: 8px; }
-    .zami-footer-input input { flex: 1; padding: 8px 12px; border-radius: 999px; border: 1px solid #2a3750; background: #131924; color: #ffffff; font-size: 12.5px; }
-    .zami-circle-send { width: 35px; height: 35px; border-radius: 50%; border: none; background: #3b66b8; color: #ffffff; font-weight: 900; cursor: pointer; }
+    .zami-pill-btn.wa { background: #16a34a; color: #ffffff; }
+    .zami-footer-input { padding: 10px 12px; background: #0b0f17; border-top: 1px solid #1e293b; display: flex; align-items: center; gap: 8px; }
+    .zami-footer-input input { flex: 1; padding: 9px 13px; border-radius: 999px; border: 1px solid #2a3750; background: #131924; color: #ffffff; font-size: 12.5px; }
+    .zami-circle-send { width: 36px; height: 36px; border-radius: 50%; border: none; background: #3b66b8; color: #ffffff; font-size: 14px; font-weight: 900; cursor: pointer; }
+
+    .lightbox-modal { display: none; position: fixed; inset: 0; background: rgba(6, 15, 36, 0.9); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
+    .lightbox-modal.open { display: flex; }
+    .lightbox-card { background: #ffffff; border-radius: 10px; max-width: 780px; width: 100%; overflow: hidden; }
+    .lightbox-card img { width: 100%; max-height: 70vh; object-fit: contain; display: block; background: #0b1f44; }
+    .lightbox-bar { padding: 11px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .lightbox-close { background: var(--navy); color: #ffffff; border: none; padding: 6px 14px; border-radius: 5px; font-weight: 700; cursor: pointer; }
 
     footer { background: #05070a; color: #cbd5e1; padding: 16px 3%; font-size: 12.5px; text-align: center; border-top: 3px solid var(--gold-bright); }
     footer strong { color: #fbbf24; }
 
-    @media (max-width: 980px) {
-      .full-videos-row, .track-grid, .showcase-grid-4, .gift-grid-3, .gift-order-form, .office-map-card { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-    }
+    @media (max-width: 1100px) { .showcase-grid-4, .log-showcase-grid, .clients-wall { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 900px) { .full-videos-row, .hero-bottom-grid, .offers-pair, .track-grid, .gift-grid-3, .gift-form-row, .digital-stats-grid, .office-map-card { grid-template-columns: 1fr; } .nav-links { display: none; } }
   </style>
 </head>
 <body>
 
-  <!-- Top Strip — Phone Numbers Only on Right -->
   <div class="top-strip">
     <div class="container-wide top-strip-inner">
       <div>Printing: <a href="tel:+918891888040"><strong>+91 8891 888 040</strong></a> &nbsp;|&nbsp; Logistics: <a href="tel:+917592888789"><strong>+91 7592 888 789</strong></a></div>
     </div>
   </div>
 
-  <!-- Header -->
   <header>
     <div class="container-wide header-inner">
       <a href="#" class="brand-box">
         <img src="bnb-logo.png" alt="BB HOLDING" onerror="this.style.display='none'" />
         <div class="brand-titles">
           <span class="b-main">BB HOLDING</span>
-          <span class="b-sub">PRINTING, GIFTS &amp; LOGISTICS</span>
+          <span class="b-sub">PRINTING &amp; LOGISTICS</span>
         </div>
       </a>
 
       <nav class="nav-links">
         <a href="#track-parcel" class="nav-track-pill">&#128269; Track Parcel</a>
         <a href="#printing-services">Print Work</a>
-        <a href="#gift-app-section">Gift App</a>
+        <a href="#gift-app">Gift App</a>
+        <a href="#logistics-gallery">Logistics</a>
+        <a href="#happy-clients">Happy Clients</a>
         <a href="#office">Location &amp; Map</a>
       </nav>
 
@@ -479,7 +402,6 @@
     </div>
   </header>
 
-  <!-- Hero & Videos with Sound Control -->
   <section class="hero-section">
     <div class="container-wide">
       <div class="bb-full-banner">
@@ -487,12 +409,12 @@
           <img src="bnb-logo.png" alt="BB HOLDING" class="bb-full-logo" onerror="this.style.display='none'" />
           <div>
             <div class="hero-brand-main">BB HOLDING</div>
-            <div class="hero-brand-sub">BLUEIN BLACK PRINTING, GIFTS &amp; LOGISTICS</div>
+            <div class="hero-brand-sub">PRINTING &amp; LOGISTICS</div>
           </div>
         </div>
         <div class="bb-full-meta">
-          <div class="hero-badge iso-badge">&#10003; ISO 9001:2015 CERTIFIED (NO: 25-07-2015606)</div>
-          <div class="bb-full-subline">Kairali Building, Ring Road, Pathanamthitta</div>
+          <div class="hero-badge iso-badge">&#10003; BLUEIN BLACK ISO 9001:2015 CERTIFIED (NO: 25-07-2015606)</div>
+          <div class="bb-full-subline">Kairali Building, Ring Road, Pathanamthitta &bull; Printing: <strong>+91 8891 888 040</strong> &bull; Logistics: <strong>+91 7592 888 789</strong></div>
         </div>
       </div>
 
@@ -504,25 +426,70 @@
           </div>
           <div class="video-frame-wide">
             <video id="vidLog" src="logistics-10s.mp4" autoplay loop muted playsinline controls preload="metadata"></video>
-            <div class="video-fallback-banner" id="fbLog">
-              <strong>BLUEIN BLACK LOGISTICS</strong>
-              <span>11 Domestic &amp; International Courier Partners &bull; Pathanamthitta</span>
-              <a href="https://wa.me/917592888789?text=Hello%20BLUEIN%20BLACK%20LOGISTICS,%20I%20need%20courier%20details." target="_blank" rel="noopener" class="btn-top btn-top-gold" style="margin-top:6px;">Book Pickup on WhatsApp</a>
-            </div>
           </div>
         </div>
 
         <div class="video-showcase-card">
           <div class="video-title-strip">
-            <strong>BLUEIN BLACK PRINTING &amp; GIFTS &mdash; DTF</strong>
+            <strong>BLUEIN BLACK PRINTING &mdash; DTF</strong>
             <button type="button" class="video-sound-btn" id="btnSoundDtf" onclick="toggleVideoSound('vidDtf', 'btnSoundDtf')">&#128263; Sound Off (Tap)</button>
           </div>
           <div class="video-frame-wide">
             <video id="vidDtf" src="dtf-10s.mp4" autoplay loop muted playsinline controls preload="metadata"></video>
-            <div class="video-fallback-banner" id="fbDtf">
-              <strong>BLUEIN BLACK PRINTING &amp; GIFTS</strong>
-              <span>Custom DTF, Sublimation Mugs, ID Cards &amp; Corporate Uniforms</span>
-              <a href="https://wa.me/918891888040?text=Hello%20BLUEIN%20BLACK%20PRINTING,%20I%20need%20a%20printing%20quote." target="_blank" rel="noopener" class="btn-top btn-top-gold" style="margin-top:6px;">Get Print Quote on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bottom-grid">
+        <div class="hero-info-panel">
+          <div>
+            <h1>Commercial <span>DTF Printing</span> &amp; Multi-Brand <span>Courier Hub</span></h1>
+            <p style="margin-top:6px;">Authorized pickup center for 11 domestic &amp; international courier networks alongside commercial DTF, sublimation &amp; mug printing, ID cards, and corporate uniforms — operated by <strong>bluein black printing &amp; logistics</strong>.</p>
+          </div>
+          <div class="mini-divisions">
+            <div class="mini-div"><strong>BLUEIN BLACK PRINTING</strong><span>DTF, Sublimation &amp; Mug Printing, ID Cards &amp; Uniforms</span></div>
+            <div class="mini-div"><strong>BLUEIN BLACK LOGISTICS</strong><span>11 Domestic &amp; International Courier Partners</span></div>
+          </div>
+          <div class="scanner-box">
+            <div class="scanner-line"></div>
+            <span>&#9679; LIVE DISPATCH &amp; DTF PRINT SCANNER ACTIVE</span>
+            <strong>19,000+ Pin Codes &bull; 220+ Countries</strong>
+          </div>
+        </div>
+
+        <div class="offers-pair">
+          <div class="offer-spotlight">
+            <div>
+              <div class="offer-ribbon">&#9733; TODAY'S SPECIAL OFFER</div>
+              <h2>25 to 50 Pieces Corporate Uniform with High Quality DTF Printed Logo</h2>
+            </div>
+            <div>
+              <div class="offer-highlight-box">
+                <span class="only-txt">Only</span>
+                <span class="amount">450/- INR</span>
+                <span class="per-pc">/ pc</span>
+              </div>
+              <div class="offer-bottom-row">
+                <a href="https://wa.me/918891888040?text=Hello%20BLUEIN%20BLACK%20PRINTING%20(BB%20HOLDING),%20I%20want%20to%20book%20Today's%20Special%20Offer:%2025%20to%2050%20Pieces%20Corporate%20Uniform%20Only%20450/-%20INR." target="_blank" rel="noopener" class="btn-offer-wa">Claim Offer &rarr;</a>
+                <span class="tc-small">*Conditions apply</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="offer-spotlight xmas-card">
+            <div>
+              <div class="offer-ribbon xmas-badge">&#10052; XMAS OFFER</div>
+              <h2>BLUEIN BLACK LOGISTICS &mdash; Free Pickup Within 10 km of Pathanamthitta Town</h2>
+            </div>
+            <div>
+              <div class="offer-highlight-box xmas-box">
+                <span class="amount">FREE PICKUP</span>
+                <span class="per-pc">Up to 10 km radius</span>
+              </div>
+              <div class="offer-bottom-row">
+                <a href="https://wa.me/917592888789?text=Hello%20BLUEIN%20BLACK%20LOGISTICS%20(BB%20HOLDING),%20I%20want%20to%20book%20the%20XMAS%20OFFER%20Free%20Pickup%20within%2010%20km%20of%20Pathanamthitta%20Town." target="_blank" rel="noopener" class="btn-offer-wa">Book Free Pickup &rarr;</a>
+                <span class="tc-small">*Conditions apply</span>
+              </div>
             </div>
           </div>
         </div>
@@ -530,11 +497,43 @@
     </div>
   </section>
 
-  <!-- Direct In-Page Courier Tracking -->
+  <div class="courier-slider">
+    <div class="slider-track">
+      <div class="partner-logo-box"><img src="maruti.png.png" alt="Shree Maruti Courier" /></div>
+      <div class="partner-logo-box"><img src="gokulam.png.png" alt="Sree Gokulam Speed and Safe" /></div>
+      <div class="partner-logo-box"><img src="delhivery.png.png" alt="Delhivery" /></div>
+      <div class="partner-logo-box"><img src="indiapost.png.png" alt="India Post" /></div>
+      <div class="partner-logo-box"><img src="xpressbees.png.png" alt="Xpressbees" /></div>
+      <div class="partner-logo-box"><img src="shadowfax.png.png" alt="Shadowfax" /></div>
+      <div class="partner-logo-box"><img src="amazone.png" alt="Amazon Shipping" /></div>
+      <div class="partner-logo-box"><img src="dhl.png" alt="DHL" /></div>
+      <div class="partner-logo-box"><img src="fedex.png" alt="FedEx" /></div>
+      <div class="partner-logo-box"><img src="aramex.png" alt="Aramex" /></div>
+      <div class="partner-logo-box"><img src="ups.png" alt="UPS" /></div>
+      <div class="partner-logo-box"><img src="maruti.png.png" alt="Shree Maruti Courier" /></div>
+      <div class="partner-logo-box"><img src="gokulam.png.png" alt="Sree Gokulam Speed and Safe" /></div>
+      <div class="partner-logo-box"><img src="delhivery.png.png" alt="Delhivery" /></div>
+      <div class="partner-logo-box"><img src="indiapost.png.png" alt="India Post" /></div>
+      <div class="partner-logo-box"><img src="xpressbees.png.png" alt="Xpressbees" /></div>
+      <div class="partner-logo-box"><img src="shadowfax.png.png" alt="Shadowfax" /></div>
+      <div class="partner-logo-box"><img src="amazone.png" alt="Amazon Shipping" /></div>
+      <div class="partner-logo-box"><img src="dhl.png" alt="DHL" /></div>
+      <div class="partner-logo-box"><img src="fedex.png" alt="FedEx" /></div>
+      <div class="partner-logo-box"><img src="aramex.png" alt="Aramex" /></div>
+      <div class="partner-logo-box"><img src="ups.png" alt="UPS" /></div>
+    </div>
+  </div>
+
   <section class="track-spotlight-section" id="track-parcel">
     <div class="container-wide">
       <div class="track-box-projected">
-        <strong style="color: var(--navy); font-size: 16px;">&#128269; Track Your Shipment &mdash; BLUEIN BLACK LOGISTICS</strong>
+        <div class="track-projected-header">
+          <div class="track-projected-title">
+            <span class="track-live-pill">&#9679; LIVE PARCEL TRACKING</span>
+            <h3>Track Your Shipment &mdash; BLUEIN BLACK LOGISTICS</h3>
+          </div>
+          <span style="font-size:12px; color:#334155; font-weight:700;">11 Domestic &amp; International Courier Networks</span>
+        </div>
 
         <div class="track-grid">
           <div class="q-field">
@@ -544,21 +543,25 @@
           <div class="q-field">
             <label for="courierSelect">Select Courier Network</label>
             <select id="courierSelect">
-              <option value="speedandsafe">Sree Gokulam Speed &amp; Safe</option>
-              <option value="shreemaruti">Shree Maruti Courier</option>
-              <option value="indiapost">India Post (Daakia)</option>
-              <option value="delhivery">Delhivery</option>
-              <option value="xpressbees">Xpressbees</option>
-              <option value="amazon">Amazon Shipping</option>
-              <option value="shadowfax">Shadowfax</option>
-              <option value="dhl">DHL Express</option>
-              <option value="fedex">FedEx Express</option>
-              <option value="aramex">Aramex</option>
-              <option value="ups">UPS</option>
+              <optgroup label="Domestic Courier Networks">
+                <option value="speedandsafe">Sree Gokulam Speed &amp; Safe</option>
+                <option value="shreemaruti">Shree Maruti Courier</option>
+                <option value="indiapost">India Post (Speed Post / Parcel)</option>
+                <option value="delhivery">Delhivery</option>
+                <option value="xpressbees">Xpressbees</option>
+                <option value="amazon">Amazon Shipping</option>
+                <option value="shadowfax">Shadowfax</option>
+              </optgroup>
+              <optgroup label="International Express Networks">
+                <option value="dhl">DHL Express</option>
+                <option value="fedex">FedEx Express</option>
+                <option value="aramex">Aramex</option>
+                <option value="ups">UPS</option>
+              </optgroup>
             </select>
           </div>
           <div>
-            <button type="button" onclick="trackInPage()" class="btn-track-projected">Track Parcel Now &rarr;</button>
+            <button type="button" onclick="trackInPage()" class="btn-track-projected">&#128269; Track Parcel Now &rarr;</button>
           </div>
         </div>
 
@@ -567,124 +570,134 @@
     </div>
   </section>
 
-  <!-- Main Content -->
   <div class="wrapper">
     <div class="container-wide">
+
       <div id="printing-services">
         <div class="sec-title">
           <div>
             <span>BLUEIN BLACK PRINTING STUDIO</span>
-            <h2>Custom Printing &amp; Branding</h2>
+            <h2>Custom Printing &amp; Branding Solutions</h2>
           </div>
+          <div class="iso-cert-tag">&#10003; ISO 9001:2015 Certified (No: 25-07-2015606)</div>
         </div>
 
         <div class="showcase-grid-4">
-          <div class="showcase-card">
+          <div class="showcase-card" onclick="openLightbox('https://raw.githubusercontent.com/blueinblack2025-svg/blueinblack2025/main/dtf-work-1.jpg', 'Corporate Premium Uniform')">
             <div class="card-img-wrap">
-              <img src="work-dtf.jpg" alt="Commercial DTF Printing" onerror="this.style.display='none'" />
-              <div class="card-img-overlay"><h4>Commercial DTF Printing</h4></div>
+              <img src="https://raw.githubusercontent.com/blueinblack2025-svg/blueinblack2025/main/dtf-work-1.jpg" alt="Corporate Premium Uniform" />
+              <div class="card-img-overlay"><h4>Corporate Premium Uniform</h4></div>
             </div>
-            <div class="card-body">Vibrant DTF prints for t-shirts, hoodies &amp; corporate uniforms.</div>
+            <div class="card-body"><p>High-opacity commercial DTF transfers, ready-to-press logo stickers &amp; corporate uniforms.</p></div>
           </div>
 
-          <div class="showcase-card">
+          <div class="showcase-card" onclick="openLightbox('work-sublimation1.jpg', 'Sublimation Gift Items')">
             <div class="card-img-wrap">
-              <img src="work-sublimation.jpg" alt="Sublimation & Mug Gifts" onerror="this.style.display='none'" />
-              <div class="card-img-overlay"><h4>Sublimation &amp; Mug Gifts</h4></div>
+              <img src="work-sublimation1.jpg" alt="Sublimation Gift Items" />
+              <div class="card-img-overlay"><h4>Sublimation Gift Items</h4></div>
             </div>
-            <div class="card-body">Custom photo mugs, magic mugs, cushions &amp; festive gifts.</div>
+            <div class="card-body"><p>Crisp, fade-resistant full-color sublimation gift items, photo &amp; magic mugs, cushions &amp; gifts.</p></div>
           </div>
 
-          <div class="showcase-card">
+          <div class="showcase-card" onclick="openLightbox('work-idcard1.jpg', 'PVC Card & Lanyard')">
             <div class="card-img-wrap">
-              <img src="work-idcard.jpg" alt="ID Card Printing" onerror="this.style.display='none'" />
-              <div class="card-img-overlay"><h4>PVC ID Cards &amp; Lanyards</h4></div>
+              <img src="work-idcard1.jpg" alt="PVC Card & Lanyard" />
+              <div class="card-img-overlay"><h4>PVC Card &amp; Lanyard</h4></div>
             </div>
-            <div class="card-body">School, college &amp; corporate ID cards with custom lanyards.</div>
+            <div class="card-body"><p>Durable PVC ID cards for schools, colleges, offices &amp; events with lanyards.</p></div>
           </div>
 
-          <div class="showcase-card">
+          <div class="showcase-card" onclick="openLightbox('work-jersey.1.jpg.jpeg', 'Team Jersey')">
             <div class="card-img-wrap">
-              <img src="work-uniform.jpg" alt="Corporate Uniforms" onerror="this.style.display='none'" />
-              <div class="card-img-overlay"><h4>Corporate Uniforms</h4></div>
+              <img src="work-jersey.1.jpg.jpeg" alt="Team Jersey" />
+              <div class="card-img-overlay"><h4>Team Jersey</h4></div>
             </div>
-            <div class="card-body">Polo tees &amp; uniform sets with high-clarity logo branding.</div>
+            <div class="card-body"><p>Custom sports team jerseys and athletic kits with mockup approval &amp; fast dispatch.</p></div>
           </div>
         </div>
       </div>
 
-      <!-- Integrated Gift & Custom Order App -->
-      <section class="gift-app-section" id="gift-app-section">
+      <!-- Gift & Custom Order App Section -->
+      <div class="gift-app-box" id="gift-app">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <div>
-            <span style="font-size:11px; font-weight:800; color:#fbbf24; text-transform:uppercase;">BLUEIN BLACK GIFT &amp; ORDER APP</span>
+            <span style="font-size:11px; font-weight:800; color:#fbbf24; text-transform:uppercase;">BLUEIN BLACK GIFT APP</span>
             <h2 style="font-size:19px; font-weight:800; color:#ffffff;">Custom Gifts, Mugs &amp; Uniform Order Desk</h2>
           </div>
-          <button type="button" class="video-sound-btn" onclick="playAlertTone()">&#128266; Test Sound</button>
+          <button type="button" class="video-sound-btn" onclick="playAlertTone()">&#128266; Test Chime Sound</button>
         </div>
 
         <div class="gift-grid-3">
-          <div class="gift-box-card">
-            <div>
-              <h4>Sublimation Mugs</h4>
-              <p>White, Magic &amp; Colored inner mugs with custom photos or brand logos.</p>
-            </div>
-            <button type="button" class="btn-gift-pick" onclick="pickGiftItem('Sublimation Mug')">Select Mug</button>
+          <div class="gift-card">
+            <div><h4>Sublimation Mugs</h4><p>White, Magic &amp; Colored inner mugs with custom photos or logos.</p></div>
+            <button type="button" class="btn-gift-sel" onclick="selectGift('Sublimation Mug')">Select Mug</button>
           </div>
-
-          <div class="gift-box-card">
-            <div>
-              <h4>Gift Combos &amp; Hampers</h4>
-              <p>Personalized gift packs, cushions, frames &amp; festive gift boxes.</p>
-            </div>
-            <button type="button" class="btn-gift-pick" onclick="pickGiftItem('Gift Combo & Hamper')">Select Gift Combo</button>
+          <div class="gift-card">
+            <div><h4>Gift Combos &amp; Hampers</h4><p>Personalized gift packs, cushions, frames &amp; festive gift boxes.</p></div>
+            <button type="button" class="btn-gift-sel" onclick="selectGift('Gift Combo & Hamper')">Select Gift Combo</button>
           </div>
-
-          <div class="gift-box-card">
-            <div>
-              <h4>DTF Tees &amp; Uniforms</h4>
-              <p>Custom printed t-shirts, team jerseys &amp; corporate uniforms.</p>
-            </div>
-            <button type="button" class="btn-gift-pick" onclick="pickGiftItem('DTF Tee / Uniform')">Select Uniform / Tee</button>
+          <div class="gift-card">
+            <div><h4>DTF Tees &amp; Uniforms</h4><p>Custom printed t-shirts, team jerseys &amp; corporate uniforms.</p></div>
+            <button type="button" class="btn-gift-sel" onclick="selectGift('DTF Tee / Uniform')">Select Uniform / Tee</button>
           </div>
         </div>
 
-        <form class="gift-order-form" onsubmit="sendGiftOrder(event)">
-          <div class="q-field">
-            <label for="gName">Name *</label>
-            <input type="text" id="gName" required placeholder="Customer name" />
-          </div>
-          <div class="q-field">
-            <label for="gPhone">Phone / WA *</label>
-            <input type="tel" id="gPhone" required placeholder="+91..." />
-          </div>
-          <div class="q-field">
-            <label for="gItem">Gift / Item *</label>
-            <input type="text" id="gItem" value="Sublimation Mug" required />
-          </div>
-          <div class="q-field">
-            <label for="gQty">Qty *</label>
-            <input type="number" id="gQty" min="1" value="10" required />
-          </div>
-          <button type="submit" class="btn-track-projected" style="background:#16a34a; color:#ffffff;">Order on WA &rarr;</button>
+        <form class="gift-form-row" onsubmit="sendGiftOrder(event)">
+          <div class="q-field"><label for="gName">Customer Name *</label><input type="text" id="gName" required placeholder="Your name" /></div>
+          <div class="q-field"><label for="gPhone">Phone / WhatsApp *</label><input type="tel" id="gPhone" required placeholder="+91..." /></div>
+          <div class="q-field"><label for="gItem">Gift / Item *</label><input type="text" id="gItem" value="Sublimation Mug" required /></div>
+          <div class="q-field"><label for="gQty">Quantity *</label><input type="number" id="gQty" min="1" value="10" required /></div>
+          <button type="submit" class="btn-wa-inline">Send Gift Order on WA &rarr;</button>
         </form>
-      </section>
+      </div>
 
-      <!-- Location & Map -->
+      <div id="logistics-gallery">
+        <div class="sec-title">
+          <div><span>BLUEIN BLACK LOGISTICS</span><h2>Logistics Operations That Power Our Hub</h2></div>
+        </div>
+        <div class="log-showcase-grid">
+          <div class="showcase-card" onclick="openLightbox('logistic1.jpg', 'Express Parcel & Pickup')"><div class="card-img-wrap"><img src="logistic1.jpg" alt="Express Parcel" /><div class="card-img-overlay"><h4>Express Parcel &amp; Pickup</h4></div></div><div class="card-body"><p>Domestic express parcel &amp; doorstep pickup across Kerala &amp; India.</p></div></div>
+          <div class="showcase-card" onclick="openLightbox('logistic2.jpg', 'Multi-Brand Hub')"><div class="card-img-wrap"><img src="logistic2.jpg" alt="Multi-Brand Hub" /><div class="card-img-overlay"><h4>Multi-Brand Hub</h4></div></div><div class="card-body"><p>11 domestic &amp; global courier partners under one roof.</p></div></div>
+          <div class="showcase-card" onclick="openLightbox('logistic3.jpeg', 'International Air Express')"><div class="card-img-wrap"><img src="logistic3.jpeg" alt="International Air" /><div class="card-img-overlay"><h4>International Air Express</h4></div></div><div class="card-body"><p>Global air shipping to 220+ countries including GCC, UK, USA &amp; Europe.</p></div></div>
+          <div class="showcase-card" onclick="openLightbox('logistic4.jpg', 'Bulk & Surface Cargo')"><div class="card-img-wrap"><img src="logistic4.jpg" alt="Surface Cargo" /><div class="card-img-overlay"><h4>Bulk &amp; Surface Cargo</h4></div></div><div class="card-body"><p>Reliable surface freight and commercial parcel movement.</p></div></div>
+          <div class="showcase-card" onclick="openLightbox('lgistic5.jpg', 'Secure Packing')"><div class="card-img-wrap"><img src="lgistic5.jpg" alt="Secure Packing" /><div class="card-img-overlay"><h4>Secure Packing &amp; Support</h4></div></div><div class="card-body"><p>Protective packing and branch support in Pathanamthitta.</p></div></div>
+        </div>
+      </div>
+
+      <div id="happy-clients">
+        <div class="sec-title"><div><span>TRUSTED BRANDS</span><h2>Our Happy Clients</h2></div></div>
+        <div class="clients-panel">
+          <div class="clients-wall">
+            <div class="client-badge-item"><div class="c-logo-box"><img src="client-sbi.png" alt="SBI" /></div><div class="c-info"><strong>State Bank of India</strong><span>Banking</span></div></div>
+            <div class="client-badge-item"><div class="c-logo-box"><img src="client-hdfc.png" alt="HDFC" /></div><div class="c-info"><strong>HDFC Bank</strong><span>Banking</span></div></div>
+            <div class="client-badge-item"><div class="c-logo-box"><img src="client-indusind.png" alt="IndusInd" /></div><div class="c-info"><strong>IndusInd Bank</strong><span>Banking</span></div></div>
+            <div class="client-badge-item"><div class="c-logo-box"><img src="client-lenskart.png" alt="Lenskart" /></div><div class="c-info"><strong>Lenskart</strong><span>Retail</span></div></div>
+            <div class="client-badge-item"><div class="c-logo-box"><img src="client-lg.png" alt="LG" /></div><div class="c-info"><strong>LG</strong><span>Electronics</span></div></div>
+            <div class="client-badge-item"><div class="c-logo-box"><img src="client-bosch.png" alt="Bosch" /></div><div class="c-info"><strong>Bosch</strong><span>Appliances</span></div></div>
+          </div>
+        </div>
+      </div>
+
       <div id="office">
+        <div class="digital-stats-banner" id="digitalStatsBox">
+          <div class="digital-stats-grid">
+            <div class="digital-stat-card"><div class="digital-stat-num">19,000+</div><div class="digital-stat-label">Serviceable Pin Codes</div><div class="digital-stat-sub">Pan-India Domestic Network</div></div>
+            <div class="digital-stat-card"><div class="digital-stat-num">24 HRS</div><div class="digital-stat-label">Delivery Within Kerala</div><div class="digital-stat-sub">Priority Express Dispatch</div></div>
+            <div class="digital-stat-card"><div class="digital-stat-num">220+</div><div class="digital-stat-label">Global Air Destinations</div><div class="digital-stat-sub">DHL &bull; FedEx &bull; Aramex &bull; UPS</div></div>
+          </div>
+        </div>
+
         <div class="office-map-card">
-          <div>
-            <h3 style="color: var(--navy); margin-bottom: 6px;">BB HOLDING &mdash; Pathanamthitta</h3>
-            <p style="font-size: 13px; color: #334155;"><strong>Address:</strong> Kairali Building, Ring Road, Pathanamthitta, Kerala 689645</p>
-            <p style="font-size: 13px; color: #334155; margin-top: 4px;"><strong>Printing:</strong> +91 8891 888 040 &bull; <strong>Logistics:</strong> +91 7592 888 789</p>
+          <div class="office-left">
+            <div class="office-logo"><img src="bnb-logo.png" alt="BB HOLDING" onerror="this.style.display='none'" /></div>
+            <div class="office-text">
+              <h3>BB HOLDING &mdash; PRINTING &amp; LOGISTICS</h3>
+              <p><strong>Address:</strong> Kairali Building, Ring Road (Sreevalsam Road), Opp. Jockey Showroom, Near City Cycle, Pathanamthitta, Kerala 689645</p>
+              <p style="font-weight:700; color:var(--navy);">GPS: 9.269020, 76.791362 &bull; Email: info@blueinblack.in</p>
+            </div>
           </div>
           <div class="map-frame-wrap">
-            <iframe
-              title="BB HOLDING Pathanamthitta Map"
-              src="https://www.google.com/maps?q=9.269020,76.791362&z=16&output=embed"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
+            <iframe title="BB HOLDING Pathanamthitta Map" src="https://maps.google.com/maps?q=9.269020,76.791362&z=16&output=embed" loading="lazy"></iframe>
           </div>
         </div>
       </div>
@@ -694,15 +707,15 @@
   <!-- ZAMI Virtual Assistant -->
   <div class="zami-dock">
     <button type="button" class="zami-bot-trigger" onclick="toggleZamiChat()">
-      <span>&#129302; <strong>ZAMI</strong> &mdash; Assistant &amp; Ticket</span>
+      <span>&#129302; <strong>ZAMI</strong> &mdash; B&amp;B HOLDING Assistant</span>
     </button>
   </div>
 
   <div class="zami-panel" id="zamiPanel">
     <div class="zami-head">
       <div>
-        <div style="font-size: 14px; font-weight: 900; color: #ffffff;">ZAMI</div>
-        <div style="font-size: 10.5px; color: #fbbf24;">BB HOLDING Assistant</div>
+        <div style="font-size:14px; font-weight:900; color:#ffffff;">ZAMI</div>
+        <div style="font-size:10.5px; color:#fbbf24;">B&amp;B HOLDING Virtual Assistant</div>
       </div>
       <button type="button" onclick="toggleZamiChat()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">&times;</button>
     </div>
@@ -710,7 +723,7 @@
     <div class="zami-body" id="zamiBody">
       <div id="zamiWelcomeBlock">
         <button type="button" class="zami-menu-btn" onclick="zamiStartTrack()">&#128230; Track a Shipment</button>
-        <button type="button" class="zami-menu-btn" onclick="zamiStartTicket()">&#127915; Create Support Ticket (WhatsApp)</button>
+        <button type="button" class="zami-menu-btn" onclick="zamiStartTicket()">&#127915; Raise an Issue (Ticket &amp; WhatsApp)</button>
       </div>
       <div id="zamiChatStream" style="display:none; flex-direction:column; gap:8px;"></div>
     </div>
@@ -721,15 +734,47 @@
     </form>
   </div>
 
+  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox()">
+    <div class="lightbox-card" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="Preview" />
+      <div class="lightbox-bar">
+        <strong id="lightboxCaption" style="color:var(--navy);"></strong>
+        <button type="button" class="lightbox-close" onclick="closeLightbox()">Close &times;</button>
+      </div>
+    </div>
+  </div>
+
   <footer>
     <div class="container-wide">
-      &copy; 2026 <strong>BB HOLDING</strong> &bull; Kairali Building, Ring Road, Pathanamthitta &bull; Printing: +91 8891 888 040 &bull; Logistics: +91 7592 888 789
+      &copy; 2026 <strong>BB HOLDING</strong> &bull; PRINTING &amp; LOGISTICS, Pathanamthitta &bull; <strong>BLUEIN BLACK ISO 9001:2015 CERTIFIED (No: 25-07-2015606)</strong>.
     </div>
   </footer>
 
   <script>
     const TRACK_WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
     const ZAMI_TICKET_ENDPOINT = "https://bib-ticket.blueinblack2025.workers.dev";
+
+    const COURIER_LABELS = {
+      speedandsafe: "Sree Gokulam Speed & Safe",
+      shreemaruti: "Shree Maruti Courier",
+      indiapost: "India Post",
+      delhivery: "Delhivery",
+      xpressbees: "Xpressbees",
+      amazon: "Amazon Shipping",
+      shadowfax: "Shadowfax",
+      dhl: "DHL Express",
+      fedex: "FedEx Express",
+      aramex: "Aramex",
+      ups: "UPS"
+    };
+
+    function escHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     function playAlertTone() {
       try {
@@ -760,26 +805,9 @@
       }
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      const pairs = [
-        { vid: "vidLog", fb: "fbLog" },
-        { vid: "vidDtf", fb: "fbDtf" }
-      ];
-      pairs.forEach(({ vid, fb }) => {
-        const v = document.getElementById(vid);
-        const f = document.getElementById(fb);
-        if (!v || !f) return;
-        v.play().catch(() => {});
-        v.addEventListener("error", () => {
-          v.style.display = "none";
-          f.classList.add("show");
-        });
-      });
-    });
-
-    function pickGiftItem(name) {
+    function selectGift(item) {
       playAlertTone();
-      document.getElementById("gItem").value = name;
+      document.getElementById("gItem").value = item;
       document.getElementById("gName").focus();
     }
 
@@ -794,52 +822,107 @@
       window.open(`https://wa.me/918891888040?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     }
 
-    function escHtml(val) {
-      return String(val ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function openLightbox(src, caption) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxCaption").textContent = caption;
+      document.getElementById("lightboxModal").classList.add("open");
     }
 
-    function extractIndiaPostPayload(payload) {
-      if (!payload || typeof payload !== "object") return null;
-      const root = payload.data && (payload.data.Data || payload.data.data || payload.data);
-      const d = root && (root.Data || root.data || root);
-      if (!d || typeof d !== "object") return null;
-      const list = Array.isArray(d.TrackingList) ? d.TrackingList : [];
-      return {
-        awbNumber: d.awbNumber || d.awb || "",
-        lastStatus: d.lastStatus || (list[0] && list[0].shipStatus) || "Updated",
-        lastStatusDate: d.lastStatusDate || (list[0] && list[0].eventTime) || "-",
-        leadId: d.leadId || "-",
-        trackingList: list
-      };
+    function closeLightbox() {
+      document.getElementById("lightboxModal").classList.remove("open");
     }
 
-    function formatIndiaPostResponse(awb, payload) {
-      const info = extractIndiaPostPayload(payload);
-      if (!info) return `<div style="color:#b45309;font-weight:700;">No India Post records found for ${escHtml(awb)}</div>`;
-      const rows = (info.trackingList || []).map((ev) => `
-        <tr>
-          <td>${escHtml(ev.eventTime || info.lastStatusDate || "-")}</td>
-          <td><span class="status-pill">${escHtml(ev.shipStatus || info.lastStatus || "Updated")}</span></td>
-          <td>${escHtml(ev.location || "-")}</td>
-          <td>${escHtml(ev.message || "-")}</td>
-        </tr>
-      `).join("");
+    function renderPartnerTrackingHtml(partner, awb, payload) {
+      const label = COURIER_LABELS[partner] || partner;
+
+      if (partner === "indiapost") {
+        const root = payload && (payload.Data || payload.data || payload);
+        const d = root && (root.Data || root.data || root);
+        const list = Array.isArray(d && d.TrackingList) ? d.TrackingList : [];
+        const status = (d && d.lastStatus) || (list[0] && list[0].shipStatus) || "Updated";
+        const updated = (d && d.lastStatusDate) || (list[0] && list[0].eventTime) || "-";
+        const leadId = (d && d.leadId) || "-";
+        const rowsHtml = list.map((ev) => `
+          <tr>
+            <td>${escHtml(ev.eventTime || updated)}</td>
+            <td><span class="status-pill">${escHtml(ev.shipStatus || status)}</span></td>
+            <td>${escHtml(ev.location || "-")}</td>
+            <td>${escHtml(ev.message || "-")}</td>
+          </tr>
+        `).join("");
+
+        return `
+          <div class="track-meta-grid">
+            <div class="track-meta-card"><small>Courier Provider</small><strong>India Post</strong></div>
+            <div class="track-meta-card"><small>AWB Number</small><strong>${escHtml((d && d.awbNumber) || awb)}</strong></div>
+            <div class="track-meta-card"><small>Latest Status</small><strong>${escHtml(status)}</strong></div>
+            <div class="track-meta-card"><small>Lead ID</small><strong>${escHtml(leadId)}</strong></div>
+          </div>
+          <table class="history-table">
+            <thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location</th><th>Message</th></tr></thead>
+            <tbody>${rowsHtml || `<tr><td>${escHtml(updated)}</td><td><span class="status-pill">${escHtml(status)}</span></td><td>India Post</td><td>${escHtml(status)}</td></tr>`}</tbody>
+          </table>
+        `;
+      }
+
+      if (partner === "shreemaruti") {
+        const info = payload?.orderInformation || payload?.data?.orderInformation || payload || {};
+        const scans = Array.isArray(payload?.statuses) ? payload.statuses : (Array.isArray(payload?.data?.statuses) ? payload.data.statuses : []);
+        const latest = scans[0] || {};
+        const st = (latest.category || latest.status || info.status || "Active").replace(/_/g, " ");
+        const src = info?.sourceLocation?.city || info?.origin || "-";
+        const dst = info?.destinationLocation?.city || info?.destination || "-";
+        const rowsHtml = scans.map((ev) => `
+          <tr>
+            <td>${escHtml(ev.createdAt || ev.updatedAt || "-")}</td>
+            <td><span class="status-pill">${escHtml((ev.category || ev.status || "In Transit").replace(/_/g, " "))}</span></td>
+            <td>${escHtml(ev.location || "-")}</td>
+            <td>${escHtml(ev.subcategory || ev.event || "-")}</td>
+          </tr>
+        `).join("");
+
+        return `
+          <div class="track-meta-grid">
+            <div class="track-meta-card"><small>Courier Provider</small><strong>Shree Maruti Courier</strong></div>
+            <div class="track-meta-card"><small>Tracking ID</small><strong>${escHtml(info.trackingId || awb)}</strong></div>
+            <div class="track-meta-card"><small>Latest Status</small><strong>${escHtml(st)}</strong></div>
+            <div class="track-meta-card"><small>Route</small><strong>${escHtml(`${src} → ${dst}`)}</strong></div>
+          </div>
+          ${rowsHtml ? `<table class="history-table"><thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location</th><th>Details</th></tr></thead><tbody>${rowsHtml}</tbody></table>` : ""}
+        `;
+      }
+
+      if (partner === "speedandsafe") {
+        const rows = Array.isArray(payload) ? payload : (Array.isArray(payload?.data) ? payload.data : (payload && typeof payload === "object" ? [payload] : []));
+        const first = rows[0] || {};
+        const st = (first.status || "Updated").trim();
+        const rowsHtml = rows.map((item) => `
+          <tr>
+            <td>${escHtml(item.processdate || item.date || "-")}</td>
+            <td><span class="status-pill">${escHtml((item.status || "Updated").trim())}</span></td>
+            <td>${escHtml(`${item.source || ""} ${item.dest ? "→ " + item.dest : ""}`.trim() || "-")}</td>
+            <td>${escHtml(item.remarks || item.branchcontact || "-")}</td>
+          </tr>
+        `).join("");
+
+        return `
+          <div class="track-meta-grid">
+            <div class="track-meta-card"><small>Courier Provider</small><strong>Sree Gokulam Speed &amp; Safe</strong></div>
+            <div class="track-meta-card"><small>Consignment</small><strong>${escHtml(first.consignmentno || awb)}</strong></div>
+            <div class="track-meta-card"><small>Latest Status</small><strong>${escHtml(st)}</strong></div>
+            <div class="track-meta-card"><small>Route</small><strong>${escHtml(`${first.source || "-"} → ${first.dest || "-"}`)}</strong></div>
+          </div>
+          ${rowsHtml ? `<table class="history-table"><thead><tr><th>Date &amp; Time</th><th>Status</th><th>Route</th><th>Remarks</th></tr></thead><tbody>${rowsHtml}</tbody></table>` : ""}
+        `;
+      }
 
       return `
         <div class="track-meta-grid">
-          <div class="track-meta-card"><small>AWB</small><strong>${escHtml(info.awbNumber || awb)}</strong></div>
-          <div class="track-meta-card"><small>Latest Status</small><strong>${escHtml(info.lastStatus)}</strong></div>
-          <div class="track-meta-card"><small>Updated</small><strong>${escHtml(info.lastStatusDate)}</strong></div>
-          <div class="track-meta-card"><small>Lead ID</small><strong>${escHtml(info.leadId)}</strong></div>
+          <div class="track-meta-card"><small>Courier Provider</small><strong>${escHtml(label)}</strong></div>
+          <div class="track-meta-card"><small>AWB / Tracking No.</small><strong>${escHtml(awb)}</strong></div>
+          <div class="track-meta-card"><small>Support</small><strong>+91 7592 888 789</strong></div>
         </div>
-        <table class="history-table">
-          <thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location</th><th>Message</th></tr></thead>
-          <tbody>${rows || `<tr><td>${escHtml(info.lastStatusDate)}</td><td><span class="status-pill">${escHtml(info.lastStatus)}</span></td><td>India Post</td><td>${escHtml(info.lastStatus)}</td></tr>`}</tbody>
-        </table>
+        <p style="font-size:12.5px; color:#334155;">Selected partner: <strong>${escHtml(label)}</strong>. For live status on ${escHtml(label)}, contact Logistics Desk on WhatsApp.</p>
       `;
     }
 
@@ -847,57 +930,43 @@
       const awb = document.getElementById("awbInput").value.trim();
       const partner = document.getElementById("courierSelect").value;
       const outBox = document.getElementById("inPageTrackResult");
+      const label = COURIER_LABELS[partner] || partner;
 
       if (!awb) {
         outBox.style.display = "block";
-        outBox.innerHTML = `<strong style="color:#dc2626;">Please enter a tracking number.</strong>`;
+        outBox.innerHTML = `<strong style="color:#dc2626;">Please enter a Consignment / AWB Number.</strong>`;
         return;
       }
 
       outBox.style.display = "block";
-      outBox.innerHTML = `<strong>Checking tracking for ${escHtml(awb)}...</strong>`;
+      outBox.innerHTML = `<strong>Checking ${escHtml(label)} for AWB: ${escHtml(awb)}...</strong>`;
 
       try {
         const res = await fetch(`${TRACK_WORKER_URL}?partner=${encodeURIComponent(partner)}&awb=${encodeURIComponent(awb)}`);
         const json = await res.json();
 
         if (!json || !json.ok) {
-          outBox.innerHTML = `<strong style="color:#dc2626;">${escHtml((json && json.error) || "No records found.")}</strong>`;
-          return;
-        }
-
-        if (partner === "indiapost") {
-          outBox.innerHTML = formatIndiaPostResponse(awb, json.data);
-          return;
-        }
-
-        if (partner === "shreemaruti") {
-          const info = json.data?.orderInformation || json.data?.data?.orderInformation || {};
-          const scans = json.data?.statuses || json.data?.data?.statuses || [];
-          const latestStatus = (scans[0]?.category || scans[0]?.status || "Active").replace(/_/g, " ");
           outBox.innerHTML = `
-            <div class="track-meta-grid">
-              <div class="track-meta-card"><small>Courier</small><strong>Shree Maruti Courier</strong></div>
-              <div class="track-meta-card"><small>AWB</small><strong>${escHtml(info.trackingId || awb)}</strong></div>
-              <div class="track-meta-card"><small>Status</small><strong>${escHtml(latestStatus)}</strong></div>
-              <div class="track-meta-card"><small>Route</small><strong>${escHtml(`${info?.sourceLocation?.city || "-"} → ${info?.destinationLocation?.city || "-"}`)}</strong></div>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <strong style="color:#0b1f44;">Courier Provider: ${escHtml(label)} &mdash; ${escHtml(awb)}</strong>
+                <p style="font-size:12.5px; color:#475569; margin-top:2px;">${escHtml((json && json.error) || "No records found.")}</p>
+              </div>
+              <a href="https://wa.me/917592888789?text=${encodeURIComponent("Track " + label + " AWB: " + awb)}" target="_blank" rel="noopener" class="btn-wa-inline">Check on WhatsApp &rarr;</a>
             </div>
           `;
           return;
         }
 
-        const rows = Array.isArray(json.data) ? json.data : (Array.isArray(json.data?.data) ? json.data.data : []);
-        const first = rows[0] || {};
         outBox.innerHTML = `
-          <div class="track-meta-grid">
-            <div class="track-meta-card"><small>Courier</small><strong>Sree Gokulam Speed &amp; Safe</strong></div>
-            <div class="track-meta-card"><small>AWB</small><strong>${escHtml(first.consignmentno || awb)}</strong></div>
-            <div class="track-meta-card"><small>Status</small><strong>${escHtml((first.status || "Updated").trim())}</strong></div>
-            <div class="track-meta-card"><small>Route</small><strong>${escHtml(`${first.source || "-"} → ${first.dest || "-"}`)}</strong></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong style="color:#0b1f44;">Courier Provider: ${escHtml(label)} (${escHtml(awb)})</strong>
+            <span style="font-size:11.5px; font-weight:700; color:#15803d;">Live on blueinblack.in</span>
           </div>
+          ${renderPartnerTrackingHtml(partner, awb, json.data)}
         `;
       } catch (e) {
-        outBox.innerHTML = `<strong style="color:#dc2626;">Unable to fetch tracking details right now.</strong>`;
+        outBox.innerHTML = `<strong style="color:#dc2626;">Network error while fetching ${escHtml(label)} tracking.</strong>`;
       }
     }
 
@@ -914,7 +983,54 @@
 
     function zamiStartTrack() {
       const s = ensureZamiStream();
-      s.innerHTML += `<div class="zami-bubble bot">Type the AWB number in the box below to track.</div>`;
+      s.innerHTML += `
+        <div class="zami-bubble bot">
+          Select courier &amp; type AWB below:
+          <div class="zami-ticket-form">
+            <select id="zamiCourierPick">
+              <option value="speedandsafe">Sree Gokulam Speed &amp; Safe</option>
+              <option value="shreemaruti">Shree Maruti Courier</option>
+              <option value="indiapost">India Post</option>
+              <option value="delhivery">Delhivery</option>
+              <option value="xpressbees">Xpressbees</option>
+              <option value="amazon">Amazon Shipping</option>
+              <option value="shadowfax">Shadowfax</option>
+              <option value="dhl">DHL Express</option>
+              <option value="fedex">FedEx Express</option>
+              <option value="aramex">Aramex</option>
+              <option value="ups">UPS</option>
+            </select>
+            <input type="text" id="zamiAwbPick" placeholder="Enter AWB / Tracking No." />
+            <button type="button" class="zami-pill-btn gold" onclick="runZamiCourierPick()">Track Now &rarr;</button>
+          </div>
+        </div>
+      `;
+    }
+
+    async function runZamiCourierPick() {
+      const p = document.getElementById("zamiCourierPick").value;
+      const awb = document.getElementById("zamiAwbPick").value.trim();
+      const label = COURIER_LABELS[p] || p;
+      if (!awb) return;
+
+      const s = ensureZamiStream();
+      s.innerHTML += `<div class="zami-bubble user">${escHtml(label)} — ${escHtml(awb)}</div>`;
+
+      document.getElementById("courierSelect").value = p;
+      document.getElementById("awbInput").value = awb;
+      trackInPage();
+
+      try {
+        const res = await fetch(`${TRACK_WORKER_URL}?partner=${encodeURIComponent(p)}&awb=${encodeURIComponent(awb)}`);
+        const json = await res.json();
+        if (json && json.ok && json.data) {
+          s.innerHTML += `<div class="zami-bubble bot"><strong>Courier Provider:</strong> ${escHtml(label)}<br/><strong>AWB:</strong> ${escHtml(awb)}<br/>Status updated — check details in the tracker above.</div>`;
+        } else {
+          s.innerHTML += `<div class="zami-bubble bot"><strong>Courier Provider:</strong> ${escHtml(label)}<br/><strong>AWB:</strong> ${escHtml(awb)}<br/>No scan found right now.<br/><a href="https://wa.me/917592888789?text=${encodeURIComponent("Check " + label + " AWB: " + awb)}" target="_blank" rel="noopener" class="zami-pill-btn wa">Logistics WhatsApp</a></div>`;
+        }
+      } catch (_) {
+        s.innerHTML += `<div class="zami-bubble bot"><strong>Courier Provider:</strong> ${escHtml(label)}<br/>Unable to check right now.</div>`;
+      }
     }
 
     function zamiStartTicket() {
@@ -928,7 +1044,7 @@
             <option value="Printing & Gifts">Printing &amp; Gifts</option>
           </select>
           <input type="text" id="tRef" placeholder="AWB / Order No (Optional)" />
-          <textarea id="tIssue" rows="2" required placeholder="Your message / issue *"></textarea>
+          <textarea id="tIssue" rows="2" required placeholder="Describe your issue *"></textarea>
           <button type="submit" class="zami-pill-btn gold">Generate Ticket &amp; WhatsApp &rarr;</button>
         </form>
       `;
@@ -951,7 +1067,7 @@
           const r = await fetch(ZAMI_TICKET_ENDPOINT, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ customerName: name, phone, department: dept, referenceNo: refNo, issue })
+            body: JSON.stringify({ ticketNumber: ticketNum, customerName: name, phone, department: dept, referenceNo: refNo, issue })
           });
           const j = await r.json();
           if (j && j.ticketNumber) ticketNum = j.ticketNumber;
@@ -975,7 +1091,7 @@
       `;
     }
 
-    async function handleZamiText(e) {
+    function handleZamiText(e) {
       e.preventDefault();
       const inp = document.getElementById("zamiTextInput");
       const val = inp.value.trim();
@@ -993,7 +1109,7 @@
       document.getElementById("courierSelect").value = partner;
       trackInPage();
 
-      s.innerHTML += `<div class="zami-bubble bot">Tracking <strong>${escHtml(val)}</strong> — check details in the tracker above or tap below for WhatsApp support:<br/><a href="https://wa.me/917592888789?text=${encodeURIComponent("Track AWB: " + val)}" target="_blank" rel="noopener" class="zami-pill-btn wa">Logistics WhatsApp</a></div>`;
+      s.innerHTML += `<div class="zami-bubble bot"><strong>Courier Provider:</strong> ${escHtml(COURIER_LABELS[partner])}<br/>Checking AWB <strong>${escHtml(val)}</strong> — view details above.</div>`;
     }
   </script>
 </body>

@@ -2246,20 +2246,20 @@
         <div class="video-showcase-card">
           <div class="video-title-strip">
             <strong>BLUEIN BLACK LOGISTICS</strong>
-            <button type="button" id="btnSoundLog" onclick="toggleHeroVideoSound('vidLog','btnSoundLog')" style="background:var(--gold-bright);color:#07090d;border:none;border-radius:3px;padding:2px 8px;font-size:10px;font-weight:800;cursor:pointer;">&#128263; Sound Off (Tap)</button>
+            <span>LOGISTICS</span>
           </div>
           <div class="video-frame-wide">
-            <video id="vidLog" src="logistics-10s.mp4" autoplay loop muted playsinline controls preload="auto" onerror="if(!this.dataset.triedRaw){this.dataset.triedRaw='1';this.src='https://raw.githubusercontent.com/blueinblack2025-svg/blueinblack2025/main/logistics-10s.mp4';}"></video>
+            <video src="logistics-10s.mp4" autoplay loop muted playsinline preload="metadata"></video>
           </div>
         </div>
 
         <div class="video-showcase-card">
           <div class="video-title-strip">
             <strong>BLUEIN BLACK PRINTING &mdash; DTF</strong>
-            <button type="button" id="btnSoundDtf" onclick="toggleHeroVideoSound('vidDtf','btnSoundDtf')" style="background:var(--gold-bright);color:#07090d;border:none;border-radius:3px;padding:2px 8px;font-size:10px;font-weight:800;cursor:pointer;">&#128263; Sound Off (Tap)</button>
+            <span>DTF PRINTING</span>
           </div>
           <div class="video-frame-wide">
-            <video id="vidDtf" src="dtf-10s.mp4" autoplay loop muted playsinline controls preload="auto" onerror="if(!this.dataset.triedRaw){this.dataset.triedRaw='1';this.src='https://raw.githubusercontent.com/blueinblack2025-svg/blueinblack2025/main/dtf-10s.mp4';}"></video>
+            <video src="dtf-10s.mp4" autoplay loop muted playsinline preload="metadata"></video>
           </div>
         </div>
       </div>
@@ -3309,20 +3309,6 @@
     const TRACK_WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
     const ZAMI_TICKET_ENDPOINT = "https://bib-ticket.blueinblack2025.workers.dev";
 
-    function toggleHeroVideoSound(vidId, btnId) {
-      const v = document.getElementById(vidId);
-      const b = document.getElementById(btnId);
-      if (!v || !b) return;
-      v.muted = !v.muted;
-      if (!v.muted) {
-        v.volume = 1.0;
-        v.play().catch(() => {});
-        b.innerHTML = "&#128266; Sound On";
-      } else {
-        b.innerHTML = "&#128263; Sound Off (Tap)";
-      }
-    }
-
     /* =====================================================================
        ZAMI — B&B HOLDING Virtual Assistant + Ticket System (Starts at 888789)
        ===================================================================== */
@@ -3400,11 +3386,12 @@
         zamiBotReplyWithTyping(
           `Please select the <strong>Courier Service Provider</strong> and enter your <strong>AWB / Tracking Number</strong>:` +
           `<div class="zami-ticket-form" style="margin-top:8px;">` +
+          `<label for="zamiCourierSelect">Courier Service Provider</label>` +
           `<select id="zamiCourierSelect">` +
           `<option value="speedandsafe">Sree Gokulam Speed &amp; Safe</option>` +
           `<option value="shreemaruti">Shree Maruti Courier</option>` +
-          `<option value="delhivery">Delhivery</option>` +
           `<option value="indiapost">India Post (Speed Post / Parcel)</option>` +
+          `<option value="delhivery">Delhivery</option>` +
           `<option value="xpressbees">Xpressbees</option>` +
           `<option value="amazon">Amazon Shipping</option>` +
           `<option value="shadowfax">Shadowfax</option>` +
@@ -3481,20 +3468,6 @@
       }
     }
 
-    function extractGokulamRows(payload) {
-      if (!payload) return [];
-      if (Array.isArray(payload)) return payload;
-      if (Array.isArray(payload.data)) return payload.data;
-      if (payload.data && Array.isArray(payload.data.data)) return payload.data.data;
-      if (payload.data && typeof payload.data === "object" && (payload.data.status || payload.data.consignmentno)) {
-        return [payload.data];
-      }
-      if (typeof payload === "object" && (payload.status || payload.consignmentno)) {
-        return [payload];
-      }
-      return [];
-    }
-
     function submitZamiCourierTrack() {
       const partnerEl = document.getElementById("zamiCourierSelect");
       const awbEl = document.getElementById("zamiAwbInput");
@@ -3546,20 +3519,17 @@
         typingEl.remove();
 
         if (json && json.ok && json.data) {
-          if (partnerKey === "speedandsafe") {
-            const gRows = extractGokulamRows(json.data);
-            if (gRows.length) {
-              const latest = gRows[0];
-              addZamiBotHtml(
-                `<strong>Courier Provider:</strong> Sree Gokulam Speed &amp; Safe<br/>` +
-                `<strong>AWB / Consignment:</strong> ${escHtml(latest.consignmentno || cleanAwb)}<br/>` +
-                `<strong>Status:</strong> ${escHtml((latest.status || "Updated").trim())}<br/>` +
-                `<strong>Route:</strong> ${escHtml(latest.source || "-")} &rarr; ${escHtml(latest.dest || "-")}<br/>` +
-                `<strong>Date:</strong> ${escHtml(latest.processdate || latest.date || "-")}`
-              );
-              zamiState = "idle";
-              return;
-            }
+          if (partnerKey === "speedandsafe" && Array.isArray(json.data) && json.data.length) {
+            const latest = json.data[0];
+            addZamiBotHtml(
+              `<strong>Courier Provider:</strong> Sree Gokulam Speed &amp; Safe<br/>` +
+              `<strong>AWB / Consignment:</strong> ${escHtml(latest.consignmentno || cleanAwb)}<br/>` +
+              `<strong>Status:</strong> ${escHtml((latest.status || "Updated").trim())}<br/>` +
+              `<strong>Route:</strong> ${escHtml(latest.source || "-")} &rarr; ${escHtml(latest.dest || "-")}<br/>` +
+              `<strong>Date:</strong> ${escHtml(latest.processdate || latest.date || "-")}`
+            );
+            zamiState = "idle";
+            return;
           }
           if (partnerKey === "shreemaruti") {
             const info = json.data?.orderInformation || json.data?.data?.orderInformation || {};
@@ -3576,14 +3546,30 @@
               return;
             }
           }
+          if (partnerKey === "indiapost") {
+            const root = json.data && (json.data.Data || json.data.data || json.data);
+            const d = root && (root.Data || root.data || root);
+            const list = Array.isArray(d && d.TrackingList) ? d.TrackingList : [];
+            if (d && (d.awbNumber || list.length)) {
+              const latest = list[0] || {};
+              addZamiBotHtml(
+                `<strong>Courier Provider:</strong> India Post<br/>` +
+                `<strong>AWB Number:</strong> ${escHtml(d.awbNumber || cleanAwb)}<br/>` +
+                `<strong>Status:</strong> ${escHtml(d.lastStatus || latest.shipStatus || "Updated")}<br/>` +
+                `<strong>Location:</strong> ${escHtml(latest.location || "India Post Hub")}<br/>` +
+                `<strong>Date &amp; Time:</strong> ${escHtml(d.lastStatusDate || latest.eventTime || "-")}`
+              );
+              zamiState = "idle";
+              return;
+            }
+          }
           if (partnerKey === "delhivery") {
             const raw = json.data?.data;
             const pkg = Array.isArray(raw) ? raw[0] : raw;
-            if (pkg && (pkg.waybill || pkg.awb || pkg.wbn) && (pkg.status || pkg.current_status)) {
+            if (pkg && (pkg.status || pkg.waybill || pkg.awb)) {
               const st = pkg.status?.status || pkg.current_status || pkg.status || "In Transit";
               addZamiBotHtml(
                 `<strong>Courier Provider:</strong> Delhivery<br/>` +
-                `<strong>AWB / Waybill:</strong> ${escHtml(String(pkg.waybill || pkg.awb || cleanAwb))}<br/>` +
                 `<strong>Status:</strong> ${escHtml(String(st))}`
               );
               zamiState = "idle";
@@ -3628,95 +3614,8 @@
     async function lookupAwbInZami(awb) {
       const cleanAwb = awb.trim();
       const dropdownEl = document.getElementById("zamiCourierSelect");
-      let chosenPartner = dropdownEl ? dropdownEl.value : selectedZamiCourier;
-
-      if (/^\d{12,16}$/.test(cleanAwb)) {
-        chosenPartner = "shreemaruti";
-      } else if (/^\d{7,10}$/.test(cleanAwb)) {
-        chosenPartner = "speedandsafe";
-      }
-
-      if (chosenPartner && chosenPartner !== "speedandsafe" && chosenPartner !== "shreemaruti") {
-        await lookupAwbInZamiByPartner(chosenPartner, cleanAwb);
-        return;
-      }
-
-      const partnersToTry = chosenPartner === "shreemaruti"
-        ? [
-            { key: "shreemaruti", label: "Shree Maruti Courier" },
-            { key: "speedandsafe", label: "Sree Gokulam Speed & Safe" },
-          ]
-        : [
-            { key: "speedandsafe", label: "Sree Gokulam Speed & Safe" },
-            { key: "shreemaruti", label: "Shree Maruti Courier" },
-          ];
-
-      const stream = document.getElementById("zamiChatStream");
-      const typingEl = document.createElement("div");
-      typingEl.className = "zami-typing";
-      typingEl.innerHTML = `<span>Checking Sree Gokulam Speed &amp; Safe &amp; Shree Maruti for ${escHtml(cleanAwb)}</span><span class="typing-dots"><span></span><span></span><span></span></span>`;
-      stream.appendChild(typingEl);
-      scrollZamiBottom();
-
-      for (const p of partnersToTry) {
-        try {
-          const res = await fetch(`${TRACK_WORKER_URL}?partner=${encodeURIComponent(p.key)}&awb=${encodeURIComponent(cleanAwb)}`);
-          const json = await res.json();
-          if (json && json.ok && json.data) {
-            if (p.key === "speedandsafe") {
-              const gRows = extractGokulamRows(json.data);
-              if (gRows.length) {
-                const latest = gRows[0];
-                typingEl.remove();
-                document.getElementById("courierSelect").value = "speedandsafe";
-                document.getElementById("awbInput").value = cleanAwb;
-                trackInPage();
-                addZamiBotHtml(
-                  `<strong>Courier Provider:</strong> Sree Gokulam Speed &amp; Safe<br/>` +
-                  `<strong>AWB / Consignment:</strong> ${escHtml(latest.consignmentno || cleanAwb)}<br/>` +
-                  `<strong>Status:</strong> ${escHtml((latest.status || "Updated").trim())}<br/>` +
-                  `<strong>Route:</strong> ${escHtml(latest.source || "-")} &rarr; ${escHtml(latest.dest || "-")}<br/>` +
-                  `<strong>Date:</strong> ${escHtml(latest.processdate || latest.date || "-")}`
-                );
-                zamiState = "idle";
-                return;
-              }
-            }
-            if (p.key === "shreemaruti") {
-              const info = json.data?.orderInformation || json.data?.data?.orderInformation || {};
-              const scans = json.data?.statuses || json.data?.data?.statuses || [];
-              if (info.trackingId || scans.length) {
-                const st = scans[0]?.category || scans[0]?.status || "Active";
-                typingEl.remove();
-                document.getElementById("courierSelect").value = "shreemaruti";
-                document.getElementById("awbInput").value = cleanAwb;
-                trackInPage();
-                addZamiBotHtml(
-                  `<strong>Courier Provider:</strong> Shree Maruti Courier<br/>` +
-                  `<strong>AWB / Tracking ID:</strong> ${escHtml(info.trackingId || cleanAwb)}<br/>` +
-                  `<strong>Status:</strong> ${escHtml(String(st).replace(/_/g, " "))}<br/>` +
-                  `<strong>Route:</strong> ${escHtml(info?.sourceLocation?.city || "-")} &rarr; ${escHtml(info?.destinationLocation?.city || "-")}`
-                );
-                zamiState = "idle";
-                return;
-              }
-            }
-          }
-        } catch (e) {}
-      }
-
-      typingEl.remove();
-      const activeMeta = PARTNER_META[chosenPartner] || { label: "Sree Gokulam Speed & Safe / Shree Maruti" };
-      addZamiBotHtml(
-        `<strong>Courier Provider:</strong> ${escHtml(activeMeta.label)}<br/>` +
-        `<strong>AWB / Tracking No.:</strong> ${escHtml(cleanAwb)}<br/>` +
-        `No instant scan found on Sree Gokulam Speed &amp; Safe or Shree Maruti for <strong>${escHtml(cleanAwb)}</strong>. Please check with our Logistics Desk on WhatsApp:` +
-        `<div class="zami-action-row">` +
-        `<a href="#track-parcel" onclick="toggleZamiChat()" class="zami-pill-btn gold">Open Full Tracker</a>` +
-        `<a href="https://wa.me/917592888789?text=${encodeURIComponent("Hi ZAMI (BB HOLDING), please check " + activeMeta.label + " tracking status for AWB: " + cleanAwb)}" target="_blank" rel="noopener" class="zami-pill-btn wa">Ask on WhatsApp</a>` +
-        `</div>`
-      );
-      zamiState = "idle";
+      const chosenPartner = dropdownEl ? dropdownEl.value : selectedZamiCourier;
+      await lookupAwbInZamiByPartner(chosenPartner || "speedandsafe", cleanAwb);
     }
 
     async function submitZamiComplaintTicket() {
@@ -4052,7 +3951,7 @@
     }
 
     function formatGokulamResponse(awb, payload) {
-      const rows = extractGokulamRows(payload);
+      const rows = Array.isArray(payload?.data) ? payload.data : [];
       if (!rows.length) {
         return `<div style="color:#b45309; font-weight:700;">No tracking records found for AWB: ${escHtml(awb)}</div>`;
       }
@@ -4373,6 +4272,35 @@
             ? formatMarutiResponse(awb, json.data)
             : partner === "delhivery"
             ? formatDelhiveryResponse(awb, json.data)
+            : partner === "indiapost"
+            ? (function() {
+                const root = json.data && (json.data.Data || json.data.data || json.data);
+                const d = root && (root.Data || root.data || root);
+                const list = Array.isArray(d && d.TrackingList) ? d.TrackingList : [];
+                const status = (d && d.lastStatus) || (list[0] && list[0].shipStatus) || "Updated";
+                const updated = (d && d.lastStatusDate) || (list[0] && list[0].eventTime) || "-";
+                const leadId = (d && d.leadId) || "-";
+                const rowsHtml = list.map((ev) => `
+                  <tr>
+                    <td>${escHtml(ev.eventTime || updated)}</td>
+                    <td><span class="status-pill">${escHtml(ev.shipStatus || status)}</span></td>
+                    <td>${escHtml(ev.location || "-")}</td>
+                    <td>${escHtml(ev.message || "-")}</td>
+                  </tr>
+                `).join("");
+                return `
+                  <div class="track-meta-grid">
+                    <div class="track-meta-card"><small>Courier Provider</small><strong>India Post</strong></div>
+                    <div class="track-meta-card"><small>AWB Number</small><strong>${escHtml((d && d.awbNumber) || awb)}</strong></div>
+                    <div class="track-meta-card"><small>Latest Status</small><strong>${escHtml(status)}</strong></div>
+                    <div class="track-meta-card"><small>Lead ID</small><strong>${escHtml(leadId)}</strong></div>
+                  </div>
+                  <table class="history-table">
+                    <thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location</th><th>Message</th></tr></thead>
+                    <tbody>${rowsHtml || `<tr><td>${escHtml(updated)}</td><td><span class="status-pill">${escHtml(status)}</span></td><td>India Post</td><td>${escHtml(status)}</td></tr>`}</tbody>
+                  </table>
+                `;
+              })()
             : formatGokulamResponse(awb, json.data);
 
         outBox.innerHTML = `

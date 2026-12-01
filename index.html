@@ -3705,28 +3705,87 @@
       return null;
     }
 
-    function renderTrackingResultHtml(data, awb, courier) {
-      const scans = Array.isArray(data.scans)
-        ? data.scans
-        : (Array.isArray(data.history) ? data.history : (Array.isArray(data.events) ? data.events : []));
+    function pickFirstValue(obj, keys, fallback = "") {
+      if (!obj || typeof obj !== "object") return fallback;
+      for (const k of keys) {
+        const val = obj[k];
+        if (val !== undefined && val !== null && String(val).trim() !== "") {
+          return val;
+        }
+      }
+      return fallback;
+    }
+
+    function extractNormalizedTracking(raw, awb, courier) {
+      const root = (raw && typeof raw === "object" && (raw.data || raw.result || raw.consignment || raw.shipment))
+        ? (typeof raw.data === "object" && !Array.isArray(raw.data) ? raw.data : (raw.result || raw.consignment || raw.shipment || raw))
+        : (raw || {});
+
+      const parsedAwb = pickFirstValue(root, ["awb", "awbNo", "awb_no", "consignmentNo", "consignment_no", "docketNo", "docket_no", "trackingNumber"], awb);
+      const parsedCourier = pickFirstValue(root, ["courierName", "courier_name", "courier", "carrier", "network"], courier);
+      const parsedStatus = pickFirstValue(root, [
+        "status", "currentStatus", "current_status", "deliveryStatus", "delivery_status",
+        "drsStatus", "drs_status", "shipmentStatus", "latestStatus", "latest_status", "remark"
+      ], "In Transit");
+      const parsedDest = pickFirstValue(root, [
+        "destination", "dest", "to", "toCity", "to_city", "destCity", "dest_city", "receiverCity", "deliveryLocation"
+      ], "-");
+
+      let rawScans = [];
+      if (Array.isArray(root.scans)) rawScans = root.scans;
+      else if (Array.isArray(root.history)) rawScans = root.history;
+      else if (Array.isArray(root.events)) rawScans = root.events;
+      else if (Array.isArray(root.trackingHistory)) rawScans = root.trackingHistory;
+      else if (Array.isArray(root.drs)) rawScans = root.drs;
+      else if (Array.isArray(raw.scans)) rawScans = raw.scans;
+      else if (Array.isArray(raw.history)) rawScans = raw.history;
+      else if (Array.isArray(raw.data)) rawScans = raw.data;
+
+      const scans = rawScans.map((s) => {
+        if (typeof s === "string") {
+          return { date: "-", location: "-", activity: s, tag: parsedStatus };
+        }
+        return {
+          date: pickFirstValue(s, ["date", "scanDate", "eventDate", "timestamp", "time", "datetime"], "-"),
+          location: pickFirstValue(s, ["location", "hub", "hubName", "city", "branch", "center", "station"], "-"),
+          activity: pickFirstValue(s, ["activity", "status", "scanStatus", "remark", "remarks", "details", "description", "event"], "-"),
+          tag: pickFirstValue(s, ["tag", "status", "type"], parsedStatus)
+        };
+      });
+
+      const message = pickFirstValue(root, ["message", "msg", "errorMessage"], "");
+
+      return {
+        awb: parsedAwb,
+        courierName: parsedCourier,
+        status: parsedStatus,
+        destination: parsedDest,
+        scans,
+        message
+      };
+    }
+
+    function renderTrackingResultHtml(rawData, awb, courier) {
+      const data = extractNormalizedTracking(rawData, awb, courier);
+      const scans = data.scans;
 
       const rowsHtml = scans.length
         ? scans.map((s) => `
             <tr>
-              <td>${s.date || s.time || "-"}</td>
-              <td>${s.location || s.hub || s.city || "-"}</td>
-              <td>${s.activity || s.status || s.remark || s.details || "-"}</td>
-              <td><span class="status-pill">${s.tag || data.status || "Update"}</span></td>
+              <td>${s.date}</td>
+              <td>${s.location}</td>
+              <td>${s.activity}</td>
+              <td><span class="status-pill">${s.tag}</span></td>
             </tr>
           `).join("")
         : `<tr><td colspan="4">${data.message || "Consignment details retrieved. Contact +91 7592 888 789 for detailed hub remarks."}</td></tr>`;
 
       return `
         <div class="track-meta-grid">
-          <div class="track-meta-card"><small>AWB / Docket</small><strong>${data.awb || data.consignmentNo || awb}</strong></div>
-          <div class="track-meta-card"><small>Courier</small><strong>${data.courierName || data.courier || courier}</strong></div>
-          <div class="track-meta-card"><small>Current Status</small><strong>${data.status || data.currentStatus || "In Transit"}</strong></div>
-          <div class="track-meta-card"><small>Destination</small><strong>${data.destination || data.to || "-"}</strong></div>
+          <div class="track-meta-card"><small>AWB / Docket</small><strong>${data.awb}</strong></div>
+          <div class="track-meta-card"><small>Courier</small><strong>${data.courierName}</strong></div>
+          <div class="track-meta-card"><small>Current Status</small><strong>${data.status}</strong></div>
+          <div class="track-meta-card"><small>Destination</small><strong>${data.destination}</strong></div>
         </div>
         <table class="history-table">
           <thead>
@@ -3763,9 +3822,9 @@
         const url = `${TRACK_PROXY_WORKER_URL}?awb=${encodeURIComponent(awb)}&courier=${encodeURIComponent(courier)}`;
         const res = await fetch(url, { method: "GET", headers: { "Accept": "application/json" } });
         if (!res.ok) throw new Error("Proxy HTTP " + res.status);
-        const data = await res.json();
-        outEl.innerHTML = renderTrackingResultHtml(data, awb, courier);
-        return data;
+        const rawData = await res.json();
+        outEl.innerHTML = renderTrackingResultHtml(rawData, awb, courier);
+        return rawData;
       } catch (err) {
         const extBuilder = EXTERNAL_TRACK_URLS[courier];
         const fallbackNote = extBuilder
@@ -3783,26 +3842,24 @@
 
     async function replyTrackingInZami(awb, courier) {
       const loadingBubble = appendZamiBubble("bot", `Checking status for AWB <strong>${awb}</strong>...`);
-      const data = await trackInPage(awb, courier);
+      const rawData = await trackInPage(awb, courier);
 
-      if (!data || data.error) {
-        loadingBubble.innerHTML = `Couldn't fetch live details for <strong>${awb}</strong> (${data && data.error ? data.error : "network issue"}). Please check the tracker box above or call <strong>+91 7592 888 789</strong>.`;
+      if (!rawData || rawData.error) {
+        loadingBubble.innerHTML = `Couldn't fetch live details for <strong>${awb}</strong> (${rawData && rawData.error ? rawData.error : "network issue"}). Please check the tracker box above or call <strong>+91 7592 888 789</strong>.`;
         return;
       }
 
-      const scans = Array.isArray(data.scans)
-        ? data.scans
-        : (Array.isArray(data.history) ? data.history : (Array.isArray(data.events) ? data.events : []));
-      const latest = scans.length ? scans[0] : null;
+      const data = extractNormalizedTracking(rawData, awb, courier);
+      const latest = data.scans.length ? data.scans[0] : null;
       const latestLine = latest
-        ? `<br/><strong>Latest Update:</strong> ${latest.activity || latest.status || latest.remark || latest.details || "-"} (${latest.location || latest.hub || latest.city || "-"} &bull; ${latest.date || latest.time || "-"})`
+        ? `<br/><strong>Latest Update:</strong> ${latest.activity} (${latest.location} &bull; ${latest.date})`
         : "";
 
       loadingBubble.innerHTML = `
-        <strong>AWB:</strong> ${data.awb || data.consignmentNo || awb}<br/>
-        <strong>Courier:</strong> ${data.courierName || data.courier || courier}<br/>
-        <strong>Status:</strong> ${data.status || data.currentStatus || "In Transit"}<br/>
-        <strong>Destination:</strong> ${data.destination || data.to || "-"}${latestLine}
+        <strong>AWB:</strong> ${data.awb}<br/>
+        <strong>Courier:</strong> ${data.courierName}<br/>
+        <strong>Status:</strong> ${data.status}<br/>
+        <strong>Destination:</strong> ${data.destination}${latestLine}
       `;
     }
 
@@ -3976,7 +4033,7 @@
         if (lastTrackedAwb) {
           await replyTrackingInZami(lastTrackedAwb, detectedCourier || lastTrackedCourier);
         } else {
-          appendZamiBubble("bot", `Please share your <strong>AWB / consignment number</strong> (for example, <code>24935802</code>) so I can check its live status.`);
+          appendZamiBubble("bot", `Please share your <strong>AWB / consignment number</strong> (for example, <code>24935801</code>) so I can check its live status.`);
         }
       } else if (lower.includes("ticket") || lower.includes("complaint") || lower.includes("issue") || lower.includes("delay")) {
         appendZamiBubble("bot", `I can log that for you right away.`);

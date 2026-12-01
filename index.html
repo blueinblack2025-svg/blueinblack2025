@@ -2382,7 +2382,7 @@
         <div class="track-grid">
           <div class="q-field">
             <label for="awbInput">Enter Consignment / AWB / Docket Number</label>
-            <input type="text" id="awbInput" placeholder="e.g., 4718971 or CL686239627IN" />
+            <input type="text" id="awbInput" placeholder="e.g., 4718971 or CL686239627IN" onkeydown="if(event.key==='Enter') trackInPage()" />
           </div>
           <div class="q-field">
             <label for="courierSelect">Select Courier Network</label>
@@ -3521,13 +3521,15 @@
         typingEl.remove();
 
         if (json && json.ok && json.data) {
-          if (partnerKey === "speedandsafe" && Array.isArray(json.data) && json.data.length) {
-            const latest = json.data[0];
-            if (latest && latest.status) {
+          if (partnerKey === "speedandsafe") {
+            const rows = Array.isArray(json.data) ? json.data : (Array.isArray(json.data?.data) ? json.data.data : []);
+            if (rows.length && rows[0].status) {
+              const latest = rows[0];
+              const cleanSt = String(latest.status || "").replace(/-+$/, "").trim();
               addZamiBotHtml(
                 `<strong>Courier Provider:</strong> Sree Gokulam Speed &amp; Safe<br/>` +
                 `<strong>AWB / Consignment:</strong> ${escHtml(latest.consignmentno || cleanAwb)}<br/>` +
-                `<strong>Status:</strong> ${escHtml(String(latest.status).trim())}<br/>` +
+                `<strong>Status:</strong> ${escHtml(cleanSt || "Updated")}<br/>` +
                 `<strong>Route:</strong> ${escHtml(latest.source || "-")} &rarr; ${escHtml(latest.dest || "-")}<br/>` +
                 `<div class="zami-action-row"><a href="${escHtml(waUrl)}" target="_blank" rel="noopener" class="zami-pill-btn wa">Logistics Desk WA &rarr;</a></div>`
               );
@@ -3538,12 +3540,14 @@
           if (partnerKey === "shreemaruti") {
             const info = json.data?.orderInformation || json.data?.data?.orderInformation || {};
             const scans = json.data?.statuses || json.data?.data?.statuses || [];
-            if (scans.length && (scans[0].category || scans[0].status)) {
-              const st = String(scans[0].category || scans[0].status).replace(/_/g, " ");
+            if (scans.length && (scans[0].subcategory || scans[0].category || scans[0].status)) {
+              const latest = scans[0];
+              const st = String(latest.subcategory || latest.category || latest.status).replace(/_/g, " ").trim();
+              const loc = latest.location ? `<br/><strong>Location:</strong> ${escHtml(latest.location)}` : "";
               addZamiBotHtml(
                 `<strong>Courier Provider:</strong> Shree Maruti Courier<br/>` +
                 `<strong>AWB / Tracking ID:</strong> ${escHtml(info.trackingId || cleanAwb)}<br/>` +
-                `<strong>Status:</strong> ${escHtml(st)}<br/>` +
+                `<strong>Status:</strong> ${escHtml(st)}${loc}<br/>` +
                 `<div class="zami-action-row"><a href="${escHtml(waUrl)}" target="_blank" rel="noopener" class="zami-pill-btn wa">Logistics Desk WA &rarr;</a></div>`
               );
               zamiState = "idle";
@@ -3862,7 +3866,13 @@
     const PARTNER_META = {
       speedandsafe: { label: "Sree Gokulam Speed & Safe", mode: "inpage" },
       shreemaruti: { label: "Shree Maruti Courier", mode: "inpage" },
-      delhivery: { label: "Delhivery", mode: "inpage" },
+      delhivery: {
+        label: "Delhivery",
+        mode: "redirect",
+        copyFirst: false,
+        note: "Opening official Delhivery live tracking page with your AWB number...",
+        getUrl: (awb) => `https://www.delhivery.com/track-v2/package/${encodeURIComponent(awb)}`,
+      },
       indiapost: {
         label: "India Post",
         mode: "direct_redirect",
@@ -3953,12 +3963,15 @@
       }
 
       const first = rows[0];
+      const latestCleanStatus = String(first.status || "").replace(/-+$/, "").trim() || "Updated";
+      const firstContact = String(first.branchcontact || "").replace(/[()]/g, "").trim() || "+91 7592 888 789";
       const tableRows = rows
         .map((item) => {
-          const dt = escHtml(item.processdate || item.date || "-");
-          const st = escHtml((item.status || "").trim() || "-");
+          const dt = formatDisplayDate(item.processdate || item.date);
+          const st = escHtml(String(item.status || "").replace(/-+$/, "").trim() || "-");
           const loc = escHtml(`${item.source || ""} ${item.dest ? "→ " + item.dest : ""}`.trim() || "-");
-          const rem = escHtml(item.remarks || item.branchcontact || "-");
+          const contact = String(item.branchcontact || "").replace(/[()]/g, "").trim();
+          const rem = escHtml([item.remarks, contact ? `Contact: ${contact}` : ""].filter(Boolean).join(" | ") || "-");
           return `
             <tr>
               <td>${dt}</td>
@@ -3978,7 +3991,7 @@
           </div>
           <div class="track-meta-card">
             <small>Latest Status</small>
-            <strong>${escHtml((first.status || "").trim() || "Updated")}</strong>
+            <strong>${escHtml(latestCleanStatus)}</strong>
           </div>
           <div class="track-meta-card">
             <small>Route / Destination</small>
@@ -3986,7 +3999,7 @@
           </div>
           <div class="track-meta-card">
             <small>Branch Contact</small>
-            <strong>${escHtml((first.branchcontact || "").trim() || "+91 7592 888 789")}</strong>
+            <strong>${escHtml(firstContact)}</strong>
           </div>
         </div>
         <table class="history-table">
@@ -4259,21 +4272,37 @@
         const res = await fetch(`${TRACK_WORKER_URL}?partner=${encodeURIComponent(partner)}&awb=${encodeURIComponent(awb)}`);
         const json = await res.json();
 
+        const marutiScans =
+          (Array.isArray(json?.data?.statuses) && json.data.statuses) ||
+          (Array.isArray(json?.data?.data?.statuses) && json.data.data.statuses) ||
+          (Array.isArray(json?.statuses) && json.statuses) ||
+          [];
+
+        const speedRows =
+          (Array.isArray(json?.data) && json.data) ||
+          (Array.isArray(json?.data?.data) && json.data.data) ||
+          [];
+
+        const normalizedPayload =
+          partner === "speedandsafe"
+            ? { ...(typeof json?.data === "object" && !Array.isArray(json.data) ? json.data : {}), data: speedRows }
+            : (json?.data || json);
+
         const hasRealData = Boolean(
-          json && json.ok && json.data && (
-            (partner === "speedandsafe" && Array.isArray(json.data) && json.data.length > 0 && json.data[0].source) ||
-            (partner === "shreemaruti" && Array.isArray(json.statuses) && json.statuses.length > 0 && json.statuses[0].location) ||
-            (partner === "delhivery" && json.data && json.data.scans && json.data.scans.length > 0)
-          )
+          json &&
+            json.ok &&
+            ((partner === "speedandsafe" && speedRows.length > 0 && (speedRows[0].source || speedRows[0].dest || speedRows[0].status)) ||
+              (partner === "shreemaruti" && marutiScans.length > 0) ||
+              (partner === "delhivery" && json.data && json.data.scans && json.data.scans.length > 0))
         );
 
         if (hasRealData) {
           const content =
             partner === "shreemaruti"
-              ? formatMarutiResponse(awb, json.data)
+              ? formatMarutiResponse(awb, normalizedPayload)
               : partner === "delhivery"
               ? formatDelhiveryResponse(awb, json.data)
-              : formatGokulamResponse(awb, json.data);
+              : formatGokulamResponse(awb, normalizedPayload);
 
           outBox.innerHTML = `
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">

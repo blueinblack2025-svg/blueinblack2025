@@ -4765,6 +4765,58 @@
         runCounters();
       }
     })();
+
+    /* =====================================================================
+       SMART ISO CERTIFICATE IMAGE LOADER & FALLBACK
+    ===================================================================== */
+    (function initIsoImageFallback() {
+      const isoImg = document.querySelector('.iso-a4-frame img');
+      const lbImg = document.getElementById('lightboxImg');
+      if (!isoImg) return;
+
+      const candidates = [
+        "iso-certificate.jpg",
+        "./iso-certificate.jpg",
+        "ISO-certificate.jpg",
+        "ISO-Certificate.jpg",
+        "iso-certificate.JPG",
+        "iso-certificate.png",
+        "iso.jpg",
+        "iso.png",
+        "certificate.jpg",
+        "https://raw.githubusercontent.com/blueinblack2025-svg/blueinblack2025/main/iso-certificate.jpg"
+      ];
+
+      let idx = 0;
+      function tryNext() {
+        idx += 1;
+        if (idx < candidates.length) {
+          const nextUrl = candidates[idx];
+          isoImg.src = nextUrl;
+          if (GALLERY_SETS.isocert && GALLERY_SETS.isocert[0]) {
+            GALLERY_SETS.isocert[0].src = nextUrl;
+          }
+        }
+      }
+
+      isoImg.addEventListener('error', tryNext);
+
+      // If already failed before listener attached
+      if (isoImg.complete && isoImg.naturalWidth === 0) {
+        tryNext();
+      }
+
+      // Sync lightbox image fallback as well
+      if (lbImg) {
+        lbImg.addEventListener('error', function () {
+          if (activeGalleryKey === 'isocert' && idx < candidates.length - 1) {
+            tryNext();
+            lbImg.src = isoImg.src;
+          }
+        });
+      }
+    })();
+
   </script>
 
 </body>

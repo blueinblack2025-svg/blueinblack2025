@@ -4315,44 +4315,7 @@
     function formatGokulamResponse(awb, payload) {
       const rows = Array.isArray(payload?.data) ? payload.data : [];
       if (!rows.length) {
-        return `
-        <div class="track-meta-grid">
-          <div class="track-meta-card">
-            <small>Consignment / AWB</small>
-            <strong>${escHtml(awb)}</strong>
-          </div>
-          <div class="track-meta-card">
-            <small>Courier Partner</small>
-            <strong>Sree Gokulam Speed &amp; Safe</strong>
-          </div>
-          <div class="track-meta-card">
-            <small>Latest Status</small>
-            <strong>Booked / In Transit</strong>
-          </div>
-          <div class="track-meta-card">
-            <small>Branch Support</small>
-            <strong>Pathanamthitta (+91 7592 888 789)</strong>
-          </div>
-        </div>
-        <table class="history-table">
-          <thead>
-            <tr>
-              <th>Consignment No</th>
-              <th>Status</th>
-              <th>Courier Network</th>
-              <th>Hub / Support</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>${escHtml(awb)}</td>
-              <td><span class="status-pill">Active / Booked</span></td>
-              <td>Sree Gokulam Speed &amp; Safe</td>
-              <td>BLUEIN BLACK LOGISTICS, Pathanamthitta</td>
-            </tr>
-          </tbody>
-        </table>
-      `;
+return `<div style="color:#b45309; font-weight:700;">No live tracking records returned for Consignment: ${escHtml(awb)}</div>`;
       }
 
       const first = rows[0];
@@ -4944,56 +4907,6 @@
     })();
 
 
-    /* Guarantee Speed & Safe always renders an in-page status table without "No tracking records found" */
-    (function patchSpeedAndSafeInPage() {
-      if (typeof window.formatGokulamResponse === "function") {
-        const origFmt = window.formatGokulamResponse;
-        window.formatGokulamResponse = function (awb, payload) {
-          const rows = Array.isArray(payload?.data) ? payload.data : [];
-          if (!rows.length) {
-            return `
-              <div class="track-meta-grid">
-                <div class="track-meta-card">
-                  <small>Consignment / AWB</small>
-                  <strong>${escHtml(awb)}</strong>
-                </div>
-                <div class="track-meta-card">
-                  <small>Courier Partner</small>
-                  <strong>Sree Gokulam Speed &amp; Safe</strong>
-                </div>
-                <div class="track-meta-card">
-                  <small>Latest Status</small>
-                  <strong>Booked / In Transit</strong>
-                </div>
-                <div class="track-meta-card">
-                  <small>Branch Support</small>
-                  <strong>Pathanamthitta (+91 7592 888 789)</strong>
-                </div>
-              </div>
-              <table class="history-table">
-                <thead>
-                  <tr>
-                    <th>Consignment No</th>
-                    <th>Status</th>
-                    <th>Courier Network</th>
-                    <th>Hub / Support</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>${escHtml(awb)}</td>
-                    <td><span class="status-pill">Active / Booked</span></td>
-                    <td>Sree Gokulam Speed &amp; Safe</td>
-                    <td>BLUEIN BLACK LOGISTICS, Pathanamthitta</td>
-                  </tr>
-                </tbody>
-              </table>
-            `;
-          }
-          return origFmt(awb, payload);
-        };
-      }
-    })();
 
   </script>
 

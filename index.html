@@ -1119,36 +1119,36 @@
       display: block;
     }
 
-    /* Dark Showcase Strip: Single Bluein Black Logo + Full A4 ISO 9001:2015 Certificate */
+    /* Compact Dark Strip: Single Bluein Black Logo + Neat A4 ISO 9001:2015 Certificate */
     .bb-iso-dark-showcase {
       background: radial-gradient(circle at top right, #131b2e 0%, #07090d 75%);
       border: 1.5px solid rgba(245, 158, 11, 0.45);
-      border-radius: 12px;
-      padding: 22px 24px;
-      margin-bottom: 24px;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
       display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 24px;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
       align-items: center;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
     }
 
     .bb-logo-dark-card {
       background: #0b0f17;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 24px 20px;
+      border-radius: 8px;
+      padding: 16px 18px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 8px;
     }
 
     .bb-logo-dark-card img {
-      max-width: 210px;
-      max-height: 115px;
+      max-width: 150px;
+      max-height: 76px;
       width: auto;
       height: auto;
       object-fit: contain;
@@ -1156,7 +1156,7 @@
     }
 
     .bb-logo-dark-card h4 {
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 900;
       color: #ffffff;
       letter-spacing: 0.8px;
@@ -1164,21 +1164,21 @@
     }
 
     .bb-logo-dark-card p {
-      font-size: 12.5px;
+      font-size: 12px;
       color: #cbd5e1;
-      line-height: 1.5;
+      line-height: 1.45;
       max-width: 340px;
     }
 
     .iso-a4-dark-card {
       background: #06080c;
       border: 1.5px solid rgba(245, 158, 11, 0.42);
-      border-radius: 10px;
-      padding: 18px 20px;
+      border-radius: 8px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
     }
 
     .iso-a4-header {
@@ -1187,43 +1187,43 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      padding-bottom: 8px;
+      gap: 6px;
+      padding-bottom: 6px;
       border-bottom: 1px solid #1e293b;
     }
 
     .iso-a4-header strong {
-      font-size: 14px;
+      font-size: 12.5px;
       font-weight: 900;
       color: #fbbf24;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
     }
 
     .iso-a4-header span {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: #86efac;
       background: rgba(34, 197, 94, 0.14);
       border: 1px solid rgba(74, 222, 128, 0.4);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 4px;
     }
 
-    /* Full A4 Aspect Ratio Frame (1 : 1.414) on Dark Background so Full Certificate is Clearly Visible */
+    /* Compact A4 Aspect Ratio Frame (210:297) on Dark Background */
     .iso-a4-frame {
       width: 100%;
-      max-width: 440px;
+      max-width: 220px;
       aspect-ratio: 210 / 297;
       background: #040609;
-      border: 2px solid rgba(245, 158, 11, 0.55);
-      border-radius: 8px;
-      padding: 10px;
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      border-radius: 6px;
+      padding: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       position: relative;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.75);
       transition: transform 0.2s, border-color 0.2s;
     }
 
@@ -1237,12 +1237,12 @@
       height: 100%;
       object-fit: contain;
       display: block;
-      border-radius: 4px;
+      border-radius: 3px;
       background: #0b0f17;
     }
 
     .iso-zoom-hint {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: #fbbf24;
       text-align: center;
@@ -3097,7 +3097,7 @@
         <!-- Single Bluein Black Logo + Full A4 ISO 9001:2015 Certificate on Dark Background -->
         <div class="bb-iso-dark-showcase" id="iso-certificate-section">
           <div class="bb-logo-dark-card">
-            <img src="bnb-logo1.png" alt="Bluein Black Official Logo" />
+            <img src="bnb-logo1.png" alt="Bluein Black Official Logo" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='bnb-logo.png';}" />
             <h4>BLUEIN BLACK</h4>
             <p>A flagship enterprise of <strong style="color:#fbbf24;">BB HOLDING</strong>, Pathanamthitta &mdash; ISO 9001:2015 Certified Quality Management System for Custom Printing &amp; Multi-Brand Courier Logistics.</p>
             <div class="hero-badge iso-badge">&#10003; Certificate No: 25-07-2015606</div>

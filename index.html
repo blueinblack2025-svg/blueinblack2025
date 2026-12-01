@@ -3815,8 +3815,6 @@
         <input type="text" id="tktName" placeholder="Full name" required />
         <label for="tktPhone">Mobile / WhatsApp Number</label>
         <input type="tel" id="tktPhone" placeholder="+91 ..." required />
-        <label for="tktEmail">Your Email (For Official Confirmation)</label>
-        <input type="email" id="tktEmail" placeholder="customer@example.com" />
         <label for="tktDept">Department</label>
         <select id="tktDept">
           <option value="Logistics & Courier">Logistics &amp; Courier</option>
@@ -3840,7 +3838,6 @@
     async function submitZamiComplaintTicket() {
       const name = document.getElementById("tktName")?.value.trim() || "";
       const phone = document.getElementById("tktPhone")?.value.trim() || "";
-      const email = document.getElementById("tktEmail")?.value.trim() || "";
       const dept = document.getElementById("tktDept")?.value || "General";
       const ref = document.getElementById("tktRef")?.value.trim() || "";
       const issue = document.getElementById("tktIssue")?.value.trim() || "";
@@ -3856,14 +3853,13 @@
         ticketId: fallbackTicketId,
         name,
         phone,
-        email,
         department: dept,
         reference: ref,
         issue,
         source: "blueinblack.in ZAMI"
       };
 
-      receiptBox.innerHTML = `<div style="color:#fbbf24;font-size:11.5px;margin-top:6px;">Registering ticket &amp; sending official email...</div>`;
+      receiptBox.innerHTML = `<div style="color:#fbbf24;font-size:11.5px;margin-top:6px;">Submitting ticket...</div>`;
 
       let finalTicketId = fallbackTicketId;
       let workerDelivered = false;
@@ -3885,12 +3881,19 @@
         }
       }
 
+      const targetWa = dept.includes("Printing") || dept.includes("Mens") ? "918891888040" : "917592888789";
+      const waSummary = encodeURIComponent(
+        `Ticket ID: ${finalTicketId}\nName: ${name}\nPhone: ${phone}\nDept: ${dept}\nRef: ${ref || "N/A"}\nIssue: ${issue}`
+      );
+
       receiptBox.innerHTML = `
         <div class="zami-ticket-receipt">
-          <div><strong>Ticket Officially Registered</strong> (${workerDelivered ? "Email Dispatched" : "Saved Locally"})</div>
+          <div><strong>Ticket Logged</strong> (${workerDelivered ? "Alert Dispatched" : "Saved Locally"})</div>
           <div class="tkt-id-badge">#${finalTicketId}</div>
           <div><strong>Dept:</strong> ${dept}</div>
-          ${email ? `<div><strong>Confirmation Sent To:</strong> ${email}</div>` : `<div><strong>Notice:</strong> Office team notified via email.</div>`}
+          <div class="zami-action-row">
+            <a href="https://wa.me/${targetWa}?text=${waSummary}" target="_blank" rel="noopener" class="zami-pill-btn wa">Send Copy on WhatsApp</a>
+          </div>
         </div>
       `;
       document.getElementById("zamiBody").scrollTop = document.getElementById("zamiBody").scrollHeight;

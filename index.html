@@ -2592,7 +2592,7 @@
         <div class="track-grid">
           <div class="q-field">
             <label for="awbInput">Enter Consignment / AWB / Docket Number</label>
-            <input type="text" id="awbInput" placeholder="e.g., 4718971 or CL686239627IN" onkeydown="if(event.key==='Enter') trackInPage()" />
+            <input type="text" id="awbInput" placeholder="e.g., 24935808 or 26018100046498" onkeydown="if(event.key==='Enter') trackInPage()" />
           </div>
           <div class="q-field">
             <label for="courierSelect">Select Courier Network</label>
@@ -3710,10 +3710,23 @@
       for (const k of keys) {
         const val = obj[k];
         if (val !== undefined && val !== null && String(val).trim() !== "") {
-          return val;
+          return String(val).trim();
         }
       }
       return fallback;
+    }
+
+    function extractDestinationFromText(str) {
+      if (!str || typeof str !== "string") return "";
+      const arrowMatch = str.match(/->\s*(.+)$/);
+      if (arrowMatch && arrowMatch[1]) {
+        return arrowMatch[1].trim();
+      }
+      const toMatch = str.match(/\bto\b\s*[:\-]?\s*(.+)$/i);
+      if (toMatch && toMatch[1]) {
+        return toMatch[1].trim();
+      }
+      return "";
     }
 
     function extractNormalizedTracking(raw, awb, courier) {
@@ -3721,15 +3734,43 @@
         ? (typeof raw.data === "object" && !Array.isArray(raw.data) ? raw.data : (raw.result || raw.consignment || raw.shipment || raw))
         : (raw || {});
 
-      const parsedAwb = pickFirstValue(root, ["awb", "awbNo", "awb_no", "consignmentNo", "consignment_no", "docketNo", "docket_no", "trackingNumber"], awb);
-      const parsedCourier = pickFirstValue(root, ["courierName", "courier_name", "courier", "carrier", "network"], courier);
-      const parsedStatus = pickFirstValue(root, [
-        "status", "currentStatus", "current_status", "deliveryStatus", "delivery_status",
-        "drsStatus", "drs_status", "shipmentStatus", "latestStatus", "latest_status", "remark"
-      ], "In Transit");
-      const parsedDest = pickFirstValue(root, [
-        "destination", "dest", "to", "toCity", "to_city", "destCity", "dest_city", "receiverCity", "deliveryLocation"
-      ], "-");
+      const parsedAwb = pickFirstValue(
+        root,
+        ["awb", "awbNo", "awb_no", "trackingId", "tracking_id", "consignment", "consignmentNo", "consignment_no", "docketNo", "docket_no"],
+        awb
+      );
+
+      const parsedCourier = pickFirstValue(
+        root,
+        ["courierName", "courier_name", "partner", "courier", "carrier", "network"],
+        courier
+      );
+
+      const parsedStatus = pickFirstValue(
+        root,
+        [
+          "latestStatus", "latest_status", "status", "currentStatus", "current_status",
+          "deliveryStatus", "delivery_status", "drsStatus", "drs_status", "shipmentStatus", "remark"
+        ],
+        "In Transit"
+      );
+
+      const routeOrOriginDest = pickFirstValue(
+        root,
+        ["route", "originDestination", "origin_destination", "routeInfo", "route_info"]
+      );
+
+      let parsedDest = pickFirstValue(
+        root,
+        ["destination", "dest", "to", "toCity", "to_city", "destCity", "dest_city", "receiverCity", "deliveryLocation"]
+      );
+
+      if (!parsedDest && routeOrOriginDest) {
+        parsedDest = extractDestinationFromText(routeOrOriginDest) || routeOrOriginDest;
+      }
+      if (!parsedDest) {
+        parsedDest = "-";
+      }
 
       let rawScans = [];
       if (Array.isArray(root.scans)) rawScans = root.scans;
@@ -3745,11 +3786,16 @@
         if (typeof s === "string") {
           return { date: "-", location: "-", activity: s, tag: parsedStatus };
         }
+        const dateVal = pickFirstValue(s, ["dateTime", "date_time", "date", "scanDate", "eventDate", "timestamp", "time", "datetime"], "-");
+        const locVal = pickFirstValue(s, ["location", "hub", "hubName", "city", "branch", "center", "station"], "-");
+        const actVal = pickFirstValue(s, ["activity", "remarks", "remark", "details", "description", "event"], "-");
+        const statusVal = pickFirstValue(s, ["status", "scanStatus", "tag", "type"], parsedStatus);
+
         return {
-          date: pickFirstValue(s, ["date", "scanDate", "eventDate", "timestamp", "time", "datetime"], "-"),
-          location: pickFirstValue(s, ["location", "hub", "hubName", "city", "branch", "center", "station"], "-"),
-          activity: pickFirstValue(s, ["activity", "status", "scanStatus", "remark", "remarks", "details", "description", "event"], "-"),
-          tag: pickFirstValue(s, ["tag", "status", "type"], parsedStatus)
+          date: dateVal,
+          location: locVal,
+          activity: actVal,
+          tag: statusVal
         };
       });
 
@@ -3789,7 +3835,7 @@
         </div>
         <table class="history-table">
           <thead>
-            <tr><th>Date / Time</th><th>Location / Hub</th><th>Activity</th><th>Status</th></tr>
+            <tr><th>Date / Time</th><th>Location / Hub</th><th>Activity / Remarks</th><th>Status</th></tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
         </table>
@@ -3804,7 +3850,9 @@
       const awb = (overrideAwb ?? awbEl.value).trim();
       const courier = overrideCourier ?? selEl.value;
       if (overrideAwb !== undefined) awbEl.value = awb;
-      if (overrideCourier) selEl.value = courier;
+      if (overrideCourier && selEl.querySelector(`option[value="${overrideCourier}"]`)) {
+        selEl.value = overrideCourier;
+      }
 
       if (!awb) {
         outEl.style.display = "block";
@@ -3852,7 +3900,7 @@
       const data = extractNormalizedTracking(rawData, awb, courier);
       const latest = data.scans.length ? data.scans[0] : null;
       const latestLine = latest
-        ? `<br/><strong>Latest Update:</strong> ${latest.activity} (${latest.location} &bull; ${latest.date})`
+        ? `<br/><strong>Latest Update:</strong> ${latest.tag} — ${latest.activity} (${latest.location} &bull; ${latest.date})`
         : "";
 
       loadingBubble.innerHTML = `
@@ -4033,7 +4081,7 @@
         if (lastTrackedAwb) {
           await replyTrackingInZami(lastTrackedAwb, detectedCourier || lastTrackedCourier);
         } else {
-          appendZamiBubble("bot", `Please share your <strong>AWB / consignment number</strong> (for example, <code>24935801</code>) so I can check its live status.`);
+          appendZamiBubble("bot", `Please share your <strong>AWB / consignment number</strong> (for example, <code>24935808</code>) so I can check its live status.`);
         }
       } else if (lower.includes("ticket") || lower.includes("complaint") || lower.includes("issue") || lower.includes("delay")) {
         appendZamiBubble("bot", `I can log that for you right away.`);

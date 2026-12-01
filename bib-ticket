@@ -1,0 +1,107 @@
+export default {
+  async fetch(request, env) {
+    const corsHeaders = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+    };
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: corsHeaders });
+    }
+
+    if (request.method !== "POST") {
+      return new Response(JSON.stringify({ ok: false, error: "Method not allowed" }), {
+        status: 405,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    try {
+      const payload = await request.json();
+      const ticketNumber = payload.ticketNumber || "888789";
+      const customerName = payload.customerName || "Customer";
+      const phone = payload.phone || "-";
+      const department = payload.department || "BB Holding";
+      const referenceNo = payload.referenceNo || "N/A";
+      const issue = payload.issue || "-";
+      const timestamp = payload.timestamp || new Date().toISOString();
+
+      const alertText =
+        `NEW TICKET: #${ticketNumber}\n` +
+        `Dept: ${department}\n` +
+        `Name: ${customerName}\n` +
+        `Phone: ${phone}\n` +
+        `AWB/Ref: ${referenceNo}\n` +
+        `Issue: ${issue}\n` +
+        `Time: ${timestamp}`;
+
+      // Optional 1: Telegram Bot Instant Alert (set TELEGRAM_BOT_TOKEN & TELEGRAM_CHAT_ID in Worker Secrets)
+      if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
+        await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: env.TELEGRAM_CHAT_ID,
+            text: alertText,
+          }),
+        });
+      }
+
+      // Optional 2: Resend Email Alert to your email (set RESEND_API_KEY & ALERT_TO_EMAIL in Worker Secrets)
+      if (env.RESEND_API_KEY && env.ALERT_TO_EMAIL) {
+        await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${env.RESEND_API_KEY}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            from: "ZAMI Tickets <tickets@blueinblack.in>",
+            to: [env.ALERT_TO_EMAIL],
+            subject: `New Ticket #${ticketNumber} — ${department} (${customerName})`,
+            text: alertText,
+          }),
+        });
+      }
+
+      // Optional 3: Forward to any Webhook / Google Apps Script / OpenWA (set ALERT_WEBHOOK_URL in Worker Secrets)
+      if (env.ALERT_WEBHOOK_URL) {
+        await fetch(env.ALERT_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ticketNumber,
+            customerName,
+            phone,
+            department,
+            referenceNo,
+            issue,
+            timestamp,
+            alertText,
+          }),
+        });
+      }
+
+      return new Response(
+        JSON.stringify({
+          ok: true,
+          ticketNumber,
+          message: "Ticket logged and alert dispatched",
+        }),
+        {
+          status: 200,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
+      );
+    } catch (err) {
+      return new Response(
+        JSON.stringify({ ok: false, error: "Invalid request payload" }),
+        {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
+      );
+    }
+  },
+};

@@ -5,107 +5,237 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Live Shipment Tracking | Bluein Black Logistics</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
-    body { background: #0b1120; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; width: 100%; max-width: 460px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.45); }
-    .brand { text-align: center; margin-bottom: 20px; border-bottom: 1px solid #334155; padding-bottom: 16px; }
-    .brand h1 { font-size: 20px; letter-spacing: 1px; color: #38bdf8; }
-    .brand p { font-size: 12px; color: #94a3b8; margin-top: 4px; }
-    .search-box { display: flex; gap: 8px; margin-bottom: 18px; }
-    .search-box input { flex: 1; padding: 12px 14px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px; text-transform: uppercase; }
-    .search-box button { padding: 12px 18px; border-radius: 10px; border: none; background: #0284c7; color: #fff; font-weight: 600; cursor: pointer; }
-    .search-box button:hover { background: #0369a1; }
-    .result-box { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 16px; display: none; }
-    .status-badge { display: inline-block; background: #065f46; color: #6ee7b7; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 10px; }
-    .info-row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #1e293b; }
-    .info-row span:first-child { color: #94a3b8; }
-    .timeline { margin-top: 14px; border-left: 2px solid #38bdf8; padding-left: 14px; }
-    .event { margin-bottom: 12px; }
-    .event-title { font-size: 14px; font-weight: 600; color: #f1f5f9; }
-    .event-meta { font-size: 12px; color: #94a3b8; }
-    .loader { text-align: center; color: #38bdf8; font-size: 14px; padding: 16px; display: none; }
-    .footer { text-align: center; margin-top: 18px; font-size: 12px; color: #64748b; }
-    .footer a { color: #38bdf8; text-decoration: none; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { background: #07090d; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
+    .card { background: #0f172a; border: 1.5px solid #f59e0b; border-radius: 14px; width: 100%; max-width: 720px; padding: 22px; box-shadow: 0 20px 45px rgba(0,0,0,0.65); }
+    .brand { text-align: center; margin-bottom: 18px; border-bottom: 1px solid #1e293b; padding-bottom: 14px; }
+    .brand h1 { font-size: 20px; letter-spacing: 0.8px; color: #fbbf24; font-weight: 900; }
+    .brand p { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
+    .search-row { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 8px; margin-bottom: 16px; }
+    .search-row input, .search-row select { padding: 11px 12px; border-radius: 8px; border: 1px solid #334155; background: #07090d; color: #fff; font-size: 14px; outline: none; }
+    .search-row input { text-transform: uppercase; }
+    .search-row button { padding: 11px 18px; border-radius: 8px; border: none; background: #f59e0b; color: #07090d; font-weight: 800; cursor: pointer; font-size: 14px; }
+    .search-row button:hover { background: #eab308; }
+    .result-box { background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; display: none; overflow-x: auto; }
+    .track-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .track-meta-card { background: #ffffff; border: 1px solid #e2e8f0; border-left: 3px solid #0b1f44; border-radius: 6px; padding: 8px 10px; }
+    .track-meta-card small { display: block; font-size: 10px; font-weight: 700; color: #475569; text-transform: uppercase; }
+    .track-meta-card strong { font-size: 13px; color: #0b1f44; }
+    .history-table { width: 100%; border-collapse: collapse; background: #ffffff; border-radius: 6px; overflow: hidden; border: 1px solid #e2e8f0; }
+    .history-table th { background: #0b1f44; color: #ffffff; text-align: left; padding: 8px 10px; font-size: 12px; }
+    .history-table td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; font-size: 12px; color: #0f172a; vertical-align: top; }
+    .history-table tr:last-child td { border-bottom: none; }
+    .status-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #dcfce7; color: #166534; }
+    .footer { text-align: center; margin-top: 16px; font-size: 12px; color: #94a3b8; }
+    .footer a { color: #fbbf24; text-decoration: none; font-weight: 700; }
+    @media (max-width: 640px) {
+      .search-row { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <div class="card">
     <div class="brand">
       <h1>BLUEIN BLACK LOGISTICS</h1>
-      <p>Powered by Shree Maruti (SMILE) & Sree Gokulam Speed & Safe</p>
+      <p>BB Holding &bull; Ring Road, Pathanamthitta &bull; +91 7592 888 789</p>
     </div>
 
-    <div class="search-box">
-      <input type="text" id="awbInput" placeholder="Enter AWB Number..." />
-      <button onclick="trackShipment()">Track</button>
+    <div class="search-row">
+      <input type="text" id="awbInput" placeholder="Enter AWB / Docket Number..." onkeydown="if(event.key==='Enter') runTrack()" />
+      <select id="partnerSelect">
+        <option value="auto">Auto-Detect Partner</option>
+        <option value="speedandsafe">Sree Gokulam Speed &amp; Safe</option>
+        <option value="shreemaruti">Shree Maruti Courier</option>
+        <option value="delhivery">Delhivery</option>
+      </select>
+      <button type="button" onclick="runTrack()">Track</button>
     </div>
 
-    <div id="loader" class="loader">Fetching live consignment status...</div>
     <div id="resultBox" class="result-box"></div>
 
     <div class="footer">
-      Ring Road, Pathanamthitta • +91 7592 888 789<br/>
-      <a href="https://blueinblack.in">Visit Main Website</a>
+      <a href="https://blueinblack.in">Visit Main Website (blueinblack.in)</a>
     </div>
   </div>
 
   <script>
-    // Ningalude working Cloudflare Worker URL ivide kodukkuka
-    const WORKER_URL = "https://bib-trac.blueinblack.workers.dev";
+    const TRACK_WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
+
+    function escHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatDisplayDate(rawDate, timestamp) {
+      const d = rawDate ? new Date(rawDate) : (timestamp ? new Date(Number(timestamp)) : null);
+      if (!d || isNaN(d.getTime())) return escHtml(rawDate || "-");
+      return escHtml(
+        d.toLocaleString("en-IN", {
+          day: "2-digit", month: "short", year: "numeric",
+          hour: "2-digit", minute: "2-digit", hour12: true,
+        })
+      );
+    }
+
+    function formatGokulamResponse(awb, payload) {
+      const rows = Array.isArray(payload?.data) ? payload.data : [];
+      if (!rows.length) return null;
+      const first = rows[0];
+      const tableRows = rows.map((item) => `
+        <tr>
+          <td>${escHtml(item.processdate || item.date || "-")}</td>
+          <td><span class="status-pill">${escHtml((item.status || "").trim() || "-")}</span></td>
+          <td>${escHtml(`${item.source || ""} ${item.dest ? "→ " + item.dest : ""}`.trim() || "-")}</td>
+          <td>${escHtml(item.remarks || item.branchcontact || "-")}</td>
+        </tr>
+      `).join("");
+
+      return `
+        <div class="track-meta-grid">
+          <div class="track-meta-card"><small>Consignment</small><strong>${escHtml(first.consignmentno || awb)}</strong></div>
+          <div class="track-meta-card"><small>Latest Status</small><strong>${escHtml((first.status || "").trim() || "Updated")}</strong></div>
+          <div class="track-meta-card"><small>Route</small><strong>${escHtml(`${first.source || "-"} → ${first.dest || "-"}`)}</strong></div>
+          <div class="track-meta-card"><small>Contact</small><strong>${escHtml((first.branchcontact || "").trim() || "+91 7592 888 789")}</strong></div>
+        </div>
+        <table class="history-table">
+          <thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location</th><th>Remarks</th></tr></thead>
+          <tbody>${tableRows}</tbody>
+        </table>
+      `;
+    }
+
+    function formatMarutiResponse(awb, payload) {
+      const info = payload?.orderInformation || payload?.data?.orderInformation || null;
+      const scanList = Array.isArray(payload?.statuses)
+        ? payload.statuses
+        : Array.isArray(payload?.data?.statuses)
+        ? payload.data.statuses
+        : [];
+      if (!info && !scanList.length) return null;
+
+      const srcCity = info?.sourceLocation?.city || "-";
+      const dstCity = `${info?.destinationLocation?.city || "-"} (${info?.destinationLocation?.pincode || ""})`;
+      const sender = info?.senderDetails?.sender_name || "-";
+      const trackId = info?.trackingId || awb;
+      const latest = scanList[0] || {};
+      const latestStatusLabel = (latest.category || latest.status || "Active").replace(/_/g, " ");
+
+      const rowsHtml = scanList.map((ev) => `
+        <tr>
+          <td>${formatDisplayDate(ev.createdAt || ev.updatedAt, ev.statusTimestamp)}</td>
+          <td><span class="status-pill">${escHtml((ev.category || ev.status || "In Transit").replace(/_/g, " "))}</span></td>
+          <td>${escHtml(ev.location || "-")}</td>
+          <td>${escHtml((ev.subcategory || ev.event || "-").trim())}</td>
+        </tr>
+      `).join("");
+
+      return `
+        <div class="track-meta-grid">
+          <div class="track-meta-card"><small>Tracking ID</small><strong>${escHtml(trackId)}</strong></div>
+          <div class="track-meta-card"><small>Latest Status</small><strong>${escHtml(latestStatusLabel)}</strong></div>
+          <div class="track-meta-card"><small>Origin → Destination</small><strong>${escHtml(`${srcCity} → ${dstCity}`)}</strong></div>
+          <div class="track-meta-card"><small>Sender</small><strong>${escHtml(sender)}</strong></div>
+        </div>
+        ${scanList.length ? `<table class="history-table"><thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location / Hub</th><th>Activity</th></tr></thead><tbody>${rowsHtml}</tbody></table>` : ""}
+      `;
+    }
+
+    function formatDelhiveryResponse(awb, payload) {
+      const rawData = payload?.data;
+      const pkg = Array.isArray(rawData)
+        ? rawData[0]
+        : rawData && typeof rawData === "object"
+        ? rawData.shipment || rawData.package || rawData
+        : null;
+      if (!pkg) return null;
+
+      const scans = (Array.isArray(pkg.scans) && pkg.scans) || (Array.isArray(pkg.statuses) && pkg.statuses) || [];
+      const waybill = pkg.waybill || pkg.awb || awb;
+      const currentStatus = pkg.status?.status || pkg.current_status || pkg.status || "Updated";
+      const origin = pkg.origin || pkg.source || "-";
+      const destination = pkg.destination || pkg.dest || "-";
+
+      const rowsHtml = scans.map((ev) => {
+        const d = ev.ScanDetail || ev;
+        return `
+          <tr>
+            <td>${formatDisplayDate(d.ScanDateTime || d.date || d.createdAt, d.statusTimestamp)}</td>
+            <td><span class="status-pill">${escHtml(d.Scan || d.status || "In Transit")}</span></td>
+            <td>${escHtml(d.ScannedLocation || d.location || "-")}</td>
+            <td>${escHtml(d.Instructions || d.remarks || "-")}</td>
+          </tr>
+        `;
+      }).join("");
+
+      return `
+        <div class="track-meta-grid">
+          <div class="track-meta-card"><small>Waybill / AWB</small><strong>${escHtml(String(waybill))}</strong></div>
+          <div class="track-meta-card"><small>Latest Status</small><strong>${escHtml(String(currentStatus))}</strong></div>
+          <div class="track-meta-card"><small>Origin → Destination</small><strong>${escHtml(`${origin} → ${destination}`)}</strong></div>
+          <div class="track-meta-card"><small>Courier Partner</small><strong>Delhivery</strong></div>
+        </div>
+        ${scans.length ? `<table class="history-table"><thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location</th><th>Remarks</th></tr></thead><tbody>${rowsHtml}</tbody></table>` : ""}
+      `;
+    }
+
+    async function fetchPartnerHtml(partner, awb) {
+      const res = await fetch(`${TRACK_WORKER_URL}?partner=${encodeURIComponent(partner)}&awb=${encodeURIComponent(awb)}`);
+      const json = await res.json();
+      if (!json?.ok || !json?.data) return null;
+
+      if (partner === "speedandsafe") {
+        return formatGokulamResponse(awb, { data: Array.isArray(json.data) ? json.data : json.data?.data || [] });
+      }
+      if (partner === "shreemaruti") {
+        return formatMarutiResponse(awb, json.data);
+      }
+      if (partner === "delhivery") {
+        return formatDelhiveryResponse(awb, json.data);
+      }
+      return null;
+    }
+
+    async function runTrack() {
+      const awb = document.getElementById("awbInput").value.trim();
+      const selected = document.getElementById("partnerSelect").value;
+      const outBox = document.getElementById("resultBox");
+      if (!awb) return;
+
+      outBox.style.display = "block";
+      outBox.innerHTML = `<strong>Fetching live status for ${escHtml(awb)}...</strong>`;
+
+      const order = selected === "auto"
+        ? ["speedandsafe", "shreemaruti", "delhivery"]
+        : [selected, ...["speedandsafe", "shreemaruti", "delhivery"].filter(p => p !== selected)];
+
+      for (const p of order) {
+        try {
+          const html = await fetchPartnerHtml(p, awb);
+          if (html) {
+            outBox.innerHTML = html;
+            return;
+          }
+        } catch (e) {}
+      }
+
+      outBox.innerHTML = `<span style="color:#b45309;font-weight:700;">Live tracking details not found yet for ${escHtml(awb)}. Please contact +91 7592 888 789.</span>`;
+    }
 
     window.addEventListener("DOMContentLoaded", () => {
       const params = new URLSearchParams(window.location.search);
       const awb = params.get("awb");
+      const partner = params.get("partner");
+      if (partner && document.getElementById("partnerSelect").querySelector(`option[value="${partner}"]`)) {
+        document.getElementById("partnerSelect").value = partner;
+      }
       if (awb) {
         document.getElementById("awbInput").value = awb.trim();
-        trackShipment();
+        runTrack();
       }
     });
-
-    async function trackShipment() {
-      const awb = document.getElementById("awbInput").value.trim();
-      if (!awb) return;
-
-      const loader = document.getElementById("loader");
-      const resultBox = document.getElementById("resultBox");
-      loader.style.display = "block";
-      resultBox.style.display = "none";
-
-      try {
-        const res = await fetch(`${WORKER_URL}?awb=${encodeURIComponent(awb)}`);
-        const data = await res.json();
-        loader.style.display = "none";
-        resultBox.style.display = "block";
-
-        if (data.error || !data.status) {
-          resultBox.innerHTML = `<p style="color:#f87171;font-size:14px;">Tracking details not updated yet for <b>${awb}</b>. Please check again shortly or WhatsApp +91 7592 888 789.</p>`;
-          return;
-        }
-
-        let eventsHtml = "";
-        if (Array.isArray(data.history) && data.history.length > 0) {
-          eventsHtml = `<div class="timeline">` + data.history.map(item => `
-            <div class="event">
-              <div class="event-title">${item.status || item.activity || ""}</div>
-              <div class="event-meta">${item.location || ""} ${item.date ? "• " + item.date : ""}</div>
-            </div>
-          `).join("") + `</div>`;
-        }
-
-        resultBox.innerHTML = `
-          <div class="status-badge">${data.status}</div>
-          <div class="info-row"><span>AWB Number</span><b>${awb}</b></div>
-          <div class="info-row"><span>Carrier</span><span>${data.courier || "Bluein Black Partner"}</span></div>
-          ${data.origin ? `<div class="info-row"><span>Origin</span><span>${data.origin}</span></div>` : ""}
-          ${data.destination ? `<div class="info-row"><span>Destination</span><span>${data.destination}</span></div>` : ""}
-          ${eventsHtml}
-        `;
-      } catch (err) {
-        loader.style.display = "none";
-        resultBox.style.display = "block";
-        resultBox.innerHTML = `<p style="color:#f87171;font-size:14px;">Unable to fetch live status right now. Please try again.</p>`;
-      }
-    }
   </script>
 </body>
 </html>

@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bluein Black Logistics - Package Arrival Alert</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: #0b1120;
@@ -61,9 +59,7 @@
       font-size: 15px;
       outline: none;
     }
-    input:focus, select:focus {
-      border-color: #38bdf8;
-    }
+    input:focus, select:focus { border-color: #38bdf8; }
     button {
       width: 100%;
       padding: 14px;
@@ -76,9 +72,7 @@
       border-radius: 8px;
       cursor: pointer;
     }
-    button:hover {
-      background-color: #16a34a;
-    }
+    button:hover { background-color: #16a34a; }
     #statusBox {
       margin-top: 14px;
       font-size: 13px;
@@ -108,7 +102,7 @@
 
   <div class="card">
     <div class="brand">BLUEIN BLACK LOGISTICS</div>
-    <h2>📦 Package Arrival Alert</h2>
+    <h2>&#128230; Package Arrival Alert</h2>
 
     <label for="phone">Customer Mobile Number *</label>
     <input type="tel" id="phone" placeholder="Ex: 08891888040 or 8891888040" autocomplete="off" />
@@ -132,6 +126,9 @@
 
     <button type="button" id="sendBtn">Send WhatsApp Notification</button>
 
+    <!-- ഒരൊറ്റ ലിങ്ക് മാത്രമാണ് ഉപയോഗിക്കുന്നത്; പുതിയ വിൻഡോകൾ ഉണ്ടാകില്ല -->
+    <a id="waSingleLink" href="#" target="bb_single_tab" style="display:none;"></a>
+
     <div id="statusBox"></div>
 
     <div class="footer-note">Kairali Building, Ring Road, Pathanamthitta</div>
@@ -143,63 +140,39 @@
       var courierEl = document.getElementById("courier");
       var awbEl = document.getElementById("awb");
       var statusBox = document.getElementById("statusBox");
+      var launcher = document.getElementById("waSingleLink");
 
-      var digits = phoneEl.value.replace(/\D/g, "");
-
-      if (digits.length === 11 && digits.charAt(0) === "0") {
+      var digits = (phoneEl.value || "").replace(/\D/g, "");
+      if (digits.length === 11 && digits.startsWith("0")) {
         digits = digits.slice(1);
       }
-
       if (digits.length === 10) {
         digits = "91" + digits;
       }
 
-      if (digits.length < 12) {
-        statusBox.innerHTML = '<span style="color:#f87171;">ദയവായി ശരിയായ മൊബൈൽ നമ്പർ നൽകുക.</span>';
-        phoneEl.focus();
+      if (digits.length < 11) {
+        statusBox.innerHTML = '<span style="color:#f87171;">ശരിയായ മൊബൈൽ നമ്പർ നൽകുക.</span>';
         return;
       }
 
-      var courier = courierEl.value;
-      var awb = awbEl.value.trim();
-
-      var highlightLine = "";
-      if (courier === "Sree Gokulam Speed & Safe" || courier === "Shree Maruti Courier") {
-        highlightLine =
-          "\n\n🚚 *CARRIER: 🔥 " + courier.toUpperCase() + " 🔥*" +
-          "\n*കൊറിയർ സർവീസ്: 🔥 " + courier + " 🔥*";
-      } else if (courier) {
-        highlightLine = "\n\n🚚 *Courier:* " + courier;
-      }
-
-      var awbLine = "";
-      if (awb) {
-        awbLine = "\n🔢 *AWB / Tracking No:* " + awb;
-      }
-
-      var mapLink = "https://www.google.com/maps/search/?api=1&query=9.269020,76.791362";
+      var courier = courierEl.value ? "\nCourier: " + courierEl.value : "";
+      var awb = awbEl.value.trim() ? "\nAWB / Tracking No: " + awbEl.value.trim() : "";
 
       var message =
-        "📦 *BLUEIN BLACK LOGISTICS*\n\n" +
-        '"A parcel delivered is a promise kept — pick it up and keep your plans moving."\n' +
-        '"സമയബന്ധിതമായി എത്തുന്ന ഓരോ പാർസലും നിങ്ങളുടെ കാത്തിരിപ്പിന്റെ സന്തോഷമാണ് — വേഗം കൈപ്പറ്റാം."\n\n' +
-        "YOUR PACKAGE ARRIVED AT BLUEIN BLACK LOGISTICS PLZ COLLECT ASAP\n\n" +
-        "നിങ്ങളുടെ കൊറിയർ പാർസൽ പത്തനംതിട്ടയിലെ *Bluein Black Logistics* ഓഫീസിൽ എത്തിയിട്ടുണ്ട്. ദയവായി എത്രയും വേഗം വന്ന് കൈപ്പറ്റുക." +
-        highlightLine +
-        awbLine +
-        "\n\n📍 *Location:* Kairali Building, Ring Road, Pathanamthitta" +
-        "\n🗺️ *Location Map:* " + mapLink +
-        "\n📞 *Contact:* +91 7592 888 789";
+        "Hello! Your parcel has arrived at Bluein Black Logistics, Kairali Building, Ring Road, Pathanamthitta." +
+        courier +
+        awb +
+        "\nPlease collect it at your convenience. For assistance: +91 7592 888 789";
 
-      var url = "https://wa.me/" + digits + "?text=" + encodeURIComponent(message);
+      var waUrl = "https://wa.me/" + digits + "?text=" + encodeURIComponent(message);
+
+      launcher.href = waUrl;
+      launcher.click();
 
       statusBox.innerHTML =
-        '<span style="color:#4ade80;">WhatsApp ലിങ്ക് തയ്യാറായി!</span><br>' +
-        '<a id="directLink" href="' + url + '" target="_blank" rel="noopener noreferrer">Open WhatsApp Now</a>';
-
-      window.open(url, "_blank", "noopener,noreferrer");
+        '<span style="color:#4ade80;">ലിങ്ക് ഒരേ ടാബിൽ അപ്‌ഡേറ്റ് ചെയ്തിട്ടുണ്ട്.</span><br>' +
+        '<a id="directLink" href="' + waUrl + '" target="bb_single_tab">Open WhatsApp</a>';
     });
   </script>
-
 </body>
 </html>

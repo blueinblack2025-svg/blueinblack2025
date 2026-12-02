@@ -79,6 +79,23 @@
     button:hover {
       background-color: #16a34a;
     }
+    #statusBox {
+      margin-top: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e2e8f0;
+      text-align: center;
+    }
+    #directLink {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 10px 14px;
+      background-color: #0ea5e9;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 700;
+    }
     .footer-note {
       margin-top: 14px;
       text-align: center;
@@ -115,50 +132,74 @@
 
     <button type="button" id="sendBtn">Send WhatsApp Notification</button>
 
+    <div id="statusBox"></div>
+
     <div class="footer-note">Kairali Building, Ring Road, Pathanamthitta</div>
   </div>
 
   <script>
-    (function () {
-      function sendWhatsApp() {
-        var phoneEl = document.getElementById("phone");
-        var courierEl = document.getElementById("courier");
-        var awbEl = document.getElementById("awb");
+    document.getElementById("sendBtn").addEventListener("click", function () {
+      var phoneEl = document.getElementById("phone");
+      var courierEl = document.getElementById("courier");
+      var awbEl = document.getElementById("awb");
+      var statusBox = document.getElementById("statusBox");
 
-        var digits = phoneEl.value.replace(/\D/g, "");
+      var digits = phoneEl.value.replace(/\D/g, "");
 
-        if (digits.length === 11 && digits.charAt(0) === "0") {
-          digits = digits.slice(1);
-        }
+      if (digits.length === 11 && digits.charAt(0) === "0") {
+        digits = digits.slice(1);
+      }
 
-        if (digits.length === 10) {
-          digits = "91" + digits;
-        }
+      if (digits.length === 10) {
+        digits = "91" + digits;
+      }
 
-        if (digits.length < 12) {
-          alert("ദയവായി ശരിയായ മൊബൈൽ നമ്പർ നൽകുക.");
-          phoneEl.focus();
-          return;
-        }
+      if (digits.length < 12) {
+        statusBox.innerHTML = '<span style="color:#f87171;">ദയവായി ശരിയായ മൊബൈൽ നമ്പർ നൽകുക.</span>';
+        phoneEl.focus();
+        return;
+      }
 
-        var courier = courierEl.value;
-        var awb = awbEl.value.trim();
+      var courier = courierEl.value;
+      var awb = awbEl.value.trim();
 
-        var highlightLine = "";
-        if (courier === "Sree Gokulam Speed & Safe" || courier === "Shree Maruti Courier") {
-          highlightLine =
-            "\n\n🚚 *CARRIER: 🔥 " + courier.toUpperCase() + " 🔥*" +
-            "\n*കൊറിയർ സർവീസ്: 🔥 " + courier + " 🔥*";
-        } else if (courier) {
-          highlightLine = "\n\n🚚 *Courier:* " + courier;
-        }
+      var highlightLine = "";
+      if (courier === "Sree Gokulam Speed & Safe" || courier === "Shree Maruti Courier") {
+        highlightLine =
+          "\n\n🚚 *CARRIER: 🔥 " + courier.toUpperCase() + " 🔥*" +
+          "\n*കൊറിയർ സർവീസ്: 🔥 " + courier + " 🔥*";
+      } else if (courier) {
+        highlightLine = "\n\n🚚 *Courier:* " + courier;
+      }
 
-        var awbLine = "";
-        if (awb) {
-          awbLine = "\n🔢 *AWB / Tracking No:* " + awb;
-        }
+      var awbLine = "";
+      if (awb) {
+        awbLine = "\n🔢 *AWB / Tracking No:* " + awb;
+      }
 
-        var mapLink = "https://www.google.com/maps/search/?api=1&query=9.269020,76.791362";
+      var mapLink = "https://www.google.com/maps/search/?api=1&query=9.269020,76.791362";
 
-        var message =
-          "📦 *BLUE
+      var message =
+        "📦 *BLUEIN BLACK LOGISTICS*\n\n" +
+        '"A parcel delivered is a promise kept — pick it up and keep your plans moving."\n' +
+        '"സമയബന്ധിതമായി എത്തുന്ന ഓരോ പാർസലും നിങ്ങളുടെ കാത്തിരിപ്പിന്റെ സന്തോഷമാണ് — വേഗം കൈപ്പറ്റാം."\n\n' +
+        "YOUR PACKAGE ARRIVED AT BLUEIN BLACK LOGISTICS PLZ COLLECT ASAP\n\n" +
+        "നിങ്ങളുടെ കൊറിയർ പാർസൽ പത്തനംതിട്ടയിലെ *Bluein Black Logistics* ഓഫീസിൽ എത്തിയിട്ടുണ്ട്. ദയവായി എത്രയും വേഗം വന്ന് കൈപ്പറ്റുക." +
+        highlightLine +
+        awbLine +
+        "\n\n📍 *Location:* Kairali Building, Ring Road, Pathanamthitta" +
+        "\n🗺️ *Location Map:* " + mapLink +
+        "\n📞 *Contact:* +91 7592 888 789";
+
+      var url = "https://wa.me/" + digits + "?text=" + encodeURIComponent(message);
+
+      statusBox.innerHTML =
+        '<span style="color:#4ade80;">WhatsApp ലിങ്ക് തയ്യാറായി!</span><br>' +
+        '<a id="directLink" href="' + url + '" target="_blank" rel="noopener noreferrer">Open WhatsApp Now</a>';
+
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  </script>
+
+</body>
+</html>

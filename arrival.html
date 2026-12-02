@@ -22,11 +22,20 @@
       border-radius: 12px;
       width: 100%;
       max-width: 420px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
       border: 1px solid #334155;
     }
+    .brand {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #22c55e;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
     h2 {
-      margin-top: 0;
+      margin: 0 0 18px 0;
       color: #38bdf8;
       font-size: 20px;
       text-align: center;
@@ -68,10 +77,11 @@
 <body>
 
 <div class="card">
+  <div class="brand">BLUEIN BLACK LOGISTICS</div>
   <h2>📦 Package Arrival Alert</h2>
 
   <label>Customer Mobile Number *</label>
-  <input type="tel" id="phone" placeholder="Ex: 9847012345" required>
+  <input type="tel" id="phone" placeholder="Ex: 08891888040 or 8891888040" required>
 
   <label>Courier Service (Optional)</label>
   <select id="courier">
@@ -83,24 +93,32 @@
     <option value="Shadowfax">Shadowfax</option>
     <option value="Amazon Shipping">Amazon Shipping</option>
     <option value="India Post">India Post</option>
-    <option value="Other">Other</option>
+    <option value="DTDC / Other">Other</option>
   </select>
 
   <label>AWB / Tracking No (Optional)</label>
-  <input type="text" id="awb" placeholder="Ex: 24935802">
+  <input type="text" id="awb" placeholder="Ex: 24935804">
 
   <button onclick="sendWhatsApp()">Send WhatsApp Notification</button>
 </div>
 
 <script>
   function sendWhatsApp() {
-    let rawPhone = document.getElementById('phone').value.replace(/\D/g, '');
-    if (!rawPhone || rawPhone.length < 10) {
-      alert("ദയവായി ശരിയായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക.");
-      return;
+    let digits = document.getElementById('phone').value.replace(/\D/g, '');
+
+    // Remove leading 0 if 11 digits (e.g., 08891888040 -> 8891888040)
+    if (digits.length === 11 && digits.startsWith('0')) {
+      digits = digits.slice(1);
     }
-    if (rawPhone.length === 10) {
-      rawPhone = "91" + rawPhone;
+
+    // Add country code 91 if 10 digits
+    if (digits.length === 10) {
+      digits = '91' + digits;
+    }
+
+    if (digits.length < 12) {
+      alert("Please enter a valid mobile number.");
+      return;
     }
 
     const courier = document.getElementById('courier').value;
@@ -110,17 +128,17 @@
     if (courier) extraInfo += `\nCourier: ${courier}`;
     if (awb) extraInfo += `\nAWB No: ${awb}`;
 
-    const message = 
+    const message =
 `📦 *BLUEIN BLACK LOGISTICS*
 
-YOUR PACKAGE ARRIVED AT BLUEIN BLACK LOGISTICS. PLZ COLLECT ASAP.
+YOUR PACKAGE ARRIVED AT BLUEIN BLACK LOGISTICS PLZ COLLECT ASAP
 
 നിങ്ങളുടെ കൊറിയർ പാർസൽ പത്തനംതിട്ടയിലെ *Bluein Black Logistics* ഓഫീസിൽ എത്തിയിട്ടുണ്ട്. ദയവായി എത്രയും വേഗം വന്ന് കൈപ്പറ്റുക.${extraInfo}
 
 📍 *Location:* Kairali Building, Ring Road, Pathanamthitta
 📞 *Contact:* +91 7592 888 789`;
 
-    const url = `https://wa.me/${rawPhone}?text=${encodeURIComponent(message)}`;
+    const url = `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank');
   }
 </script>

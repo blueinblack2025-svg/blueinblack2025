@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bluein Black Logistics - Parcel Arrival Alert</title>
+  <title>Bluein Black Logistics - Parcel Arrival Alert (Direct Phone Scanner)</title>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
       --bg: #0b1120;
@@ -13,6 +14,7 @@
       --primary-hover: #1d4ed8;
       --accent: #22c55e;
       --accent-hover: #16a34a;
+      --warn: #f59e0b;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -23,22 +25,22 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 20px 14px;
+      padding: 18px 14px;
     }
     .container {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 22px;
+      padding: 20px;
       box-shadow: 0 12px 30px rgba(0,0,0,0.45);
     }
     .header {
       text-align: center;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 16px;
-      margin-bottom: 18px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
     }
     .badge {
       display: inline-block;
@@ -48,50 +50,132 @@
       font-weight: 700;
       padding: 4px 12px;
       border-radius: 999px;
-      letter-spacing: 0.5px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-    h1 { font-size: 20px; font-weight: 800; letter-spacing: 0.3px; }
-    .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
-    .form-group { margin-bottom: 14px; }
-    label { display: block; font-size: 13px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
-    input, select, textarea {
+    h1 { font-size: 19px; font-weight: 800; }
+    .sub { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+
+    .scan-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .scan-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #93c5fd;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .scan-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-scan {
+      background: #1d4ed8;
+      color: #fff;
+      border: none;
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-scan:hover { background: #1e40af; }
+    .btn-cam-stop {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      width: 100%;
+    }
+    video {
+      width: 100%;
+      max-height: 240px;
+      border-radius: 10px;
+      background: #000;
+      margin-top: 10px;
+      display: none;
+      object-fit: cover;
+    }
+    .status-bar {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #fbbf24;
+      min-height: 18px;
+    }
+    .detected-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chip {
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid #22c55e;
+      color: #86efac;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip:hover { background: rgba(34, 197, 94, 0.3); }
+
+    .form-group { margin-bottom: 13px; }
+    label { display: block; font-size: 12.5px; font-weight: 600; color: #cbd5e1; margin-bottom: 5px; }
+    input, select {
       width: 100%;
       background: #0f172a;
       border: 1px solid #334155;
       color: var(--text);
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       font-size: 14px;
       outline: none;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    input:focus, select:focus { border-color: var(--primary); }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
     .preview-box {
       background: #0f172a;
       border: 1px dashed #334155;
       border-radius: 10px;
       padding: 12px;
-      margin-top: 10px;
-      font-size: 13px;
+      margin-top: 6px;
+      font-size: 12.5px;
       line-height: 1.55;
       white-space: pre-wrap;
       color: #e2e8f0;
-      max-height: 240px;
+      max-height: 220px;
       overflow-y: auto;
     }
     .btn-group {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
-    button, .btn-link {
+    button.main-btn, .btn-link {
       width: 100%;
       border: none;
-      padding: 13px;
+      padding: 12.5px;
       border-radius: 10px;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
@@ -100,14 +184,12 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: 0.15s;
     }
     .btn-wa { background: var(--accent); color: #052e16; }
     .btn-wa:hover { background: var(--accent-hover); }
     .btn-copy { background: var(--primary); color: #fff; }
     .btn-copy:hover { background: var(--primary-hover); }
     .btn-map { background: #1e293b; color: #93c5fd; border: 1px solid #334155; font-size: 13px; padding: 10px; }
-    .btn-map:hover { background: #334155; }
     .toast {
       position: fixed;
       bottom: 20px;
@@ -128,14 +210,30 @@
   <div class="container">
     <div class="header">
       <div class="badge">BLUEIN BLACK LOGISTICS</div>
-      <h1>Parcel Arrival Notification</h1>
-      <p class="sub">English + Malayalam Alert with Office Location Map</p>
+      <h1>Direct Phone Number Scanner</h1>
+      <p class="sub">AWB/Tracking ഇല്ലെങ്കിലും ലേബലിൽ നിന്നും 10-അക്ക ഫോൺ നമ്പർ നേരിട്ട് പിടിച്ചെടുക്കാം</p>
+    </div>
+
+    <div class="scan-box">
+      <div class="scan-title">
+        <span>📲 ലേബൽ സ്കാൻ ചെയ്ത് ഫോൺ നമ്പർ എടുക്കുക</span>
+      </div>
+      <div class="scan-actions">
+        <button type="button" class="btn-scan" onclick="startLiveCamera()">📷 Live Camera Scan</button>
+        <button type="button" class="btn-scan" onclick="document.getElementById('photoFile').click()">🖼️ Photo / Gallery Scan</button>
+      </div>
+      <input type="file" id="photoFile" accept="image/*" capture="environment" style="display:none" onchange="scanUploadedPhoto(event)" />
+      <video id="video" playsinline autoplay></video>
+      <button type="button" id="stopCamBtn" class="btn-cam-stop" style="display:none" onclick="stopLiveCamera()">⏹️ Stop Camera & Capture</button>
+      <canvas id="canvas" style="display:none"></canvas>
+      <div class="status-bar" id="scanStatus">ലേബലിലെ കസ്റ്റമറുടെ ഫോൺ നമ്പറിലേക്ക് ക്യാമറ/ഫോട്ടോ തിരിക്കുക.</div>
+      <div class="detected-chips" id="detectedChips"></div>
     </div>
 
     <div class="row">
       <div class="form-group">
         <label for="phone">Customer Mobile Number *</label>
-        <input type="tel" id="phone" placeholder="e.g. 9847012345" oninput="updatePreview()" />
+        <input type="tel" id="phone" placeholder="Auto-filled or 10-digit no." oninput="updatePreview()" />
       </div>
       <div class="form-group">
         <label for="customerName">Customer Name (Optional)</label>
@@ -160,18 +258,18 @@
       </div>
       <div class="form-group">
         <label for="awb">Tracking / AWB No. (Optional)</label>
-        <input type="text" id="awb" placeholder="e.g. 26288100057476" oninput="updatePreview()" />
+        <input type="text" id="awb" placeholder="Optional - leave blank if none" oninput="updatePreview()" />
       </div>
     </div>
 
     <div class="form-group">
-      <label>Message Preview (English & Malayalam)</label>
+      <label>Message Preview (English + Malayalam)</label>
       <div class="preview-box" id="preview"></div>
     </div>
 
     <div class="btn-group">
-      <button type="button" class="btn-wa" onclick="sendWhatsApp()">📲 Send via WhatsApp</button>
-      <button type="button" class="btn-copy" onclick="copyMessage()">📋 Copy Full Message (with Map Link)</button>
+      <button type="button" class="main-btn btn-wa" onclick="sendWhatsApp()">📲 Send via WhatsApp</button>
+      <button type="button" class="main-btn btn-copy" onclick="copyMessage()">📋 Copy Full Message (with Map Link)</button>
       <a class="btn-link btn-map" href="https://maps.google.com/?q=9.269020,76.791362" target="_blank" rel="noopener">📍 Preview Office Location on Google Maps</a>
     </div>
   </div>
@@ -181,6 +279,9 @@
   <script>
     const MAP_LINK = "https://maps.google.com/?q=9.269020,76.791362";
     const OFFICE_PHONE = "+91 7592 888 789";
+    let stream = null;
+    let scanTimer = null;
+    let isRecognizing = false;
 
     function buildMessage() {
       const name = document.getElementById("customerName").value.trim();
@@ -222,6 +323,110 @@ ${MAP_LINK}`;
       document.getElementById("preview").textContent = buildMessage();
     }
 
+    // Extracts valid 10-digit Indian mobile numbers (starting with 6-9) from scanned text
+    function extractMobileNumbers(rawText) {
+      const cleaned = rawText.replace(/[\s\-().]/g, "");
+      const matches = cleaned.match(/(?:\+?91|0)?([6-9]\d{9})/g) || [];
+      const unique = [];
+      for (const m of matches) {
+        const digits = m.replace(/\D/g, "");
+        const tenDigit = digits.length > 10 ? digits.slice(-10) : digits;
+        if (tenDigit.length === 10 && !unique.includes(tenDigit)) {
+          unique.push(tenDigit);
+        }
+      }
+      return unique;
+    }
+
+    function applyPhone(num) {
+      document.getElementById("phone").value = num;
+      updatePreview();
+      document.getElementById("scanStatus").textContent = `✅ ഫോൺ നമ്പർ ക്യാപ്ചർ ചെയ്തു: ${num}`;
+    }
+
+    function renderPhoneChips(numbers) {
+      const container = document.getElementById("detectedChips");
+      container.innerHTML = "";
+      if (!numbers.length) return;
+
+      applyPhone(numbers[0]);
+      numbers.forEach((num) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chip";
+        chip.textContent = `📞 ${num}`;
+        chip.onclick = () => applyPhone(num);
+        container.appendChild(chip);
+      });
+    }
+
+    async function runOCRFromSource(sourceEl, isLiveFrame = false) {
+      if (isRecognizing) return;
+      isRecognizing = true;
+      const statusEl = document.getElementById("scanStatus");
+      if (!isLiveFrame) statusEl.textContent = "🔍 ലേബലിൽ നിന്നും ഫോൺ നമ്പർ വായിക്കുന്നു...";
+
+      try {
+        const result = await Tesseract.recognize(sourceEl, "eng");
+        const found = extractMobileNumbers(result.data.text || "");
+        if (found.length > 0) {
+          renderPhoneChips(found);
+          if (isLiveFrame) stopLiveCamera();
+        } else if (!isLiveFrame) {
+          statusEl.textContent = "⚠️ 10-അക്ക ഫോൺ നമ്പർ വ്യക്തമായില്ല. ലേബലിന്റെ ഫോൺ നമ്പർ ഭാഗം അടുത്ത് പിടിച്ച് വീണ്ടും ശ്രമിക്കുക.";
+        }
+      } catch (err) {
+        if (!isLiveFrame) statusEl.textContent = "❌ സ്കാൻ ചെയ്യാൻ കഴിഞ്ഞില്ല. നേരിട്ട് നമ്പർ നൽകുക.";
+      } finally {
+        isRecognizing = false;
+      }
+    }
+
+    async function startLiveCamera() {
+      const video = document.getElementById("video");
+      const stopBtn = document.getElementById("stopCamBtn");
+      const statusEl = document.getElementById("scanStatus");
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } }
+        });
+        video.srcObject = stream;
+        video.style.display = "block";
+        stopBtn.style.display = "block";
+        statusEl.textContent = "📷 ക്യാമറ ഓൺ ആണ് — ഫോൺ നമ്പറിലേക്ക് പിടിക്കുക...";
+
+        const canvas = document.getElementById("canvas");
+        scanTimer = setInterval(() => {
+          if (video.readyState === video.HAVE_ENOUGH_DATA) {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext("2d").drawImage(video, 0, 0);
+            runOCRFromSource(canvas, true);
+          }
+        }, 1800);
+      } catch (e) {
+        statusEl.textContent = "⚠️ ക്യാമറ തുറക്കാനായില്ല. 'Photo / Gallery Scan' ഉപയോഗിക്കുക.";
+      }
+    }
+
+    function stopLiveCamera() {
+      if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
+      if (stream) {
+        stream.getTracks().forEach((t) => t.stop());
+        stream = null;
+      }
+      document.getElementById("video").style.display = "none";
+      document.getElementById("stopCamBtn").style.display = "none";
+    }
+
+    function scanUploadedPhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => runOCRFromSource(img, false);
+      img.src = URL.createObjectURL(file);
+    }
+
     function formatPhone(raw) {
       let digits = raw.replace(/\D/g, "");
       if (digits.length === 10) digits = "91" + digits;
@@ -229,29 +434,23 @@ ${MAP_LINK}`;
     }
 
     function sendWhatsApp() {
-      const rawPhone = document.getElementById("phone").value.trim();
-      const phone = formatPhone(rawPhone);
+      const phone = formatPhone(document.getElementById("phone").value.trim());
       if (phone.length < 12) {
-        alert("ദയവായി 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക (Please enter a valid 10-digit mobile number).");
-        document.getElementById("phone").focus();
+        alert("ദയവായി 10 അക്ക മൊബൈൽ നമ്പർ സ്കാൻ ചെയ്യുകയോ നൽകുകയോ ചെയ്യുക.");
         return;
       }
-
       const text = encodeURIComponent(buildMessage());
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
       if (isMobile) {
         window.location.href = `whatsapp://send?phone=${phone}&text=${text}`;
       } else {
-        // Reuses the exact same named tab ("blueinblack_wa") so multiple browser windows never pile up
         const waWin = window.open(`https://web.whatsapp.com/send?phone=${phone}&text=${text}`, "blueinblack_wa");
         if (waWin) waWin.focus();
       }
     }
 
     function copyMessage() {
-      const msg = buildMessage();
-      navigator.clipboard.writeText(msg).then(() => {
+      navigator.clipboard.writeText(buildMessage()).then(() => {
         const toast = document.getElementById("toast");
         toast.style.display = "block";
         setTimeout(() => { toast.style.display = "none"; }, 2200);

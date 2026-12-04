@@ -232,6 +232,50 @@
       color: #07090d;
     }
 
+    .card-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-sm-outline {
+      padding: 6px 11px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--navy);
+      color: var(--navy);
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .btn-sm-outline:hover {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-sm-wa {
+      padding: 6px 11px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      border: none;
+      color: #ffffff;
+      background: var(--wa-green);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .btn-sm-wa:hover {
+      background: var(--wa-hover);
+    }
+
     /* Hero Section */
     .hero-section {
       background: radial-gradient(circle at top left, #171c28 0%, #07090d 65%, #040508 100%);
@@ -1762,7 +1806,7 @@
       display: block;
     }
 
-    /* ZAMI — B&B HOLDING Virtual Assistant */
+    /* ZAMI — BB HOLDING Virtual Assistant */
     .zami-dock {
       position: fixed;
       bottom: 18px;

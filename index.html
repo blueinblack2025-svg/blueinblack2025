@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BB HOLDING | PRINTING &amp; LOGISTICS — ISO 9001:2015 Certified</title>
   <meta name="description" content="BB HOLDING in Pathanamthitta — PRINTING &amp; LOGISTICS. ISO 9001:2015 Certified (No: 25-07-2015606). Multi-brand parcel tracking for Sree Gokulam Speed &amp; Safe, Shree Maruti, Delhivery, India Post, Xpressbees, Amazon Shipping, Shadowfax, DHL, FedEx, Aramex &amp; UPS." />
+
+  <!-- Web Icon (Favicon) -->
+  <link rel="icon" type="image/png" href="favicon-b.png" />
+  <link rel="shortcut icon" href="favicon-b.png" />
+  <link rel="apple-touch-icon" href="favicon-b.png" />
+
   <style>
     :root {
       --navy: #0b1f44;
@@ -3306,7 +3312,7 @@
         </div>
       </div>
 
-      <!-- 16:9 Season Video Slot (Between Google Reviews and Headquarters Location Map) -->
+      <!-- 16:9 Season Video Showcase Section (Between Google Reviews and Headquarters Location Map) -->
       <div class="season-video-section" id="season-video">
         <div class="season-video-head">
           <h3>Season Showcase &mdash; BB HOLDING</h3>
@@ -4315,7 +4321,7 @@
     function formatGokulamResponse(awb, payload) {
       const rows = Array.isArray(payload?.data) ? payload.data : [];
       if (!rows.length) {
-return `<div style="color:#b45309; font-weight:700;">No live tracking records returned for Consignment: ${escHtml(awb)}</div>`;
+        return `<div style="color:#b45309; font-weight:700;">No live tracking records returned for Consignment: ${escHtml(awb)}</div>`;
       }
 
       const first = rows[0];
@@ -4830,12 +4836,10 @@ return `<div style="color:#b45309; font-weight:700;">No live tracking records re
 
       isoImg.addEventListener('error', tryNext);
 
-      // If already failed before listener attached
       if (isoImg.complete && isoImg.naturalWidth === 0) {
         tryNext();
       }
 
-      // Sync lightbox image fallback as well
       if (lbImg) {
         lbImg.addEventListener('error', function () {
           if (activeGalleryKey === 'isocert' && idx < candidates.length - 1) {
@@ -4845,10 +4849,6 @@ return `<div style="color:#b45309; font-weight:700;">No live tracking records re
         });
       }
     })();
-
-
-
-
 
     /* Enter key inside AWB input triggers Track Parcel Now immediately */
     (function ensureEnterTrackBinding() {
@@ -4871,9 +4871,6 @@ return `<div style="color:#b45309; font-weight:700;">No live tracking records re
         attach();
       }
     })();
-
-
-
   </script>
 
 </body>

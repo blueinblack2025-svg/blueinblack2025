@@ -7,9 +7,9 @@
   <meta name="description" content="BB HOLDING in Pathanamthitta — PRINTING &amp; LOGISTICS. ISO 9001:2015 Certified (No: 25-07-2015606). Multi-brand parcel tracking for Sree Gokulam Speed &amp; Safe, Shree Maruti, Delhivery, India Post, Xpressbees, Amazon Shipping, Shadowfax, DHL, FedEx, Aramex &amp; UPS." />
 
   <!-- Web Icon (Favicon) -->
-  <link rel="icon" type="image/png" href="favicon-b.png" />
-  <link rel="shortcut icon" href="favicon-b.png" />
-  <link rel="apple-touch-icon" href="favicon-b.png" />
+  <link rel="icon" type="image/png" href="favicon-b.png?v=11" />
+  <link rel="shortcut icon" href="favicon-b.png?v=11" />
+  <link rel="apple-touch-icon" href="favicon-b.png?v=11" />
 
   <style>
     :root {
@@ -134,10 +134,11 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 15px;
-      font-size: 13px;
+      gap: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       color: #cbd5e1;
+      flex-wrap: wrap;
     }
 
     .nav-links a:hover {
@@ -151,6 +152,20 @@
       padding: 3px 9px;
       border-radius: 5px;
       font-weight: 700;
+    }
+
+    .nav-links a.nav-tool-pill {
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.55);
+      color: #93c5fd;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    .nav-links a.nav-tool-pill:hover {
+      background: rgba(59, 130, 246, 0.28);
+      color: #ffffff;
     }
 
     .nav-actions {
@@ -188,6 +203,33 @@
 
     .btn-top-gold:hover {
       background: #eab308;
+    }
+
+    /* Quick Hub Strip for Track / Arrival / Booking */
+    .hub-quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .hub-quick-link {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fbbf24;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.15s;
+    }
+
+    .hub-quick-link:hover {
+      background: var(--gold-bright);
+      color: #07090d;
     }
 
     /* Hero Section */
@@ -2432,10 +2474,13 @@
       </a>
 
       <nav class="nav-links">
-        <a href="#track-parcel" class="nav-track-pill">&#128269; Track Parcel</a>
+        <a href="track.html" class="nav-tool-pill">&#128230; Track</a>
+        <a href="arrival.html" class="nav-tool-pill">&#128276; Arrival</a>
+        <a href="book.html" class="nav-tool-pill">&#128666; Booking</a>
+        <a href="#track-parcel" class="nav-track-pill">&#128269; Live Track</a>
         <a href="#printing-services">Print Work &amp; Quote</a>
         <a href="#logistics-gallery">Logistics Work</a>
-        <a href="#courier-network">11 Couriers &amp; Pickup</a>
+        <a href="#courier-network">11 Couriers</a>
         <a href="#divisions">Divisions &amp; ISO</a>
         <a href="#happy-clients">Happy Clients</a>
         <a href="#google-reviews">Reviews</a>
@@ -2497,6 +2542,11 @@
           <div>
             <h1>Commercial <span>DTF Printing</span> &amp; Multi-Brand <span>Courier Hub</span></h1>
             <p style="margin-top: 6px;">Authorized pickup center for 11 domestic &amp; international courier networks alongside commercial DTF, sublimation &amp; mug printing, ID card printing, and corporate uniforms — operated by <strong>bluein black printing &amp; logistics</strong>.</p>
+            <div class="hub-quick-bar">
+              <a href="track.html" class="hub-quick-link">&#128230; Track Page</a>
+              <a href="arrival.html" class="hub-quick-link">&#128276; Arrival Alert</a>
+              <a href="book.html" class="hub-quick-link">&#128666; Quick Booking</a>
+            </div>
           </div>
 
           <div class="mini-divisions">
@@ -3047,8 +3097,9 @@
               </ul>
             </div>
             <div class="card-btns">
-              <a href="#logistics-quote-box" class="btn-sm-outline">Book Free Pickup / Rate</a>
-              <a href="https://wa.me/917592888789?text=Hello%20BLUEIN%20BLACK%20LOGISTICS,%20I%20want%20to%20book%20a%20courier." target="_blank" rel="noopener" class="btn-sm-wa">Chat Logistics Dept.</a>
+              <a href="track.html" class="btn-sm-outline">Track</a>
+              <a href="arrival.html" class="btn-sm-outline">Arrival</a>
+              <a href="book.html" class="btn-sm-wa">Booking</a>
             </div>
           </div>
 

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BB Holding CRM</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    h1 { margin: 0 0 4px; font-size: 22px; }
+    .sub { color: #94a3b8; font-size: 13px; margin-bottom: 18px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    input, select, button { padding: 10px 12px; border-radius: 7px; border: 1px solid #475569; font-size: 14px; }
+    input, select { background: #0f172a; color: #f8fafc; width: 100%; box-sizing: border-box; }
+    button { background: #2563eb; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    button:hover { background: #1d4ed8; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; background: #334155; }
+    .btn-wa { background: #16a34a; text-decoration: none; display: inline-block; color: #fff; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+    .lead { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 12px; margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; }
+    .badge { background: #1d4ed8; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .msg-box { width: 100%; background: #1e293b; color: #e2e8f0; border: 1px dashed #475569; border-radius: 6px; padding: 8px; font-size: 12px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>BB HOLDING CRM</h1>
+    <div class="sub">Bluein Black Logistics (7592888789) &amp; Bluein Black Printing (8891888040)</div>
+
+    <div class="card">
+      <form id="leadForm" class="grid">
+        <select id="unit">
+          <option value="LOGISTICS">LOGISTICS (7592888789)</option>
+          <option value="PRINTING">PRINTING (8891888040)</option>
+        </select>
+        <input id="customerName" placeholder="Customer Name" required />
+        <input id="phone" placeholder="10-digit Phone" required />
+        <input id="category" placeholder="Service (Parcel / DTF / Mug)" />
+        <input id="notes" placeholder="Notes / Tracking / Order" />
+        <button type="submit">Save Lead</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>Saved Leads</strong>
+        <button class="btn-sm" onclick="loadLeads()">Refresh</button>
+      </div>
+      <div id="leadsList">Loading...</div>
+    </div>
+  </div>
+
+  <script>
+    const API = "https://bb-crm.blueinblack2025.workers.dev";
+
+    function buildMsg(l) {
+      if (l.unit === "PRINTING") {
+        return `Hello ${l.customerName}, greetings from Bluein Black Printing (Kairali Building, Ring Road, Pathanamthitta | +91 8891 888 040). Regarding your ${l.category} request: ${l.notes || "We have received your details."}`;
+      }
+      return `Hello ${l.customerName}, greetings from Bluein Black Logistics (Kairali Building, Ring Road, Pathanamthitta | +91 7592 888 789). Regarding your ${l.category} shipment: ${l.notes || "Please contact us for details."}`;
+    }
+
+    async function loadLeads() {
+      const box = document.getElementById("leadsList");
+      const res = await fetch(`${API}/api/leads`);
+      const data = await res.json();
+      if (!data.ok || !data.leads.length) {
+        box.innerHTML = "<p style='color:#94a3b8'>No leads yet.</p>";
+        return;
+      }
+      box.innerHTML = data.leads.map(l => {
+        const msg = buildMsg(l);
+        const waUrl = `https://wa.me/${l.phone}?text=${encodeURIComponent(msg)}`;
+        return `
+          <div class="lead">
+            <div>
+              <span class="badge">${l.unit}</span>
+              <strong>${l.customerName}</strong> — <span>${l.phone}</span>
+              <div style="font-size:12px;color:#94a3b8;margin-top:3px;">${l.category} | Status: <strong>${l.status}</strong></div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <a class="btn-wa" href="${waUrl}" target="_blank" rel="noopener">WhatsApp</a>
+              <button class="btn-sm" onclick="markContacted('${l.id}')">Contacted</button>
+            </div>
+            <div class="msg-box">${msg}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function markContacted(id) {
+      await fetch(`${API}/api/leads`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, status: "CONTACTED" })
+      });
+      loadLeads();
+    }
+
+    document.getElementById("leadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        unit: document

@@ -4824,17 +4824,46 @@
       `;
     }
 
+    async function fetchAtlanticDirect(awb) {
+      const [detRes, evRes] = await Promise.all([
+        fetch("https://cloud.atlanticcourier.net/Track/TrackDataList", {
+          method: "POST",
+          headers: { "Content-Type": "application/json; charset=utf-8", "Accept": "application/json" },
+          body: JSON.stringify({ awbno: awb }),
+        }),
+        fetch("https://cloud.atlanticcourier.net/Track/GetAWB_DataTrack", {
+          method: "POST",
+          headers: { "Content-Type": "application/json; charset=utf-8", "Accept": "application/json" },
+          body: JSON.stringify({ awbno: awb }),
+        }),
+      ]);
+      const detJson = detRes.ok ? await detRes.json() : null;
+      const evJson = evRes.ok ? await evRes.json() : null;
+      const detList = Array.isArray(detJson?.result) ? detJson.result : (Array.isArray(detJson) ? detJson : []);
+      const evList = Array.isArray(evJson) ? evJson : (Array.isArray(evJson?.result) ? evJson.result : []);
+      if (detList.length || evList.length) {
+        return { result: detList, events: evList };
+      }
+      return null;
+    }
+
     async function trackInPage() {
       const awb = document.getElementById("awbInput").value.trim();
-      const partner = document.getElementById("courierSelect").value;
+      let partner = document.getElementById("courierSelect").value;
       const outBox = document.getElementById("inPageTrackResult");
-      const meta = PARTNER_META[partner] || { label: partner, mode: "inpage" };
 
       if (!awb) {
         outBox.style.display = "block";
         outBox.innerHTML = `<strong style="color:#dc2626;">Please enter a Consignment / AWB / Docket Number.</strong>`;
         return;
       }
+
+      if (/^\d{10}$/.test(awb) && partner !== "shreemaruti" && partner !== "delhivery") {
+        partner = "atlantic";
+        const sel = document.getElementById("courierSelect");
+        if (sel) sel.value = "atlantic";
+      }
+      const meta = PARTNER_META[partner] || { label: partner, mode: "inpage" };
 
       if (meta.mode === "direct_redirect") {
         const targetUrl = meta.getUrl(awb);
@@ -4886,25 +4915,9 @@
 
         if ((partner === "atlantic" || partner === "blueinblackinternational") && !hasLiveData) {
           try {
-            const [detRes, evRes] = await Promise.all([
-              fetch("https://cloud.atlanticcourier.net/Track/TrackDataList", {
-                method: "POST",
-                headers: { "Content-Type": "application/json; charset=utf-8", "Accept": "application/json" },
-                body: JSON.stringify({ awbno: awb }),
-              }),
-              fetch("https://cloud.atlanticcourier.net/Track/GetAWB_DataTrack", {
-                method: "POST",
-                headers: { "Content-Type": "application/json; charset=utf-8", "Accept": "application/json" },
-                body: JSON.stringify({ awbno: awb }),
-              }),
-            ]);
-            const detJson = detRes.ok ? await detRes.json() : null;
-            const evJson = evRes.ok ? await evRes.json() : null;
-            if ((detJson && detJson.result && detJson.result.length) || (Array.isArray(evJson) && evJson.length)) {
-              resolvedData = {
-                result: detJson?.result || [],
-                events: Array.isArray(evJson) ? evJson : [],
-              };
+            const directIntl = await fetchAtlanticDirect(awb);
+            if (directIntl) {
+              resolvedData = directIntl;
               hasLiveData = true;
             }
           } catch (e) {}

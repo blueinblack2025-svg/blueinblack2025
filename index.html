@@ -2711,7 +2711,7 @@
               <optgroup label="Domestic &amp; Express Networks">
                 <option value="speedandsafe">Sree Gokulam Speed &amp; Safe</option>
                 <option value="shreemaruti">Shree Maruti Courier</option>
-                <option value="atlantic">Atlantic Courier (Bluein Black)</option>
+                <option value="atlantic">Bluein Black International</option>
                 <option value="delhivery">Delhivery</option>
                 <option value="indiapost">India Post (Speed Post / Parcel)</option>
                 <option value="xpressbees">Xpressbees</option>
@@ -3085,7 +3085,7 @@
                 <option value="Best Rate / Fastest">Best Rate / Fastest</option>
                 <option value="Sree Gokulam Speed &amp; Safe">Sree Gokulam Speed &amp; Safe</option>
                 <option value="Shree Maruti Courier">Shree Maruti Courier</option>
-                <option value="Atlantic Courier">Atlantic Courier</option>
+                <option value="Bluein Black International">Bluein Black International</option>
                 <option value="Delhivery / Amazon Shipping">Delhivery / Amazon</option>
                 <option value="DHL / FedEx Express">DHL / FedEx</option>
                 <option value="Aramex / UPS">Aramex / UPS</option>
@@ -3792,7 +3792,7 @@
             `<select id="zamiCourierSelect">` +
               `<option value="speedandsafe">Sree Gokulam Speed &amp; Safe</option>` +
               `<option value="shreemaruti">Shree Maruti Courier</option>` +
-              `<option value="atlantic">Atlantic Courier (Bluein Black)</option>` +
+              `<option value="atlantic">Bluein Black International</option>` +
               `<option value="delhivery">Delhivery</option>` +
               `<option value="indiapost">India Post (Speed Post / Parcel)</option>` +
               `<option value="xpressbees">Xpressbees</option>` +
@@ -3928,7 +3928,7 @@
               const latestEv = events[0] || {};
               const st = latestEv.Comment || detail?.ExcpName || (detail?.Excp_Code === "null" ? "In Transit" : "Updated");
               addZamiBotHtml(
-                `<strong>Atlantic Courier (${escHtml(cleanAwb)})</strong><br/>` +
+                `<strong>Bluein Black International (${escHtml(cleanAwb)})</strong><br/>` +
                 `Service Provider: <strong>Bluein Black</strong><br/>` +
                 `Status: <strong>${escHtml(String(st).trim())}</strong><br/>` +
                 `Route: ${escHtml(detail?.Origin || latestEv.Location || "-")} &rarr; ${escHtml(detail?.Destination || "-")}`
@@ -4011,7 +4011,7 @@
     async function lookupAwbInZami(awb) {
       const cleanAwb = awb.trim();
       const partnersToTry = [
-        { key: "atlantic", label: "Atlantic Courier (Bluein Black)" },
+        { key: "atlantic", label: "Bluein Black International" },
         { key: "speedandsafe", label: "Sree Gokulam Speed & Safe" },
         { key: "shreemaruti", label: "Shree Maruti Courier" },
         { key: "delhivery", label: "Delhivery" },
@@ -4360,7 +4360,7 @@
     const PARTNER_META = {
       speedandsafe: { label: "Sree Gokulam Speed & Safe", mode: "inpage" },
       shreemaruti: { label: "Shree Maruti Courier", mode: "inpage" },
-      atlantic: { label: "Atlantic Courier", mode: "inpage" },
+      atlantic: { label: "Bluein Black International", mode: "inpage" },
       delhivery: { label: "Delhivery", mode: "inpage" },
       indiapost: {
         label: "India Post",
@@ -4464,10 +4464,10 @@
         return `
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
             <div>
-              <strong style="color:#0b1f44; font-size:14px;">Atlantic Courier &mdash; AWB: ${escHtml(awb)}</strong>
+              <strong style="color:#0b1f44; font-size:14px;">Bluein Black International &mdash; AWB: ${escHtml(awb)}</strong>
               <p style="font-size:12.5px; color:#b45309; margin-top:3px; font-weight:600;">Service Provider: Bluein Black &bull; No live tracking scan rows returned right now.</p>
             </div>
-            <a href="https://cloud.atlanticcourier.net/Track/Track?AWBNo=${encodeURIComponent(awb)}" target="_blank" rel="noopener" class="btn-top btn-top-navy">Open Atlantic Portal &rarr;</a>
+            <a href="https://cloud.atlanticcourier.net/Track/Track?AWBNo=${encodeURIComponent(awb)}" target="_blank" rel="noopener" class="btn-top btn-top-navy">Open Tracking Portal &rarr;</a>
           </div>
         `;
       }
@@ -4884,7 +4884,7 @@
         let resolvedData = json?.data;
         let hasLiveData = Boolean(json?.ok && resolvedData);
 
-        if (partner === "atlantic" && !hasLiveData) {
+        if ((partner === "atlantic" || partner === "blueinblackinternational") && !hasLiveData) {
           try {
             const [detRes, evRes] = await Promise.all([
               fetch("https://cloud.atlanticcourier.net/Track/TrackDataList", {
@@ -4925,14 +4925,14 @@
         }
 
         if (!hasLiveData) {
-          if (partner === "atlantic") {
+          if (partner === "atlantic" || partner === "blueinblackinternational") {
             outBox.innerHTML = `
               <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
                 <div>
-                  <strong style="color:#0b1f44; font-size:14px;">Atlantic Courier &mdash; AWB: ${escHtml(awb)}</strong>
+                  <strong style="color:#0b1f44; font-size:14px;">Bluein Black International &mdash; AWB: ${escHtml(awb)}</strong>
                   <p style="font-size:12.5px; color:#b45309; margin-top:3px; font-weight:600;">Service Provider: Bluein Black &bull; No live tracking scan rows returned right now.</p>
                 </div>
-                <a href="https://cloud.atlanticcourier.net/Track/Track?AWBNo=${encodeURIComponent(awb)}" target="_blank" rel="noopener" class="btn-top btn-top-navy">Open Atlantic Portal &rarr;</a>
+                <a href="https://cloud.atlanticcourier.net/Track/Track?AWBNo=${encodeURIComponent(awb)}" target="_blank" rel="noopener" class="btn-top btn-top-navy">Open Tracking Portal &rarr;</a>
               </div>
             `;
             return;
@@ -4953,9 +4953,9 @@
           return;
         }
 
-        const providerLabel = partner === "atlantic" ? "Bluein Black" : "Live on blueinblack.in";
+        const providerLabel = (partner === "atlantic" || partner === "blueinblackinternational") ? "Bluein Black International" : "Live on blueinblack.in";
         const content =
-          partner === "atlantic"
+          (partner === "atlantic" || partner === "blueinblackinternational")
             ? formatAtlanticResponse(awb, resolvedData)
             : partner === "shreemaruti"
             ? formatMarutiResponse(awb, resolvedData)

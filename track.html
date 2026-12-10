@@ -3,336 +3,108 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Track Shipment | Bluein Black International</title>
+  <title>Bluein Black Logistics — Track Shipment</title>
   <style>
-    :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --ink: #111827;
-      --muted: #6b7280;
-      --line: #e5e7eb;
-      --brand: #0f172a;
-      --accent: #2563eb;
-      --ok-bg: #dcfce7;
-      --ok-fg: #166534;
-      --warn-bg: #fef3c7;
-      --warn-fg: #92400e;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-    }
-    .wrap {
-      max-width: 920px;
-      margin: 28px auto;
-      padding: 0 16px;
-    }
-    .header {
-      background: var(--brand);
-      color: #fff;
-      padding: 20px 22px;
-      border-radius: 12px 12px 0 0;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .header h1 {
-      margin: 0;
-      font-size: 1.2rem;
-      letter-spacing: 0.3px;
-    }
-    .header span {
-      font-size: 0.85rem;
-      opacity: 0.85;
-    }
-    .search-box {
-      background: var(--card);
-      padding: 18px 22px;
-      border: 1px solid var(--line);
-      border-top: 0;
-      border-radius: 0 0 12px 12px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .search-box input {
-      flex: 1 1 240px;
-      padding: 11px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 1rem;
-    }
-    .search-box button {
-      padding: 11px 20px;
-      border: 0;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .search-box button:hover { opacity: 0.94; }
-    .panel {
-      margin-top: 18px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px 22px;
-      display: none;
-    }
-    .top-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
-    }
-    .badge {
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      background: var(--warn-bg);
-      color: var(--warn-fg);
-    }
-    .badge.delivered {
-      background: var(--ok-bg);
-      color: var(--ok-fg);
-    }
-    .grid {
-      margin-top: 16px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-    }
-    .meta-item {
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 10px 12px;
-    }
-    .meta-label {
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-    .meta-val {
-      margin-top: 4px;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-    h2 {
-      margin: 22px 0 10px;
-      font-size: 1rem;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--line);
-    }
-    th {
-      background: #f8fafc;
-      color: var(--muted);
-      font-size: 0.8rem;
-      text-transform: uppercase;
-    }
-    .msg {
-      margin-top: 14px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-    .err { color: #b91c1c; font-weight: 600; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #0f172a; padding: 20px; color: #0f172a; }
+    .card { max-width: 880px; margin: 24px auto; background: #fff; border-radius: 16px; border: 3px solid #f59e0b; overflow: hidden; }
+    .top { background: #0b1b3a; color: #fff; padding: 18px 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .top h1 { margin: 0; font-size: 19px; }
+    .top span { font-size: 13px; color: #cbd5e1; }
+    .bar { padding: 20px 22px; display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 12px; align-items: end; border-bottom: 1px solid #e2e8f0; }
+    @media (max-width: 720px) { .bar { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 11px 13px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15px; }
+    button { background: #0b2559; color: #fff; border: none; padding: 12px 20px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .out { padding: 20px 22px; display: none; }
+    .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .tag { display: inline-block; background: #dbeafe; color: #1e3a8a; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 6px; }
+    .title { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
+    .sub { margin: 0; font-size: 13px; color: #475569; }
+    .btn-link { background: #0b2559; color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 14px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="header">
-      <h1>Bluein Black International — Shipment Tracker</h1>
+  <div class="card">
+    <div class="top">
+      <h1>BLUEIN BLACK LOGISTICS — Live Shipment Tracking</h1>
       <span>Pathanamthitta • Domestic & International</span>
     </div>
-
-    <form class="search-box" id="trackForm">
-      <input
-        type="text"
-        id="awbInput"
-        placeholder="Enter AWB Number (e.g. 9221442890)"
-        autocomplete="off"
-        required
-      />
-      <button type="submit">Track Shipment</button>
-    </form>
-
-    <div class="msg" id="statusMsg"></div>
-
-    <div class="panel" id="resultPanel">
-      <div class="top-meta">
-        <div>
-          <div style="font-size:0.82rem;color:var(--muted);">AWB Number</div>
-          <div id="rAwb" style="font-size:1.25rem;font-weight:700;"></div>
-        </div>
-        <div id="rBadge" class="badge">Booked</div>
+    <div class="bar">
+      <div>
+        <label for="awb">Enter Consignment / AWB / Docket Number</label>
+        <input id="awb" type="text" placeholder="e.g. 24935968 or 9221442890" />
       </div>
-
-      <div class="grid">
-        <div class="meta-item"><div class="meta-label">Carrier</div><div class="meta-val" id="rCarrier">Bluein Black International</div></div>
-        <div class="meta-item"><div class="meta-label">Booking Date</div><div class="meta-val" id="rDate">-</div></div>
-        <div class="meta-item"><div class="meta-label">Origin → Destination</div><div class="meta-val" id="rRoute">-</div></div>
-        <div class="meta-item"><div class="meta-label">Consignee</div><div class="meta-val" id="rConsignee">-</div></div>
-        <div class="meta-item"><div class="meta-label">Service / Type</div><div class="meta-val" id="rService">-</div></div>
-        <div class="meta-item"><div class="meta-label">Weight / Pcs</div><div class="meta-val" id="rWeight">-</div></div>
+      <div>
+        <label for="carrier">Select Courier Network</label>
+        <select id="carrier">
+          <option value="auto">Auto Detect Courier</option>
+          <option value="speedandsafe">Sree Gokulam Speed & Safe</option>
+          <option value="shreemaruti">Shree Maruti Courier</option>
+          <option value="indiapost">India Post</option>
+          <option value="delhivery">Delhivery</option>
+          <option value="international">Bluein Black International</option>
+        </select>
       </div>
-
-      <h2>Tracking History</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Time</th>
-            <th>Location</th>
-            <th>Activity / Status</th>
-          </tr>
-        </thead>
-        <tbody id="scanBody"></tbody>
-      </table>
+      <button onclick="runTrack()">Track Parcel Now →</button>
     </div>
+    <div id="out" class="out"></div>
   </div>
 
   <script>
-    const WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
-    const form = document.getElementById("trackForm");
-    const input = document.getElementById("awbInput");
-    const panel = document.getElementById("resultPanel");
-    const statusMsg = document.getElementById("statusMsg");
-    const scanBody = document.getElementById("scanBody");
-
-    function safeText(val, fallback = "-") {
-      if (val === null || val === undefined) return fallback;
-      const s = String(val).trim();
-      return s && s.toLowerCase() !== "null" ? s : fallback;
-    }
-
-    function normalizePayload(raw, awbQuery) {
-      const row = Array.isArray(raw?.result)
-        ? raw.result[0]
-        : Array.isArray(raw?.data)
-          ? raw.data[0]
-          : raw;
-
-      if (!row || typeof row !== "object") return null;
-
-      const isIntl =
-        String(row.ProdName || "").toUpperCase().includes("INTL") ||
-        Boolean(row.Destination);
-
-      const carrier = isIntl
-        ? "Bluein Black International"
-        : safeText(row.carrier || row.Vendor_Name, "Bluein Black Logistics");
-
-      const scans = Array.isArray(row.scans) && row.scans.length
-        ? row.scans
-        : [
-            {
-              date: safeText(row.ActionDate1 || row.Keydate2, ""),
-              time: safeText(row.ActionTime, ""),
-              location: safeText(row.Location || row.Origin, ""),
-              status: safeText(row.Comment || row.status, "Shipment Booked")
-            }
-          ];
-
-      const statusText = safeText(
-        row.Delv_Date ? "Delivered" : (row.status || scans[0]?.status),
-        "Shipment Booked"
-      );
-
-      return {
-        awb: safeText(row.AwbNo || row.awb, awbQuery),
-        carrier,
-        date: safeText(row.Keydate2 || row.bookingDate),
-        origin: safeText(row.Origin || row.origin),
-        destination: safeText(row.Destination || row.destination),
-        consignee: safeText(row.Consignee_name || row.consignee),
-        service: safeText(row.serv_name || row.ProdName || row.service),
-        weight: row.actl_weight
-          ? `${row.actl_weight} ${safeText(row.Weight_Unit, "Kgs")} / ${safeText(row.pcs, "1")} pc`
-          : safeText(row.weight),
-        status: statusText,
-        scans
-      };
-    }
-
-    function renderShipment(data) {
-      document.getElementById("rAwb").textContent = data.awb;
-      document.getElementById("rCarrier").textContent = data.carrier;
-      document.getElementById("rDate").textContent = data.date;
-      document.getElementById("rRoute").textContent = `${data.origin} → ${data.destination}`;
-      document.getElementById("rConsignee").textContent = data.consignee;
-      document.getElementById("rService").textContent = data.service;
-      document.getElementById("rWeight").textContent = data.weight;
-
-      const badge = document.getElementById("rBadge");
-      badge.textContent = data.status;
-      badge.className = "badge" + (data.status.toLowerCase().includes("deliver") ? " delivered" : "");
-
-      scanBody.innerHTML = data.scans
-        .map((s) => `
-          <tr>
-            <td>${safeText(s.date)}</td>
-            <td>${safeText(s.time)}</td>
-            <td>${safeText(s.location)}</td>
-            <td>${safeText(s.status)}</td>
-          </tr>
-        `)
-        .join("");
-
-      panel.style.display = "block";
-    }
-
-    async function runTrack(awb) {
-      const cleanAwb = awb.trim();
-      if (!cleanAwb) return;
-      statusMsg.className = "msg";
-      statusMsg.textContent = "Fetching tracking details...";
-      panel.style.display = "none";
-
-      try {
-        const res = await fetch(`${WORKER_URL}?awb=${encodeURIComponent(cleanAwb)}`);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        const normalized = normalizePayload(json, cleanAwb);
-        if (!normalized) {
-          statusMsg.className = "msg err";
-          statusMsg.textContent = "No tracking record found for this AWB.";
-          return;
-        }
-        statusMsg.textContent = "";
-        renderShipment(normalized);
-      } catch (err) {
-        statusMsg.className = "msg err";
-        statusMsg.textContent = `Tracking error: ${err.message}`;
+    const PORTALS = {
+      speedandsafe: {
+        name: "Sree Gokulam Speed & Safe",
+        url: (a) => `https://www.gokulamcourier.com/track.php?awb=${encodeURIComponent(a)}`
+      },
+      shreemaruti: {
+        name: "Shree Maruti Courier",
+        url: (a) => `https://www.shreemaruti.com/track-your-shipment/?awb=${encodeURIComponent(a)}`
+      },
+      indiapost: {
+        name: "India Post",
+        url: () => "https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx"
+      },
+      delhivery: {
+        name: "Delhivery",
+        url: (a) => `https://www.delhivery.com/track-v2/package/${encodeURIComponent(a)}`
+      },
+      international: {
+        name: "Bluein Black International",
+        url: (a) => `https://www.atlantics.in/tracking?awb=${encodeURIComponent(a)}`
       }
+    };
+
+    function detect(awb) {
+      if (/^[A-Z]{2}\d{9}IN$/i.test(awb)) return "indiapost";
+      if (/^92\d{8}$/.test(awb)) return "international";
+      if (/^\d{7,8}$/.test(awb)) return "speedandsafe";
+      if (/^\d{10,12}$/.test(awb)) return "shreemaruti";
+      if (/^\d{13,15}$/.test(awb)) return "delhivery";
+      return "international";
     }
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      runTrack(input.value);
-    });
+    function runTrack() {
+      const awb = document.getElementById("awb").value.trim();
+      const sel = document.getElementById("carrier").value;
+      const out = document.getElementById("out");
+      if (!awb) return;
 
-    const params = new URLSearchParams(window.location.search);
-    const initialAwb = params.get("awb") || "9221442890";
-    input.value = initialAwb;
-    runTrack(initialAwb);
+      const key = sel === "auto" ? detect(awb) : sel;
+      const info = PORTALS[key] || PORTALS.international;
+
+      out.style.display = "block";
+      out.innerHTML = `
+        <div class="box">
+          <div>
+            <span class="tag">${info.name}</span>
+            <h2 class="title">${info.name} — AWB: ${awb}</h2>
+            <p class="sub">Origin: Pathanamthitta • Click button to view live scan events</p>
+          </div>
+          <a class="btn-link" href="${info.url(awb)}" target="_blank" rel="noopener">Open Tracking Portal →</a>
+        </div>
+      `;
+    }
   </script>
 </body>
 </html>

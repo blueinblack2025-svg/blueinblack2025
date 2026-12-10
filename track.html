@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bluein Black Domestic & International — Live Tracking</title>
+  <title>Bluein Black — Live Tracking</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
@@ -169,8 +169,8 @@
     <div class="panel">
       <div class="head">
         <div class="badge-live">● LIVE TRACKING</div>
-        <h1>BLUEIN BLACK DOMESTIC & INTERNATIONAL</h1>
-        <p class="sub">Pathanamthitta • Bluein Black Live Track</p>
+        <h1>BLUEIN BLACK LIVE TRACKING</h1>
+        <p class="sub">Pathanamthitta • Speed & Safe • Shree Maruti • International • India Post</p>
       </div>
 
       <div class="form-grid">
@@ -181,10 +181,10 @@
         <div>
           <label for="serviceSelect">Tracking Service</label>
           <select id="serviceSelect">
-            <option value="common">Bluein Black Domestic & International</option>
+            <option value="common">Bluein Black (Common Live Track)</option>
           </select>
         </div>
-        <button class="btn-primary" onclick="runLiveTrack()">Track Parcel Now →</button>
+        <button class="btn-primary" onclick="runBlueinBlackTrack()">Track Parcel Now →</button>
       </div>
 
       <div id="resultArea" class="result-area"></div>
@@ -194,8 +194,9 @@
   <script>
     const WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
 
-    function detectNetwork(awb) {
+    function detectBlueinBlackService(awb) {
       const clean = awb.trim();
+      if (/^[A-Za-z]{2}\d{9}[A-Za-z]{2}$/i.test(clean)) return "India Post";
       if (/^92\d{8}$/.test(clean) || /^[A-Za-z]{2}\d{8,}$/.test(clean)) return "International";
       if (/^\d{7,8}$/.test(clean)) return "Speed & Safe";
       return "Shree Maruti";
@@ -205,20 +206,21 @@
       const awb = new URLSearchParams(window.location.search).get("awb");
       if (awb) {
         document.getElementById("awbInput").value = awb;
-        runLiveTrack();
+        runBlueinBlackTrack();
       }
     });
 
-    async function runLiveTrack() {
+    async function runBlueinBlackTrack() {
       const awb = document.getElementById("awbInput").value.trim();
       const area = document.getElementById("resultArea");
       if (!awb) return;
 
-      const network = detectNetwork(awb);
+      const serviceName = detectBlueinBlackService(awb);
+      const displayLabel = `Bluein Black • ${serviceName}`;
       const customerLink = `${window.location.origin}${window.location.pathname}?awb=${encodeURIComponent(awb)}`;
 
       area.style.display = "block";
-      area.innerHTML = `<div class="res-card"><p class="res-meta">Fetching live status for <strong>${awb}</strong>...</p></div>`;
+      area.innerHTML = `<div class="res-card"><p class="res-meta">Fetching live tracking for <strong>${awb}</strong> under <strong>${displayLabel}</strong>...</p></div>`;
 
       let data = null;
       try {
@@ -230,7 +232,7 @@
       } catch (_) {}
 
       const statusText = (data && data.status) || "Booked / In Transit";
-      const originText = (data && data.origin) || "Pathanamthitta";
+      const originText = (data && data.origin) || (serviceName === "International" ? "COCHIN" : "Pathanamthitta");
       const destText = (data && data.destination) || "";
       const routeText = destText ? `${originText} → ${destText}` : originText;
       const scans = Array.isArray(data && data.scans) ? data.scans : [];
@@ -261,7 +263,7 @@
       } else {
         bodyHtml = `
           <div class="note-box">
-            <strong>Shipment Status:</strong> ${statusText} • <strong>Route:</strong> ${routeText}. Live hub scan rows will update as movement progresses.
+            <strong>${displayLabel}</strong> • Status: <strong>${statusText}</strong> • Route: <strong>${routeText}</strong>. Live scan updates will appear here as transit progresses.
           </div>
         `;
       }
@@ -270,8 +272,8 @@
         <div class="res-card">
           <div class="res-top">
             <div>
-              <span class="pill">Bluein Black Domestic & International • ${network}</span>
-              <h2 class="res-title">AWB / Docket: ${awb}</h2>
+              <span class="pill">${displayLabel}</span>
+              <h2 class="res-title">${displayLabel} — AWB: ${awb}</h2>
               <p class="res-meta">Route: ${routeText}</p>
             </div>
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">

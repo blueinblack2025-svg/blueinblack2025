@@ -3,77 +3,133 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Book Shipment — Bluein Black Logistics</title>
+  <title>Bluein Black Logistics — Live Shipment Tracking</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: #0f172a; padding: 20px; color: #0f172a; }
-    .box { max-width: 680px; margin: 24px auto; background: #fff; border-radius: 16px; border: 3px solid #f59e0b; overflow: hidden; }
-    .head { background: #0b1b3a; color: #fff; padding: 18px 22px; }
-    .head h1 { margin: 0; font-size: 20px; }
-    .head p { margin: 4px 0 0; font-size: 13px; color: #cbd5e1; }
-    form { padding: 22px; display: grid; gap: 14px; }
+    .card { max-width: 900px; margin: 24px auto; background: #fff; border-radius: 16px; border: 3px solid #f59e0b; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.35); }
+    .top { background: #0b1b3a; color: #fff; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .top h1 { margin: 0; font-size: 19px; }
+    .top span { font-size: 13px; color: #cbd5e1; }
+    .bar { padding: 20px 22px; display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 12px; align-items: end; border-bottom: 1px solid #e2e8f0; }
+    @media (max-width: 720px) { .bar { grid-template-columns: 1fr; } }
     label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 6px; }
-    input, select, textarea { width: 100%; padding: 11px 13px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; }
-    button { background: #16a34a; color: #fff; border: none; padding: 13px 18px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    input, select { width: 100%; padding: 11px 13px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15px; }
+    button { background: #0b2559; color: #fff; border: none; padding: 12px 20px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    button:hover { background: #16377a; }
+    .out { padding: 20px 22px; display: none; }
+    .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .tag { display: inline-block; background: #dbeafe; color: #1e3a8a; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 6px; }
+    .title { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
+    .sub { margin: 0; font-size: 13px; color: #475569; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .btn-link { background: #0b2559; color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+    .btn-copy { background: #f59e0b; color: #0f172a; border: none; padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
   </style>
 </head>
 <body>
-  <div class="box">
-    <div class="head">
-      <h1>BLUEIN BLACK LOGISTICS — Parcel Booking</h1>
-      <p>Pathanamthitta • Domestic & International</p>
+  <div class="card">
+    <div class="top">
+      <h1>BLUEIN BLACK LOGISTICS — Live Shipment Tracking</h1>
+      <span>Pathanamthitta • Domestic & International</span>
     </div>
-    <form onsubmit="sendBooking(event)">
+    <div class="bar">
       <div>
-        <label for="name">Customer / Sender Name</label>
-        <input id="name" type="text" required placeholder="Enter full name" />
+        <label for="awb">Enter Consignment / AWB / Docket Number</label>
+        <input id="awb" type="text" placeholder="e.g. 24935968 or 9221442890" />
       </div>
       <div>
-        <label for="phone">Phone / WhatsApp Number</label>
-        <input id="phone" type="tel" required placeholder="Enter mobile number" />
-      </div>
-      <div>
-        <label for="carrier">Courier Network</label>
+        <label for="carrier">Select Courier Network</label>
         <select id="carrier">
-          <option value="Sree Gokulam Speed & Safe">Sree Gokulam Speed & Safe</option>
-          <option value="Shree Maruti Courier">Shree Maruti Courier</option>
-          <option value="India Post">India Post</option>
-          <option value="Delhivery">Delhivery</option>
-          <option value="Bluein Black International">Bluein Black International</option>
+          <option value="auto">Auto Detect Courier</option>
+          <option value="speedandsafe">Sree Gokulam Speed & Safe</option>
+          <option value="shreemaruti">Shree Maruti Courier</option>
+          <option value="indiapost">India Post</option>
+          <option value="delhivery">Delhivery</option>
+          <option value="international">Bluein Black International</option>
         </select>
       </div>
-      <div>
-        <label for="route">Pickup & Destination Details</label>
-        <input id="route" type="text" required placeholder="e.g. Pathanamthitta to Kochi / UAE" />
-      </div>
-      <div>
-        <label for="notes">Contents / Address Notes</label>
-        <textarea id="notes" rows="2" placeholder="Documents, parcel items, pickup address"></textarea>
-      </div>
-      <button type="submit">Send Booking on WhatsApp →</button>
-    </form>
+      <button onclick="runTrack()">Track Parcel Now →</button>
+    </div>
+    <div id="out" class="out"></div>
   </div>
 
   <script>
-    const WHATSAPP_NUMBER = "919947000000";
-    function sendBooking(e) {
-      e.preventDefault();
-      const name = document.getElementById("name").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const carrier = document.getElementById("carrier").value;
-      const route = document.getElementById("route").value.trim();
-      const notes = document.getElementById("notes").value.trim();
+    const PORTALS = {
+      speedandsafe: {
+        name: "Sree Gokulam Speed & Safe",
+        url: (a) => `https://www.gokulamcourier.com/track.php?awb=${encodeURIComponent(a)}`
+      },
+      shreemaruti: {
+        name: "Shree Maruti Courier",
+        url: (a) => `https://www.shreemaruti.com/track-your-shipment/?awb=${encodeURIComponent(a)}`
+      },
+      indiapost: {
+        name: "India Post",
+        url: () => "https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx"
+      },
+      delhivery: {
+        name: "Delhivery",
+        url: (a) => `https://www.delhivery.com/track-v2/package/${encodeURIComponent(a)}`
+      },
+      international: {
+        name: "Bluein Black International",
+        url: () => "https://www.atlantics.in/"
+      }
+    };
 
-      const msg = [
-        "*NEW BOOKING — BLUEIN BLACK LOGISTICS*",
-        `• *Name:* ${name}`,
-        `• *Phone:* ${phone}`,
-        `• *Carrier:* ${carrier}`,
-        `• *Route:* ${route}`,
-        notes ? `• *Details:* ${notes}` : ""
-      ].filter(Boolean).join("\n");
+    function detect(awb) {
+      if (/^[A-Z]{2}\d{9}IN$/i.test(awb)) return "indiapost";
+      if (/^92\d{8}$/.test(awb)) return "international";
+      if (/^\d{7,8}$/.test(awb)) return "speedandsafe";
+      if (/^\d{10,14}$/.test(awb)) return "shreemaruti";
+      if (/^\d{13,15}$/.test(awb)) return "delhivery";
+      return "international";
+    }
 
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    window.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const awb = params.get("awb");
+      const carrier = params.get("carrier");
+      if (carrier) document.getElementById("carrier").value = carrier;
+      if (awb) {
+        document.getElementById("awb").value = awb;
+        runTrack();
+      }
+    });
+
+    function runTrack() {
+      const awb = document.getElementById("awb").value.trim();
+      const sel = document.getElementById("carrier").value;
+      const out = document.getElementById("out");
+      if (!awb) return;
+
+      const key = sel === "auto" ? detect(awb) : sel;
+      const info = PORTALS[key] || PORTALS.international;
+      const shareUrl = `${window.location.origin}${window.location.pathname}?awb=${encodeURIComponent(awb)}&carrier=${encodeURIComponent(key)}`;
+
+      out.style.display = "block";
+      out.innerHTML = `
+        <div class="box">
+          <div>
+            <span class="tag">${info.name}</span>
+            <h2 class="title">${info.name} — AWB: ${awb}</h2>
+            <p class="sub">Origin: Pathanamthitta • Open live portal or share customer link</p>
+          </div>
+          <div class="actions">
+            <button class="btn-copy" onclick="copyCustomerLink('${shareUrl.replace(/'/g, "\\'")}', this)">Copy Customer Link</button>
+            <a class="btn-link" href="${info.url(awb)}" target="_blank" rel="noopener">Open Tracking Portal →</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function copyCustomerLink(url, btn) {
+      navigator.clipboard?.writeText(url).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = old; }, 1500);
+      });
     }
   </script>
 </body>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bluein Black — Live Tracking</title>
+  <title>Bluein Black Domestic & International — Live Tracking</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
@@ -30,14 +30,15 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #dc2626;
-      color: #fff;
+      background: #16a34a;
+      color: #ffffff;
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.6px;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       margin-bottom: 6px;
+      box-shadow: 0 0 12px rgba(22, 163, 74, 0.45);
     }
     .head h1 { margin: 0; font-size: 20px; color: #fff; letter-spacing: 0.3px; }
     .head .sub { margin: 4px 0 0; font-size: 13px; color: #fcd34d; font-weight: 600; }
@@ -111,9 +112,9 @@
     }
     .status-pill {
       display: inline-block;
-      background: rgba(34, 197, 94, 0.18);
+      background: rgba(22, 163, 74, 0.2);
       color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.45);
+      border: 1px solid rgba(34, 197, 94, 0.5);
       font-size: 12px;
       font-weight: 700;
       padding: 5px 12px;
@@ -155,7 +156,7 @@
     td { color: #e2e8f0; }
     .note-box {
       margin-top: 12px;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border-radius: 10px;
       background: rgba(15, 23, 42, 0.75);
       border: 1px dashed rgba(245, 158, 11, 0.45);
@@ -169,7 +170,7 @@
     <div class="panel">
       <div class="head">
         <div class="badge-live">● LIVE TRACKING</div>
-        <h1>BLUEIN BLACK LIVE TRACKING</h1>
+        <h1>BLUEIN BLACK DOMESTIC & INTERNATIONAL</h1>
         <p class="sub">Pathanamthitta • Speed & Safe • Shree Maruti • International • India Post</p>
       </div>
 
@@ -181,10 +182,10 @@
         <div>
           <label for="serviceSelect">Tracking Service</label>
           <select id="serviceSelect">
-            <option value="common">Bluein Black (Common Live Track)</option>
+            <option value="common">Bluein Black Domestic & International</option>
           </select>
         </div>
-        <button class="btn-primary" onclick="runBlueinBlackTrack()">Track Parcel Now →</button>
+        <button class="btn-primary" onclick="runProperTrack()">Track Parcel Now →</button>
       </div>
 
       <div id="resultArea" class="result-area"></div>
@@ -194,7 +195,7 @@
   <script>
     const WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
 
-    function detectBlueinBlackService(awb) {
+    function detectService(awb) {
       const clean = awb.trim();
       if (/^[A-Za-z]{2}\d{9}[A-Za-z]{2}$/i.test(clean)) return "India Post";
       if (/^92\d{8}$/.test(clean) || /^[A-Za-z]{2}\d{8,}$/.test(clean)) return "International";
@@ -206,21 +207,21 @@
       const awb = new URLSearchParams(window.location.search).get("awb");
       if (awb) {
         document.getElementById("awbInput").value = awb;
-        runBlueinBlackTrack();
+        runProperTrack();
       }
     });
 
-    async function runBlueinBlackTrack() {
+    async function runProperTrack() {
       const awb = document.getElementById("awbInput").value.trim();
       const area = document.getElementById("resultArea");
       if (!awb) return;
 
-      const serviceName = detectBlueinBlackService(awb);
-      const displayLabel = `Bluein Black • ${serviceName}`;
+      const serviceName = detectService(awb);
+      const displayLabel = `Bluein Black Domestic & International • ${serviceName}`;
       const customerLink = `${window.location.origin}${window.location.pathname}?awb=${encodeURIComponent(awb)}`;
 
       area.style.display = "block";
-      area.innerHTML = `<div class="res-card"><p class="res-meta">Fetching live tracking for <strong>${awb}</strong> under <strong>${displayLabel}</strong>...</p></div>`;
+      area.innerHTML = `<div class="res-card"><p class="res-meta">Tracking <strong>${awb}</strong> under <strong>${displayLabel}</strong>...</p></div>`;
 
       let data = null;
       try {
@@ -237,7 +238,7 @@
       const routeText = destText ? `${originText} → ${destText}` : originText;
       const scans = Array.isArray(data && data.scans) ? data.scans : [];
 
-      let bodyHtml = "";
+      let scanSection = "";
       if (scans.length > 0) {
         const rows = scans.map(s => `
           <tr>
@@ -247,7 +248,7 @@
             <td>${s.status || "In Transit"}</td>
           </tr>
         `).join("");
-        bodyHtml = `
+        scanSection = `
           <table>
             <thead>
               <tr>
@@ -261,9 +262,9 @@
           </table>
         `;
       } else {
-        bodyHtml = `
+        scanSection = `
           <div class="note-box">
-            <strong>${displayLabel}</strong> • Status: <strong>${statusText}</strong> • Route: <strong>${routeText}</strong>. Live scan updates will appear here as transit progresses.
+            <strong>AWB:</strong> ${awb} &nbsp;|&nbsp; <strong>Service:</strong> ${displayLabel} &nbsp;|&nbsp; <strong>Status:</strong> ${statusText}
           </div>
         `;
       }
@@ -273,7 +274,7 @@
           <div class="res-top">
             <div>
               <span class="pill">${displayLabel}</span>
-              <h2 class="res-title">${displayLabel} — AWB: ${awb}</h2>
+              <h2 class="res-title">AWB / Docket: ${awb}</h2>
               <p class="res-meta">Route: ${routeText}</p>
             </div>
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
@@ -281,7 +282,7 @@
               <button class="btn-copy" onclick="copyCustomerLink('${customerLink.replace(/'/g, "\\'")}', this)">Copy Customer Link</button>
             </div>
           </div>
-          ${bodyHtml}
+          ${scanSection}
         </div>
       `;
     }

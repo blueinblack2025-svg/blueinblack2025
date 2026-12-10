@@ -44,6 +44,7 @@
       <input type="text" id="awbInput" placeholder="Enter AWB / Docket Number..." onkeydown="if(event.key==='Enter') runTrack()" />
       <select id="partnerSelect">
         <option value="auto">Auto-Detect Partner</option>
+        <option value="blueinblackinternational">Bluein Black International</option>
         <option value="speedandsafe">Sree Gokulam Speed &amp; Safe</option>
         <option value="shreemaruti">Shree Maruti Courier</option>
         <option value="delhivery">Delhivery</option>
@@ -78,6 +79,87 @@
           hour: "2-digit", minute: "2-digit", hour12: true,
         })
       );
+    }
+
+    function formatIntlTime(rawTime) {
+      const clean = String(rawTime || "").replace(/\D/g, "").padStart(4, "0");
+      if (clean.length >= 4) {
+        return `${clean.slice(0, 2)}:${clean.slice(2, 4)}`;
+      }
+      return String(rawTime || "");
+    }
+
+    function formatBlueinBlackInternationalResponse(awb, payload) {
+      const root = payload?.data && typeof payload.data === "object" ? payload.data : (payload || {});
+      const detail = Array.isArray(root.result) && root.result.length
+        ? root.result[0]
+        : (root.detail && typeof root.detail === "object" ? root.detail : (root.AwbNo ? root : null));
+      const events = Array.isArray(root.events) ? root.events : (Array.isArray(root.trackList) ? root.trackList : []);
+
+      if (!detail && !events.length) return null;
+
+      const latestEv = events[0] || {};
+      const statusText = (
+        latestEv.Comment ||
+        (detail?.Excp_Code === "null" ? "In Transit" : detail?.ExcpName) ||
+        detail?.Status ||
+        "Updated"
+      ).toString().trim();
+
+      const origin = detail?.Origin || latestEv.Location || "-";
+      const destination = detail?.Destination || "-";
+      const bookingDate = detail?.Keydate2 || detail?.BookingDate || "-";
+      const delvDate = detail?.Delv_Date || "-";
+      const receiver = detail?.Recver_Name || "-";
+      const fwdNo = detail?.agent_awbno || detail?.agent_awbno1 || "-";
+      const shipper = (detail?.Shipper_Name || "").trim() || "-";
+      const consignee = (detail?.Consignee_name || "").trim() || "-";
+      const pcs = detail?.pcs || "-";
+      const weight = detail?.actl_weight ? `${detail.actl_weight} ${detail.Weight_Unit || ""}`.trim() : "-";
+      const content = detail?.content || "-";
+
+      const tableRows = events.length
+        ? events.map((ev) => {
+            const dt = [ev.ActionDate1 || ev.date || "-", formatIntlTime(ev.ActionTime || ev.time || "")].filter(Boolean).join(" • ");
+            const loc = escHtml((ev.Location || "-").toString().trim());
+            const comm = escHtml((ev.Comment || ev.status || "In Transit").toString().trim());
+            return `
+              <tr>
+                <td>${escHtml(dt)}</td>
+                <td><span class="status-pill">${comm}</span></td>
+                <td>${loc}</td>
+                <td>Bluein Black International</td>
+              </tr>
+            `;
+          }).join("")
+        : `
+          <tr>
+            <td>${escHtml(bookingDate)}</td>
+            <td><span class="status-pill">${escHtml(statusText)}</span></td>
+            <td>${escHtml(`${origin} → ${destination}`)}</td>
+            <td>Bluein Black International</td>
+          </tr>
+        `;
+
+      return `
+        <div class="track-meta-grid">
+          <div class="track-meta-card"><small>AWB Number</small><strong>${escHtml(detail?.AwbNo || awb)}</strong></div>
+          <div class="track-meta-card"><small>Service Provider</small><strong>Bluein Black International</strong></div>
+          <div class="track-meta-card"><small>Latest Status</small><strong>${escHtml(statusText)}</strong></div>
+          <div class="track-meta-card"><small>Origin &rarr; Destination</small><strong>${escHtml(`${origin} → ${destination}`)}</strong></div>
+          <div class="track-meta-card"><small>Booking Date</small><strong>${escHtml(String(bookingDate))}</strong></div>
+          <div class="track-meta-card"><small>Forwarding No</small><strong>${escHtml(String(fwdNo))}</strong></div>
+          <div class="track-meta-card"><small>Pieces &amp; Weight</small><strong>${escHtml(`${pcs} pcs • ${weight}`)}</strong></div>
+          <div class="track-meta-card"><small>Delivery / Receiver</small><strong>${escHtml(delvDate !== "-" && delvDate ? `${delvDate} (${receiver})` : receiver)}</strong></div>
+        </div>
+        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:8px 10px; margin-bottom:10px; font-size:12px; color:#334155;">
+          <strong>Shipper:</strong> ${escHtml(shipper)} &nbsp;|&nbsp; <strong>Consignee:</strong> ${escHtml(consignee)} &nbsp;|&nbsp; <strong>Content:</strong> ${escHtml(content)}
+        </div>
+        <table class="history-table">
+          <thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location</th><th>Service Provider</th></tr></thead>
+          <tbody>${tableRows}</tbody>
+        </table>
+      `;
     }
 
     function formatGokulamResponse(awb, payload) {
@@ -186,6 +268,9 @@
       const json = await res.json();
       if (!json?.ok || !json?.data) return null;
 
+      if (partner === "blueinblackinternational") {
+        return formatBlueinBlackInternationalResponse(awb, json);
+      }
       if (partner === "speedandsafe") {
         return formatGokulamResponse(awb, { data: Array.isArray(json.data) ? json.data : json.data?.data || [] });
       }
@@ -207,14 +292,21 @@
       outBox.style.display = "block";
       outBox.innerHTML = `<strong>Fetching live status for ${escHtml(awb)}...</strong>`;
 
+      const defaultOrder = /^\d{10}$/.test(awb)
+        ? ["blueinblackinternational", "speedandsafe", "shreemaruti", "delhivery"]
+        : ["speedandsafe", "shreemaruti", "delhivery", "blueinblackinternational"];
+
       const order = selected === "auto"
-        ? ["speedandsafe", "shreemaruti", "delhivery"]
-        : [selected, ...["speedandsafe", "shreemaruti", "delhivery"].filter(p => p !== selected)];
+        ? defaultOrder
+        : [selected, ...defaultOrder.filter(p => p !== selected)];
 
       for (const p of order) {
         try {
           const html = await fetchPartnerHtml(p, awb);
           if (html) {
+            if (selected === "auto") {
+              document.getElementById("partnerSelect").value = p;
+            }
             outBox.innerHTML = html;
             return;
           }
@@ -228,8 +320,13 @@
       const params = new URLSearchParams(window.location.search);
       const awb = params.get("awb");
       const partner = params.get("partner");
-      if (partner && document.getElementById("partnerSelect").querySelector(`option[value="${partner}"]`)) {
-        document.getElementById("partnerSelect").value = partner;
+      if (partner) {
+        const normalized = partner.toLowerCase().includes("international") || partner.toLowerCase().includes("atlantic")
+          ? "blueinblackinternational"
+          : partner;
+        if (document.getElementById("partnerSelect").querySelector(`option[value="${normalized}"]`)) {
+          document.getElementById("partnerSelect").value = normalized;
+        }
       }
       if (awb) {
         document.getElementById("awbInput").value = awb.trim();
@@ -239,3 +336,4 @@
   </script>
 </body>
 </html>
+```[cite: 12]

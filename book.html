@@ -3,79 +3,165 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Book Shipment — Bluein Black Logistics</title>
+  <title>Book Shipment — Bluein Black Domestic & International</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #0f172a; padding: 20px; color: #0f172a; }
-    .box { max-width: 680px; margin: 24px auto; background: #fff; border-radius: 16px; border: 3px solid #f59e0b; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.35); }
-    .head { background: #0b1b3a; color: #fff; padding: 18px 22px; }
-    .head h1 { margin: 0; font-size: 20px; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #172554 0%, #090d16 70%);
+      padding: 22px;
+      color: #f8fafc;
+    }
+    .wrap { max-width: 760px; margin: 20px auto; }
+    .panel {
+      background: #0f172a;
+      border: 2px solid #f59e0b;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+    }
+    .head {
+      background: linear-gradient(90deg, #0b1b3a 0%, #132952 100%);
+      padding: 20px 24px;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .tag-gold {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .head h1 { margin: 0; font-size: 20px; color: #fff; }
     .head p { margin: 4px 0 0; font-size: 13px; color: #cbd5e1; }
-    form { padding: 22px; display: grid; gap: 14px; }
-    label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 6px; }
-    input, select, textarea { width: 100%; padding: 11px 13px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; }
-    button { background: #16a34a; color: #fff; border: none; padding: 13px 18px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
-    button:hover { background: #15803d; }
+    form {
+      padding: 22px 24px;
+      display: grid;
+      gap: 15px;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 680px) { .row-2 { grid-template-columns: 1fr; } }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 7px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background: #1e293b;
+      color: #fff;
+      border: 1.5px solid #334155;
+      border-radius: 11px;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #f59e0b; }
+    .btn-wa {
+      background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+      color: #fff;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 11px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-wa:hover { filter: brightness(1.06); }
   </style>
 </head>
 <body>
-  <div class="box">
-    <div class="head">
-      <h1>BLUEIN BLACK LOGISTICS — Parcel Booking</h1>
-      <p>Pathanamthitta • Domestic & International</p>
+  <div class="wrap">
+    <div class="panel">
+      <div class="head">
+        <span class="tag-gold">BLUEIN BLACK LOGISTICS</span>
+        <h1>BLUEIN BLACK DOMESTIC & INTERNATIONAL — BOOKING</h1>
+        <p>Pathanamthitta • Domestic & International Parcel Booking</p>
+      </div>
+
+      <form onsubmit="sendBookingMsg(event)">
+        <div class="row-2">
+          <div>
+            <label for="senderName">Customer / Sender Name</label>
+            <input id="senderName" type="text" required placeholder="Enter full name" />
+          </div>
+          <div>
+            <label for="phoneNum">Phone / WhatsApp Number</label>
+            <input id="phoneNum" type="tel" required placeholder="Enter mobile number" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="serviceType">Service / Network</label>
+            <select id="serviceType">
+              <option value="Bluein Black Domestic & International">Bluein Black Domestic & International</option>
+              <option value="International">International</option>
+              <option value="Speed & Safe">Speed & Safe</option>
+              <option value="Shree Maruti">Shree Maruti</option>
+            </select>
+          </div>
+          <div>
+            <label for="trackingNo">Tracking / AWB Number (If Available)</label>
+            <input id="trackingNo" type="text" placeholder="Enter AWB / Docket number" />
+          </div>
+        </div>
+
+        <div>
+          <label for="routeInfo">Pickup & Destination Details</label>
+          <input id="routeInfo" type="text" required placeholder="e.g. Pathanamthitta to Kochi / UK" />
+        </div>
+
+        <div>
+          <label for="notesBox">Contents / Address Notes</label>
+          <textarea id="notesBox" rows="2" placeholder="Documents, parcel details, or address notes"></textarea>
+        </div>
+
+        <button class="btn-wa" type="submit">Send Booking on WhatsApp →</button>
+      </form>
     </div>
-    <form onsubmit="sendBooking(event)">
-      <div>
-        <label for="name">Customer / Sender Name</label>
-        <input id="name" type="text" required placeholder="Enter full name" />
-      </div>
-      <div>
-        <label for="phone">Phone / WhatsApp Number</label>
-        <input id="phone" type="tel" required placeholder="Enter mobile number" />
-      </div>
-      <div>
-        <label for="carrier">Courier Network</label>
-        <select id="carrier">
-          <option value="Sree Gokulam Speed & Safe">Sree Gokulam Speed & Safe</option>
-          <option value="Shree Maruti Courier">Shree Maruti Courier</option>
-          <option value="India Post">India Post</option>
-          <option value="Delhivery">Delhivery</option>
-          <option value="Bluein Black International">Bluein Black International</option>
-        </select>
-      </div>
-      <div>
-        <label for="route">Pickup & Destination Details</label>
-        <input id="route" type="text" required placeholder="e.g. Pathanamthitta to Kochi / UAE" />
-      </div>
-      <div>
-        <label for="notes">Contents / Address Notes</label>
-        <textarea id="notes" rows="2" placeholder="Documents, parcel items, pickup address"></textarea>
-      </div>
-      <button type="submit">Send Booking on WhatsApp →</button>
-    </form>
   </div>
 
   <script>
     const WHATSAPP_NUMBER = "918891888040";
-    function sendBooking(e) {
-      e.preventDefault();
-      const name = document.getElementById("name").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const carrier = document.getElementById("carrier").value;
-      const route = document.getElementById("route").value.trim();
-      const notes = document.getElementById("notes").value.trim();
 
-      const msg = [
-        "*NEW BOOKING — BLUEIN BLACK LOGISTICS*",
+    function sendBookingMsg(e) {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value.trim();
+      const phone = document.getElementById("phoneNum").value.trim();
+      const service = document.getElementById("serviceType").value;
+      const awb = document.getElementById("trackingNo").value.trim();
+      const route = document.getElementById("routeInfo").value.trim();
+      const notes = document.getElementById("notesBox").value.trim();
+
+      const trackUrl = awb
+        ? `https://blueinblack.in/track.html?awb=${encodeURIComponent(awb)}`
+        : "https://blueinblack.in/track.html";
+
+      const message = [
+        "*BOOKING — BLUEIN BLACK DOMESTIC & INTERNATIONAL*",
         `• *Name:* ${name}`,
         `• *Phone:* ${phone}`,
-        `• *Carrier:* ${carrier}`,
+        `• *Service:* ${service}`,
+        awb ? `• *AWB / Tracking:* ${awb}` : "",
         `• *Route:* ${route}`,
-        notes ? `• *Details:* ${notes}` : "",
-        `• *Track Page:* https://blueinblack.in/track.html`
+        notes ? `• *Notes:* ${notes}` : "",
+        `• *Track Link:* ${trackUrl}`
       ].filter(Boolean).join("\n");
 
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
     }
   </script>
 </body>

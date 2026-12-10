@@ -3,132 +3,227 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bluein Black Logistics — Live Shipment Tracking</title>
+  <title>Bluein Black Domestic & International — Shipment Tracking</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #0f172a; padding: 20px; color: #0f172a; }
-    .card { max-width: 900px; margin: 24px auto; background: #fff; border-radius: 16px; border: 3px solid #f59e0b; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.35); }
-    .top { background: #0b1b3a; color: #fff; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .top h1 { margin: 0; font-size: 19px; }
-    .top span { font-size: 13px; color: #cbd5e1; }
-    .bar { padding: 20px 22px; display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 12px; align-items: end; border-bottom: 1px solid #e2e8f0; }
-    @media (max-width: 720px) { .bar { grid-template-columns: 1fr; } }
-    label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 6px; }
-    input, select { width: 100%; padding: 11px 13px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15px; }
-    button { background: #0b2559; color: #fff; border: none; padding: 12px 20px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
-    button:hover { background: #16377a; }
-    .out { padding: 20px 22px; display: none; }
-    .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .tag { display: inline-block; background: #dbeafe; color: #1e3a8a; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 6px; }
-    .title { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
-    .sub { margin: 0; font-size: 13px; color: #475569; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #172554 0%, #090d16 70%);
+      padding: 22px;
+      color: #f8fafc;
+    }
+    .wrap { max-width: 920px; margin: 20px auto; }
+    .panel {
+      background: #0f172a;
+      border: 2px solid #f59e0b;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+    }
+    .head {
+      background: linear-gradient(90deg, #0b1b3a 0%, #132952 100%);
+      padding: 20px 24px;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .head h1 { margin: 0; font-size: 20px; color: #fff; letter-spacing: 0.3px; }
+    .head .sub { margin: 4px 0 0; font-size: 13px; color: #fcd34d; font-weight: 600; }
+    .form-grid {
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 1.5fr 1.1fr auto;
+      gap: 14px;
+      align-items: end;
+      background: #0f172a;
+    }
+    @media (max-width: 760px) { .form-grid { grid-template-columns: 1fr; } }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 7px;
+      letter-spacing: 0.2px;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      background: #1e293b;
+      color: #fff;
+      border: 1.5px solid #334155;
+      border-radius: 11px;
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: #f59e0b; }
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #090d16;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 11px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .result-area {
+      padding: 0 24px 24px;
+      display: none;
+    }
+    .res-card {
+      background: #1e293b;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .res-title { margin: 0 0 5px; font-size: 18px; font-weight: 800; color: #fff; }
+    .res-meta { margin: 0; font-size: 13px; color: #cbd5e1; }
     .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .btn-link { background: #0b2559; color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 14px; }
-    .btn-copy { background: #f59e0b; color: #0f172a; border: none; padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .btn-copy {
+      background: #334155;
+      color: #fde68a;
+      border: 1px solid #f59e0b;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-portal {
+      background: #2563eb;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .btn-portal:hover { background: #1d4ed8; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="top">
-      <h1>BLUEIN BLACK LOGISTICS — Live Shipment Tracking</h1>
-      <span>Pathanamthitta • Domestic & International</span>
-    </div>
-    <div class="bar">
-      <div>
-        <label for="awb">Enter Consignment / AWB / Docket Number</label>
-        <input id="awb" type="text" placeholder="e.g. 24935968 or 9221442890" />
+  <div class="wrap">
+    <div class="panel">
+      <div class="head">
+        <div>
+          <div class="badge-live">● COMMON TRACKING</div>
+          <h1>BLUEIN BLACK DOMESTIC & INTERNATIONAL</h1>
+          <p class="sub">Pathanamthitta • Unified Parcel & Cargo Tracking</p>
+        </div>
       </div>
-      <div>
-        <label for="carrier">Select Courier Network</label>
-        <select id="carrier">
-          <option value="auto">Auto Detect Courier</option>
-          <option value="speedandsafe">Sree Gokulam Speed & Safe</option>
-          <option value="shreemaruti">Shree Maruti Courier</option>
-          <option value="indiapost">India Post</option>
-          <option value="delhivery">Delhivery</option>
-          <option value="international">Bluein Black International</option>
-        </select>
+
+      <div class="form-grid">
+        <div>
+          <label for="awbInput">Enter Consignment / AWB / Docket Number</label>
+          <input id="awbInput" type="text" placeholder="Enter AWB / Consignment / Docket number" />
+        </div>
+        <div>
+          <label for="serviceSelect">Tracking Service</label>
+          <select id="serviceSelect">
+            <option value="common">Bluein Black Domestic & International</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="runCommonTrack()">Track Parcel Now →</button>
       </div>
-      <button onclick="runTrack()">Track Parcel Now →</button>
+
+      <div id="resultArea" class="result-area"></div>
     </div>
-    <div id="out" class="out"></div>
   </div>
 
   <script>
-    const PORTALS = {
-      speedandsafe: {
-        name: "Sree Gokulam Speed & Safe",
-        url: (a) => `https://www.gokulamcourier.com/track.php?awb=${encodeURIComponent(a)}`
-      },
-      shreemaruti: {
-        name: "Shree Maruti Courier",
-        url: (a) => `https://www.shreemaruti.com/track-your-shipment/?awb=${encodeURIComponent(a)}`
-      },
-      indiapost: {
-        name: "India Post",
-        url: () => "https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx"
-      },
-      delhivery: {
-        name: "Delhivery",
-        url: (a) => `https://www.delhivery.com/track-v2/package/${encodeURIComponent(a)}`
-      },
-      international: {
-        name: "Bluein Black International",
-        url: () => "https://www.atlantics.in/"
+    function getCommonRoute(awb) {
+      const clean = awb.trim();
+      if (/^92\d{8}$/.test(clean) || /^[A-Za-z]{2}\d{8,}$/.test(clean)) {
+        return {
+          label: "International",
+          url: "https://www.atlantics.in/"
+        };
       }
-    };
-
-    function detect(awb) {
-      if (/^[A-Z]{2}\d{9}IN$/i.test(awb)) return "indiapost";
-      if (/^92\d{8}$/.test(awb)) return "international";
-      if (/^\d{7,8}$/.test(awb)) return "speedandsafe";
-      if (/^\d{10,14}$/.test(awb)) return "shreemaruti";
-      if (/^\d{13,15}$/.test(awb)) return "delhivery";
-      return "international";
+      if (/^\d{7,8}$/.test(clean)) {
+        return {
+          label: "Speed & Safe",
+          url: `https://www.gokulamcourier.com/track.php?awb=${encodeURIComponent(clean)}`
+        };
+      }
+      return {
+        label: "Shree Maruti",
+        url: `https://www.shreemaruti.com/track-your-shipment/?awb=${encodeURIComponent(clean)}`
+      };
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      const params = new URLSearchParams(window.location.search);
-      const awb = params.get("awb");
-      const carrier = params.get("carrier");
-      if (carrier) document.getElementById("carrier").value = carrier;
+      const awb = new URLSearchParams(window.location.search).get("awb");
       if (awb) {
-        document.getElementById("awb").value = awb;
-        runTrack();
+        document.getElementById("awbInput").value = awb;
+        runCommonTrack();
       }
     });
 
-    function runTrack() {
-      const awb = document.getElementById("awb").value.trim();
-      const sel = document.getElementById("carrier").value;
-      const out = document.getElementById("out");
+    function runCommonTrack() {
+      const awb = document.getElementById("awbInput").value.trim();
+      const area = document.getElementById("resultArea");
       if (!awb) return;
 
-      const key = sel === "auto" ? detect(awb) : sel;
-      const info = PORTALS[key] || PORTALS.international;
-      const shareUrl = `${window.location.origin}${window.location.pathname}?awb=${encodeURIComponent(awb)}&carrier=${encodeURIComponent(key)}`;
+      const route = getCommonRoute(awb);
+      const customerLink = `${window.location.origin}${window.location.pathname}?awb=${encodeURIComponent(awb)}`;
 
-      out.style.display = "block";
-      out.innerHTML = `
-        <div class="box">
+      area.style.display = "block";
+      area.innerHTML = `
+        <div class="res-card">
           <div>
-            <span class="tag">${info.name}</span>
-            <h2 class="title">${info.name} — AWB: ${awb}</h2>
-            <p class="sub">Origin: Pathanamthitta • Open live portal or share customer link</p>
+            <span class="pill">Bluein Black Domestic & International • ${route.label}</span>
+            <h2 class="res-title">AWB / Docket: ${awb}</h2>
+            <p class="res-meta">Origin: Pathanamthitta • Open live portal or copy shareable customer link</p>
           </div>
           <div class="actions">
-            <button class="btn-copy" onclick="copyCustomerLink('${shareUrl.replace(/'/g, "\\'")}', this)">Copy Customer Link</button>
-            <a class="btn-link" href="${info.url(awb)}" target="_blank" rel="noopener">Open Tracking Portal →</a>
+            <button class="btn-copy" onclick="copyShareLink('${customerLink.replace(/'/g, "\\'")}', this)">Copy Customer Link</button>
+            <a class="btn-portal" href="${route.url}" target="_blank" rel="noopener">Open Tracking Portal →</a>
           </div>
         </div>
       `;
     }
 
-    function copyCustomerLink(url, btn) {
-      navigator.clipboard?.writeText(url).then(() => {
-        const old = btn.textContent;
+    function copyShareLink(link, btn) {
+      navigator.clipboard?.writeText(link).then(() => {
+        const prev = btn.textContent;
         btn.textContent = "Copied!";
-        setTimeout(() => { btn.textContent = old; }, 1500);
+        setTimeout(() => { btn.textContent = prev; }, 1500);
       });
     }
   </script>

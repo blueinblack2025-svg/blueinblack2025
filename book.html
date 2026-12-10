@@ -55,7 +55,7 @@
   </div>
 
   <script>
-    const WHATSAPP_NUMBER = "919947000000";
+    const WHATSAPP_NUMBER = "918891888040";
     function sendBooking(e) {
       e.preventDefault();
       const name = document.getElementById("name").value.trim();
@@ -70,7 +70,8 @@
         `• *Phone:* ${phone}`,
         `• *Carrier:* ${carrier}`,
         `• *Route:* ${route}`,
-        notes ? `• *Details:* ${notes}` : ""
+        notes ? `• *Details:* ${notes}` : "",
+        `• *Track Page:* https://blueinblack.in/track.html`
       ].filter(Boolean).join("\n");
 
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");

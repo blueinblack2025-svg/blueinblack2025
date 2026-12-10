@@ -7,11 +7,11 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
     body { background: #07090d; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
-    .card { background: #0f172a; border: 1.5px solid #f59e0b; border-radius: 14px; width: 100%; max-width: 720px; padding: 22px; box-shadow: 0 20px 45px rgba(0,0,0,0.65); }
+    .card { background: #0f172a; border: 1.5px solid #f59e0b; border-radius: 14px; width: 100%; max-width: 760px; padding: 22px; box-shadow: 0 20px 45px rgba(0,0,0,0.65); }
     .brand { text-align: center; margin-bottom: 18px; border-bottom: 1px solid #1e293b; padding-bottom: 14px; }
     .brand h1 { font-size: 20px; letter-spacing: 0.8px; color: #fbbf24; font-weight: 900; }
     .brand p { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
-    .search-row { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 8px; margin-bottom: 16px; }
+    .search-row { display: grid; grid-template-columns: 1.4fr 1.1fr auto; gap: 8px; margin-bottom: 16px; }
     .search-row input, .search-row select { padding: 11px 12px; border-radius: 8px; border: 1px solid #334155; background: #07090d; color: #fff; font-size: 14px; outline: none; }
     .search-row input { text-transform: uppercase; }
     .search-row button { padding: 11px 18px; border-radius: 8px; border: none; background: #f59e0b; color: #07090d; font-weight: 800; cursor: pointer; font-size: 14px; }
@@ -44,10 +44,11 @@
       <input type="text" id="awbInput" placeholder="Enter AWB / Docket Number..." onkeydown="if(event.key==='Enter') runTrack()" />
       <select id="partnerSelect">
         <option value="auto">Auto-Detect Partner</option>
-        <option value="blueinblackinternational">Bluein Black International</option>
-        <option value="speedandsafe">Sree Gokulam Speed &amp; Safe</option>
-        <option value="shreemaruti">Shree Maruti Courier</option>
+        <option value="speedandsafe">Speed &amp; Safe</option>
+        <option value="shreemaruti">Shree Maruti</option>
         <option value="delhivery">Delhivery</option>
+        <option value="indiapost">India Post</option>
+        <option value="blueinblacklogistic">Bluein Black Logistic</option>
       </select>
       <button type="button" onclick="runTrack()">Track</button>
     </div>
@@ -81,88 +82,13 @@
       );
     }
 
-    function formatIntlTime(rawTime) {
+    function formatTime4(rawTime) {
       const clean = String(rawTime || "").replace(/\D/g, "").padStart(4, "0");
-      if (clean.length >= 4) {
-        return `${clean.slice(0, 2)}:${clean.slice(2, 4)}`;
-      }
+      if (clean.length >= 4) return `${clean.slice(0, 2)}:${clean.slice(2, 4)}`;
       return String(rawTime || "");
     }
 
-    function formatBlueinBlackInternationalResponse(awb, payload) {
-      const root = payload?.data && typeof payload.data === "object" ? payload.data : (payload || {});
-      const detail = Array.isArray(root.result) && root.result.length
-        ? root.result[0]
-        : (root.detail && typeof root.detail === "object" ? root.detail : (root.AwbNo ? root : null));
-      const events = Array.isArray(root.events) ? root.events : (Array.isArray(root.trackList) ? root.trackList : []);
-
-      if (!detail && !events.length) return null;
-
-      const latestEv = events[0] || {};
-      const statusText = (
-        latestEv.Comment ||
-        (detail?.Excp_Code === "null" ? "In Transit" : detail?.ExcpName) ||
-        detail?.Status ||
-        "Updated"
-      ).toString().trim();
-
-      const origin = detail?.Origin || latestEv.Location || "-";
-      const destination = detail?.Destination || "-";
-      const bookingDate = detail?.Keydate2 || detail?.BookingDate || "-";
-      const delvDate = detail?.Delv_Date || "-";
-      const receiver = detail?.Recver_Name || "-";
-      const fwdNo = detail?.agent_awbno || detail?.agent_awbno1 || "-";
-      const shipper = (detail?.Shipper_Name || "").trim() || "-";
-      const consignee = (detail?.Consignee_name || "").trim() || "-";
-      const pcs = detail?.pcs || "-";
-      const weight = detail?.actl_weight ? `${detail.actl_weight} ${detail.Weight_Unit || ""}`.trim() : "-";
-      const content = detail?.content || "-";
-
-      const tableRows = events.length
-        ? events.map((ev) => {
-            const dt = [ev.ActionDate1 || ev.date || "-", formatIntlTime(ev.ActionTime || ev.time || "")].filter(Boolean).join(" • ");
-            const loc = escHtml((ev.Location || "-").toString().trim());
-            const comm = escHtml((ev.Comment || ev.status || "In Transit").toString().trim());
-            return `
-              <tr>
-                <td>${escHtml(dt)}</td>
-                <td><span class="status-pill">${comm}</span></td>
-                <td>${loc}</td>
-                <td>Bluein Black International</td>
-              </tr>
-            `;
-          }).join("")
-        : `
-          <tr>
-            <td>${escHtml(bookingDate)}</td>
-            <td><span class="status-pill">${escHtml(statusText)}</span></td>
-            <td>${escHtml(`${origin} → ${destination}`)}</td>
-            <td>Bluein Black International</td>
-          </tr>
-        `;
-
-      return `
-        <div class="track-meta-grid">
-          <div class="track-meta-card"><small>AWB Number</small><strong>${escHtml(detail?.AwbNo || awb)}</strong></div>
-          <div class="track-meta-card"><small>Service Provider</small><strong>Bluein Black International</strong></div>
-          <div class="track-meta-card"><small>Latest Status</small><strong>${escHtml(statusText)}</strong></div>
-          <div class="track-meta-card"><small>Origin &rarr; Destination</small><strong>${escHtml(`${origin} → ${destination}`)}</strong></div>
-          <div class="track-meta-card"><small>Booking Date</small><strong>${escHtml(String(bookingDate))}</strong></div>
-          <div class="track-meta-card"><small>Forwarding No</small><strong>${escHtml(String(fwdNo))}</strong></div>
-          <div class="track-meta-card"><small>Pieces &amp; Weight</small><strong>${escHtml(`${pcs} pcs • ${weight}`)}</strong></div>
-          <div class="track-meta-card"><small>Delivery / Receiver</small><strong>${escHtml(delvDate !== "-" && delvDate ? `${delvDate} (${receiver})` : receiver)}</strong></div>
-        </div>
-        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:8px 10px; margin-bottom:10px; font-size:12px; color:#334155;">
-          <strong>Shipper:</strong> ${escHtml(shipper)} &nbsp;|&nbsp; <strong>Consignee:</strong> ${escHtml(consignee)} &nbsp;|&nbsp; <strong>Content:</strong> ${escHtml(content)}
-        </div>
-        <table class="history-table">
-          <thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location</th><th>Service Provider</th></tr></thead>
-          <tbody>${tableRows}</tbody>
-        </table>
-      `;
-    }
-
-    function formatGokulamResponse(awb, payload) {
+    function formatSpeedAndSafe(awb, payload) {
       const rows = Array.isArray(payload?.data) ? payload.data : [];
       if (!rows.length) return null;
       const first = rows[0];
@@ -178,9 +104,9 @@
       return `
         <div class="track-meta-grid">
           <div class="track-meta-card"><small>Consignment</small><strong>${escHtml(first.consignmentno || awb)}</strong></div>
+          <div class="track-meta-card"><small>Partner</small><strong>Speed &amp; Safe</strong></div>
           <div class="track-meta-card"><small>Latest Status</small><strong>${escHtml((first.status || "").trim() || "Updated")}</strong></div>
           <div class="track-meta-card"><small>Route</small><strong>${escHtml(`${first.source || "-"} → ${first.dest || "-"}`)}</strong></div>
-          <div class="track-meta-card"><small>Contact</small><strong>${escHtml((first.branchcontact || "").trim() || "+91 7592 888 789")}</strong></div>
         </div>
         <table class="history-table">
           <thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location</th><th>Remarks</th></tr></thead>
@@ -189,7 +115,7 @@
       `;
     }
 
-    function formatMarutiResponse(awb, payload) {
+    function formatShreeMaruti(awb, payload) {
       const info = payload?.orderInformation || payload?.data?.orderInformation || null;
       const scanList = Array.isArray(payload?.statuses)
         ? payload.statuses
@@ -217,16 +143,39 @@
       return `
         <div class="track-meta-grid">
           <div class="track-meta-card"><small>Tracking ID</small><strong>${escHtml(trackId)}</strong></div>
+          <div class="track-meta-card"><small>Partner</small><strong>Shree Maruti</strong></div>
           <div class="track-meta-card"><small>Latest Status</small><strong>${escHtml(latestStatusLabel)}</strong></div>
-          <div class="track-meta-card"><small>Origin → Destination</small><strong>${escHtml(`${srcCity} → ${dstCity}`)}</strong></div>
-          <div class="track-meta-card"><small>Sender</small><strong>${escHtml(sender)}</strong></div>
+          <div class="track-meta-card"><small>Route</small><strong>${escHtml(`${srcCity} → ${dstCity}`)}</strong></div>
         </div>
         ${scanList.length ? `<table class="history-table"><thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location / Hub</th><th>Activity</th></tr></thead><tbody>${rowsHtml}</tbody></table>` : ""}
       `;
     }
 
-    function formatDelhiveryResponse(awb, payload) {
-      const rawData = payload?.data;
+    function formatDelhivery(awb, payload) {
+      const d = payload?.data;
+      if (d && d.found) {
+        const scans = Array.isArray(d.scans) ? d.scans : [];
+        const rowsHtml = scans.map((sc) => `
+          <tr>
+            <td>${escHtml(sc.date || "-")}</td>
+            <td><span class="status-pill">${escHtml(sc.status || "In Transit")}</span></td>
+            <td>${escHtml(sc.location || "-")}</td>
+            <td>${escHtml(sc.remarks || "-")}</td>
+          </tr>
+        `).join("");
+
+        return `
+          <div class="track-meta-grid">
+            <div class="track-meta-card"><small>Waybill / AWB</small><strong>${escHtml(d.waybill || awb)}</strong></div>
+            <div class="track-meta-card"><small>Partner</small><strong>Delhivery</strong></div>
+            <div class="track-meta-card"><small>Latest Status</small><strong>${escHtml(d.status || "Updated")}</strong></div>
+            <div class="track-meta-card"><small>Route</small><strong>${escHtml(`${d.origin || "-"} → ${d.destination || "-"}`)}</strong></div>
+          </div>
+          ${scans.length ? `<table class="history-table"><thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location</th><th>Remarks</th></tr></thead><tbody>${rowsHtml}</tbody></table>` : ""}
+        `;
+      }
+
+      const rawData = d?.data || d;
       const pkg = Array.isArray(rawData)
         ? rawData[0]
         : rawData && typeof rawData === "object"
@@ -241,13 +190,13 @@
       const destination = pkg.destination || pkg.dest || "-";
 
       const rowsHtml = scans.map((ev) => {
-        const d = ev.ScanDetail || ev;
+        const det = ev.ScanDetail || ev;
         return `
           <tr>
-            <td>${formatDisplayDate(d.ScanDateTime || d.date || d.createdAt, d.statusTimestamp)}</td>
-            <td><span class="status-pill">${escHtml(d.Scan || d.status || "In Transit")}</span></td>
-            <td>${escHtml(d.ScannedLocation || d.location || "-")}</td>
-            <td>${escHtml(d.Instructions || d.remarks || "-")}</td>
+            <td>${formatDisplayDate(det.ScanDateTime || det.date || det.createdAt, det.statusTimestamp)}</td>
+            <td><span class="status-pill">${escHtml(det.Scan || det.status || "In Transit")}</span></td>
+            <td>${escHtml(det.ScannedLocation || det.location || "-")}</td>
+            <td>${escHtml(det.Instructions || det.remarks || "-")}</td>
           </tr>
         `;
       }).join("");
@@ -255,11 +204,73 @@
       return `
         <div class="track-meta-grid">
           <div class="track-meta-card"><small>Waybill / AWB</small><strong>${escHtml(String(waybill))}</strong></div>
+          <div class="track-meta-card"><small>Partner</small><strong>Delhivery</strong></div>
           <div class="track-meta-card"><small>Latest Status</small><strong>${escHtml(String(currentStatus))}</strong></div>
-          <div class="track-meta-card"><small>Origin → Destination</small><strong>${escHtml(`${origin} → ${destination}`)}</strong></div>
-          <div class="track-meta-card"><small>Courier Partner</small><strong>Delhivery</strong></div>
+          <div class="track-meta-card"><small>Route</small><strong>${escHtml(`${origin} → ${destination}`)}</strong></div>
         </div>
         ${scans.length ? `<table class="history-table"><thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location</th><th>Remarks</th></tr></thead><tbody>${rowsHtml}</tbody></table>` : ""}
+      `;
+    }
+
+    function formatIndiaPost(awb, payload) {
+      const d = payload?.data;
+      if (!d || !d.found) return null;
+      const events = Array.isArray(d.events) ? d.events : [];
+      const rowsHtml = events.map((ev) => `
+        <tr>
+          <td>${escHtml(ev.date || "-")}</td>
+          <td><span class="status-pill">${escHtml(ev.status || "Updated")}</span></td>
+          <td>${escHtml(ev.location || "-")}</td>
+          <td>${escHtml(ev.remarks || "-")}</td>
+        </tr>
+      `).join("");
+
+      return `
+        <div class="track-meta-grid">
+          <div class="track-meta-card"><small>Article Number</small><strong>${escHtml(d.awb || awb)}</strong></div>
+          <div class="track-meta-card"><small>Partner</small><strong>India Post</strong></div>
+          <div class="track-meta-card"><small>Latest Status</small><strong>${escHtml(d.status || "Updated")}</strong></div>
+        </div>
+        ${events.length ? `<table class="history-table"><thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location</th><th>Remarks</th></tr></thead><tbody>${rowsHtml}</tbody></table>` : ""}
+      `;
+    }
+
+    function formatBlueinBlackLogistic(awb, payload) {
+      const root = payload?.data && typeof payload.data === "object" ? payload.data : (payload || {});
+      const detail = Array.isArray(root.result) && root.result.length ? root.result[0] : null;
+      const events = Array.isArray(root.events) ? root.events : [];
+      if (!detail && !events.length) return null;
+
+      const latestEv = events[0] || {};
+      const statusText = (
+        latestEv.Comment ||
+        (detail?.Excp_Code === "null" ? "In Transit" : detail?.ExcpName) ||
+        "Updated"
+      ).toString().trim();
+
+      const origin = detail?.Origin || latestEv.Location || "-";
+      const destination = detail?.Destination || "-";
+
+      const rowsHtml = events.map((ev) => {
+        const dt = [ev.ActionDate1 || "-", formatTime4(ev.ActionTime || "")].filter(Boolean).join(" • ");
+        return `
+          <tr>
+            <td>${escHtml(dt)}</td>
+            <td><span class="status-pill">${escHtml(ev.Comment || "In Transit")}</span></td>
+            <td>${escHtml(ev.Location || "-")}</td>
+            <td>Bluein Black Logistic</td>
+          </tr>
+        `;
+      }).join("");
+
+      return `
+        <div class="track-meta-grid">
+          <div class="track-meta-card"><small>AWB Number</small><strong>${escHtml(detail?.AwbNo || awb)}</strong></div>
+          <div class="track-meta-card"><small>Partner</small><strong>Bluein Black Logistic</strong></div>
+          <div class="track-meta-card"><small>Latest Status</small><strong>${escHtml(statusText)}</strong></div>
+          <div class="track-meta-card"><small>Route</small><strong>${escHtml(`${origin} → ${destination}`)}</strong></div>
+        </div>
+        ${events.length ? `<table class="history-table"><thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location</th><th>Service</th></tr></thead><tbody>${rowsHtml}</tbody></table>` : ""}
       `;
     }
 
@@ -268,23 +279,16 @@
       const json = await res.json();
       if (!json?.ok || !json?.data) return null;
 
-      if (partner === "blueinblackinternational") {
-        return formatBlueinBlackInternationalResponse(awb, json);
-      }
-      if (partner === "speedandsafe") {
-        return formatGokulamResponse(awb, { data: Array.isArray(json.data) ? json.data : json.data?.data || [] });
-      }
-      if (partner === "shreemaruti") {
-        return formatMarutiResponse(awb, json.data);
-      }
-      if (partner === "delhivery") {
-        return formatDelhiveryResponse(awb, json.data);
-      }
+      if (partner === "speedandsafe") return formatSpeedAndSafe(awb, json);
+      if (partner === "shreemaruti") return formatShreeMaruti(awb, json);
+      if (partner === "delhivery") return formatDelhivery(awb, json);
+      if (partner === "indiapost") return formatIndiaPost(awb, json);
+      if (partner === "blueinblacklogistic") return formatBlueinBlackLogistic(awb, json);
       return null;
     }
 
     async function runTrack() {
-      const awb = document.getElementById("awbInput").value.trim();
+      const awb = document.getElementById("awbInput").value.trim().toUpperCase();
       const selected = document.getElementById("partnerSelect").value;
       const outBox = document.getElementById("resultBox");
       if (!awb) return;
@@ -292,13 +296,15 @@
       outBox.style.display = "block";
       outBox.innerHTML = `<strong>Fetching live status for ${escHtml(awb)}...</strong>`;
 
-      const defaultOrder = /^\d{10}$/.test(awb)
-        ? ["blueinblackinternational", "speedandsafe", "shreemaruti", "delhivery"]
-        : ["speedandsafe", "shreemaruti", "delhivery", "blueinblackinternational"];
+      const autoOrder = /^[A-Z]{2}\d{9}[A-Z]{2}$/.test(awb)
+        ? ["indiapost", "speedandsafe", "shreemaruti", "delhivery", "blueinblacklogistic"]
+        : /^\d{10}$/.test(awb)
+        ? ["blueinblacklogistic", "speedandsafe", "shreemaruti", "delhivery", "indiapost"]
+        : ["speedandsafe", "shreemaruti", "delhivery", "indiapost", "blueinblacklogistic"];
 
       const order = selected === "auto"
-        ? defaultOrder
-        : [selected, ...defaultOrder.filter(p => p !== selected)];
+        ? autoOrder
+        : [selected, ...autoOrder.filter(p => p !== selected)];
 
       for (const p of order) {
         try {
@@ -320,13 +326,8 @@
       const params = new URLSearchParams(window.location.search);
       const awb = params.get("awb");
       const partner = params.get("partner");
-      if (partner) {
-        const normalized = partner.toLowerCase().includes("international") || partner.toLowerCase().includes("atlantic")
-          ? "blueinblackinternational"
-          : partner;
-        if (document.getElementById("partnerSelect").querySelector(`option[value="${normalized}"]`)) {
-          document.getElementById("partnerSelect").value = normalized;
-        }
+      if (partner && document.getElementById("partnerSelect").querySelector(`option[value="${partner}"]`)) {
+        document.getElementById("partnerSelect").value = partner;
       }
       if (awb) {
         document.getElementById("awbInput").value = awb.trim();
@@ -336,4 +337,3 @@
   </script>
 </body>
 </html>
-```[cite: 12]

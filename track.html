@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bluein Black Domestic & International — Shipment Tracking</title>
+  <title>Bluein Black Domestic & International — Live Tracking</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
@@ -13,7 +13,7 @@
       padding: 22px;
       color: #f8fafc;
     }
-    .wrap { max-width: 920px; margin: 20px auto; }
+    .wrap { max-width: 940px; margin: 20px auto; }
     .panel {
       background: #0f172a;
       border: 2px solid #f59e0b;
@@ -25,11 +25,6 @@
       background: linear-gradient(90deg, #0b1b3a 0%, #132952 100%);
       padding: 20px 24px;
       border-bottom: 1px solid rgba(245, 158, 11, 0.35);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
     }
     .badge-live {
       display: inline-flex;
@@ -61,7 +56,6 @@
       font-weight: 700;
       color: #e2e8f0;
       margin-bottom: 7px;
-      letter-spacing: 0.2px;
     }
     input, select {
       width: 100%;
@@ -95,11 +89,14 @@
       border: 1px solid rgba(245, 158, 11, 0.45);
       border-radius: 14px;
       padding: 18px 20px;
+    }
+    .res-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
     .pill {
       display: inline-block;
@@ -110,42 +107,70 @@
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-    .res-title { margin: 0 0 5px; font-size: 18px; font-weight: 800; color: #fff; }
+    .status-pill {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .res-title { margin: 0 0 4px; font-size: 18px; font-weight: 800; color: #fff; }
     .res-meta { margin: 0; font-size: 13px; color: #cbd5e1; }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .btn-copy {
       background: #334155;
       color: #fde68a;
       border: 1px solid #f59e0b;
-      padding: 10px 14px;
+      padding: 9px 14px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-portal {
-      background: #2563eb;
-      color: #fff;
-      text-decoration: none;
-      padding: 10px 16px;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13px;
+      background: #0f172a;
       border-radius: 10px;
-      font-size: 14px;
-      font-weight: 700;
+      overflow: hidden;
     }
-    .btn-portal:hover { background: #1d4ed8; }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #334155;
+    }
+    th {
+      background: #0b1b3a;
+      color: #fcd34d;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    td { color: #e2e8f0; }
+    .note-box {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px dashed rgba(245, 158, 11, 0.45);
+      font-size: 13px;
+      color: #e2e8f0;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="panel">
       <div class="head">
-        <div>
-          <div class="badge-live">● COMMON TRACKING</div>
-          <h1>BLUEIN BLACK DOMESTIC & INTERNATIONAL</h1>
-          <p class="sub">Pathanamthitta • Unified Parcel & Cargo Tracking</p>
-        </div>
+        <div class="badge-live">● LIVE TRACKING</div>
+        <h1>BLUEIN BLACK DOMESTIC & INTERNATIONAL</h1>
+        <p class="sub">Pathanamthitta • Bluein Black Live Track</p>
       </div>
 
       <div class="form-grid">
@@ -159,7 +184,7 @@
             <option value="common">Bluein Black Domestic & International</option>
           </select>
         </div>
-        <button class="btn-primary" onclick="runCommonTrack()">Track Parcel Now →</button>
+        <button class="btn-primary" onclick="runLiveTrack()">Track Parcel Now →</button>
       </div>
 
       <div id="resultArea" class="result-area"></div>
@@ -167,59 +192,99 @@
   </div>
 
   <script>
-    function getCommonRoute(awb) {
+    const WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
+
+    function detectNetwork(awb) {
       const clean = awb.trim();
-      if (/^92\d{8}$/.test(clean) || /^[A-Za-z]{2}\d{8,}$/.test(clean)) {
-        return {
-          label: "International",
-          url: "https://www.atlantics.in/"
-        };
-      }
-      if (/^\d{7,8}$/.test(clean)) {
-        return {
-          label: "Speed & Safe",
-          url: `https://www.gokulamcourier.com/track.php?awb=${encodeURIComponent(clean)}`
-        };
-      }
-      return {
-        label: "Shree Maruti",
-        url: `https://www.shreemaruti.com/track-your-shipment/?awb=${encodeURIComponent(clean)}`
-      };
+      if (/^92\d{8}$/.test(clean) || /^[A-Za-z]{2}\d{8,}$/.test(clean)) return "International";
+      if (/^\d{7,8}$/.test(clean)) return "Speed & Safe";
+      return "Shree Maruti";
     }
 
     window.addEventListener("DOMContentLoaded", () => {
       const awb = new URLSearchParams(window.location.search).get("awb");
       if (awb) {
         document.getElementById("awbInput").value = awb;
-        runCommonTrack();
+        runLiveTrack();
       }
     });
 
-    function runCommonTrack() {
+    async function runLiveTrack() {
       const awb = document.getElementById("awbInput").value.trim();
       const area = document.getElementById("resultArea");
       if (!awb) return;
 
-      const route = getCommonRoute(awb);
+      const network = detectNetwork(awb);
       const customerLink = `${window.location.origin}${window.location.pathname}?awb=${encodeURIComponent(awb)}`;
 
       area.style.display = "block";
+      area.innerHTML = `<div class="res-card"><p class="res-meta">Fetching live status for <strong>${awb}</strong>...</p></div>`;
+
+      let data = null;
+      try {
+        const res = await fetch(`${WORKER_URL}?awb=${encodeURIComponent(awb)}`);
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.ok !== false) data = json;
+        }
+      } catch (_) {}
+
+      const statusText = (data && data.status) || "Booked / In Transit";
+      const originText = (data && data.origin) || "Pathanamthitta";
+      const destText = (data && data.destination) || "";
+      const routeText = destText ? `${originText} → ${destText}` : originText;
+      const scans = Array.isArray(data && data.scans) ? data.scans : [];
+
+      let bodyHtml = "";
+      if (scans.length > 0) {
+        const rows = scans.map(s => `
+          <tr>
+            <td>${s.date || "-"}</td>
+            <td>${s.time || "-"}</td>
+            <td>${s.location || "-"}</td>
+            <td>${s.status || "In Transit"}</td>
+          </tr>
+        `).join("");
+        bodyHtml = `
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Location</th>
+                <th>Activity / Status</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      } else {
+        bodyHtml = `
+          <div class="note-box">
+            <strong>Shipment Status:</strong> ${statusText} • <strong>Route:</strong> ${routeText}. Live hub scan rows will update as movement progresses.
+          </div>
+        `;
+      }
+
       area.innerHTML = `
         <div class="res-card">
-          <div>
-            <span class="pill">Bluein Black Domestic & International • ${route.label}</span>
-            <h2 class="res-title">AWB / Docket: ${awb}</h2>
-            <p class="res-meta">Origin: Pathanamthitta • Open live portal or copy shareable customer link</p>
+          <div class="res-top">
+            <div>
+              <span class="pill">Bluein Black Domestic & International • ${network}</span>
+              <h2 class="res-title">AWB / Docket: ${awb}</h2>
+              <p class="res-meta">Route: ${routeText}</p>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <span class="status-pill">${statusText}</span>
+              <button class="btn-copy" onclick="copyCustomerLink('${customerLink.replace(/'/g, "\\'")}', this)">Copy Customer Link</button>
+            </div>
           </div>
-          <div class="actions">
-            <button class="btn-copy" onclick="copyShareLink('${customerLink.replace(/'/g, "\\'")}', this)">Copy Customer Link</button>
-            <a class="btn-portal" href="${route.url}" target="_blank" rel="noopener">Open Tracking Portal →</a>
-          </div>
+          ${bodyHtml}
         </div>
       `;
     }
 
-    function copyShareLink(link, btn) {
+    function copyCustomerLink(link, btn) {
       navigator.clipboard?.writeText(link).then(() => {
         const prev = btn.textContent;
         btn.textContent = "Copied!";

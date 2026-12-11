@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Shipment Tracking | BLUEIN BLACK LOGISTIC</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=23" />
+  <link rel="icon" type="image/png" href="favicon-b.png?v=24" />
   <style>
     :root {
       --navy: #0b1f44;
@@ -454,7 +454,7 @@
     const WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
     const DOMESTIC_BRAND = "BLUEIN BLACK LOGISTIC";
     const INTL_BRAND = "BLUEIN BLACK INTERNATIONAL";
-    const FIXED_ORIGIN = "Pathanamthitta";
+    const INTL_FIXED_ORIGIN = "Pathanamthitta";
     const SUPPORT_WA = "917592888789";
 
     function cleanText(val) {
@@ -539,13 +539,13 @@
       if (el) el.textContent = `Consignment No ${awb} copied.`;
     }
 
-    function parseUrlScans(rawScans, fallbackDst, fallbackStatus, fallbackDate) {
+    function parseUrlScans(rawScans, fallbackSrc, fallbackDst, fallbackStatus, fallbackDate) {
       if (!rawScans) return [];
       try {
         const parsed = JSON.parse(decodeURIComponent(rawScans));
         if (Array.isArray(parsed) && parsed.length) {
           return parsed.map(item => ({
-            source: item.source || item.from || FIXED_ORIGIN,
+            source: item.source || item.from || fallbackSrc,
             dest: item.dest || item.to || fallbackDst,
             status: formatStatusLabel(item.status || fallbackStatus),
             date: formatIstDateTime(item.date || item.time || fallbackDate)
@@ -558,7 +558,7 @@
         return parts.map(entry => {
           const cols = entry.split("~").map(c => c.trim());
           return {
-            source: cols[0] || FIXED_ORIGIN,
+            source: cols[0] || fallbackSrc,
             dest: cols[1] || fallbackDst,
             status: formatStatusLabel(cols[2] || fallbackStatus),
             date: formatIstDateTime(cols[3] || fallbackDate)
@@ -634,6 +634,7 @@
 
       const rawPartner = params.get("partner") || params.get("courier") || params.get("service") || "";
       const toParam = params.get("to") || params.get("dest") || params.get("destination") || "";
+      const fromParam = params.get("from") || params.get("origin") || params.get("booking_point") || "";
       const modeKey = detectMode(rawPartner, awb, toParam);
       const isIntl = modeKey === "intl";
       const brandName = isIntl ? INTL_BRAND : DOMESTIC_BRAND;
@@ -642,6 +643,22 @@
       const orderInfo = live?.orderInformation || {};
       const liveRows = extractScanRows(live);
       const firstRow = liveRows[0] || (live && typeof live === "object" ? live : {});
+      const lastRow = liveRows[liveRows.length - 1] || firstRow;
+
+      const rawOrigin = isIntl
+        ? INTL_FIXED_ORIGIN
+        : (
+            fromParam ||
+            orderInfo?.sourceLocation?.city ||
+            live?.origin ||
+            live?.from ||
+            live?.bookingPoint ||
+            lastRow.source ||
+            lastRow.location ||
+            "-"
+          );
+
+      const fromLocation = cleanText(rawOrigin || "-");
 
       let rawDest =
         toParam ||
@@ -681,9 +698,9 @@
         "BB HOLDING"
       );
 
-      const bookingDetails = toLocation && toLocation !== "-"
-        ? `${FIXED_ORIGIN} - ${toLocation}`
-        : FIXED_ORIGIN;
+      const bookingDetails = (fromLocation && fromLocation !== "-" && toLocation && toLocation !== "-")
+        ? `${fromLocation} - ${toLocation}`
+        : (toLocation && toLocation !== "-" ? toLocation : (fromLocation || "-"));
 
       const qtyVal = cleanText(params.get("qty") || firstRow.qty || live?.qty || "1");
       const docTypeVal = cleanText(
@@ -741,24 +758,25 @@
 
       const fallbackDate = formatIstDateTime(params.get("date") || live?.bookingDate || orderInfo?.createdAt || "-");
       const statusDisplay = formatStatusLabel(explicitStageParam || latestLiveStatus || stages[activeIdx].label);
-      const urlScans = parseUrlScans(params.get("scans") || params.get("history") || "", toLocation, statusDisplay, fallbackDate);
+      const urlScans = parseUrlScans(params.get("scans") || params.get("history") || "", fromLocation, toLocation, statusDisplay, fallbackDate);
 
       const displayRows = urlScans.length
         ? urlScans
         : (liveRows.length
           ? liveRows.map(r => {
-              const rowLoc = cleanText(r.location || r.dest || r.destination || toLocation || FIXED_ORIGIN);
+              const rowSrc = cleanText(r.source || fromLocation || "-");
+              const rowLoc = cleanText(r.location || r.dest || r.destination || toLocation || "-");
               const rowSub = cleanText(r.subcategory || r.status || r.process || r.category || statusDisplay);
               const rowTime = formatIstDateTime(r.createdAt || r.processdate || r.date || r.statusTimestamp || r.time || "-");
               return {
-                source: FIXED_ORIGIN,
+                source: rowSrc,
                 dest: rowLoc,
                 status: `${formatStatusLabel(r.status || r.category || statusDisplay)}${rowSub && !formatStatusLabel(r.status || "").toLowerCase().includes(rowSub.toLowerCase()) ? ` - ${rowSub}` : ""}`,
                 date: rowTime
               };
             })
           : [{
-              source: FIXED_ORIGIN,
+              source: fromLocation,
               dest: toLocation,
               status: statusDisplay,
               date: fallbackDate

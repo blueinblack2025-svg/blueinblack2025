@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Shipment Tracking | BLUEIN BLACK LOGISTIC</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=24" />
+  <link rel="icon" type="image/png" href="favicon-b.png?v=25" />
   <style>
     :root {
       --navy: #0b1f44;
@@ -625,7 +625,7 @@
           <div class="box-card">
             <div class="box-hdr"><span>${esc(DOMESTIC_BRAND)}</span></div>
             <div style="padding:14px; font-size:13px; color:#334155;">
-              Open using your tracking link (example: <code>track.html?awb=26018100080702</code>).
+              Open using your tracking link (example: <code>track.html?awb=25030945&amp;partner=speedandsafe</code>).
             </div>
           </div>
         `;
@@ -645,6 +645,14 @@
       const firstRow = liveRows[0] || (live && typeof live === "object" ? live : {});
       const lastRow = liveRows[liveRows.length - 1] || firstRow;
 
+      // Speed & Safe booking route (e.g. Tirur-Adoor)
+      const rawBookingDetails =
+        params.get("booking_details") ||
+        live?.bookingDetails ||
+        firstRow.bookingdetails ||
+        firstRow.booking_details ||
+        "";
+
       const rawOrigin = isIntl
         ? INTL_FIXED_ORIGIN
         : (
@@ -653,9 +661,10 @@
             live?.origin ||
             live?.from ||
             live?.bookingPoint ||
-            lastRow.source ||
-            lastRow.location ||
-            "-"
+            (rawBookingDetails.includes("-") ? rawBookingDetails.split("-")[0].trim() : "") ||
+            firstRow.origin ||
+            firstRow.from ||
+            ""
           );
 
       const fromLocation = cleanText(rawOrigin || "-");
@@ -669,9 +678,10 @@
         live?.destination ||
         live?.place ||
         live?.consigneeplace ||
+        (rawBookingDetails.includes("-") ? rawBookingDetails.split("-").slice(1).join("-").replace(/\(.*?\)/g, "").trim() : "") ||
         firstRow.cpDetails?.cpCity ||
-        firstRow.dest ||
         firstRow.consigneeplace ||
+        firstRow.dest ||
         firstRow.destination ||
         "";
 
@@ -680,6 +690,7 @@
         params.get("consignee") ||
         orderInfo?.receiverDetails?.receiver_name ||
         firstRow.consignee ||
+        firstRow.consigneename ||
         live?.receiver ||
         "";
 
@@ -694,13 +705,16 @@
         params.get("consignor") ||
         orderInfo?.senderDetails?.sender_name ||
         firstRow.consignor ||
+        firstRow.consignorname ||
         live?.sender ||
         "BB HOLDING"
       );
 
-      const bookingDetails = (fromLocation && fromLocation !== "-" && toLocation && toLocation !== "-")
-        ? `${fromLocation} - ${toLocation}`
-        : (toLocation && toLocation !== "-" ? toLocation : (fromLocation || "-"));
+      const bookingDetails = rawBookingDetails
+        ? cleanText(rawBookingDetails)
+        : ((fromLocation && fromLocation !== "-" && toLocation && toLocation !== "-")
+            ? `${fromLocation} - ${toLocation}`
+            : (toLocation && toLocation !== "-" ? toLocation : (fromLocation || "-")));
 
       const qtyVal = cleanText(params.get("qty") || firstRow.qty || live?.qty || "1");
       const docTypeVal = cleanText(
@@ -724,6 +738,7 @@
         params.get("r_contact") ||
         orderInfo?.receiverDetails?.receiver_mobile ||
         firstRow.consigneecontact ||
+        firstRow.consigneemobile ||
         live?.contact ||
         "-"
       );
@@ -764,8 +779,8 @@
         ? urlScans
         : (liveRows.length
           ? liveRows.map(r => {
-              const rowSrc = cleanText(r.source || fromLocation || "-");
-              const rowLoc = cleanText(r.location || r.dest || r.destination || toLocation || "-");
+              const rowSrc = cleanText(r.source || r.from || r.origin || fromLocation || "-");
+              const rowLoc = cleanText(r.dest || r.destination || r.location || toLocation || "-");
               const rowSub = cleanText(r.subcategory || r.status || r.process || r.category || statusDisplay);
               const rowTime = formatIstDateTime(r.createdAt || r.processdate || r.date || r.statusTimestamp || r.time || "-");
               return {

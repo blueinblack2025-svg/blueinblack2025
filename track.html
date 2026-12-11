@@ -3,721 +3,199 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Shipment Info | BB HOLDING — BB DOMESTIC &amp; INTERNATIONAL</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=15" />
+  <title>Book Shipment — BLUEIN BLACK LOGISTIC</title>
   <style>
-    :root {
-      --navy: #0b1f44;
-      --blue-accent: #1d4ed8;
-      --gold-bright: #f59e0b;
-      --bg-page: #07090d;
-      --bg-card: #ffffff;
-      --bg-soft: #f8fafc;
-      --border: #e2e8f0;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --green-bg: #dcfce7;
-      --green-txt: #15803d;
-      --amber-bg: #ffedd5;
-      --amber-txt: #c2410c;
-      --sky-bg: #dbeafe;
-      --sky-txt: #1d4ed8;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
-      background: var(--bg-page);
-      color: var(--text-main);
+      margin: 0;
       min-height: 100vh;
-      padding: 14px 3% 40px;
+      background: radial-gradient(circle at top, #172554 0%, #090d16 70%);
+      padding: 22px;
+      color: #f8fafc;
     }
-
-    .wrap {
-      max-width: 1120px;
-      margin: 0 auto;
+    .wrap { max-width: 760px; margin: 20px auto; }
+    .panel {
+      background: #0f172a;
+      border: 2px solid #f59e0b;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
     }
-
-    .topbar {
-      background: #0d1017;
-      border: 1px solid #1e293b;
-      border-bottom: 2px solid var(--gold-bright);
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+    .head {
+      background: linear-gradient(90deg, #0b1b3a 0%, #132952 100%);
+      padding: 20px 24px;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.35);
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #ffffff;
-      text-decoration: none;
-    }
-
-    .brand img {
-      height: 32px;
-      width: auto;
-      background: #111827;
-      padding: 2px 6px;
-      border-radius: 5px;
-    }
-
-    .brand strong {
-      display: block;
-      font-size: 14.5px;
-      line-height: 1.15;
-    }
-
-    .brand span {
-      display: block;
-      font-size: 10px;
-      color: #fbbf24;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    .nav-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .nav-btn {
-      background: #143269;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 7px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-    }
-
-    .nav-btn.gold {
-      background: var(--gold-bright);
-      color: #07090d;
-      border-color: var(--gold-bright);
-      font-weight: 800;
-    }
-
-    .sheet {
-      background: #f1f5f9;
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
-    }
-
-    .section-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-
-    .ship-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .ship-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--navy);
-    }
-
-    .booked-pill {
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      color: #334155;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    .booked-pill strong {
-      color: var(--text-main);
-    }
-
-    .awb-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #f1f5f9;
-      margin-bottom: 14px;
-    }
-
-    .awb-num {
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--text-main);
-      letter-spacing: 0.4px;
-      margin-right: 4px;
-    }
-
-    .tag-green {
-      background: var(--green-bg);
-      color: var(--green-txt);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 5px;
-      text-transform: uppercase;
-    }
-
-    .tag-blue {
-      background: var(--sky-bg);
-      color: var(--sky-txt);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 5px;
-    }
-
-    .tag-soft {
-      background: #eff6ff;
-      color: #1e40af;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 5px;
-    }
-
-    .route-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    .route-col small {
-      display: block;
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 3px;
-    }
-
-    .route-col strong {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .edd-strip {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .edd-item {
-      border-right: 1px solid #e2e8f0;
-      padding: 0 6px;
-    }
-
-    .edd-item:last-child {
-      border-right: none;
-    }
-
-    .edd-badge {
+    .tag-gold {
       display: inline-block;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
       font-size: 11px;
-      font-weight: 700;
-      padding: 3px 10px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 6px;
     }
-
-    .edd-planned { background: var(--green-bg); color: var(--green-txt); }
-    .edd-revised { background: var(--amber-bg); color: var(--amber-txt); }
-    .edd-delivered { background: var(--sky-bg); color: var(--sky-txt); }
-
-    .edd-date {
-      font-size: 13px;
-      font-weight: 700;
-      color: #334155;
-    }
-
-    .specs-grid {
+    .head h1 { margin: 0; font-size: 20px; color: #fff; }
+    .head p { margin: 4px 0 0; font-size: 13px; color: #cbd5e1; }
+    form {
+      padding: 22px 24px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      padding: 12px 4px;
-      border-bottom: 1px solid #f1f5f9;
-      margin-bottom: 14px;
+      gap: 15px;
     }
-
-    .spec-box small {
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 680px) { .row-2 { grid-template-columns: 1fr; } }
+    label {
       display: block;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-bottom: 3px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 7px;
     }
-
-    .spec-box strong {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .party-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .party-card {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+    input, select, textarea {
+      width: 100%;
       padding: 12px 14px;
+      background: #1e293b;
+      color: #fff;
+      border: 1.5px solid #334155;
+      border-radius: 11px;
+      font-size: 14px;
+      outline: none;
     }
-
-    .party-card h4 {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    .party-row {
-      font-size: 12.5px;
-      margin-bottom: 4px;
-      color: #334155;
-    }
-
-    .party-row span {
-      color: var(--text-muted);
-      margin-right: 6px;
-    }
-
-    .party-row strong {
-      color: var(--text-main);
-      font-weight: 700;
-    }
-
-    .action-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .btn-primary-link {
-      background: var(--blue-accent);
-      color: #ffffff;
-      padding: 9px 15px;
-      border-radius: 7px;
-      font-size: 12.5px;
-      font-weight: 700;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    input:focus, select:focus, textarea:focus { border-color: #f59e0b; }
+    .btn-wa {
+      background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+      color: #fff;
       border: none;
+      padding: 14px 20px;
+      border-radius: 11px;
+      font-size: 15px;
+      font-weight: 800;
       cursor: pointer;
     }
-
-    .btn-secondary-link {
-      background: #f1f5f9;
-      color: var(--text-main);
-      border: 1px solid #cbd5e1;
-      padding: 9px 14px;
-      border-radius: 7px;
-      font-size: 12.5px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-
-    .copy-feedback {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--green-txt);
-    }
-
-    .travel-head {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 12px;
-    }
-
-    .table-scroll {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    table {
-      width: 100%;
-      min-width: 720px;
-      border-collapse: collapse;
-    }
-
-    thead th {
-      background: #f8fafc;
-      color: #475569;
-      font-size: 12px;
-      font-weight: 700;
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    tbody td {
-      padding: 11px 12px;
-      font-size: 12.5px;
-      color: #334155;
-      border-bottom: 1px solid #f1f5f9;
-      vertical-align: middle;
-    }
-
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    .proc-pill {
-      display: inline-block;
-      background: var(--green-bg);
-      color: var(--green-txt);
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 5px;
-      white-space: nowrap;
-    }
-
-    @media (max-width: 720px) {
-      body { padding: 10px 2.5% 32px; }
-      .sheet { padding: 10px; gap: 10px; }
-      .section-card { padding: 12px; }
-      .route-grid { grid-template-columns: 1fr; gap: 10px; }
-      .edd-strip { grid-template-columns: 1fr; text-align: left; gap: 10px; }
-      .edd-item { border-right: none; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
-      .edd-item:last-child { border-bottom: none; padding-bottom: 0; }
-      .specs-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .awb-num { font-size: 16px; }
-    }
+    .btn-wa:hover { filter: brightness(1.06); }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="topbar">
-      <a href="index.html" class="brand">
-        <img src="bnb-logo.png" alt="BB HOLDING" onerror="this.style.display='none'" />
-        <div>
-          <strong>BB HOLDING</strong>
-          <span>BB DOMESTIC &amp; INTERNATIONAL</span>
-        </div>
-      </a>
-      <div class="nav-group">
-        <a href="index.html" class="nav-btn">&larr; Home</a>
-        <a href="book.html" class="nav-btn gold">New Booking</a>
+    <div class="panel">
+      <div class="head">
+        <span class="tag-gold">BLUEIN BLACK LOGISTIC</span>
+        <h1>BB DOMESTIC &amp; INTERNATIONAL — BOOKING</h1>
+        <p>Pathanamthitta • Domestic &amp; International Parcel Booking</p>
       </div>
-    </div>
 
-    <div class="sheet" id="trackingSheet"></div>
+      <form onsubmit="sendBookingMsg(event)">
+        <div class="row-2">
+          <div>
+            <label for="senderName">Consignor / Sender Name</label>
+            <input id="senderName" type="text" required placeholder="Enter sender name" />
+          </div>
+          <div>
+            <label for="phoneNum">Sender Phone / WhatsApp</label>
+            <input id="phoneNum" type="tel" required placeholder="Enter sender mobile" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="receiverName">Consignee / Receiver Name</label>
+            <input id="receiverName" type="text" required placeholder="Enter receiver name" />
+          </div>
+          <div>
+            <label for="receiverPhone">Receiver Phone</label>
+            <input id="receiverPhone" type="tel" placeholder="Enter receiver mobile" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="serviceType">Shipment Category</label>
+            <select id="serviceType">
+              <option value="domestic">BLUEIN BLACK LOGISTIC (Domestic)</option>
+              <option value="intl">BLUEIN BLACK INTERNATIONAL</option>
+              <option value="speedandsafe">BLUEIN BLACK LOGISTIC — Express</option>
+              <option value="shreemaruti">BLUEIN BLACK LOGISTIC — Surface</option>
+            </select>
+          </div>
+          <div>
+            <label for="trackingNo">Consignment / AWB Number</label>
+            <input id="trackingNo" type="text" required placeholder="Enter AWB / Consignment number" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="fromPlace">From (Origin)</label>
+            <input id="fromPlace" type="text" required value="Pathanamthitta" />
+          </div>
+          <div>
+            <label for="toPlace">To (Destination)</label>
+            <input id="toPlace" type="text" required placeholder="e.g. Kochi / UK" />
+          </div>
+        </div>
+
+        <div>
+          <label for="notesBox">Address / Contents Details</label>
+          <textarea id="notesBox" rows="2" placeholder="Delivery address, Qty, Docx/Parcel details"></textarea>
+        </div>
+
+        <button class="btn-wa" type="submit">Send Booking &amp; Tracking Link on WhatsApp →</button>
+      </form>
+    </div>
   </div>
 
   <script>
-    const WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
-    const UNIFIED_LABEL = "BB DOMESTIC & INTERNATIONAL";
-    const INTL_NAME = "BLUEIN BLACK INTERNATIONAL";
-    const SUPPORT_WA = "917592888789";
+    const WHATSAPP_NUMBER = "917592888789";
 
-    function cleanText(val) {
-      return String(val ?? "")
-        .replace(/\bdpd\b/gi, "")
-        .replace(/atlantics?|atlantic/gi, INTL_NAME)
-        .replace(/\s{2,}/g, " ")
-        .trim();
+    function sendBookingMsg(e) {
+      e.preventDefault();
+      const sender = document.getElementById("senderName").value.trim();
+      const senderPhone = document.getElementById("phoneNum").value.trim();
+      const receiver = document.getElementById("receiverName").value.trim();
+      const receiverPhone = document.getElementById("receiverPhone").value.trim() || "-";
+      const cat = document.getElementById("serviceType").value;
+      const awb = document.getElementById("trackingNo").value.trim();
+      const from = document.getElementById("fromPlace").value.trim();
+      const to = document.getElementById("toPlace").value.trim();
+      const notes = document.getElementById("notesBox").value.trim() || to;
+
+      const isIntl = cat === "intl" || /^922\d{6,}$/.test(awb);
+      const brandLabel = isIntl ? "BLUEIN BLACK INTERNATIONAL" : "BLUEIN BLACK LOGISTIC";
+
+      const qp = new URLSearchParams({
+        awb,
+        partner: isIntl ? "intl" : cat,
+        sender,
+        sender_phone: senderPhone,
+        receiver,
+        receiver_phone: receiverPhone,
+        from,
+        to,
+        address: notes,
+        stage: "In Transit"
+      });
+
+      const trackUrl = `https://blueinblack.in/track.html?${qp.toString()}`;
+
+      const message = [
+        `*${brandLabel} — BOOKING CONFIRMED*`,
+        `• *Consignment No:* ${awb}`,
+        `• *Consignor:* ${sender} (${senderPhone})`,
+        `• *Consignee:* ${receiver} (${receiverPhone})`,
+        `• *Route:* ${from} → ${to}`,
+        `• *Address / Details:* ${notes}`,
+        `• *Track Shipment:* ${trackUrl}`
+      ].join("\n");
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
     }
-
-    function esc(val) {
-      return cleanText(val)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function detectPartner(rawPartner, awb) {
-      const p = String(rawPartner || "").toLowerCase().trim();
-      const code = String(awb || "").trim();
-
-      if (p.includes("speed") || p.includes("gokulam") || p.includes("safe")) return "speedandsafe";
-      if (p.includes("intl") || p.includes("internat") || p.includes("atlant")) return "intl";
-      if (p.includes("india") || p.includes("post") || p.includes("ip")) return "indiapost";
-      if (p.includes("maruti") || p.includes("sm") || p.includes("shree")) return "shreemaruti";
-
-      if (/^922\d{6,}$/.test(code) || /^[A-Z]{3,}\d{5,}$/i.test(code)) return "intl";
-      if (/^[A-Z]{2}\d{9}[A-Z]{2}$/i.test(code)) return "indiapost";
-      return "shreemaruti";
-    }
-
-    function getPortalUrl(partner, awb) {
-      const enc = encodeURIComponent(awb);
-      if (partner === "speedandsafe") {
-        return `https://www.gokulamspeedandsafe.com/speedandsafe-tracking/?awb=${enc}`;
-      }
-      if (partner === "indiapost") {
-        return "https://www.indiapost.gov.in/_layouts/15/DOP.Portal.Tracking/TrackConsignment.aspx";
-      }
-      if (partner === "intl") {
-        return `https://wa.me/${SUPPORT_WA}?text=${encodeURIComponent("Hi " + INTL_NAME + ", tracking update for AWB: " + awb)}`;
-      }
-      return "https://shreemaruti.com/track-shipment/";
-    }
-
-    function getServiceTitle(partner) {
-      if (partner === "speedandsafe") return "Speed & Safe";
-      if (partner === "indiapost") return "India Post";
-      if (partner === "intl") return INTL_NAME;
-      return "Shree Maruti";
-    }
-
-    function copyAwb(awb) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(awb).catch(() => {});
-      }
-      const el = document.getElementById("copyMsg");
-      if (el) el.textContent = `AWB ${awb} copied.`;
-    }
-
-    async function fetchHistoryFromWorker(partner, awb) {
-      const keys = partner === "speedandsafe"
-        ? ["speedandsafe"]
-        : partner === "intl"
-          ? ["atlantics"]
-          : partner === "indiapost"
-            ? ["indiapost"]
-            : ["shreemaruti"];
-
-      for (const k of keys) {
-        try {
-          const res = await fetch(`${WORKER_URL}/?partner=${encodeURIComponent(k)}&awb=${encodeURIComponent(awb)}`, {
-            headers: { "Accept": "application/json" }
-          });
-          if (!res.ok) continue;
-          const json = await res.json();
-          if (!json || json.ok === false || !json.data) continue;
-
-          const rows = Array.isArray(json.data)
-            ? json.data
-            : (Array.isArray(json.data.scans)
-              ? json.data.scans
-              : (Array.isArray(json.data.statuses) ? json.data.statuses : []));
-
-          if (rows.length) {
-            return rows.map(r => ({
-              dt: r.date || r.processdate || r.createdAt || r.time || "-",
-              loc: r.location || [r.source, r.dest].filter(Boolean).join(" → ") || "-",
-              proc: r.status || r.category || "UPDATED",
-              rem: r.remarks || r.subcategory || r.branchcontact || "-"
-            }));
-          }
-        } catch (_) {}
-      }
-      return [];
-    }
-
-    async function renderSheet() {
-      const params = new URLSearchParams(window.location.search);
-      const awb = (params.get("awb") || params.get("tracking") || params.get("id") || params.get("consignmentno") || "").trim();
-      const sheet = document.getElementById("trackingSheet");
-
-      if (!awb) {
-        sheet.innerHTML = `
-          <div class="section-card">
-            <div class="ship-title">Shipment Info</div>
-            <p style="margin-top:8px; font-size:13px; color:#475569;">
-              Open using the booking tracking link sent to customer (example: <code>track.html?awb=24935908&amp;partner=speedandsafe&amp;to=UK</code>).
-            </p>
-          </div>
-        `;
-        return;
-      }
-
-      const rawPartner = params.get("partner") || params.get("courier") || params.get("service") || params.get("type") || "";
-      const partner = detectPartner(rawPartner, awb);
-      const serviceName = getServiceTitle(partner);
-      const portalUrl = getPortalUrl(partner, awb);
-
-      const statusBadge = cleanText(params.get("status") || "BOOKED / DISPATCHED");
-      const modeBadge = cleanText(params.get("mode") || (partner === "intl" ? "INTERNATIONAL" : "FORWARD"));
-      const bookedAt = cleanText(params.get("booked") || params.get("booked_at") || params.get("date") || "-");
-      const sourceHub = cleanText(params.get("from") || params.get("source") || params.get("origin") || (partner === "intl" ? "COCHIN" : "PATHANAMTHITTA"));
-      const destHub = cleanText(params.get("to") || params.get("dest") || params.get("destination") || (partner === "intl" ? "INTERNATIONAL" : "INDIA"));
-
-      const plannedEdd = cleanText(params.get("edd") || params.get("planned_edd") || "-");
-      const revisedEdd = cleanText(params.get("rev_edd") || params.get("revised_edd") || "-");
-      const deliveredDate = cleanText(params.get("del_date") || params.get("delivered_date") || "-");
-
-      const bookingType = cleanText(params.get("booking_type") || "Courier");
-      const serviceType = cleanText(params.get("service_type") || (partner === "intl" ? "International Air" : "Standard"));
-      const fromPin = cleanText(params.get("from_pin") || params.get("from_pincode") || params.get("pin_from") || "-");
-      const toPin = cleanText(params.get("to_pin") || params.get("to_pincode") || params.get("pin_to") || "-");
-
-      const senderName = cleanText(params.get("sender") || params.get("s_name") || "");
-      const receiverName = cleanText(params.get("receiver") || params.get("r_name") || "");
-      const remarkText = cleanText(params.get("remark") || params.get("remarks") || params.get("dispatch") || `${serviceName} • ${UNIFIED_LABEL}`);
-
-      const partyHtml = (senderName || receiverName)
-        ? `
-          <div class="party-grid">
-            ${senderName ? `<div class="party-card"><h4>Sender Info</h4><div class="party-row"><span>Name :</span><strong>${esc(senderName)}</strong></div></div>` : ""}
-            ${receiverName ? `<div class="party-card"><h4>Receiver Info</h4><div class="party-row"><span>Name :</span><strong>${esc(receiverName)}</strong></div></div>` : ""}
-          </div>
-        `
-        : "";
-
-      const shareMsg = `${UNIFIED_LABEL} — ${serviceName}\nAWB: ${awb}\nStatus: ${statusBadge}\nSource: ${sourceHub}\nDestination: ${destHub}\nTrack: ${portalUrl}`;
-      const waShareUrl = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
-
-      const historyRows = await fetchHistoryFromWorker(partner, awb);
-      const tableBodyHtml = historyRows.length
-        ? historyRows.map(item => `
-            <tr>
-              <td>${esc(item.dt)}</td>
-              <td>${esc(item.loc)}</td>
-              <td><span class="proc-pill">${esc(item.proc)}</span></td>
-              <td>${esc(item.rem)}</td>
-            </tr>
-          `).join("")
-        : `
-            <tr>
-              <td>${esc(bookedAt)}</td>
-              <td>${esc(`${sourceHub} → ${destHub}`)}</td>
-              <td><span class="proc-pill">${esc(statusBadge)}</span></td>
-              <td>${esc(remarkText)}</td>
-            </tr>
-          `;
-
-      sheet.innerHTML = `
-        <div class="section-card">
-          <div class="ship-top">
-            <div class="ship-title">Shipment Info</div>
-            <div class="booked-pill">Booked At: <strong>${esc(bookedAt)}</strong></div>
-          </div>
-
-          <div class="awb-row">
-            <span class="awb-num">${esc(awb)}</span>
-            <span class="tag-green">${esc(statusBadge)}</span>
-            <span class="tag-blue">${esc(modeBadge)}</span>
-            <span class="tag-soft">${esc(serviceName)}</span>
-          </div>
-
-          <div class="route-grid">
-            <div class="route-col">
-              <small>Source</small>
-              <strong>${esc(sourceHub)}</strong>
-            </div>
-            <div class="route-col">
-              <small>Destination</small>
-              <strong>${esc(destHub)}</strong>
-            </div>
-          </div>
-
-          <div class="edd-strip">
-            <div class="edd-item">
-              <div class="edd-badge edd-planned">&bull; Planned EDD</div>
-              <div class="edd-date">${esc(plannedEdd)}</div>
-            </div>
-            <div class="edd-item">
-              <div class="edd-badge edd-revised">&bull; Revised EDD</div>
-              <div class="edd-date">${esc(revisedEdd)}</div>
-            </div>
-            <div class="edd-item">
-              <div class="edd-badge edd-delivered">&bull; Delivered Date</div>
-              <div class="edd-date">${esc(deliveredDate)}</div>
-            </div>
-          </div>
-
-          <div class="specs-grid">
-            <div class="spec-box">
-              <small>Booking Type</small>
-              <strong>${esc(bookingType)}</strong>
-            </div>
-            <div class="spec-box">
-              <small>Service Type</small>
-              <strong>${esc(serviceType)}</strong>
-            </div>
-            <div class="spec-box">
-              <small>From PinCode</small>
-              <strong>${esc(fromPin)}</strong>
-            </div>
-            <div class="spec-box">
-              <small>To PinCode</small>
-              <strong>${esc(toPin)}</strong>
-            </div>
-          </div>
-
-          ${partyHtml}
-
-          <div class="action-bar">
-            <a href="${esc(portalUrl)}" target="_blank" rel="noopener" class="btn-primary-link">Open Tracking &rarr;</a>
-            <button type="button" class="btn-secondary-link" onclick="copyAwb('${esc(awb)}')">Copy AWB</button>
-            <a href="${esc(waShareUrl)}" target="_blank" rel="noopener" class="btn-secondary-link">Share Link</a>
-            <span class="copy-feedback" id="copyMsg"></span>
-          </div>
-        </div>
-
-        <div class="section-card">
-          <div class="travel-head">Travel Info</div>
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Date and Time</th>
-                  <th>Location</th>
-                  <th>Process</th>
-                  <th>Remark</th>
-                </tr>
-              </thead>
-              <tbody>${tableBodyHtml}</tbody>
-            </table>
-          </div>
-        </div>
-      `;
-    }
-
-    renderSheet();
   </script>
 </body>
 </html>

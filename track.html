@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Shipment Tracking | BLUEIN BLACK LOGISTIC</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=29" />
+  <link rel="icon" type="image/png" href="favicon-b.png?v=30" />
   <style>
     :root {
       --navy: #0b1f44;
@@ -673,22 +673,25 @@
       const cleanTarget = stripBranchSuffix(targetPlace || "").toLowerCase();
 
       if (Array.isArray(rows)) {
+        // 1. Check latest Arrived / Dispatched / Delivered row matching targetPlace or containing a phone number
         for (const r of rows) {
-          const cpMobile = r?.cpDetails?.cpMobile || r?.cpDetails?.mobile;
-          const cpPlace = stripBranchSuffix(r?.cpDetails?.cpCity || r?.cpDetails?.cpName || r?.dest || r?.destination || "").toLowerCase();
-          if (cpMobile && !isDummyPhone(cpMobile) && (!cleanTarget || cpPlace.includes(cleanTarget) || cleanTarget.includes(cpPlace))) {
-            return cleanText(cpMobile);
-          }
-        }
-
-        for (const r of rows) {
+          const stText = `${r?.status || ""} ${r?.category || ""} ${r?.subcategory || ""}`.toLowerCase();
           const rowText = `${r?.dest || ""} ${r?.destination || ""} ${r?.location || ""} ${r?.status || ""}`;
           const extracted = extractPhoneFromText(rowText);
           if (extracted && (!cleanTarget || rowText.toLowerCase().includes(cleanTarget))) {
             return extracted;
           }
+          const cpMobile = r?.cpDetails?.cpMobile || r?.cpDetails?.mobile;
+          const cpPlace = stripBranchSuffix(r?.cpDetails?.cpCity || r?.cpDetails?.cpName || r?.dest || r?.destination || "").toLowerCase();
+          if (cpMobile && !isDummyPhone(cpMobile) && (!cleanTarget || cpPlace.includes(cleanTarget) || cleanTarget.includes(cpPlace))) {
+            return cleanText(cpMobile);
+          }
+          if ((stText.includes("arriv") || stText.includes("dispatch") || stText.includes("deliver")) && extracted) {
+            return extracted;
+          }
         }
 
+        // 2. Fallback to any valid phone in rows/cpDetails/dpDetails
         for (const r of rows) {
           const candidate = r?.cpDetails?.cpMobile || r?.cpDetails?.mobile || r?.dpDetails?.daMobile || extractPhoneFromText(`${r?.dest || ""} ${r?.destination || ""} ${r?.location || ""}`);
           if (candidate && !isDummyPhone(candidate)) {

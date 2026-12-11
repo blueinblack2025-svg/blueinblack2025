@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Shipment Tracking | BLUEIN BLACK LOGISTIC</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=26" />
+  <link rel="icon" type="image/png" href="favicon-b.png?v=27" />
   <style>
     :root {
       --navy: #0b1f44;
@@ -607,6 +607,66 @@
       return "";
     }
 
+    function findFranchiseeAddress(rows, live, params) {
+      const explicit =
+        params.get("address") ||
+        params.get("franchisee") ||
+        params.get("to") ||
+        params.get("dest") ||
+        params.get("destination") ||
+        params.get("place") ||
+        params.get("city") ||
+        "";
+      if (explicit) return cleanText(explicit);
+
+      if (Array.isArray(rows)) {
+        for (const r of rows) {
+          const cp = r?.cpDetails || {};
+          if (cp.cpName || cp.cpAddress || cp.cpCity) {
+            return cleanText(cp.cpName || cp.cpCity || cp.cpAddress);
+          }
+        }
+      }
+
+      const fallback =
+        live?.orderInformation?.destinationLocation?.city ||
+        live?.destination ||
+        live?.place ||
+        live?.consigneeplace ||
+        rows?.[0]?.dest ||
+        rows?.[0]?.destination ||
+        rows?.[0]?.location ||
+        "";
+
+      return cleanText(fallback || "-");
+    }
+
+    function findFranchiseeContact(rows, live, params) {
+      const explicit =
+        params.get("franchisee_contact") ||
+        params.get("receiver_phone") ||
+        params.get("r_contact") ||
+        params.get("contact") ||
+        "";
+      if (explicit) return cleanText(explicit);
+
+      if (Array.isArray(rows)) {
+        for (const r of rows) {
+          const cpMobile = r?.cpDetails?.cpMobile || r?.cpDetails?.mobile || r?.dpDetails?.daMobile;
+          if (cpMobile) return cleanText(cpMobile);
+        }
+      }
+
+      const fallback =
+        live?.orderInformation?.receiverDetails?.receiver_mobile ||
+        rows?.[0]?.consigneecontact ||
+        rows?.[0]?.consigneemobile ||
+        live?.contact ||
+        "-";
+
+      return cleanText(fallback || "-");
+    }
+
     async function fetchLiveData(modeKey, awb) {
       const tryKeys = modeKey === "intl"
         ? ["atlantics", "shreemaruti", "speedandsafe"]
@@ -642,7 +702,7 @@
           <div class="box-card">
             <div class="box-hdr"><span>${esc(DOMESTIC_BRAND)}</span></div>
             <div style="padding:14px; font-size:13px; color:#334155;">
-              Open using your tracking link (example: <code>track.html?awb=25030945&amp;partner=speedandsafe</code>).
+              Open using your tracking link (example: <code>track.html?awb=24935949&amp;partner=speedandsafe</code>).
             </div>
           </div>
         `;
@@ -687,21 +747,26 @@
 
       const fromLocation = cleanText(rawOrigin || "-");
 
-      let rawDest =
-        toParam ||
-        params.get("place") ||
-        params.get("city") ||
-        params.get("address") ||
-        orderInfo?.destinationLocation?.city ||
-        live?.destination ||
-        live?.place ||
-        live?.consigneeplace ||
-        (rawBookingDetails.includes("-") ? rawBookingDetails.split("-").slice(1).join("-").replace(/\(.*?\)/g, "").trim() : "") ||
-        firstRow.cpDetails?.cpCity ||
-        firstRow.consigneeplace ||
-        firstRow.dest ||
-        firstRow.destination ||
-        "";
+      const franchiseeAddress = findFranchiseeAddress(liveRows, live, params);
+      const toClean = stripBranchSuffix(franchiseeAddress) || franchiseeAddress;
+
+      const bookingDetails = isIntl
+        ? (toClean && toClean !== "-" ? `${INTL_FIXED_ORIGIN} - ${toClean}` : INTL_FIXED_ORIGIN)
+        : ((fromLocation && fromLocation !== "-" && toClean && toClean !== "-")
+            ? `${fromLocation} - ${toClean}`
+            : (toClean && toClean !== "-" ? toClean : (fromLocation || "-")));
+
+      const consignorName = isIntl
+        ? "BB HOLDING"
+        : cleanText(
+            params.get("sender") ||
+            params.get("consignor") ||
+            orderInfo?.senderDetails?.sender_name ||
+            firstRow.consignor ||
+            firstRow.consignorname ||
+            live?.sender ||
+            "-"
+          );
 
       const rawConsignee =
         params.get("receiver") ||
@@ -712,28 +777,8 @@
         live?.receiver ||
         "";
 
-      if (!rawDest && rawConsignee.includes(" - ")) {
-        rawDest = rawConsignee.split(" - ").pop().trim();
-      }
-
-      const toLocation = cleanText(rawDest || "-");
-      const toDisplay = stripBranchSuffix(toLocation) || toLocation;
-
-      const consignorName = cleanText(
-        params.get("sender") ||
-        params.get("consignor") ||
-        orderInfo?.senderDetails?.sender_name ||
-        firstRow.consignor ||
-        firstRow.consignorname ||
-        live?.sender ||
-        "BB HOLDING"
-      );
-
-      const bookingDetails = rawBookingDetails
-        ? cleanText(rawBookingDetails)
-        : ((fromLocation && fromLocation !== "-" && toDisplay && toDisplay !== "-")
-            ? `${fromLocation} - ${toDisplay}`
-            : (toDisplay && toDisplay !== "-" ? toDisplay : (fromLocation || "-")));
+      const consigneeName = cleanText(rawConsignee || "-");
+      const consigneeContact = findFranchiseeContact(liveRows, live, params);
 
       const qtyVal = cleanText(params.get("qty") || firstRow.qty || live?.qty || "1");
       const docTypeVal = cleanText(
@@ -749,18 +794,6 @@
       const travelModeVal = rawModeParam
         ? cleanText(rawModeParam)
         : cleanText(firstRow.travelmode || live?.travelmode || (isIntl ? "Air" : "Surface"));
-
-      const consigneeName = cleanText(rawConsignee || "Receiver");
-
-      const consigneeContact = cleanText(
-        params.get("receiver_phone") ||
-        params.get("r_contact") ||
-        orderInfo?.receiverDetails?.receiver_mobile ||
-        firstRow.consigneecontact ||
-        firstRow.consigneemobile ||
-        live?.contact ||
-        "-"
-      );
 
       const explicitStageParam = (params.get("stage") || params.get("status") || "").trim();
       const latestLiveStatus = firstRow.status || firstRow.category || live?.status || live?.currentStatus || "";
@@ -792,14 +825,14 @@
 
       const fallbackDate = formatIstDateTime(params.get("date") || live?.bookingDate || orderInfo?.createdAt || "-");
       const statusDisplay = formatStatusLabel(explicitStageParam || latestLiveStatus || stages[activeIdx].label);
-      const urlScans = parseUrlScans(params.get("scans") || params.get("history") || "", fromLocation, toDisplay, statusDisplay, fallbackDate);
+      const urlScans = parseUrlScans(params.get("scans") || params.get("history") || "", fromLocation, franchiseeAddress, statusDisplay, fallbackDate);
 
       const displayRows = urlScans.length
         ? urlScans
         : (liveRows.length
           ? liveRows.map(r => {
               const rowSrc = cleanText(r.source || r.from || r.origin || fromLocation || "-");
-              const rowLoc = cleanText(r.dest || r.destination || r.location || toDisplay || "-");
+              const rowLoc = cleanText(r.dest || r.destination || r.location || franchiseeAddress || "-");
               const rowSub = cleanText(r.subcategory || r.status || r.process || r.category || statusDisplay);
               const rowTime = formatIstDateTime(r.createdAt || r.processdate || r.date || r.statusTimestamp || r.time || "-");
               return {
@@ -811,7 +844,7 @@
             })
           : [{
               source: fromLocation,
-              dest: toDisplay,
+              dest: franchiseeAddress,
               status: statusDisplay,
               date: fallbackDate
             }]);
@@ -886,8 +919,8 @@
                   <td>${esc(consigneeName)}</td>
                 </tr>
                 <tr>
-                  <td class="info-label">Place :</td>
-                  <td>${esc(toDisplay)}</td>
+                  <td class="info-label">Address :</td>
+                  <td>${esc(franchiseeAddress)}</td>
                 </tr>
                 <tr>
                   <td class="info-label">Contact :</td>

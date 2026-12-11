@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Shipment Tracking | BLUE IN BLACK LOGISTIC</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=37" />
+  <link rel="icon" type="image/png" href="favicon-b.png?v=39" />
   <style>
     :root {
       --navy: #0b1f44;
@@ -578,14 +578,13 @@
     const INTL_FIXED_ORIGIN = "Pathanamthitta";
     const SUPPORT_WA = "917592888789";
     const PRINTING_WA = "918891888040";
-    const INDIA_POST_URL = "https://www.indiapost.gov.in/";
 
     function cleanText(val) {
       return String(val ?? "")
         .replace(/\bdpd\b/gi, "")
         .replace(/\bb&b\b/gi, "BB HOLDING")
         .replace(/atlantics?|atlantic/gi, INTL_BRAND)
-        .replace(/speed\s*&\s*safe|shree\s*maruti|india\s*post|delhivery|innofulfill|blazepost|sevasetu/gi, DOMESTIC_BRAND)
+        .replace(/speed\s*&\s*safe|shree\s*maruti|delhivery|innofulfill|blazepost|sevasetu/gi, DOMESTIC_BRAND)
         .replace(/\s{2,}/g, " ")
         .trim();
     }
@@ -1045,7 +1044,7 @@
               source: fromLocation,
               dest: franchiseeAddress,
               phone: extractPhoneFromAny(params.get("franchisee_contact") || params.get("contact") || kvData?.contact || ""),
-              status: isIndiaPost && !explicitStageParam ? "Booked / Track on India Post" : statusDisplay,
+              status: isIndiaPost && !explicitStageParam ? "Booked / Live Speed Post" : statusDisplay,
               date: fallbackDate
             }]);
 
@@ -1073,7 +1072,7 @@
       const waUrl = `https://wa.me/${SUPPORT_WA}?text=${encodeURIComponent(`Hi ${brandName}, tracking update for Consignment No: ${awb}`)}`;
       const printWaUrl = `https://wa.me/${PRINTING_WA}?text=${encodeURIComponent("Hi Bluein Black Printing, I would like details on custom printing.")}`;
       const indiaPostBtn = isIndiaPost
-        ? `<a href="${esc(INDIA_POST_URL)}" target="_blank" rel="noopener" class="btn-post-link">Track on India Post Official Site &rarr;</a>`
+        ? '<a href="https://www.livespeedpost.com/speed-post-tracking" target="_blank" rel="noopener" class="btn-post-link">Track on Live Speed Post &rarr;</a>'
         : "";
 
       sheet.innerHTML = `

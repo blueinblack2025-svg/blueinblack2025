@@ -3,58 +3,451 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shipment Tracking | BB HOLDING — BB DOMESTIC &amp; INTERNATIONAL</title>
+  <title>Shipment Info | BB HOLDING — BB DOMESTIC &amp; INTERNATIONAL</title>
   <link rel="icon" type="image/png" href="favicon-b.png?v=15" />
   <style>
     :root {
       --navy: #0b1f44;
-      --navy-mid: #143269;
-      --gold: #d97706;
+      --blue-accent: #1d4ed8;
       --gold-bright: #f59e0b;
       --bg-page: #07090d;
+      --bg-card: #ffffff;
+      --bg-soft: #f8fafc;
       --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --green-bg: #dcfce7;
+      --green-txt: #15803d;
+      --amber-bg: #ffedd5;
+      --amber-txt: #c2410c;
+      --sky-bg: #dbeafe;
+      --sky-txt: #1d4ed8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg-page); color: #0f172a; min-height: 100vh; padding: 18px 3% 40px; }
-    .wrap { max-width: 900px; margin: 0 auto; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 3% 40px;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
     .topbar {
-      background: #0d1017; border: 1px solid #1e293b; border-bottom: 2px solid var(--gold-bright);
-      border-radius: 10px; padding: 12px 16px; margin-bottom: 18px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      background: #0d1017;
+      border: 1px solid #1e293b;
+      border-bottom: 2px solid var(--gold-bright);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
-    .brand img { height: 34px; width: auto; background: #111827; padding: 3px 6px; border-radius: 5px; }
-    .brand strong { display: block; font-size: 15px; }
-    .brand span { display: block; font-size: 10.5px; color: #fbbf24; font-weight: 700; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .brand img {
+      height: 32px;
+      width: auto;
+      background: #111827;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 14.5px;
+      line-height: 1.15;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 10px;
+      color: #fbbf24;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .nav-btn {
-      background: #143269; color: #fff; text-decoration: none; padding: 8px 13px;
-      border-radius: 6px; font-size: 12.5px; font-weight: 700; border: 1px solid rgba(255,255,255,0.15);
-      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+      background: #143269;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
     }
-    .nav-btn.gold { background: var(--gold-bright); color: #07090d; border-color: var(--gold-bright); font-weight: 800; }
-    .card {
-      background: linear-gradient(145deg, #ffffff 0%, #fffbeb 100%);
-      border: 2.5px solid var(--gold-bright); border-radius: 12px; padding: 22px;
-      box-shadow: 0 14px 32px rgba(0,0,0,0.6);
+
+    .nav-btn.gold {
+      background: var(--gold-bright);
+      color: #07090d;
+      border-color: var(--gold-bright);
+      font-weight: 800;
     }
-    .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 16px; }
-    .head h1 { font-size: 19px; font-weight: 900; color: var(--navy); }
-    .badge { background: #16a34a; color: #fff; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
-    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .meta-card { background: #fff; border: 1px solid #e2e8f0; border-left: 3px solid var(--navy); border-radius: 6px; padding: 9px 12px; }
-    .meta-card small { display: block; font-size: 10.5px; font-weight: 700; color: #475569; text-transform: uppercase; }
-    .meta-card strong { font-size: 13.5px; color: var(--navy); word-break: break-word; }
-    .panel {
-      background: #fff; border: 1px solid #cbd5e1; border-left: 4px solid var(--gold-bright);
-      border-radius: 8px; padding: 15px;
+
+    /* Main Sheet */
+    .sheet {
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
     }
-    .panel p { font-size: 13px; color: #334155; margin-top: 6px; line-height: 1.5; }
-    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; overflow: hidden; margin-top: 12px; }
-    th { background: var(--navy); color: #fff; text-align: left; padding: 8px 11px; font-size: 12px; }
-    td { padding: 8px 11px; border-bottom: 1px solid #e2e8f0; font-size: 12.5px; color: #0f172a; vertical-align: top; }
-    tr:last-child td { border-bottom: none; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-    .copied { font-size: 12px; font-weight: 700; color: #15803d; margin-top: 8px; min-height: 18px; }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Shipment Header */
+    .ship-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ship-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .booked-pill {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .booked-pill strong {
+      color: var(--text-main);
+    }
+
+    .awb-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 14px;
+    }
+
+    .awb-num {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text-main);
+      letter-spacing: 0.4px;
+      margin-right: 4px;
+    }
+
+    .tag-green {
+      background: var(--green-bg);
+      color: var(--green-txt);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 5px;
+      text-transform: uppercase;
+    }
+
+    .tag-blue {
+      background: var(--sky-bg);
+      color: var(--sky-txt);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+
+    .tag-soft {
+      background: #eff6ff;
+      color: #1e40af;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+
+    /* Source & Destination */
+    .route-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .route-col small {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .route-col strong {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* EDD Strip */
+    .edd-strip {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .edd-item {
+      border-right: 1px solid #e2e8f0;
+      padding: 0 6px;
+    }
+
+    .edd-item:last-child {
+      border-right: none;
+    }
+
+    .edd-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .edd-planned { background: var(--green-bg); color: var(--green-txt); }
+    .edd-revised { background: var(--amber-bg); color: var(--amber-txt); }
+    .edd-delivered { background: var(--sky-bg); color: var(--sky-txt); }
+
+    .edd-date {
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    /* Specs Row */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding: 12px 4px;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 14px;
+    }
+
+    .spec-box small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .spec-box strong {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* Sender / Receiver Sub-Card */
+    .party-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .party-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .party-card h4 {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .party-row {
+      font-size: 12.5px;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+
+    .party-row span {
+      color: var(--text-muted);
+      margin-right: 6px;
+    }
+
+    .party-row strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    /* Action Buttons */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-primary-link {
+      background: var(--blue-accent);
+      color: #ffffff;
+      padding: 9px 15px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-secondary-link {
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1px solid #cbd5e1;
+      padding: 9px 14px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .copy-feedback {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green-txt);
+    }
+
+    /* Travel Info Table */
+    .travel-head {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      min-width: 640px;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      background: #f8fafc;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 11px 12px;
+      font-size: 12.5px;
+      color: #334155;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .proc-pill {
+      display: inline-block;
+      background: var(--green-bg);
+      color: var(--green-txt);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 720px) {
+      body { padding: 10px 2.5% 32px; }
+      .sheet { padding: 10px; gap: 10px; }
+      .section-card { padding: 12px; }
+      .route-grid { grid-template-columns: 1fr; gap: 10px; }
+      .edd-strip { grid-template-columns: 1fr; text-align: left; gap: 10px; }
+      .edd-item { border-right: none; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+      .edd-item:last-child { border-bottom: none; padding-bottom: 0; }
+      .specs-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .awb-num { font-size: 16px; }
+    }
   </style>
 </head>
 <body>
@@ -67,19 +460,13 @@
           <span>BB DOMESTIC &amp; INTERNATIONAL</span>
         </div>
       </a>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <div class="nav-group">
         <a href="index.html" class="nav-btn">&larr; Home</a>
         <a href="book.html" class="nav-btn gold">New Booking</a>
       </div>
     </div>
 
-    <div class="card">
-      <div class="head">
-        <h1>Shipment Tracking &mdash; BB DOMESTIC &amp; INTERNATIONAL</h1>
-        <span class="badge">&#9679; TRACKING LINK</span>
-      </div>
-      <div id="trackView"></div>
-    </div>
+    <div class="sheet" id="trackingSheet"></div>
   </div>
 
   <script>
@@ -87,7 +474,7 @@
     const INTL_NAME = "BLUEIN BLACK INTERNATIONAL";
     const SUPPORT_WA = "917592888789";
 
-    function cleanLabel(val) {
+    function cleanText(val) {
       return String(val ?? "")
         .replace(/\bdpd\b/gi, "")
         .replace(/atlantics?|atlantic/gi, INTL_NAME)
@@ -95,15 +482,15 @@
         .trim();
     }
 
-    function esc(v) {
-      return cleanLabel(v)
+    function esc(val) {
+      return cleanText(val)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    function resolveService(rawPartner, awb) {
+    function detectPartner(rawPartner, awb) {
       const p = String(rawPartner || "").toLowerCase().trim();
       const code = String(awb || "").trim();
 
@@ -117,67 +504,28 @@
       return "shreemaruti";
     }
 
-    function getShipmentDetails(service, awb, params) {
+    function getPortalUrl(partner, awb) {
       const enc = encodeURIComponent(awb);
-      const fromVal = cleanLabel(params.get("from") || params.get("origin") || "") ||
-        (service === "intl" ? "COCHIN" : "PATHANAMTHITTA");
-      const toVal = cleanLabel(params.get("to") || params.get("dest") || params.get("destination") || "") ||
-        (service === "intl" ? "INTERNATIONAL" : "INDIA");
-      const weightVal = cleanLabel(params.get("weight") || params.get("wt") || "");
-      const dispatchVal = cleanLabel(params.get("dispatch") || params.get("details") || "") ||
-        (service === "intl"
-          ? `${INTL_NAME} • Dispatched`
-          : service === "speedandsafe"
-            ? "Speed & Safe • Dispatched"
-            : service === "indiapost"
-              ? "India Post • Dispatched"
-              : "Shree Maruti • Dispatched");
-
-      if (service === "speedandsafe") {
-        return {
-          name: "Speed & Safe",
-          from: fromVal,
-          to: toVal,
-          weight: weightVal,
-          dispatch: dispatchVal,
-          url: `https://erp.gokulamspeedandsafe.com/online/getconsignmentstatus?consignmentno=${enc}`
-        };
+      if (partner === "speedandsafe") {
+        return `https://erp.gokulamspeedandsafe.com/online/getconsignmentstatus?consignmentno=${enc}`;
       }
-
-      if (service === "indiapost") {
-        return {
-          name: "India Post",
-          from: fromVal,
-          to: toVal,
-          weight: weightVal,
-          dispatch: dispatchVal,
-          url: "https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx"
-        };
+      if (partner === "indiapost") {
+        return "https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx";
       }
-
-      if (service === "intl") {
-        const isKnown922 = awb === "9221442890";
-        return {
-          name: INTL_NAME,
-          from: isKnown922 ? "COCHIN" : fromVal,
-          to: isKnown922 ? "GREAT BRITAIN" : toVal,
-          weight: weightVal || (isKnown922 ? "22.000 Kgs" : ""),
-          dispatch: dispatchVal || `${INTL_NAME} • Dispatched`,
-          url: `https://wa.me/${SUPPORT_WA}?text=${encodeURIComponent("Hi " + INTL_NAME + ", tracking update for AWB: " + awb)}`
-        };
+      if (partner === "intl") {
+        return `https://wa.me/${SUPPORT_WA}?text=${encodeURIComponent("Hi " + INTL_NAME + ", tracking update for AWB: " + awb)}`;
       }
-
-      return {
-        name: "Shree Maruti",
-        from: fromVal,
-        to: toVal,
-        weight: weightVal,
-        dispatch: dispatchVal,
-        url: "https://www.shreemaruti.com/track/"
-      };
+      return "https://www.shreemaruti.com/track/";
     }
 
-    function copyNumber(awb) {
+    function getServiceTitle(partner) {
+      if (partner === "speedandsafe") return "Speed & Safe";
+      if (partner === "indiapost") return "India Post";
+      if (partner === "intl") return INTL_NAME;
+      return "Shree Maruti";
+    }
+
+    function copyAwb(awb) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(awb).catch(() => {});
       }
@@ -185,67 +533,155 @@
       if (el) el.textContent = `AWB ${awb} copied.`;
     }
 
-    function renderTracking() {
+    function renderSheet() {
       const params = new URLSearchParams(window.location.search);
       const awb = (params.get("awb") || params.get("tracking") || params.get("id") || params.get("consignmentno") || "").trim();
-      const rawPartner = params.get("partner") || params.get("courier") || params.get("service") || "";
-      const view = document.getElementById("trackView");
+      const sheet = document.getElementById("trackingSheet");
 
       if (!awb) {
-        view.innerHTML = `
-          <div class="panel">
-            <strong style="color:var(--navy);">Booking Tracking Link</strong>
-            <p>Open using the booking link sent to customer (example: <code>track.html?awb=YOUR_AWB&amp;partner=shreemaruti</code>).</p>
+        sheet.innerHTML = `
+          <div class="section-card">
+            <div class="ship-title">Shipment Info</div>
+            <p style="margin-top:8px; font-size:13px; color:#475569;">
+              Open using the booking tracking link sent to customer (example: <code>track.html?awb=YOUR_AWB&amp;partner=shreemaruti</code>).
+            </p>
           </div>
         `;
         return;
       }
 
-      const service = resolveService(rawPartner, awb);
-      const info = getShipmentDetails(service, awb, params);
-      const waShare = `https://wa.me/?text=${encodeURIComponent(
-        `${UNIFIED_LABEL} — ${info.name}\nAWB: ${awb}\nFrom: ${info.from} → To: ${info.to}\nDispatch: ${info.dispatch}\nTrack: ${info.url}`
-      )}`;
+      const partner = detectPartner(params.get("partner") || params.get("courier") || params.get("service") || "", awb);
+      const serviceName = getServiceTitle(partner);
+      const portalUrl = getPortalUrl(partner, awb);
+      const is922 = awb === "9221442890";
 
-      const weightCard = info.weight
-        ? `<div class="meta-card"><small>Weight</small><strong>${esc(info.weight)}</strong></div>`
+      const statusBadge = cleanText(params.get("status") || (is922 ? "IN TRANSIT" : "BOOKED / DISPATCHED"));
+      const modeBadge = cleanText(params.get("mode") || (partner === "intl" ? "INTERNATIONAL" : "FORWARD"));
+      const bookedAt = cleanText(params.get("booked") || params.get("date") || (is922 ? "09-12-2026" : "-"));
+      const sourceHub = cleanText(params.get("from") || params.get("origin") || (partner === "intl" ? "COCHIN" : "PATHANAMTHITTA"));
+      const destHub = cleanText(params.get("to") || params.get("dest") || params.get("destination") || (is922 ? "GREAT BRITAIN" : partner === "intl" ? "INTERNATIONAL" : "INDIA"));
+
+      const plannedEdd = cleanText(params.get("edd") || "-");
+      const revisedEdd = cleanText(params.get("rev_edd") || "-");
+      const deliveredDate = cleanText(params.get("del_date") || "-");
+
+      const bookingType = cleanText(params.get("booking_type") || "Courier");
+      const serviceType = cleanText(params.get("service_type") || (partner === "intl" ? "International Air" : "Standard"));
+      const fromPin = cleanText(params.get("from_pin") || "-");
+      const toPin = cleanText(params.get("to_pin") || "-");
+
+      const senderName = cleanText(params.get("sender") || "");
+      const receiverName = cleanText(params.get("receiver") || "");
+      const remarkText = cleanText(params.get("remark") || params.get("dispatch") || `${serviceName} • ${UNIFIED_LABEL}`);
+
+      const partyHtml = (senderName || receiverName)
+        ? `
+          <div class="party-grid">
+            ${senderName ? `<div class="party-card"><h4>Sender Info</h4><div class="party-row"><span>Name :</span><strong>${esc(senderName)}</strong></div></div>` : ""}
+            ${receiverName ? `<div class="party-card"><h4>Receiver Info</h4><div class="party-row"><span>Name :</span><strong>${esc(receiverName)}</strong></div></div>` : ""}
+          </div>
+        `
         : "";
 
-      const extraRow = info.weight
-        ? `<tr><td><strong>Weight</strong></td><td>${esc(info.weight)}</td></tr>`
-        : "";
+      const shareMsg = `${UNIFIED_LABEL} — ${serviceName}\nAWB: ${awb}\nStatus: ${statusBadge}\nSource: ${sourceHub}\nDestination: ${destHub}\nTrack: ${portalUrl}`;
+      const waShareUrl = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
 
-      view.innerHTML = `
-        <div class="meta-grid">
-          <div class="meta-card"><small>AWB / Consignment No</small><strong>${esc(awb)}</strong></div>
-          <div class="meta-card"><small>Service</small><strong>${esc(info.name)}</strong></div>
-          <div class="meta-card"><small>From</small><strong>${esc(info.from)}</strong></div>
-          <div class="meta-card"><small>To</small><strong>${esc(info.to)}</strong></div>
-          ${weightCard}
+      sheet.innerHTML = `
+        <div class="section-card">
+          <div class="ship-top">
+            <div class="ship-title">Shipment Info</div>
+            <div class="booked-pill">Booked At: <strong>${esc(bookedAt)}</strong></div>
+          </div>
+
+          <div class="awb-row">
+            <span class="awb-num">${esc(awb)}</span>
+            <span class="tag-green">${esc(statusBadge)}</span>
+            <span class="tag-blue">${esc(modeBadge)}</span>
+            <span class="tag-soft">${esc(serviceName)}</span>
+          </div>
+
+          <div class="route-grid">
+            <div class="route-col">
+              <small>Source</small>
+              <strong>${esc(sourceHub)}</strong>
+            </div>
+            <div class="route-col">
+              <small>Destination</small>
+              <strong>${esc(destHub)}</strong>
+            </div>
+          </div>
+
+          <div class="edd-strip">
+            <div class="edd-item">
+              <div class="edd-badge edd-planned">&bull; Planned EDD</div>
+              <div class="edd-date">${esc(plannedEdd)}</div>
+            </div>
+            <div class="edd-item">
+              <div class="edd-badge edd-revised">&bull; Revised EDD</div>
+              <div class="edd-date">${esc(revisedEdd)}</div>
+            </div>
+            <div class="edd-item">
+              <div class="edd-badge edd-delivered">&bull; Delivered Date</div>
+              <div class="edd-date">${esc(deliveredDate)}</div>
+            </div>
+          </div>
+
+          <div class="specs-grid">
+            <div class="spec-box">
+              <small>Booking Type</small>
+              <strong>${esc(bookingType)}</strong>
+            </div>
+            <div class="spec-box">
+              <small>Service Type</small>
+              <strong>${esc(serviceType)}</strong>
+            </div>
+            <div class="spec-box">
+              <small>From PinCode</small>
+              <strong>${esc(fromPin)}</strong>
+            </div>
+            <div class="spec-box">
+              <small>To PinCode</small>
+              <strong>${esc(toPin)}</strong>
+            </div>
+          </div>
+
+          ${partyHtml}
+
+          <div class="action-bar">
+            <a href="${esc(portalUrl)}" target="_blank" rel="noopener" class="btn-primary-link">Open Tracking &rarr;</a>
+            <button type="button" class="btn-secondary-link" onclick="copyAwb('${esc(awb)}')">Copy AWB</button>
+            <a href="${esc(waShareUrl)}" target="_blank" rel="noopener" class="btn-secondary-link">Share Link</a>
+            <span class="copy-feedback" id="copyMsg"></span>
+          </div>
         </div>
 
-        <div class="panel">
-          <strong style="color:var(--navy); font-size:15px;">Dispatch Details</strong>
-          <table>
-            <tbody>
-              <tr><td style="width:150px;"><strong>From</strong></td><td>${esc(info.from)}</td></tr>
-              <tr><td><strong>To</strong></td><td>${esc(info.to)}</td></tr>
-              <tr><td><strong>Dispatch Details</strong></td><td>${esc(info.dispatch)}</td></tr>
-              ${extraRow}
-            </tbody>
-          </table>
-
-          <div class="actions">
-            <a href="${esc(info.url)}" target="_blank" rel="noopener" class="nav-btn gold">Open Tracking &rarr;</a>
-            <button type="button" class="nav-btn" onclick="copyNumber('${esc(awb)}')">Copy AWB</button>
-            <a href="${esc(waShare)}" target="_blank" rel="noopener" class="nav-btn">Share Link</a>
+        <div class="section-card">
+          <div class="travel-head">Travel Info</div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date and Time</th>
+                  <th>Location</th>
+                  <th>Process</th>
+                  <th>Remark</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>${esc(bookedAt)}</td>
+                  <td>${esc(`${sourceHub} → ${destHub}`)}</td>
+                  <td><span class="proc-pill">${esc(statusBadge)}</span></td>
+                  <td>${esc(remarkText)}</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <div class="copied" id="copyMsg"></div>
         </div>
       `;
     }
 
-    renderTracking();
+    renderSheet();
   </script>
 </body>
 </html>

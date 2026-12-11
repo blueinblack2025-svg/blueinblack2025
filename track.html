@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Shipment Tracking | BLUEIN BLACK LOGISTIC</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=19" />
+  <link rel="icon" type="image/png" href="favicon-b.png?v=20" />
   <style>
     :root {
       --navy: #0b1f44;
@@ -611,7 +611,6 @@
       const liveRows = extractScanRows(live);
       const firstRow = liveRows[0] || (live && typeof live === "object" ? live : {});
 
-      // For Speed & Safe, liveRows[0].dest holds the actual destination (e.g., Perumbavoor)
       let rawDest =
         toParam ||
         params.get("place") ||
@@ -639,12 +638,6 @@
         firstRow.consignor ||
         live?.sender ||
         "BB HOLDING"
-      );
-
-      const consignorContact = cleanText(
-        params.get("sender_phone") ||
-        params.get("contact") ||
-        "+91 7592 888 789"
       );
 
       const bookingDetails = toLocation && toLocation !== "-"
@@ -758,10 +751,6 @@
                 <tr>
                   <td class="info-label">Name :</td>
                   <td>${esc(consignorName)}</td>
-                </tr>
-                <tr>
-                  <td class="info-label">Contact :</td>
-                  <td>${esc(consignorContact)}</td>
                 </tr>
                 <tr>
                   <td class="info-label">Booking Details :</td>

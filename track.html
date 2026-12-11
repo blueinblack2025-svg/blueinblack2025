@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Shipment Info | BB HOLDING — BB DOMESTIC &amp; INTERNATIONAL</title>
   <link rel="icon" type="image/png" href="favicon-b.png?v=15" />
   <style>
@@ -39,7 +40,7 @@
     }
 
     .wrap {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
@@ -384,7 +385,7 @@
 
     table {
       width: 100%;
-      min-width: 640px;
+      min-width: 720px;
       border-collapse: collapse;
     }
 
@@ -455,6 +456,7 @@
   </div>
 
   <script>
+    const WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
     const UNIFIED_LABEL = "BB DOMESTIC & INTERNATIONAL";
     const INTL_NAME = "BLUEIN BLACK INTERNATIONAL";
     const SUPPORT_WA = "917592888789";
@@ -518,7 +520,44 @@
       if (el) el.textContent = `AWB ${awb} copied.`;
     }
 
-    function renderSheet() {
+    async function fetchHistoryFromWorker(partner, awb) {
+      const keys = partner === "speedandsafe"
+        ? ["speedandsafe"]
+        : partner === "intl"
+          ? ["atlantics"]
+          : partner === "indiapost"
+            ? ["indiapost"]
+            : ["shreemaruti"];
+
+      for (const k of keys) {
+        try {
+          const res = await fetch(`${WORKER_URL}/?partner=${encodeURIComponent(k)}&awb=${encodeURIComponent(awb)}`, {
+            headers: { "Accept": "application/json" }
+          });
+          if (!res.ok) continue;
+          const json = await res.json();
+          if (!json || json.ok === false || !json.data) continue;
+
+          const rows = Array.isArray(json.data)
+            ? json.data
+            : (Array.isArray(json.data.scans)
+              ? json.data.scans
+              : (Array.isArray(json.data.statuses) ? json.data.statuses : []));
+
+          if (rows.length) {
+            return rows.map(r => ({
+              dt: r.date || r.processdate || r.createdAt || r.time || "-",
+              loc: r.location || [r.source, r.dest].filter(Boolean).join(" → ") || "-",
+              proc: r.status || r.category || "UPDATED",
+              rem: r.remarks || r.subcategory || r.branchcontact || "-"
+            }));
+          }
+        } catch (_) {}
+      }
+      return [];
+    }
+
+    async function renderSheet() {
       const params = new URLSearchParams(window.location.search);
       const awb = (params.get("awb") || params.get("tracking") || params.get("id") || params.get("consignmentno") || "").trim();
       const sheet = document.getElementById("trackingSheet");
@@ -528,7 +567,7 @@
           <div class="section-card">
             <div class="ship-title">Shipment Info</div>
             <p style="margin-top:8px; font-size:13px; color:#475569;">
-              Open using the booking tracking link sent to customer (example: <code>track.html?awb=YOUR_AWB&amp;partner=speedandsafe</code>).
+              Open using the booking tracking link sent to customer (example: <code>track.html?awb=24935908&amp;partner=speedandsafe&amp;to=UK</code>).
             </p>
           </div>
         `;
@@ -570,6 +609,25 @@
 
       const shareMsg = `${UNIFIED_LABEL} — ${serviceName}\nAWB: ${awb}\nStatus: ${statusBadge}\nSource: ${sourceHub}\nDestination: ${destHub}\nTrack: ${portalUrl}`;
       const waShareUrl = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
+
+      const historyRows = await fetchHistoryFromWorker(partner, awb);
+      const tableBodyHtml = historyRows.length
+        ? historyRows.map(item => `
+            <tr>
+              <td>${esc(item.dt)}</td>
+              <td>${esc(item.loc)}</td>
+              <td><span class="proc-pill">${esc(item.proc)}</span></td>
+              <td>${esc(item.rem)}</td>
+            </tr>
+          `).join("")
+        : `
+            <tr>
+              <td>${esc(bookedAt)}</td>
+              <td>${esc(`${sourceHub} → ${destHub}`)}</td>
+              <td><span class="proc-pill">${esc(statusBadge)}</span></td>
+              <td>${esc(remarkText)}</td>
+            </tr>
+          `;
 
       sheet.innerHTML = `
         <div class="section-card">
@@ -652,14 +710,7 @@
                   <th>Remark</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td>${esc(bookedAt)}</td>
-                  <td>${esc(`${sourceHub} → ${destHub}`)}</td>
-                  <td><span class="proc-pill">${esc(statusBadge)}</span></td>
-                  <td>${esc(remarkText)}</td>
-                </tr>
-              </tbody>
+              <tbody>${tableBodyHtml}</tbody>
             </table>
           </div>
         </div>

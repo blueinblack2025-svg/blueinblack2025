@@ -473,9 +473,9 @@
       const code = String(awb || "").trim();
       const dest = String(toVal || "").toLowerCase().trim();
 
-      if (p.includes("intl") || p.includes("internat") || p.includes("atlant") || p.includes("uk")) return "intl";
+      if (p.includes("intl") || p.includes("internat") || p.includes("atlant")) return "intl";
       if (/^922\d{6,}$/.test(code) || /^[A-Z]{3,}\d{5,}$/i.test(code)) return "intl";
-      if (dest && ["uk", "united kingdom", "uae", "usa", "canada", "malta", "great britain", "dubai", "qatar", "oman", "saudi", "kuwait", "bahrain", "europe", "australia"].some(k => dest.includes(k))) {
+      if (!p && dest && ["uk", "united kingdom", "uae", "usa", "canada", "malta", "great britain", "dubai", "qatar", "oman", "saudi", "kuwait", "bahrain", "europe", "australia"].some(k => dest.includes(k))) {
         return "intl";
       }
       if (p.includes("speed") || p.includes("gokulam") || p.includes("safe")) return "speedandsafe";
@@ -628,12 +628,11 @@
         live?.parcelType ||
         (isIntl ? "International Parcel" : "Docx/Standard")
       );
-      const travelModeVal = cleanText(
-        params.get("mode") ||
-        firstRow.travelmode ||
-        live?.service ||
-        (isIntl ? "Air" : "Surface")
-      );
+
+      const rawModeParam = (params.get("mode") || params.get("travel_mode") || "").trim();
+      const travelModeVal = rawModeParam
+        ? cleanText(rawModeParam)
+        : (isIntl ? "Air" : "Surface");
 
       const consigneeName = cleanText(
         params.get("receiver") ||

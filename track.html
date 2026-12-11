@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Track Shipment | BB HOLDING — BB DOMESTIC &amp; INTERNATIONAL</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=12" />
+  <link rel="icon" type="image/png" href="favicon-b.png?v=15" />
   <style>
     :root {
       --navy: #0b1f44;
@@ -136,20 +136,31 @@
     }
 
     function fmtDate(raw, ts) {
-      const d = raw ? new Date(raw) : (ts ? new Date(Number(ts)) : null);
-      if (!d || isNaN(d.getTime())) return esc(raw || "-");
+      if (!raw && !ts) return "-";
+      const d = raw ? new Date(raw) : new Date(Number(ts));
+      if (isNaN(d.getTime())) return esc(raw || "-");
       return esc(d.toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true }));
+    }
+
+    function pickField(obj, keys) {
+      if (!obj || typeof obj !== "object") return "";
+      for (const k of keys) {
+        if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== "") {
+          return String(obj[k]).trim();
+        }
+      }
+      return "";
     }
 
     function getAutoBackendOrder(awb, mode) {
       const clean = String(awb || "").trim();
-      if (mode === "intl" || /^922\d{7,}$/.test(clean) || /^[A-Z]{3,}\d{6,}$/i.test(clean)) {
-        return ["atlantics", "speedandsafe", "shreemaruti", "delhivery"];
+      if (mode === "intl" || /^922\d{6,}$/.test(clean) || /^[A-Z]{3,}\d{6,}$/i.test(clean)) {
+        return ["atlantics", "international", "speedandsafe", "shreemaruti", "delhivery"];
       }
       if (mode === "domestic") {
         return ["speedandsafe", "shreemaruti", "delhivery", "atlantics"];
       }
-      return ["speedandsafe", "shreemaruti", "delhivery", "atlantics"];
+      return ["speedandsafe", "shreemaruti", "delhivery", "atlantics", "international"];
     }
 
     async function queryWorker(workerKey, awb) {
@@ -164,83 +175,91 @@
       return parsed;
     }
 
+    function formatInternationalShipment(awb, rawRoot) {
+      const layer1 = rawRoot?.data && typeof rawRoot.data === "object" && !Array.isArray(rawRoot.data) ? rawRoot.data : rawRoot;
+      const ship =
+        (layer1?.shipment && typeof layer1.shipment === "object" ? layer1.shipment : null) ||
+        (layer1?.tracking && typeof layer1.tracking === "object" ? layer1.tracking : null) ||
+        (layer1?.result && typeof layer1.result === "object" ? layer1.result : null) ||
+        (layer1 && typeof layer1 === "object" && !Array.isArray(layer1) ? layer1 : null);
+
+      if (!ship) return null;
+
+      const scanArrays = [
+        ship.scans,
+        ship.events,
+        ship.history,
+        ship.trackingHistory,
+        ship.statuses,
+        layer1?.scans,
+        layer1?.events,
+        rawRoot?.scans
+      ];
+      const scans = scanArrays.find(arr => Array.isArray(arr) && arr.length > 0) || [];
+
+      const docket = pickField(ship, ["awb", "docketNo", "trackingId", "tracking_id", "waybill", "consignmentNo"]) || awb;
+      const origin = pickField(ship, ["origin", "originCity", "source", "from", "pickupCity"]) || "COCHIN";
+      const dest = pickField(ship, ["destination", "destinationCountry", "dest", "to", "country"]) || "INTERNATIONAL";
+      const bookingDate = pickField(ship, ["bookingDate", "booking_date", "date", "createdAt", "pickupDate"]);
+      const weight = pickField(ship, ["weight", "grossWeight", "actualWeight", "chargeableWeight", "kg"]);
+      const serviceMode = pickField(ship, ["service", "serviceType", "mode", "productType", "parcelType"]) || "INTL PARCEL";
+      const carrier = pickField(ship, ["carrier", "forwarder", "network", "vendor"]);
+      const latestScan = scans[0] || {};
+      const statusText =
+        pickField(ship, ["status", "current_status", "currentStatus", "shipmentStatus"]) ||
+        pickField(latestScan, ["status", "event", "activity", "description"]) ||
+        (bookingDate || dest !== "INTERNATIONAL" || weight ? "Booked & Dispatched — In Transit" : "");
+
+      if (!statusText && !bookingDate && dest === "INTERNATIONAL" && !weight && !scans.length) {
+        return null;
+      }
+
+      const detailSummary = [
+        INTL_BRAND_NAME,
+        serviceMode,
+        carrier ? `Network: ${carrier}` : "",
+        weight ? `Weight: ${weight}` : ""
+      ].filter(Boolean).join(" • ");
+
+      const scanRows = scans.length
+        ? scans.map(ev => `
+            <tr>
+              <td>${fmtDate(pickField(ev, ["date", "dateTime", "createdAt", "time", "scanDate"]), ev.timestamp)}</td>
+              <td><span class="pill">${esc(pickField(ev, ["status", "event", "activity"]) || "In Transit")}</span></td>
+              <td>${esc(pickField(ev, ["location", "hub", "city", "branch"]) || origin)}</td>
+              <td>${esc(pickField(ev, ["remarks", "details", "description", "comment"]) || statusText)}</td>
+            </tr>
+          `).join("")
+        : `
+            <tr>
+              <td>${esc(bookingDate || "-")}</td>
+              <td><span class="pill">${esc(statusText || "In Transit")}</span></td>
+              <td>${esc(`${origin} → ${dest}`)}</td>
+              <td>${esc(detailSummary)}</td>
+            </tr>
+          `;
+
+      return `
+        <div class="meta-grid">
+          <div class="meta-card"><small>AWB / Tracking No</small><strong>${esc(docket)}</strong></div>
+          <div class="meta-card"><small>Service</small><strong>${esc(UNIFIED_SERVICE_LABEL)}</strong></div>
+          <div class="meta-card"><small>Latest Status</small><strong>${esc(statusText || "In Transit")}</strong></div>
+          <div class="meta-card"><small>Origin &rarr; Destination</small><strong>${esc(`${origin} → ${dest}`)}</strong></div>
+        </div>
+        <table>
+          <thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location / Hub</th><th>Shipment Details</th></tr></thead>
+          <tbody>${scanRows}</tbody>
+        </table>
+      `;
+    }
+
     function tryExtractResult(workerKey, awb, json) {
       if (!json || json.ok === false) return null;
       const root = json.data !== undefined ? json.data : json;
       if (!root) return null;
 
-      if (workerKey === "atlantics") {
-        const container = root?.data && typeof root.data === "object" ? root.data : root;
-        const ship =
-          (container?.shipment && typeof container.shipment === "object" ? container.shipment : null) ||
-          (container?.tracking && typeof container.tracking === "object" ? container.tracking : null) ||
-          (container && typeof container === "object" && !Array.isArray(container) ? container : null);
-
-        const scans =
-          (Array.isArray(ship?.scans) && ship.scans) ||
-          (Array.isArray(ship?.events) && ship.events) ||
-          (Array.isArray(container?.scans) && container.scans) ||
-          (Array.isArray(root?.scans) && root.scans) ||
-          [];
-
-        const hasMeaningfulData = Boolean(
-          ship &&
-          (ship.awb ||
-            ship.tracking_id ||
-            ship.status ||
-            ship.current_status ||
-            ship.destination ||
-            ship.dest ||
-            ship.origin ||
-            ship.source ||
-            ship.weight ||
-            scans.length)
-        );
-
-        if (!hasMeaningfulData) return null;
-
-        const origin = ship.origin || ship.source || ship.from || "COCHIN";
-        const dest = ship.destination || ship.dest || ship.to || "INTERNATIONAL";
-        const weightStr = ship.weight ? ` • Weight: ${ship.weight}` : "";
-        const modeStr = ship.service || ship.mode || ship.carrier || "INTERNATIONAL PARCEL";
-        const latestScan = scans[0] || {};
-        const statusText =
-          ship.status ||
-          ship.current_status ||
-          latestScan.status ||
-          latestScan.event ||
-          "Booked / In Transit";
-
-        const scanRows = scans.length
-          ? scans.map(ev => `
-              <tr>
-                <td>${fmtDate(ev.date || ev.createdAt || ev.time || ev.datetime, ev.timestamp)}</td>
-                <td><span class="pill">${esc(ev.status || ev.event || "Scan Update")}</span></td>
-                <td>${esc(ev.location || ev.hub || ev.city || origin)}</td>
-                <td>${esc(ev.remarks || ev.details || ev.description || statusText)}</td>
-              </tr>
-            `).join("")
-          : `
-              <tr>
-                <td>${fmtDate(ship.date || ship.booking_date || ship.createdAt || new Date().toISOString())}</td>
-                <td><span class="pill">${esc(statusText)}</span></td>
-                <td>${esc(`${origin} → ${dest}`)}</td>
-                <td>${esc(`AWB ${awb} • ${UNIFIED_SERVICE_LABEL} • ${modeStr}${weightStr}`)}</td>
-              </tr>
-            `;
-
-        return `
-          <div class="meta-grid">
-            <div class="meta-card"><small>AWB / Tracking No</small><strong>${esc(ship.awb || ship.tracking_id || awb)}</strong></div>
-            <div class="meta-card"><small>Service</small><strong>${esc(UNIFIED_SERVICE_LABEL)}</strong></div>
-            <div class="meta-card"><small>Current Status</small><strong>${esc(statusText)}</strong></div>
-            <div class="meta-card"><small>Origin &rarr; Destination</small><strong>${esc(`${origin} → ${dest}`)}</strong></div>
-          </div>
-          <table>
-            <thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location / Hub</th><th>Shipment Details</th></tr></thead>
-            <tbody>${scanRows}</tbody>
-          </table>
-        `;
+      if (workerKey === "atlantics" || workerKey === "international") {
+        return formatInternationalShipment(awb, json);
       }
 
       if (workerKey === "speedandsafe") {

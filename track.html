@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Shipment Tracking | BLUEIN BLACK LOGISTIC</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=25" />
+  <link rel="icon" type="image/png" href="favicon-b.png?v=26" />
   <style>
     :root {
       --navy: #0b1f44;
@@ -475,6 +475,12 @@
         .replace(/"/g, "&quot;");
     }
 
+    function stripBranchSuffix(place) {
+      return cleanText(place)
+        .replace(/-(Franchisee|Hub|Branch|Office|Center|Centre)$/i, "")
+        .trim();
+    }
+
     function formatStatusLabel(raw) {
       const cleaned = cleanText(raw || "");
       if (!cleaned) return "In Transit";
@@ -590,6 +596,17 @@
       return [];
     }
 
+    function findBookingPointFromRows(rows) {
+      if (!Array.isArray(rows) || !rows.length) return "";
+      for (let i = rows.length - 1; i >= 0; i--) {
+        const r = rows[i] || {};
+        const candidate = r.source || r.from || r.origin || r.location || "";
+        const cleaned = stripBranchSuffix(candidate);
+        if (cleaned && cleaned !== "-") return cleaned;
+      }
+      return "";
+    }
+
     async function fetchLiveData(modeKey, awb) {
       const tryKeys = modeKey === "intl"
         ? ["atlantics", "shreemaruti", "speedandsafe"]
@@ -643,15 +660,15 @@
       const orderInfo = live?.orderInformation || {};
       const liveRows = extractScanRows(live);
       const firstRow = liveRows[0] || (live && typeof live === "object" ? live : {});
-      const lastRow = liveRows[liveRows.length - 1] || firstRow;
 
-      // Speed & Safe booking route (e.g. Tirur-Adoor)
       const rawBookingDetails =
         params.get("booking_details") ||
         live?.bookingDetails ||
         firstRow.bookingdetails ||
         firstRow.booking_details ||
         "";
+
+      const earliestBookingPoint = findBookingPointFromRows(liveRows);
 
       const rawOrigin = isIntl
         ? INTL_FIXED_ORIGIN
@@ -662,9 +679,10 @@
             live?.from ||
             live?.bookingPoint ||
             (rawBookingDetails.includes("-") ? rawBookingDetails.split("-")[0].trim() : "") ||
+            earliestBookingPoint ||
             firstRow.origin ||
             firstRow.from ||
-            ""
+            "-"
           );
 
       const fromLocation = cleanText(rawOrigin || "-");
@@ -699,6 +717,7 @@
       }
 
       const toLocation = cleanText(rawDest || "-");
+      const toDisplay = stripBranchSuffix(toLocation) || toLocation;
 
       const consignorName = cleanText(
         params.get("sender") ||
@@ -712,9 +731,9 @@
 
       const bookingDetails = rawBookingDetails
         ? cleanText(rawBookingDetails)
-        : ((fromLocation && fromLocation !== "-" && toLocation && toLocation !== "-")
-            ? `${fromLocation} - ${toLocation}`
-            : (toLocation && toLocation !== "-" ? toLocation : (fromLocation || "-")));
+        : ((fromLocation && fromLocation !== "-" && toDisplay && toDisplay !== "-")
+            ? `${fromLocation} - ${toDisplay}`
+            : (toDisplay && toDisplay !== "-" ? toDisplay : (fromLocation || "-")));
 
       const qtyVal = cleanText(params.get("qty") || firstRow.qty || live?.qty || "1");
       const docTypeVal = cleanText(
@@ -773,14 +792,14 @@
 
       const fallbackDate = formatIstDateTime(params.get("date") || live?.bookingDate || orderInfo?.createdAt || "-");
       const statusDisplay = formatStatusLabel(explicitStageParam || latestLiveStatus || stages[activeIdx].label);
-      const urlScans = parseUrlScans(params.get("scans") || params.get("history") || "", fromLocation, toLocation, statusDisplay, fallbackDate);
+      const urlScans = parseUrlScans(params.get("scans") || params.get("history") || "", fromLocation, toDisplay, statusDisplay, fallbackDate);
 
       const displayRows = urlScans.length
         ? urlScans
         : (liveRows.length
           ? liveRows.map(r => {
               const rowSrc = cleanText(r.source || r.from || r.origin || fromLocation || "-");
-              const rowLoc = cleanText(r.dest || r.destination || r.location || toLocation || "-");
+              const rowLoc = cleanText(r.dest || r.destination || r.location || toDisplay || "-");
               const rowSub = cleanText(r.subcategory || r.status || r.process || r.category || statusDisplay);
               const rowTime = formatIstDateTime(r.createdAt || r.processdate || r.date || r.statusTimestamp || r.time || "-");
               return {
@@ -792,7 +811,7 @@
             })
           : [{
               source: fromLocation,
-              dest: toLocation,
+              dest: toDisplay,
               status: statusDisplay,
               date: fallbackDate
             }]);
@@ -868,7 +887,7 @@
                 </tr>
                 <tr>
                   <td class="info-label">Place :</td>
-                  <td>${esc(toLocation)}</td>
+                  <td>${esc(toDisplay)}</td>
                 </tr>
                 <tr>
                   <td class="info-label">Contact :</td>

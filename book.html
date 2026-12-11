@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>New Booking | BLUE IN BLACK LOGISTIC</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=39" />
+  <link rel="icon" type="image/png" href="favicon-b.png?v=40" />
   <style>
     :root {
       --navy: #0b1f44;
@@ -173,7 +173,8 @@
     }
 
     .field input,
-    .field select {
+    .field select,
+    .field textarea {
       width: 100%;
       padding: 9px 11px;
       border: 1px solid #94a3b8;
@@ -183,8 +184,15 @@
       background: #ffffff;
     }
 
+    .field textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
     .field input:focus,
-    .field select:focus {
+    .field select:focus,
+    .field textarea:focus {
       outline: none;
       border-color: var(--navy);
       box-shadow: 0 0 0 2px rgba(11, 31, 68, 0.12);
@@ -217,6 +225,21 @@
     .btn-gold {
       background: var(--gold);
       color: #07090d;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .btn-wa {
+      background: #15803d;
+      color: #ffffff;
       border: none;
       padding: 10px 16px;
       border-radius: 8px;
@@ -322,7 +345,7 @@
 
               <div class="field">
                 <label for="awb">AWB / Consignment No *</label>
-                <input type="text" id="awb" name="awb" placeholder="e.g. 24935917 or EP123456789IN" required />
+                <input type="text" id="awb" name="awb" placeholder="e.g. 26018100080706 or EP123456789IN" required />
               </div>
 
               <div class="field">
@@ -340,12 +363,12 @@
               <div class="field">
                 <label for="sender">Consignor Name</label>
                 <input type="text" id="sender" name="sender" placeholder="e.g. BMODZ / AHCL" />
-                <span class="hint" id="senderHint">Auto-uses BB HOLDING for International shipments.</span>
+                <span class="hint">Auto-uses BB HOLDING for International shipments.</span>
               </div>
 
               <div class="field">
                 <label for="receiver">Consignee Name</label>
-                <input type="text" id="receiver" name="receiver" placeholder="e.g. More Solution / Customer" />
+                <input type="text" id="receiver" name="receiver" placeholder="e.g. JOCELYN JOJI / More Solution" />
               </div>
             </div>
 
@@ -357,7 +380,7 @@
 
               <div class="field">
                 <label for="toPlace">Destination / Address</label>
-                <input type="text" id="toPlace" name="toPlace" placeholder="e.g. Kollam / Guruvayoor / UK" />
+                <input type="text" id="toPlace" name="toPlace" placeholder="e.g. MYSURU / Kollam / Guruvayoor" />
               </div>
 
               <div class="field">
@@ -386,8 +409,20 @@
               </div>
             </div>
 
+            <div class="grid-2" style="margin-top: 12px;">
+              <div class="field">
+                <label for="invoiceLink">Invoice Link (URL)</label>
+                <input type="url" id="invoiceLink" name="invoiceLink" placeholder="https://... (Vyapar / PDF / Invoice link)" />
+              </div>
+
+              <div class="field">
+                <label for="customerWa">Customer WhatsApp Number</label>
+                <input type="tel" id="customerWa" name="customerWa" placeholder="e.g. 919847000000" />
+              </div>
+            </div>
+
             <div class="actions">
-              <button type="submit" class="btn-submit">Save &amp; Generate Tracking Link</button>
+              <button type="submit" class="btn-submit">Save &amp; Generate Message</button>
               <button type="reset" class="btn-copy">Clear</button>
             </div>
             <div class="status-msg" id="saveStatus"></div>
@@ -396,11 +431,19 @@
       </div>
 
       <div class="result-box" id="resultBox">
-        <div class="result-title" id="resultTitle">Tracking Link Ready</div>
+        <div class="result-title" id="resultTitle">Tracking &amp; Invoice Ready</div>
         <div class="hint" id="resultNote"></div>
         <input type="text" class="link-preview" id="linkPreview" readonly />
-        <div class="actions" style="margin-top: 6px;">
-          <button type="button" class="btn-copy" id="copyLinkBtn">Copy Link</button>
+
+        <div class="field" style="margin-top: 8px;">
+          <label for="waMessageBox">WhatsApp Message Template (AWB + Tracking Link + Invoice Link)</label>
+          <textarea id="waMessageBox"></textarea>
+        </div>
+
+        <div class="actions" style="margin-top: 10px;">
+          <button type="button" class="btn-copy" id="copyLinkBtn">Copy Tracking Link</button>
+          <button type="button" class="btn-copy" id="copyMsgBtn">Copy WhatsApp Message</button>
+          <a href="#" target="_blank" rel="noopener" class="btn-wa" id="sendWaBtn">Send on WhatsApp &rarr;</a>
           <a href="#" target="_blank" rel="noopener" class="btn-gold" id="openLinkBtn">Open Tracking Link &rarr;</a>
         </div>
       </div>
@@ -423,13 +466,25 @@
     const qtyEl = document.getElementById("qty");
     const docTypeEl = document.getElementById("docType");
     const modeEl = document.getElementById("travelMode");
+    const invoiceEl = document.getElementById("invoiceLink");
+    const customerWaEl = document.getElementById("customerWa");
     const saveStatusEl = document.getElementById("saveStatus");
     const resultBoxEl = document.getElementById("resultBox");
     const resultTitleEl = document.getElementById("resultTitle");
     const resultNoteEl = document.getElementById("resultNote");
     const linkPreviewEl = document.getElementById("linkPreview");
+    const waMessageBoxEl = document.getElementById("waMessageBox");
     const openLinkBtnEl = document.getElementById("openLinkBtn");
+    const sendWaBtnEl = document.getElementById("sendWaBtn");
     const copyLinkBtnEl = document.getElementById("copyLinkBtn");
+    const copyMsgBtnEl = document.getElementById("copyMsgBtn");
+
+    function normalizePhone(raw) {
+      const digits = String(raw || "").replace(/\D/g, "");
+      if (!digits) return "";
+      if (digits.length === 10) return `91${digits}`;
+      return digits;
+    }
 
     function syncPartnerDefaults() {
       const p = partnerEl.value;
@@ -438,11 +493,9 @@
         if (!senderEl.value.trim()) senderEl.value = "BB HOLDING";
         modeEl.value = "Air";
         docTypeEl.value = "International Parcel";
-      } else if (p === "indiapost") {
-        if (senderEl.value.trim() === "BB HOLDING") senderEl.value = "";
-        modeEl.value = "Surface";
       } else {
         if (senderEl.value.trim() === "BB HOLDING") senderEl.value = "";
+        modeEl.value = "Surface";
       }
     }
 
@@ -460,12 +513,27 @@
       }
     });
 
+    function buildWhatsAppMessage({ awb, receiver, toVal, partnerLabel, finalLink, invoiceUrl }) {
+      const forText = receiver ? ` for ${receiver}` : "";
+      const destText = toVal ? ` to ${toVal}` : "";
+      const lines = [
+        `Your shipment having this AWB ${awb} is successfully booked${forText}${destText} with BLUE IN BLACK LOGISTIC (${partnerLabel}).`
+      ];
+      if (invoiceUrl) {
+        lines.push(`Download your invoice: ${invoiceUrl}`);
+      }
+      lines.push(`Track your shipment anytime: ${finalLink}`);
+      lines.push(`Thank you for choosing BLUE IN BLACK.`);
+      return lines.join("\n");
+    }
+
     document.getElementById("bookingForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const awb = awbEl.value.trim();
       if (!awb) return;
 
       const partner = partnerEl.value;
+      const partnerLabel = partnerEl.options[partnerEl.selectedIndex]?.text || partner;
       const isIndiaPost = partner === "indiapost" || /^[A-Z]{2}\d{9}[A-Z]{2}$/i.test(awb);
       const isIntl = partner === "intl" || /^922\d{6,}$/.test(awb);
 
@@ -478,6 +546,8 @@
       const docVal = docTypeEl.value.trim() || (isIntl ? "International Parcel" : "Docx/Standard");
       const travelVal = modeEl.value;
       const stageVal = stageEl.value;
+      const invoiceUrl = invoiceEl.value.trim();
+      const waDigits = normalizePhone(customerWaEl.value);
 
       saveStatusEl.textContent = "Saving booking details...";
 
@@ -492,7 +562,8 @@
         qty: qtyVal,
         doc_type: docVal,
         mode: travelVal,
-        stage: stageVal
+        stage: stageVal,
+        invoice: invoiceUrl
       });
 
       try {
@@ -519,14 +590,36 @@
         if (contactVal) trackParams.set("contact", contactVal);
         finalLink = `${SITE_TRACK_URL}?${trackParams.toString()}`;
         resultTitleEl.textContent = `Tracking Link Ready (${awb})`;
-        resultNoteEl.textContent = "Booking saved. Share or open the tracking link below.";
+        resultNoteEl.textContent = "Booking saved. Copy or send the WhatsApp message below.";
         openLinkBtnEl.textContent = "Open Tracking Link ->";
       }
 
+      const msgText = buildWhatsAppMessage({
+        awb,
+        receiver: receiverVal,
+        toVal,
+        partnerLabel,
+        finalLink,
+        invoiceUrl
+      });
+
       linkPreviewEl.value = finalLink;
+      waMessageBoxEl.value = msgText;
       openLinkBtnEl.href = finalLink;
+      sendWaBtnEl.href = waDigits
+        ? `https://wa.me/${waDigits}?text=${encodeURIComponent(msgText)}`
+        : `https://wa.me/?text=${encodeURIComponent(msgText)}`;
+
       resultBoxEl.classList.add("show");
-      saveStatusEl.textContent = "Booking saved successfully.";
+      saveStatusEl.textContent = "Booking saved & WhatsApp message generated.";
+    });
+
+    waMessageBoxEl.addEventListener("input", () => {
+      const waDigits = normalizePhone(customerWaEl.value);
+      const msgText = waMessageBoxEl.value;
+      sendWaBtnEl.href = waDigits
+        ? `https://wa.me/${waDigits}?text=${encodeURIComponent(msgText)}`
+        : `https://wa.me/?text=${encodeURIComponent(msgText)}`;
     });
 
     copyLinkBtnEl.addEventListener("click", () => {
@@ -534,7 +627,15 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(linkPreviewEl.value).catch(() => {});
       }
-      saveStatusEl.textContent = "Tracking link copied to clipboard.";
+      saveStatusEl.textContent = "Tracking link copied.";
+    });
+
+    copyMsgBtnEl.addEventListener("click", () => {
+      if (!waMessageBoxEl.value) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(waMessageBoxEl.value).catch(() => {});
+      }
+      saveStatusEl.textContent = "WhatsApp message copied.";
     });
   </script>
 </body>

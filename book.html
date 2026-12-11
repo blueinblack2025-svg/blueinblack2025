@@ -4,14 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>New Booking | BLUEIN BLACK LOGISTIC</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=41" />
+  <title>New Booking | BLUE IN BLACK LOGISTIC</title>
+  <link rel="icon" type="image/png" href="favicon-b.png?v=42" />
   <style>
     :root {
       --navy: #0b1f44;
       --slate-hdr: #1e293b;
       --gold: #f59e0b;
       --green: #16a34a;
+      --red: #b91c1c;
       --bg-page: #06080c;
       --bg-card: #ffffff;
       --bg-soft: #f8fafc;
@@ -245,7 +246,6 @@
       border-radius: 8px;
       font-size: 13px;
       font-weight: 800;
-      text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -299,6 +299,10 @@
       font-weight: 700;
       color: var(--green);
       margin-top: 8px;
+    }
+
+    .status-msg.err {
+      color: var(--red);
     }
 
     @media (max-width: 760px) {
@@ -444,17 +448,19 @@
         </div>
 
         <div class="actions" style="margin-top: 10px;">
-          <button type="button" class="btn-copy" id="copyLinkBtn">Copy Tracking Link</button>
+          <button type="button" class="btn-wa" id="sendMetaWaBtn">Send via Meta WhatsApp</button>
           <button type="button" class="btn-copy" id="copyMsgBtn">Copy WhatsApp Message</button>
-          <a href="#" target="_blank" rel="noopener" class="btn-wa" id="sendWaBtn">Send on WhatsApp &rarr;</a>
+          <button type="button" class="btn-copy" id="copyLinkBtn">Copy Tracking Link</button>
           <a href="#" target="_blank" rel="noopener" class="btn-gold" id="openLinkBtn">Open Tracking Link &rarr;</a>
         </div>
+        <div class="status-msg" id="waSendStatus"></div>
       </div>
     </div>
   </div>
 
   <script>
     const WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
+    const META_SEND_ENDPOINT = `${WORKER_URL}/send-wa`;
     const SITE_TRACK_URL = "https://blueinblack.in/track.html";
     const INDIA_POST_LIVE_URL = "https://www.livespeedpost.com/speed-post-tracking";
 
@@ -472,15 +478,23 @@
     const customerWaEl = document.getElementById("customerWa");
     const msgStyleEl = document.getElementById("msgStyle");
     const saveStatusEl = document.getElementById("saveStatus");
+    const waSendStatusEl = document.getElementById("waSendStatus");
     const resultBoxEl = document.getElementById("resultBox");
     const resultTitleEl = document.getElementById("resultTitle");
     const resultNoteEl = document.getElementById("resultNote");
     const linkPreviewEl = document.getElementById("linkPreview");
     const waMessageBoxEl = document.getElementById("waMessageBox");
     const openLinkBtnEl = document.getElementById("openLinkBtn");
-    const sendWaBtnEl = document.getElementById("sendWaBtn");
+    const sendMetaWaBtnEl = document.getElementById("sendMetaWaBtn");
     const copyLinkBtnEl = document.getElementById("copyLinkBtn");
     const copyMsgBtnEl = document.getElementById("copyMsgBtn");
+
+    let latestPayload = null;
+
+    function setStatus(el, text, isErr = false) {
+      el.textContent = text;
+      el.classList.toggle("err", Boolean(isErr));
+    }
 
     function normalizePhone(raw) {
       const digits = String(raw || "").replace(/\D/g, "");
@@ -571,7 +585,8 @@
       const waDigits = normalizePhone(customerWaEl.value);
       const style = msgStyleEl.value;
 
-      saveStatusEl.textContent = "Saving booking details...";
+      setStatus(saveStatusEl, "Saving booking details...");
+      setStatus(waSendStatusEl, "");
 
       const saveParams = new URLSearchParams({
         awb,
@@ -610,7 +625,7 @@
         if (toVal) trackParams.set("to", toVal);
         finalLink = `${SITE_TRACK_URL}?${trackParams.toString()}`;
         resultTitleEl.textContent = `Tracking Link Ready (${awb})`;
-        resultNoteEl.textContent = "Booking saved. Send or copy the message below.";
+        resultNoteEl.textContent = "Booking saved. Send directly via Meta WhatsApp without opening a new tab.";
         openLinkBtnEl.textContent = "Open Tracking Link ->";
       }
 
@@ -623,23 +638,62 @@
         style
       });
 
+      latestPayload = {
+        to: waDigits,
+        awb,
+        receiver: receiverVal || "Customer",
+        destination: toVal || "Destination",
+        tracking_link: finalLink,
+        invoice_link: invoiceUrl,
+        message: msgText
+      };
+
       linkPreviewEl.value = finalLink;
       waMessageBoxEl.value = msgText;
       openLinkBtnEl.href = finalLink;
-      sendWaBtnEl.href = waDigits
-        ? `https://wa.me/${waDigits}?text=${encodeURIComponent(msgText)}`
-        : `https://wa.me/?text=${encodeURIComponent(msgText)}`;
 
       resultBoxEl.classList.add("show");
-      saveStatusEl.textContent = "Booking saved & WhatsApp message generated.";
+      setStatus(saveStatusEl, "Booking saved. Ready to send via Meta WhatsApp.");
     });
 
-    waMessageBoxEl.addEventListener("input", () => {
+    sendMetaWaBtnEl.addEventListener("click", async () => {
       const waDigits = normalizePhone(customerWaEl.value);
-      const msgText = waMessageBoxEl.value;
-      sendWaBtnEl.href = waDigits
-        ? `https://wa.me/${waDigits}?text=${encodeURIComponent(msgText)}`
-        : `https://wa.me/?text=${encodeURIComponent(msgText)}`;
+      const msgText = waMessageBoxEl.value.trim();
+
+      if (!waDigits) {
+        setStatus(waSendStatusEl, "Enter Customer WhatsApp Number first.", true);
+        return;
+      }
+      if (!msgText) {
+        setStatus(waSendStatusEl, "Message text is empty.", true);
+        return;
+      }
+
+      sendMetaWaBtnEl.disabled = true;
+      setStatus(waSendStatusEl, "Sending via Meta WhatsApp Cloud API...");
+
+      const payload = Object.assign({}, latestPayload || {}, {
+        to: waDigits,
+        message: msgText
+      });
+
+      try {
+        const res = await fetch(META_SEND_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok !== false) {
+          setStatus(waSendStatusEl, `Sent via Meta WhatsApp to ${waDigits}.`);
+        } else {
+          setStatus(waSendStatusEl, data.error || "Meta WhatsApp send failed. Check /send-wa in Worker.", true);
+        }
+      } catch (_) {
+        setStatus(waSendStatusEl, "Network error calling /send-wa endpoint.", true);
+      } finally {
+        sendMetaWaBtnEl.disabled = false;
+      }
     });
 
     copyLinkBtnEl.addEventListener("click", () => {
@@ -647,7 +701,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(linkPreviewEl.value).catch(() => {});
       }
-      saveStatusEl.textContent = "Tracking link copied.";
+      setStatus(saveStatusEl, "Tracking link copied.");
     });
 
     copyMsgBtnEl.addEventListener("click", () => {
@@ -655,7 +709,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(waMessageBoxEl.value).catch(() => {});
       }
-      saveStatusEl.textContent = "WhatsApp message copied.";
+      setStatus(saveStatusEl, "WhatsApp message copied.");
     });
   </script>
 </body>

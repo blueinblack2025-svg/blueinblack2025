@@ -4,13 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BB HOLDING | PRINTING &amp; LOGISTICS — ISO 9001:2015 Certified</title>
-  <meta name="description" content="BB HOLDING in Pathanamthitta — PRINTING &amp; LOGISTICS. ISO 9001:2015 Certified (No: 25-07-2015606). Multi-brand parcel tracking for Shree Maruti, Sree Gokulam Speed &amp; Safe, Delhivery, India Post &amp; BLUEIN BLACK INTERNATIONAL." />
-
-  <!-- Web Icon (Favicon) -->
-  <link rel="icon" type="image/png" href="favicon-b.png?v=17" />
-  <link rel="shortcut icon" href="favicon-b.png?v=17" />
-  <link rel="apple-touch-icon" href="favicon-b.png?v=17" />
-
+  <link rel="icon" type="image/png" href="favicon-b.png?v=19" />
   <style>
     :root {
       --navy: #0b1f44;
@@ -56,7 +50,6 @@
       margin: 0 auto;
     }
 
-    /* Top Strip — Phone Numbers Only on Right */
     .top-strip {
       background: #05070a;
       color: #e2e8f0;
@@ -77,7 +70,6 @@
       color: #fbbf24;
     }
 
-    /* Sticky Navbar */
     header {
       background: #0d1017;
       border-bottom: 1px solid #1e293b;
@@ -134,7 +126,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-size: 12.5px;
       font-weight: 600;
       color: #cbd5e1;
@@ -163,11 +155,6 @@
       font-weight: 700;
     }
 
-    .nav-links a.nav-tool-pill:hover {
-      background: rgba(59, 130, 246, 0.28);
-      color: #ffffff;
-    }
-
     .nav-actions {
       display: flex;
       gap: 7px;
@@ -181,7 +168,6 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: 0.15s;
       cursor: pointer;
       border: none;
     }
@@ -192,48 +178,11 @@
       border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
-    .btn-top-navy:hover {
-      background: var(--navy-mid);
-    }
-
     .btn-top-gold {
       background: var(--gold-bright);
       color: #07090d;
     }
 
-    .btn-top-gold:hover {
-      background: #eab308;
-    }
-
-    /* Quick Hub Strip */
-    .hub-quick-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .hub-quick-link {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: #fbbf24;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: 0.15s;
-      cursor: pointer;
-    }
-
-    .hub-quick-link:hover {
-      background: var(--gold-bright);
-      color: #07090d;
-    }
-
-    /* Hero Section */
     .hero-section {
       background: radial-gradient(circle at top left, #171c28 0%, #07090d 65%, #040508 100%);
       color: #ffffff;
@@ -252,7 +201,6 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
 
     .bb-full-left {
@@ -290,14 +238,7 @@
       margin-top: 3px;
     }
 
-    .bb-full-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      align-items: flex-end;
-    }
-
-    .hero-badge.iso-badge {
+    .iso-badge {
       display: inline-block;
       background: rgba(34, 197, 94, 0.14);
       border: 1px solid rgba(74, 222, 128, 0.5);
@@ -306,12 +247,6 @@
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 4px;
-      letter-spacing: 0.3px;
-    }
-
-    .bb-full-subline {
-      font-size: 12.5px;
-      color: #cbd5e1;
     }
 
     .full-videos-row {
@@ -326,15 +261,6 @@
       border: 1.5px solid rgba(245, 158, 11, 0.45);
       border-radius: 10px;
       overflow: hidden;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .video-showcase-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold-bright);
     }
 
     .video-title-strip {
@@ -343,15 +269,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      border-bottom: 1px solid rgba(245, 158, 11, 0.35);
     }
 
     .video-title-strip strong {
       font-size: 12.5px;
       font-weight: 900;
       color: #ffffff;
-      letter-spacing: 0.5px;
       text-transform: uppercase;
     }
 
@@ -362,15 +285,12 @@
       color: #07090d;
       padding: 2px 7px;
       border-radius: 3px;
-      flex-shrink: 0;
     }
 
     .video-frame-wide {
       width: 100%;
-      height: 310px;
+      height: 290px;
       background: #040508;
-      position: relative;
-      overflow: hidden;
     }
 
     .video-frame-wide video {
@@ -380,284 +300,16 @@
       display: block;
     }
 
-    .hero-bottom-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      align-items: stretch;
-    }
-
-    .hero-info-panel {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .hero-info-panel h1 {
-      font-size: clamp(19px, 2vw, 24px);
-      font-weight: 800;
-      line-height: 1.2;
-      color: #f8fafc;
-    }
-
-    .hero-info-panel h1 span {
-      color: #fbbf24;
-    }
-
-    .hero-info-panel p {
-      font-size: 13px;
-      color: #cbd5e1;
-    }
-
-    .mini-divisions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .mini-div {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 8px;
-      padding: 8px 11px;
-    }
-
-    .mini-div strong {
-      display: block;
-      font-size: 12px;
-      color: #fbbf24;
-      margin-bottom: 2px;
-    }
-
-    .mini-div span {
-      font-size: 11.5px;
-      color: #e2e8f0;
-    }
-
-    .scanner-box {
-      position: relative;
-      background: #0c0f17;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 8px;
-      padding: 8px 12px;
-      overflow: hidden;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: #fde68a;
-    }
-
-    .scanner-line {
-      position: absolute;
-      top: 0;
-      left: -30%;
-      width: 30%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.25), transparent);
-      animation: scanSweep 2.8s linear infinite;
-    }
-
-    @keyframes scanSweep {
-      0% { left: -30%; }
-      100% { left: 100%; }
-    }
-
-    .offers-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .offer-spotlight {
-      position: relative;
-      background: linear-gradient(145deg, #ffffff 0%, #fffbeb 100%);
-      color: var(--navy);
-      border-radius: 9px;
-      padding: 12px 14px;
-      border: 2px solid var(--gold-bright);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .offer-spotlight.xmas-card {
-      background: linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%);
-      border-color: #22c55e;
-    }
-
-    .offer-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
-
-    .offer-ribbon {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: #dc2626;
-      color: #ffffff;
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      padding: 2px 7px;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-
-    .offer-ribbon.xmas-badge {
-      background: #15803d;
-    }
-
-    .offer-spotlight h2 {
-      font-size: 13px;
-      font-weight: 900;
-      color: var(--navy);
-      line-height: 1.25;
-      margin-bottom: 6px;
-    }
-
-    .offer-highlight-box {
-      background: #fef3c7;
-      border: 1px dashed #d97706;
-      border-radius: 6px;
-      padding: 5px 9px;
-      margin-bottom: 7px;
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-    }
-
-    .offer-highlight-box.xmas-box {
-      background: #dcfce7;
-      border-color: #16a34a;
-    }
-
-    .offer-highlight-box .only-txt {
-      font-size: 10px;
-      font-weight: 800;
-      color: #92400e;
-      text-transform: uppercase;
-    }
-
-    .offer-highlight-box .amount {
-      font-size: 17px;
-      font-weight: 900;
-      color: #b45309;
-      line-height: 1;
-    }
-
-    .offer-highlight-box.xmas-box .amount {
-      font-size: 15.5px;
-      color: #15803d;
-    }
-
-    .offer-highlight-box .per-pc {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #78350f;
-    }
-
-    .offer-highlight-box.xmas-box .per-pc {
-      color: #14532d;
-    }
-
-    .offer-bottom-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .btn-offer-wa {
-      background: var(--wa-green);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 5px 10px;
-      border-radius: 5px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: 0.15s;
-    }
-
-    .btn-offer-wa:hover {
-      background: var(--wa-hover);
-    }
-
-    .tc-small {
-      font-size: 9.5px;
-      color: #64748b;
-      font-style: italic;
-    }
-
-    /* Sliding Courier Partner Logo Bar */
-    .courier-slider {
-      background: #10141d;
-      border-bottom: 1px solid #1e293b;
-      padding: 10px 0;
-      overflow: hidden;
-      white-space: nowrap;
-    }
-
-    .slider-track {
-      display: inline-flex;
-      align-items: center;
-      animation: slideCouriers 28s linear infinite;
-    }
-
-    .partner-logo-box {
-      width: 88px;
-      height: 60px;
-      margin: 0 8px;
-      padding: 6px;
-      border-radius: 7px;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .partner-logo-box img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    @keyframes slideCouriers {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* Projected Direct In-Page Courier Tracking Spotlight */
     .track-spotlight-section {
-      background: linear-gradient(180deg, #0c1018 0%, #07090d 100%);
-      padding: 16px 3% 6px;
+      background: #0c1018;
+      padding: 18px 3%;
     }
 
     .track-box-projected {
       background: linear-gradient(145deg, #ffffff 0%, #fffbeb 100%);
       border: 2.5px solid var(--gold-bright);
       border-radius: 11px;
-      padding: 16px 20px;
-      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.16), 0 14px 32px rgba(0, 0, 0, 0.65);
-      position: relative;
+      padding: 18px 20px;
     }
 
     .track-projected-header {
@@ -666,16 +318,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed #cbd5e1;
-    }
-
-    .track-projected-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
 
     .track-live-pill {
@@ -685,18 +328,18 @@
       font-weight: 900;
       padding: 3px 9px;
       border-radius: 4px;
-      letter-spacing: 0.6px;
       text-transform: uppercase;
-      animation: pulseBadge 2s infinite;
     }
 
-    @keyframes pulseBadge {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.78; }
+    .track-projected-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .track-projected-title h3 {
-      font-size: 17.5px;
+      font-size: 18px;
       font-weight: 900;
       color: var(--navy);
     }
@@ -708,6 +351,25 @@
       align-items: end;
     }
 
+    label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    input, select {
+      width: 100%;
+      height: 38px;
+      padding: 0 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+
     .btn-track-projected {
       width: 100%;
       height: 38px;
@@ -717,30 +379,16 @@
       color: #fbbf24;
       font-size: 13.5px;
       font-weight: 900;
-      letter-spacing: 0.3px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-shadow: 0 4px 12px rgba(11, 31, 68, 0.25);
-      transition: 0.15s;
-    }
-
-    .btn-track-projected:hover {
-      background: #07090d;
-      color: #ffffff;
     }
 
     .inpage-track-output {
       display: none;
-      margin-top: 12px;
+      margin-top: 14px;
       padding: 14px;
       border-radius: 8px;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
-      font-size: 13px;
-      color: var(--text-dark);
       overflow-x: auto;
     }
 
@@ -776,9 +424,9 @@
       width: 100%;
       border-collapse: collapse;
       background: #ffffff;
+      border: 1px solid #e2e8f0;
       border-radius: 6px;
       overflow: hidden;
-      border: 1px solid #e2e8f0;
     }
 
     .history-table th {
@@ -787,19 +435,12 @@
       text-align: left;
       padding: 8px 11px;
       font-size: 12px;
-      font-weight: 700;
     }
 
     .history-table td {
       padding: 8px 11px;
       border-bottom: 1px solid #e2e8f0;
       font-size: 12.5px;
-      color: var(--text-dark);
-      vertical-align: top;
-    }
-
-    .history-table tr:last-child td {
-      border-bottom: none;
     }
 
     .status-pill {
@@ -810,835 +451,553 @@
       font-weight: 700;
       background: #dcfce7;
       color: #166534;
-      white-space: nowrap;
     }
 
-    .wrapper {
-      padding: 18px 3% 28px;
-    }
-
-    .sec-title {
-      margin-bottom: 11px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 8px;
-    }
-
-    .sec-title span {
-      display: block;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: #fbbf24;
-      letter-spacing: 0.8px;
-    }
-
-    .sec-title h2 {
-      font-size: 20px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .iso-cert-tag {
-      background: #ecfdf5;
-      border: 1px solid #10b981;
-      color: #065f46;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 6px;
-    }
-
-    .quote-panel-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 14px 18px;
-      margin-top: 14px;
-      margin-bottom: 22px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-    }
-
-    .quote-panel-card.log-panel {
-      border-top: 3px solid #22c55e;
-    }
-
-    .quote-panel-card.prt-panel {
-      border-top: 3px solid var(--gold-bright);
-    }
-
-    .quote-panel-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      padding-bottom: 7px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .quote-panel-head h3 {
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--navy);
-    }
-
-    .quote-panel-badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
-
-    .quote-panel-badge.log-b {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .quote-panel-badge.prt-b {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .q-row-log {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr)) auto;
-      gap: 8px;
-      align-items: end;
-    }
-
-    .q-row-prt {
-      display: grid;
-      grid-template-columns: repeat(8, minmax(0, 1fr)) auto;
-      gap: 8px;
-      align-items: end;
-    }
-
-    .q-field label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      color: #334155;
-      margin-bottom: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .q-field input,
-    .q-field select {
-      width: 100%;
-      padding: 7px 8px;
-      border: 1px solid #cbd5e1;
-      border-radius: 5px;
-      font-size: 12.5px;
-      color: #0f172a;
-      background: #ffffff;
-      outline: none;
-      height: 35px;
-    }
-
-    .q-field input:focus,
-    .q-field select:focus {
-      border-color: var(--navy);
-    }
-
-    .btn-wa-inline {
-      height: 35px;
-      padding: 0 14px;
-      border: none;
-      border-radius: 6px;
-      background: var(--wa-green);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: 0.15s;
-      display: inline-flex;
+    .passcode-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 10, 0.88);
+      z-index: 2500;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      white-space: nowrap;
+      padding: 18px;
     }
 
-    .btn-wa-inline:hover {
-      background: var(--wa-hover);
-    }
-
-    .showcase-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .log-showcase-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .showcase-card {
-      background: var(--bg-white);
-      border: 1px solid #e2e8f0;
-      border-radius: 9px;
-      overflow: hidden;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    .passcode-modal.open {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s, border-color 0.2s;
     }
 
-    .showcase-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold-bright);
-    }
-
-    .card-img-wrap {
-      position: relative;
+    .passcode-card {
+      background: #0d111a;
+      border: 2px solid var(--gold-bright);
+      border-radius: 12px;
+      max-width: 380px;
       width: 100%;
-      height: 150px;
-      background: #0b1f44;
-      overflow: hidden;
-    }
-
-    .card-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card-img-overlay {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: linear-gradient(to top, rgba(7, 9, 13, 0.94), rgba(7, 9, 13, 0.45), transparent);
-      padding: 20px 11px 8px;
-    }
-
-    .card-img-overlay h4 {
+      padding: 20px;
       color: #ffffff;
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 1.2;
     }
 
-    .card-body {
-      padding: 11px 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-    }
-
-    .card-body p {
-      font-size: 12px;
-      color: #334155;
-      line-height: 1.4;
-      margin-bottom: 8px;
-    }
-
-    .card-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--navy);
-      border-top: 1px solid #f1f5f9;
-      padding-top: 6px;
-    }
-
-    .card-foot span.zoom-hint {
-      color: var(--gold);
-    }
-
-    .div-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-
-    .corp-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--navy);
-      border-radius: 8px;
-      padding: 15px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .corp-card.gold-edge {
-      border-left-color: var(--gold-bright);
-    }
-
-    .corp-card.coming-soon-edge {
-      border-left-color: #94a3b8;
-      background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
-    }
-
-    .corp-card h3 {
+    .passcode-card h3 {
       font-size: 16px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .coming-soon-pill {
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      color: #92400e;
-      font-size: 10.5px;
       font-weight: 900;
-      padding: 2px 8px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      color: #fbbf24;
+      margin-bottom: 6px;
     }
 
-    .corp-card p {
+    .passcode-card p {
       font-size: 12.5px;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .corp-list {
-      list-style: none;
-      margin-bottom: 12px;
-    }
-
-    .corp-list li {
-      font-size: 12.5px;
-      color: #1e293b;
-      padding: 3px 0;
-      border-bottom: 1px dashed #e2e8f0;
-    }
-
-    .corp-list li:last-child {
-      border-bottom: none;
-    }
-
-    .corp-list li strong {
-      color: var(--navy);
-    }
-
-    .card-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .btn-sm-outline {
-      background: #f8fafc;
-      color: var(--navy);
-      border: 1px solid #cbd5e1;
-      padding: 6px 12px;
-      border-radius: 5px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: 0.15s;
-    }
-
-    .btn-sm-outline:hover {
-      background: var(--navy);
-      color: #ffffff;
-      border-color: var(--navy);
-    }
-
-    .btn-sm-wa {
-      background: var(--wa-green);
-      color: #ffffff;
-      border: 1px solid var(--wa-green);
-      padding: 6px 12px;
-      border-radius: 5px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: 0.15s;
-    }
-
-    .btn-sm-wa:hover {
-      background: var(--wa-hover);
-    }
-
-    .mens-gallery-strip {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 7px;
-      margin-bottom: 12px;
-    }
-
-    .mens-photo-slot {
-      aspect-ratio: 1 / 1;
-      border-radius: 6px;
-      overflow: hidden;
-      background: #0b1f44;
-      border: 1.5px solid #cbd5e1;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.15s, border-color 0.15s;
-    }
-
-    .mens-photo-slot:hover {
-      transform: scale(1.03);
-      border-color: var(--gold-bright);
-    }
-
-    .mens-photo-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .bb-iso-dark-showcase {
-      background: radial-gradient(circle at top right, #131b2e 0%, #07090d 75%);
-      border: 1.5px solid rgba(245, 158, 11, 0.45);
-      border-radius: 10px;
-      padding: 14px 18px;
-      margin-bottom: 20px;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 16px;
-      align-items: center;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
-    }
-
-    .bb-logo-dark-card {
-      background: #0b0f17;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 8px;
-      padding: 16px 18px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .bb-logo-dark-card img {
-      max-width: 150px;
-      max-height: 76px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    .bb-logo-dark-card h4 {
-      font-size: 15px;
-      font-weight: 900;
-      color: #ffffff;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-    }
-
-    .bb-logo-dark-card p {
-      font-size: 12px;
       color: #cbd5e1;
-      line-height: 1.45;
-      max-width: 340px;
+      margin-bottom: 12px;
     }
 
-    .iso-a4-dark-card {
-      background: #06080c;
-      border: 1.5px solid rgba(245, 158, 11, 0.42);
-      border-radius: 8px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .iso-a4-header {
-      width: 100%;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #1e293b;
-    }
-
-    .iso-a4-header strong {
-      font-size: 12.5px;
-      font-weight: 900;
-      color: #fbbf24;
-      letter-spacing: 0.3px;
-    }
-
-    .iso-a4-header span {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #86efac;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(74, 222, 128, 0.4);
-      padding: 2px 7px;
-      border-radius: 4px;
-    }
-
-    .iso-a4-frame {
-      width: 100%;
-      max-width: 220px;
-      aspect-ratio: 210 / 297;
-      background: #040609;
-      border: 1.5px solid rgba(245, 158, 11, 0.55);
-      border-radius: 6px;
-      padding: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      position: relative;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.75);
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .iso-a4-frame:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold-bright);
-    }
-
-    .iso-a4-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      border-radius: 3px;
-      background: #0b0f17;
-    }
-
-    .iso-zoom-hint {
-      font-size: 11px;
-      font-weight: 700;
-      color: #fbbf24;
-      text-align: center;
-    }
-
-    .net-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .net-box {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-    }
-
-    .net-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 5px;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-
-    .net-head h4 {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.25;
-    }
-
-    .net-tag {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: #eff6ff;
-      color: #1d4ed8;
-    }
-
-    .net-box p {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-      line-height: 1.35;
-    }
-
-    .net-sub {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--gold);
-    }
-
-    .clients-panel {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--gold-bright);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 22px;
-    }
-
-    .clients-wall {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 9px;
-    }
-
-    .client-badge-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 9px;
-      border-radius: 7px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .client-badge-item:hover {
-      border-color: var(--navy);
-      transform: translateY(-1px);
-    }
-
-    .c-logo-box {
-      width: 44px;
-      height: 34px;
-      border-radius: 5px;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      padding: 3px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .c-logo-box img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .c-info strong {
-      display: block;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.15;
-    }
-
-    .c-info span {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .reviews-panel {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--gold-bright);
-      border-radius: 10px;
-      padding: 16px 18px;
-      margin-bottom: 22px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-    }
-
-    .reviews-top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .google-score-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .google-g-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 8px;
-      background: #0b1f44;
-      color: #fbbf24;
-      border: 1.5px solid var(--gold-bright);
-      font-size: 20px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .google-score-text strong {
-      display: block;
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--navy);
-    }
-
-    .google-score-text span {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .stars-gold {
-      color: #f59e0b;
-      letter-spacing: 1px;
-      font-size: 14px;
-    }
-
-    .reviews-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-write-review {
-      background: linear-gradient(135deg, #0b1f44 0%, #143269 100%);
-      color: #fbbf24;
-      border: 1px solid #0b1f44;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 12.5px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: 0.15s;
-    }
-
-    .btn-write-review:hover {
+    .passcode-card input {
       background: #07090d;
       color: #ffffff;
+      border-color: #334155;
+      margin-bottom: 10px;
     }
 
-    .reviews-marquee-wrap {
-      overflow: hidden;
-      width: 100%;
-      position: relative;
-    }
-
-    .reviews-marquee-track {
-      display: flex;
-      gap: 12px;
-      width: max-content;
-      animation: slideReviews 34s linear infinite;
-    }
-
-    .reviews-marquee-wrap:hover .reviews-marquee-track {
-      animation-play-state: paused;
-    }
-
-    @keyframes slideReviews {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .review-slide-card {
-      width: 315px;
-      flex-shrink: 0;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-left: 3px solid var(--gold-bright);
-      border-radius: 8px;
-      padding: 13px 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s;
-    }
-
-    .review-slide-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--navy);
-    }
-
-    .review-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .reviewer-name {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--navy);
-    }
-
-    .review-service-tag {
-      font-size: 10px;
+    .passcode-err {
+      color: #f87171;
+      font-size: 12px;
       font-weight: 700;
-      background: #fef3c7;
-      color: #92400e;
-      padding: 2px 6px;
-      border-radius: 4px;
-      white-space: nowrap;
+      min-height: 18px;
+      margin-bottom: 8px;
     }
 
-    .review-quote-text {
+    .passcode-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .modal-btn {
+      padding: 6px 14px;
+      border-radius: 5px;
+      border: none;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #05070a;
+      color: #cbd5e1;
+      padding: 16px 3%;
       font-size: 12.5px;
-      color: #334155;
-      line-height: 1.45;
+      text-align: center;
+      border-top: 3px solid var(--gold-bright);
     }
 
-    .review-card-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      color: #64748b;
-      font-weight: 600;
+    footer strong {
+      color: #fbbf24;
     }
 
-    .season-video-section {
-      background: linear-gradient(145deg, #0d1320 0%, #131c31 100%);
-      border: 1.5px solid rgba(245, 158, 11, 0.45);
-      border-radius: 10px;
-      padding: 16px 18px;
-      margin-bottom: 22px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    @media (max-width: 900px) {
+      .full-videos-row,
+      .track-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
     }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    <div class="container-wide top-strip-inner">
+      <div>Printing: <a href="tel:+918891888040"><strong>+91 8891 888 040</strong></a> &nbsp;|&nbsp; Logistics: <a href="tel:+917592888789"><strong>+91 7592 888 789</strong></a></div>
+    </div>
+  </div>
 
-    .season-video-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between
+  <header>
+    <div class="container-wide header-inner">
+      <a href="#" class="brand-box">
+        <img src="bnb-logo.png" alt="BB HOLDING" class="bb-full-logo" onerror="this.style.display='none'" />
+        <div class="brand-titles">
+          <span class="b-main">BB HOLDING</span>
+          <span class="b-sub">PRINTING &amp; LOGISTICS</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#track-parcel" class="nav-track-pill">&#128269; Live Track</a>
+        <a href="arrival.html" onclick="openProtectedPage(event, 'arrival.html')" class="nav-tool-pill">&#128276; Arrival</a>
+        <a href="book.html" onclick="openProtectedPage(event, 'book.html')" class="nav-tool-pill">&#128666; Booking</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/918891888040" target="_blank" rel="noopener" class="btn-top btn-top-navy">Printing WA</a>
+        <a href="https://wa.me/917592888789" target="_blank" rel="noopener" class="btn-top btn-top-gold">Logistics WA</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-section">
+    <div class="container-wide">
+      <div class="bb-full-banner">
+        <div class="bb-full-left">
+          <img src="bnb-logo.png" alt="BB HOLDING" class="bb-full-logo" onerror="this.style.display='none'" />
+          <div>
+            <div class="hero-brand-main">BB HOLDING</div>
+            <div class="hero-brand-sub">PRINTING &amp; LOGISTICS</div>
+          </div>
+        </div>
+        <div>
+          <div class="iso-badge">&#10003; BLUEIN BLACK ISO 9001:2015 CERTIFIED (NO: 25-07-2015606)</div>
+          <div style="font-size:12.5px; color:#cbd5e1; margin-top:5px;">Kairali Building, Ring Road, Pathanamthitta</div>
+        </div>
+      </div>
+
+      <div class="full-videos-row">
+        <div class="video-showcase-card">
+          <div class="video-title-strip">
+            <strong>BLUEIN BLACK LOGISTICS</strong>
+            <span>LOGISTICS</span>
+          </div>
+          <div class="video-frame-wide">
+            <video src="logistics-10s.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          </div>
+        </div>
+        <div class="video-showcase-card">
+          <div class="video-title-strip">
+            <strong>BLUEIN BLACK PRINTING &mdash; DTF</strong>
+            <span>DTF PRINTING</span>
+          </div>
+          <div class="video-frame-wide">
+            <video src="dtf-10s.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="track-spotlight-section" id="track-parcel">
+    <div class="container-wide">
+      <div class="track-box-projected">
+        <div class="track-projected-header">
+          <div class="track-projected-title">
+            <span class="track-live-pill">&#9679; LIVE PARCEL TRACKING</span>
+            <h3>Track Your Shipment &mdash; BB DOMESTIC &amp; INTERNATIONAL</h3>
+          </div>
+          <span style="font-size:12px; font-weight:700; color:#334155;">Shree Maruti &bull; Speed &amp; Safe &bull; Delhivery &bull; India Post &bull; BB International</span>
+        </div>
+
+        <div class="track-grid">
+          <div>
+            <label for="awbInput">Enter Consignment / AWB / Docket Number</label>
+            <input type="text" id="awbInput" placeholder="Enter AWB / Consignment / Docket Number" />
+          </div>
+          <div>
+            <label for="courierSelect">Service Network</label>
+            <select id="courierSelect">
+              <option value="auto">BB DOMESTIC &amp; INTERNATIONAL</option>
+            </select>
+          </div>
+          <div>
+            <button type="button" class="btn-track-projected" onclick="trackInPage()">&#128269; Track Parcel Now &rarr;</button>
+          </div>
+        </div>
+
+        <div class="inpage-track-output" id="inPageTrackResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="passcode-modal" id="passcodeModal" onclick="closePasscodeModal()">
+    <div class="passcode-card" onclick="event.stopPropagation()">
+      <h3 id="passcodeTitle">Staff Access Required</h3>
+      <p id="passcodeDesc">Enter authorized password to continue.</p>
+      <input type="password" id="passcodeInput" placeholder="Enter Password" onkeydown="if(event.key==='Enter') verifyPasscodeModal()" />
+      <div class="passcode-err" id="passcodeErr"></div>
+      <div class="passcode-actions">
+        <button type="button" class="modal-btn" style="background:#334155; color:#fff;" onclick="closePasscodeModal()">Cancel</button>
+        <button type="button" class="modal-btn" style="background:#f59e0b; color:#07090d;" onclick="verifyPasscodeModal()">Unlock &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container-wide">
+      &copy; 2026 <strong>BB HOLDING</strong> &bull; PRINTING &amp; LOGISTICS, Pathanamthitta &bull; <strong>BLUEIN BLACK ISO 9001:2015 CERTIFIED (No: 25-07-2015606)</strong>.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const STAFF_PASSCODE = "BB2026";
+      const TRACK_WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
+      const UNIFIED_LABEL = "BB DOMESTIC & INTERNATIONAL";
+      const INTL_BRAND = "BLUEIN BLACK INTERNATIONAL";
+      let pendingProtectedUrl = "";
+
+      function sanitizeBrand(v) {
+        return String(v ?? "").replace(/atlantics?|atlantic/gi, INTL_BRAND);
+      }
+
+      function escHtml(v) {
+        return sanitizeBrand(v)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function pickField(obj, keys) {
+        if (!obj || typeof obj !== "object") return "";
+        for (const k of keys) {
+          if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== "") {
+            return String(obj[k]).trim();
+          }
+        }
+        return "";
+      }
+
+      function formatDisplayDate(rawDate, timestamp) {
+        if (!rawDate && !timestamp) return "-";
+        const d = rawDate ? new Date(rawDate) : new Date(Number(timestamp));
+        if (isNaN(d.getTime())) return escHtml(rawDate || "-");
+        return escHtml(
+          d.toLocaleString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true,
+          })
+        );
+      }
+
+      window.openProtectedPage = function (e, url) {
+        if (e) e.preventDefault();
+        if (sessionStorage.getItem("bb_staff_auth") === "1") {
+          window.location.href = url;
+          return;
+        }
+        pendingProtectedUrl = url;
+        document.getElementById("passcodeTitle").textContent =
+          url.includes("arrival") ? "Arrival Alert — Staff Access" : "Quick Booking — Staff Access";
+        document.getElementById("passcodeDesc").textContent = "Enter authorized password to continue.";
+        document.getElementById("passcodeErr").textContent = "";
+        const input = document.getElementById("passcodeInput");
+        if (input) input.value = "";
+        document.getElementById("passcodeModal").classList.add("open");
+        setTimeout(() => { if (input) input.focus(); }, 80);
+      };
+
+      window.closePasscodeModal = function () {
+        pendingProtectedUrl = "";
+        document.getElementById("passcodeModal").classList.remove("open");
+      };
+
+      window.verifyPasscodeModal = function () {
+        const val = document.getElementById("passcodeInput").value;
+        if (val === STAFF_PASSCODE) {
+          sessionStorage.setItem("bb_staff_auth", "1");
+          const target = pendingProtectedUrl || "book.html";
+          window.closePasscodeModal();
+          window.location.href = target;
+        } else {
+          document.getElementById("passcodeErr").textContent = "Invalid password. Access denied.";
+        }
+      };
+
+      function getPlanForAwb(awb) {
+        const clean = String(awb || "").trim();
+        if (/^[A-Z]{2}\d{9}[A-Z]{2}$/i.test(clean)) {
+          return {
+            mode: "portal",
+            url: `https://www.track91.com/india-post/track?n=${encodeURIComponent(clean)}`
+          };
+        }
+        if (/^922\d{6,}$/.test(clean) || /^[A-Z]{3,}\d{6,}$/i.test(clean)) {
+          return {
+            mode: "worker",
+            keys: ["atlantics", "speedandsafe", "shreemaruti", "delhivery"]
+          };
+        }
+        return {
+          mode: "worker",
+          keys: ["speedandsafe", "shreemaruti", "delhivery", "atlantics"]
+        };
+      }
+
+      async function fetchWorkerByKey(key, awb) {
+        const url = `${TRACK_WORKER_URL}/?partner=${encodeURIComponent(key)}&awb=${encodeURIComponent(awb)}`;
+        const res = await fetch(url, { method: "GET", headers: { "Accept": "application/json" } });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      }
+
+      function extractByKey(key, awb, json) {
+        if (!json || json.ok === false) return null;
+        const root = json.data !== undefined ? json.data : json;
+        if (!root) return null;
+
+        if (key === "atlantics") {
+          const layer1 = root?.data && typeof root.data === "object" && !Array.isArray(root.data) ? root.data : root;
+          const ship =
+            (layer1?.shipment && typeof layer1.shipment === "object" ? layer1.shipment : null) ||
+            (layer1?.tracking && typeof layer1.tracking === "object" ? layer1.tracking : null) ||
+            (layer1 && typeof layer1 === "object" && !Array.isArray(layer1) ? layer1 : null);
+          if (!ship) return null;
+
+          const scanArrays = [ship.scans, ship.events, ship.history, ship.statuses, layer1?.scans, root?.scans];
+          const scans = scanArrays.find(arr => Array.isArray(arr) && arr.length > 0) || [];
+
+          const docket = pickField(ship, ["awb", "docketNo", "trackingId", "tracking_id", "waybill"]) || awb;
+          const origin = pickField(ship, ["origin", "originCity", "source", "from"]) || "COCHIN";
+          const dest = pickField(ship, ["destination", "destinationCountry", "dest", "to"]) || "INTERNATIONAL";
+          const bookingDate = pickField(ship, ["bookingDate", "booking_date", "date", "createdAt"]);
+          const weight = pickField(ship, ["weight", "grossWeight", "kg"]);
+          const latestScan = scans[0] || {};
+          const statusText =
+            pickField(ship, ["status", "current_status", "currentStatus"]) ||
+            pickField(latestScan, ["status", "event"]) ||
+            (bookingDate || dest !== "INTERNATIONAL" || weight ? "Booked & Dispatched — In Transit" : "");
+
+          if (!statusText && !bookingDate && dest === "INTERNATIONAL" && !weight && !scans.length) return null;
+
+          const rows = scans.length
+            ? scans.map(ev => `
+                <tr>
+                  <td>${formatDisplayDate(pickField(ev, ["date", "dateTime", "createdAt", "time"]), ev.timestamp)}</td>
+                  <td><span class="status-pill">${escHtml(pickField(ev, ["status", "event"]) || "In Transit")}</span></td>
+                  <td>${escHtml(pickField(ev, ["location", "hub", "city"]) || origin)}</td>
+                  <td>${escHtml(pickField(ev, ["remarks", "details", "description"]) || statusText)}</td>
+                </tr>
+              `).join("")
+            : `
+                <tr>
+                  <td>${escHtml(bookingDate || "-")}</td>
+                  <td><span class="status-pill">${escHtml(statusText || "In Transit")}</span></td>
+                  <td>${escHtml(`${origin} → ${dest}`)}</td>
+                  <td>${escHtml(`${UNIFIED_LABEL}${weight ? " • " + weight : ""}`)}</td>
+                </tr>
+              `;
+
+          return `
+            <div class="track-meta-grid">
+              <div class="track-meta-card"><small>Consignment / AWB</small><strong>${escHtml(docket)}</strong></div>
+              <div class="track-meta-card"><small>Service</small><strong>${escHtml(UNIFIED_LABEL)}</strong></div>
+              <div class="track-meta-card"><small>Latest Status</small><strong>${escHtml(statusText || "In Transit")}</strong></div>
+              <div class="track-meta-card"><small>Origin &rarr; Destination</small><strong>${escHtml(`${origin} → ${dest}`)}</strong></div>
+            </div>
+            <table class="history-table">
+              <thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location / Hub</th><th>Details</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          `;
+        }
+
+        if (key === "speedandsafe") {
+          const rows = Array.isArray(root) ? root : (Array.isArray(root?.data) ? root.data : []);
+          if (!rows.length) return null;
+          const first = rows[0];
+          const tableRows = rows.map(item => `
+            <tr>
+              <td>${escHtml(item.processdate || item.date || "-")}</td>
+              <td><span class="status-pill">${escHtml((item.status || "").trim() || "Updated")}</span></td>
+              <td>${escHtml(`${item.source || ""} ${item.dest ? "→ " + item.dest : ""}`.trim() || "-")}</td>
+              <td>${escHtml(item.remarks || item.branchcontact || "-")}</td>
+            </tr>
+          `).join("");
+
+          return `
+            <div class="track-meta-grid">
+              <div class="track-meta-card"><small>Consignment</small><strong>${escHtml(first.consignmentno || awb)}</strong></div>
+              <div class="track-meta-card"><small>Service</small><strong>${escHtml(UNIFIED_LABEL)}</strong></div>
+              <div class="track-meta-card"><small>Latest Status</small><strong>${escHtml((first.status || "").trim() || "Updated")}</strong></div>
+              <div class="track-meta-card"><small>Route / Destination</small><strong>${escHtml(`${first.source || "-"} → ${first.dest || "-"}`)}</strong></div>
+            </div>
+            <table class="history-table">
+              <thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location</th><th>Remarks / Contact</th></tr></thead>
+              <tbody>${tableRows}</tbody>
+            </table>
+          `;
+        }
+
+        if (key === "shreemaruti") {
+          const info = root?.orderInformation || root?.data?.orderInformation || (root?.trackingId ? root : null);
+          const scanList = Array.isArray(root?.statuses)
+            ? root.statuses
+            : (Array.isArray(root?.data?.statuses) ? root.data.statuses : (Array.isArray(info?.statuses) ? info.statuses : []));
+          if (!info && !scanList.length) return null;
+
+          const srcCity = info?.sourceLocation?.city || "-";
+          const dstCity = `${info?.destinationLocation?.city || "-"} (${info?.destinationLocation?.pincode || ""})`;
+          const latest = scanList[0] || {};
+          const latestStatusLabel = (latest.category || latest.status || "Active").replace(/_/g, " ");
+
+          const rowsHtml = scanList.length
+            ? scanList.map(ev => `
+                <tr>
+                  <td>${formatDisplayDate(ev.createdAt || ev.updatedAt, ev.statusTimestamp)}</td>
+                  <td><span class="status-pill">${escHtml((ev.category || ev.status || "In Transit").replace(/_/g, " "))}</span></td>
+                  <td>${escHtml(ev.location || "-")}</td>
+                  <td>${escHtml((ev.subcategory || ev.event || "-").trim())}</td>
+                </tr>
+              `).join("")
+            : `<tr><td>-</td><td><span class="status-pill">${escHtml(latestStatusLabel)}</span></td><td>${escHtml(`${srcCity} → ${dstCity}`)}</td><td>${escHtml(UNIFIED_LABEL)}</td></tr>`;
+
+          return `
+            <div class="track-meta-grid">
+              <div class="track-meta-card"><small>Tracking ID</small><strong>${escHtml(info?.trackingId || awb)}</strong></div>
+              <div class="track-meta-card"><small>Service</small><strong>${escHtml(UNIFIED_LABEL)}</strong></div>
+              <div class="track-meta-card"><small>Latest Status</small><strong>${escHtml(latestStatusLabel)}</strong></div>
+              <div class="track-meta-card"><small>Origin &rarr; Destination</small><strong>${escHtml(`${srcCity} → ${dstCity}`)}</strong></div>
+            </div>
+            <table class="history-table">
+              <thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location / Hub</th><th>Activity Details</th></tr></thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          `;
+        }
+
+        if (key === "delhivery") {
+          const list = Array.isArray(root)
+            ? root
+            : (Array.isArray(root?.ShipmentData)
+              ? root.ShipmentData.map(x => x.Shipment || x)
+              : (Array.isArray(root?.data) ? root.data : (root?.shipment || root?.package ? [root.shipment || root.package] : [])));
+          if (!list.length || !list[0]) return null;
+          const pkg = list[0];
+          const st = pkg.status?.status || pkg.current_status || pkg.status;
+          if (!st && !pkg.waybill && !pkg.awb) return null;
+
+          return `
+            <div class="track-meta-grid">
+              <div class="track-meta-card"><small>Waybill / AWB</small><strong>${escHtml(pkg.waybill || pkg.awb || awb)}</strong></div>
+              <div class="track-meta-card"><small>Service</small><strong>${escHtml(UNIFIED_LABEL)}</strong></div>
+              <div class="track-meta-card"><small>Latest Status</small><strong>${escHtml(String(st || "In Transit"))}</strong></div>
+              <div class="track-meta-card"><small>Origin &rarr; Destination</small><strong>${escHtml(`${pkg.origin || "-"} → ${pkg.destination || "-"}`)}</strong></div>
+            </div>
+            <table class="history-table">
+              <thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location / Hub</th><th>Remarks / Details</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>${formatDisplayDate(pkg.status?.statusDateTime || pkg.updated_at)}</td>
+                  <td><span class="status-pill">${escHtml(String(st || "In Transit"))}</span></td>
+                  <td>${escHtml(`${pkg.origin || "-"} → ${pkg.destination || "-"}`)}</td>
+                  <td>${escHtml(pkg.status?.instructions || UNIFIED_LABEL)}</td>
+                </tr>
+              </tbody>
+            </table>
+          `;
+        }
+
+        return null;
+      }
+
+      window.trackInPage = async function () {
+        const awb = (document.getElementById("awbInput")?.value || "").trim();
+        const outBox = document.getElementById("inPageTrackResult");
+        if (!outBox) return;
+
+        if (!awb) {
+          outBox.style.display = "block";
+          outBox.innerHTML = `<strong style="color:#dc2626;">Please enter a Consignment / AWB / Docket Number.</strong>`;
+          return;
+        }
+
+        outBox.style.display = "block";
+        outBox.innerHTML = `<strong>Checking live tracking for ${escHtml(awb)} (${escHtml(UNIFIED_LABEL)})...</strong>`;
+
+        const plan = getPlanForAwb(awb);
+        if (plan.mode === "portal") {
+          if (navigator.clipboard) navigator.clipboard.writeText(awb).catch(() => {});
+          outBox.innerHTML = `
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <strong style="color:#0b1f44; font-size:14px;">${escHtml(UNIFIED_LABEL)} &mdash; ${escHtml(awb)}</strong>
+                <p style="font-size:12.5px; color:#334155; margin-top:3px;">Consignment number copied. Open tracking status link below:</p>
+              </div>
+              <a href="${escHtml(plan.url)}" target="_blank" rel="noopener" class="btn-top btn-top-navy">Open Tracking Status &rarr;</a>
+            </div>
+          `;
+          return;
+        }
+
+        for (const k of plan.keys) {
+          try {
+            const json = await fetchWorkerByKey(k, awb);
+            const html = extractByKey(k, awb, json);
+            if (html) {
+              outBox.innerHTML = `
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+                  <strong style="color:#0b1f44; font-size:14.5px;">${escHtml(UNIFIED_LABEL)} &mdash; Tracking History (${escHtml(awb)})</strong>
+                  <span style="font-size:11.5px; font-weight:700; color:#15803d;">Live on blueinblack.in</span>
+                </div>
+                ${html}
+              `;
+              return;
+            }
+          } catch (_) {}
+        }
+
+        outBox.innerHTML = `
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <strong style="color:#0b1f44; font-size:14px;">${escHtml(UNIFIED_LABEL)} &mdash; ${escHtml(awb)}</strong>
+              <p style="font-size:12.5px; color:#b45309; margin-top:3px; font-weight:600;">No live scan rows returned yet. Contact +91 7592 888 789 for update.</p>
+            </div>
+            <a href="https://wa.me/917592888789?text=${encodeURIComponent("Hi " + UNIFIED_LABEL + ", please check status for AWB: " + awb)}" target="_blank" rel="noopener" class="btn-top btn-top-gold">WhatsApp Support &rarr;</a>
+          </div>
+        `;
+      };
+
+      const awbEl = document.getElementById("awbInput");
+      if (awbEl) {
+        awbEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.keyCode === 13) {
+            e.preventDefault();
+            window.trackInPage();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

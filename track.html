@@ -4,17 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Shipment Tracking | BLUEIN BLACK LOGISTIC</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=31" />
+  <title>Shipment Tracking | BLUE IN BLACK LOGISTIC</title>
+  <link rel="icon" type="image/png" href="favicon-b.png?v=33" />
   <style>
     :root {
       --navy: #0b1f44;
-      --slate-hdr: #64748b;
-      --blue-line: #1e3a8a;
+      --slate-hdr: #1e293b;
+      --blue-line: #1d4ed8;
       --step-orange: #ea580c;
       --step-green: #16a34a;
-      --gold-bright: #f59e0b;
-      --bg-page: #07090d;
+      --gold: #f59e0b;
+      --gold-soft: #fef3c7;
+      --bg-page: #06080c;
+      --bg-sheet: #0f172a;
       --bg-card: #ffffff;
       --bg-soft: #f8fafc;
       --border: #cbd5e1;
@@ -30,10 +32,10 @@
     }
 
     body {
-      background: var(--bg-page);
+      background: radial-gradient(circle at top, #131d33 0%, var(--bg-page) 65%);
       color: var(--text-main);
       min-height: 100vh;
-      padding: 14px 3% 40px;
+      padding: 12px 3% 44px;
     }
 
     .wrap {
@@ -42,10 +44,10 @@
     }
 
     .topbar {
-      background: #0d1017;
-      border: 1px solid #1e293b;
-      border-bottom: 2px solid var(--gold-bright);
-      border-radius: 10px;
+      background: #0b0f17;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-bottom: 2px solid var(--gold);
+      border-radius: 12px;
       padding: 10px 14px;
       margin-bottom: 14px;
       display: flex;
@@ -68,21 +70,24 @@
       width: auto;
       background: #111827;
       padding: 2px 6px;
-      border-radius: 5px;
+      border-radius: 6px;
+      border: 1px solid rgba(245, 158, 11, 0.25);
     }
 
     .brand strong {
       display: block;
       font-size: 14.5px;
       line-height: 1.15;
+      letter-spacing: 0.3px;
     }
 
     .brand span {
       display: block;
       font-size: 10px;
       color: #fbbf24;
-      font-weight: 700;
-      letter-spacing: 0.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
     }
 
     .nav-group {
@@ -96,7 +101,7 @@
       color: #ffffff;
       text-decoration: none;
       padding: 7px 12px;
-      border-radius: 6px;
+      border-radius: 7px;
       font-size: 12px;
       font-weight: 700;
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -107,53 +112,66 @@
     }
 
     .nav-btn.gold {
-      background: var(--gold-bright);
+      background: var(--gold);
       color: #07090d;
-      border-color: var(--gold-bright);
+      border-color: var(--gold);
       font-weight: 800;
     }
 
     .sheet {
-      background: #f1f5f9;
-      border-radius: 12px;
+      background: #e2e8f0;
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 14px;
       padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 14px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
     }
 
     .banner-strip {
-      background: #ffffff;
+      background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--gold-bright);
-      border-radius: 8px;
-      padding: 12px 16px;
+      border-left: 5px solid var(--gold);
+      border-radius: 10px;
+      padding: 13px 16px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
     }
 
     .banner-strip h1 {
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 900;
       color: var(--navy);
+      letter-spacing: 0.2px;
     }
 
     .banner-strip .sub-brand {
       font-size: 12.5px;
       font-weight: 800;
       color: #b45309;
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
     .last-update-meta {
       font-size: 12px;
       font-weight: 700;
       color: #334155;
-      margin-top: 2px;
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .awb-badge {
+      background: var(--navy);
+      color: #fbbf24;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid rgba(245, 158, 11, 0.45);
     }
 
     .parties-grid {
@@ -166,17 +184,18 @@
     .box-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       overflow: hidden;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
     }
 
     .box-hdr {
       background: var(--slate-hdr);
       color: #ffffff;
       padding: 9px 14px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
+      border-bottom: 2px solid var(--gold);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -194,6 +213,7 @@
       border-bottom: 1px solid #e2e8f0;
       font-size: 13px;
       color: var(--text-main);
+      word-break: break-word;
     }
 
     .info-table tr:last-child td {
@@ -201,7 +221,7 @@
     }
 
     .info-label {
-      width: 185px;
+      width: 150px;
       background: var(--bg-soft);
       font-weight: 700;
       color: #1e293b;
@@ -216,8 +236,8 @@
     .meta-strip-table th {
       background: #cbd5e1;
       color: #0f172a;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11.5px;
+      font-weight: 800;
       text-align: left;
       padding: 7px 12px;
       border-right: 1px solid #94a3b8;
@@ -228,7 +248,7 @@
     }
 
     .meta-strip-table td {
-      background: #e2e8f0;
+      background: #f1f5f9;
       color: #0f172a;
       font-size: 12.5px;
       font-weight: 700;
@@ -243,9 +263,9 @@
     .progress-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 22px 16px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      border-radius: 10px;
+      padding: 20px 14px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
       overflow-x: auto;
     }
 
@@ -253,14 +273,14 @@
       position: relative;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      min-width: 520px;
+      min-width: 480px;
       align-items: start;
     }
 
     .stepper::before {
       content: "";
       position: absolute;
-      top: 23px;
+      top: 22px;
       left: 12.5%;
       right: 12.5%;
       height: 5px;
@@ -270,7 +290,7 @@
 
     .stepper-fill {
       position: absolute;
-      top: 23px;
+      top: 22px;
       left: 12.5%;
       height: 5px;
       background: var(--blue-line);
@@ -286,17 +306,18 @@
       align-items: center;
       text-align: center;
       gap: 8px;
+      padding: 0 4px;
     }
 
     .step-circle {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
       background: #94a3b8;
       box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14);
@@ -316,9 +337,10 @@
     }
 
     .step-label {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #334155;
+      line-height: 1.25;
     }
 
     .step-node.active .step-label {
@@ -329,30 +351,31 @@
     .history-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       overflow: hidden;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
     }
 
     .table-scroll {
       width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .scan-table {
       width: 100%;
-      min-width: 620px;
+      min-width: 640px;
       border-collapse: collapse;
     }
 
     .scan-table th {
       background: var(--slate-hdr);
       color: #ffffff;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       text-align: left;
       padding: 9px 12px;
-      border-right: 1px solid rgba(255, 255, 255, 0.18);
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .scan-table td {
@@ -369,7 +392,7 @@
     .status-pill {
       display: inline-block;
       padding: 3px 9px;
-      border-radius: 5px;
+      border-radius: 6px;
       font-size: 11.5px;
       font-weight: 700;
       border: 1px solid #ea580c;
@@ -391,21 +414,21 @@
       padding: 12px 16px;
       background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
     }
 
     .btn-primary-link {
-      background: #1d4ed8;
+      background: var(--navy);
       color: #ffffff;
       padding: 8px 14px;
-      border-radius: 6px;
+      border-radius: 7px;
       font-size: 12.5px;
       font-weight: 700;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      border: none;
+      border: 1px solid rgba(245, 158, 11, 0.35);
       cursor: pointer;
     }
 
@@ -414,7 +437,7 @@
       color: var(--text-main);
       border: 1px solid #cbd5e1;
       padding: 8px 14px;
-      border-radius: 6px;
+      border-radius: 7px;
       font-size: 12.5px;
       font-weight: 700;
       display: inline-flex;
@@ -430,11 +453,33 @@
     }
 
     @media (max-width: 820px) {
+      body {
+        padding: 10px 2.5% 36px;
+      }
+      .sheet {
+        padding: 10px;
+        gap: 10px;
+      }
       .parties-grid {
         grid-template-columns: 1fr;
+        gap: 10px;
       }
       .info-label {
-        width: 135px;
+        width: 115px;
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+      .info-table td {
+        padding: 8px 10px;
+        font-size: 12.5px;
+      }
+      .meta-strip-table th,
+      .meta-strip-table td {
+        padding: 7px 8px;
+        font-size: 11.5px;
+      }
+      .banner-strip h1 {
+        font-size: 15px;
       }
     }
   </style>
@@ -446,7 +491,7 @@
         <img src="bnb-logo.png" alt="BB HOLDING" onerror="this.style.display='none'" />
         <div>
           <strong>BB HOLDING</strong>
-          <span>BLUEIN BLACK LOGISTIC</span>
+          <span>BLUE IN BLACK LOGISTIC</span>
         </div>
       </a>
       <div class="nav-group">
@@ -460,8 +505,8 @@
 
   <script>
     const WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
-    const DOMESTIC_BRAND = "BLUEIN BLACK LOGISTIC";
-    const INTL_BRAND = "BLUEIN BLACK INTERNATIONAL";
+    const DOMESTIC_BRAND = "BLUE IN BLACK LOGISTIC";
+    const INTL_BRAND = "BLUE IN BLACK INTERNATIONAL";
     const INTL_FIXED_ORIGIN = "Pathanamthitta";
     const SUPPORT_WA = "917592888789";
 
@@ -494,24 +539,28 @@
       return !digits || /^0+$/.test(digits) || digits.length < 7;
     }
 
-    function extractPhoneFromObj(obj) {
-      if (!obj || typeof obj !== "object") return "";
-      const directKeys = ["cpMobile", "cp_mobile", "mobile", "phone", "contact", "daMobile", "da_mobile", "consigneecontact", "consigneemobile", "receiver_mobile", "receiverPhone"];
-      for (const k of directKeys) {
-        if (obj[k] && !isDummyPhone(obj[k])) {
-          return String(obj[k]).trim();
-        }
+    function extractPhoneFromAny(val) {
+      if (!val) return "";
+      const str = typeof val === "string" || typeof val === "number" ? String(val) : JSON.stringify(val);
+      const m = str.match(/(\+?\d[\d\s-]{6,14}\d)/);
+      if (!m) return "";
+      const candidate = m[1].replace(/\s+/g, " ").trim();
+      return isDummyPhone(candidate) ? "" : candidate;
+    }
+
+    function parseConsignmentRoute(rawConsignmentNo) {
+      const s = String(rawConsignmentNo || "").trim();
+      if (!s) return { from: "", to: "", rawRoute: "" };
+      const withoutAwb = s.replace(/-\d{6,}$/, "").trim();
+      const dashIdx = withoutAwb.indexOf("-");
+      if (dashIdx > 0) {
+        return {
+          from: withoutAwb.slice(0, dashIdx).trim(),
+          to: withoutAwb.slice(dashIdx + 1).trim(),
+          rawRoute: withoutAwb,
+        };
       }
-      for (const v of Object.values(obj)) {
-        if (typeof v === "string" || typeof v === "number") {
-          const m = String(v).match(/\b([6-9]\d{9})\b/);
-          if (m && !isDummyPhone(m[1])) return m[1];
-        } else if (v && typeof v === "object") {
-          const nested = extractPhoneFromObj(v);
-          if (nested) return nested;
-        }
-      }
-      return "";
+      return { from: "", to: "", rawRoute: "" };
     }
 
     function formatStatusLabel(raw) {
@@ -640,7 +689,7 @@
       return "";
     }
 
-    function findFranchiseeAddress(rows, live, params) {
+    function findFranchiseeAddress(rows, live, params, parsedRoute) {
       const explicit =
         params.get("address") ||
         params.get("franchisee") ||
@@ -666,6 +715,7 @@
         live?.destination ||
         live?.place ||
         live?.consigneeplace ||
+        parsedRoute?.to ||
         rows?.[0]?.dest ||
         rows?.[0]?.destination ||
         rows?.[0]?.location ||
@@ -687,15 +737,17 @@
 
       if (Array.isArray(rows)) {
         for (const r of rows) {
-          const rowText = `${r?.dest || ""} ${r?.destination || ""} ${r?.location || ""} ${r?.status || ""} ${r?.process || ""} ${r?.remarks || ""}`;
-          const rowPhone = extractPhoneFromObj(r);
-          if (rowPhone && (!cleanTarget || rowText.toLowerCase().includes(cleanTarget))) {
+          const bc = extractPhoneFromAny(r?.branchcontact || r?.branch_contact);
+          const cpMobile = extractPhoneFromAny(r?.cpDetails?.cpMobile || r?.cpDetails?.mobile);
+          const rowPhone = bc || cpMobile || extractPhoneFromAny(r);
+          const rowText = `${r?.dest || ""} ${r?.destination || ""} ${r?.location || ""} ${r?.status || ""}`.toLowerCase();
+          if (rowPhone && (!cleanTarget || rowText.includes(cleanTarget))) {
             return cleanText(rowPhone);
           }
         }
         for (const r of rows) {
-          const rowPhone = extractPhoneFromObj(r);
-          if (rowPhone) return cleanText(rowPhone);
+          const bc = extractPhoneFromAny(r?.branchcontact || r?.branch_contact || r?.cpDetails?.cpMobile || r?.cpDetails?.mobile || r?.dpDetails?.daMobile || r);
+          if (bc) return cleanText(bc);
         }
       }
 
@@ -704,8 +756,23 @@
         : "";
       if (kvPhone) return cleanText(kvPhone);
 
-      const livePhone = extractPhoneFromObj(live);
+      const livePhone = extractPhoneFromAny(live);
       return livePhone ? cleanText(livePhone) : "-";
+    }
+
+    function buildRowStatusText(r, fallbackStatus) {
+      const baseLabel = formatStatusLabel(r.status || r.category || fallbackStatus);
+      const subText = cleanText(r.subcategory || r.remarks || "");
+      const drsMatch = (r.status || r.remarks || r.subcategory || "").match(/(DRS\/[^\s)]+(?:\s*\([^)]+\))?)/i);
+      const drsPart = drsMatch ? drsMatch[1].trim() : "";
+
+      if (drsPart && !baseLabel.toLowerCase().includes(drsPart.toLowerCase())) {
+        return `${baseLabel} - ${drsPart}`;
+      }
+      if (subText && !baseLabel.toLowerCase().includes(subText.toLowerCase()) && !/^order\s+(is\s+ready|has\s+been\s+confirmed)$/i.test(subText)) {
+        return `${baseLabel} - ${subText}`;
+      }
+      return baseLabel;
     }
 
     async function fetchLiveData(modeKey, awb) {
@@ -762,10 +829,12 @@
       const orderInfo = live?.orderInformation || {};
       const liveRows = extractScanRows(live);
       const firstRow = liveRows[0] || (kvData || {});
+      const parsedRoute = parseConsignmentRoute(firstRow.consignmentno || kvData?.bookingDetails || "");
 
       const rawBookingDetails =
         params.get("booking_details") ||
         kvData?.bookingDetails ||
+        parsedRoute.rawRoute ||
         firstRow.bookingdetails ||
         firstRow.booking_details ||
         "";
@@ -780,6 +849,7 @@
             kvData?.origin ||
             kvData?.from ||
             kvData?.bookingPoint ||
+            parsedRoute.from ||
             (rawBookingDetails.includes("-") ? rawBookingDetails.split("-")[0].trim() : "") ||
             earliestBookingPoint ||
             firstRow.origin ||
@@ -789,14 +859,16 @@
 
       const fromLocation = cleanText(rawOrigin || "-");
 
-      const franchiseeAddress = findFranchiseeAddress(liveRows, live, params);
+      const franchiseeAddress = findFranchiseeAddress(liveRows, live, params, parsedRoute);
       const toClean = stripBranchSuffix(franchiseeAddress) || franchiseeAddress;
 
       const bookingDetails = isIntl
         ? (toClean && toClean !== "-" ? `${INTL_FIXED_ORIGIN} - ${toClean}` : INTL_FIXED_ORIGIN)
-        : ((fromLocation && fromLocation !== "-" && toClean && toClean !== "-")
-            ? `${fromLocation} - ${toClean}`
-            : (toClean && toClean !== "-" ? toClean : (fromLocation || "-")));
+        : (rawBookingDetails
+            ? cleanText(rawBookingDetails)
+            : ((fromLocation && fromLocation !== "-" && toClean && toClean !== "-")
+                ? `${fromLocation} - ${toClean}`
+                : (toClean && toClean !== "-" ? toClean : (fromLocation || "-"))));
 
       const rawSender =
         params.get("sender") ||
@@ -807,7 +879,7 @@
         kvData?.sender ||
         "";
 
-      const consignorName = isIntl ? "BB HOLDING" : cleanText(rawSender || "-");
+      const consignorName = isIntl ? "BB HOLDING" : cleanText(rawSender || "Sender");
 
       const rawConsignee =
         params.get("receiver") ||
@@ -818,7 +890,7 @@
         kvData?.receiver ||
         "";
 
-      const consigneeName = cleanText(rawConsignee || "-");
+      const consigneeName = cleanText(rawConsignee || "Receiver");
       const consigneeContact = findFranchiseeContact(liveRows, live, kvData, params, toClean);
 
       const qtyVal = cleanText(params.get("qty") || firstRow.qty || kvData?.qty || "1");
@@ -865,7 +937,7 @@
       }).join("");
 
       const fallbackDate = formatIstDateTime(params.get("date") || kvData?.bookingDate || orderInfo?.createdAt || "-");
-      const statusDisplay = formatStatusLabel(explicitStageParam || latestLiveStatus || stages[activeIdx].label);
+      const statusDisplay = buildRowStatusText(firstRow, explicitStageParam || latestLiveStatus || stages[activeIdx].label);
       const urlScans = parseUrlScans(params.get("scans") || params.get("history") || "", fromLocation, franchiseeAddress, statusDisplay, fallbackDate);
 
       const displayRows = urlScans.length
@@ -874,14 +946,13 @@
           ? liveRows.map(r => {
               const rowSrc = cleanText(r.source || r.from || r.origin || fromLocation || "-");
               const rowLoc = cleanText(r.dest || r.destination || r.location || franchiseeAddress || "-");
-              const rowSub = cleanText(r.subcategory || r.status || r.process || r.category || statusDisplay);
               const rawDateVal = r.createdAt || r.processdate || r.date || r.statusTimestamp || r.time || "";
               const rawTimeVal = r.time && !String(rawDateVal).includes(String(r.time)) ? ` ${r.time}` : "";
               const rowTime = formatIstDateTime(`${rawDateVal || "-"}${rawTimeVal}`);
               return {
                 source: rowSrc,
                 dest: rowLoc,
-                status: `${formatStatusLabel(r.status || r.category || statusDisplay)}${rowSub && !formatStatusLabel(r.status || "").toLowerCase().includes(rowSub.toLowerCase()) ? ` - ${rowSub}` : ""}`,
+                status: buildRowStatusText(r, statusDisplay),
                 date: rowTime
               };
             })
@@ -920,7 +991,7 @@
             <div class="sub-brand">Last Updation Status: ${esc(lastUpdationRow.status)}</div>
             <div class="last-update-meta">Location: ${esc(lastUpdationRow.dest)} &bull; Date / Time: ${esc(lastUpdationRow.date)}</div>
           </div>
-          <div class="sub-brand">Consignment No - ${esc(awb)}</div>
+          <div class="awb-badge">Consignment No - ${esc(awb)}</div>
         </div>
 
         <div class="parties-grid">

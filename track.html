@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Shipment Tracking | BLUEIN BLACK LOGISTIC</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=17" />
+  <link rel="icon" type="image/png" href="favicon-b.png?v=19" />
   <style>
     :root {
       --navy: #0b1f44;
@@ -594,7 +594,7 @@
           <div class="box-card">
             <div class="box-hdr"><span>${esc(DOMESTIC_BRAND)}</span></div>
             <div style="padding:14px; font-size:13px; color:#334155;">
-              Open using your tracking link (example: <code>track.html?awb=24935908&amp;partner=speedandsafe</code>).
+              Open using your tracking link (example: <code>track.html?awb=24935901&amp;partner=speedandsafe</code>).
             </div>
           </div>
         `;
@@ -610,22 +610,28 @@
       const live = await fetchLiveData(modeKey, awb);
       const liveRows = extractScanRows(live);
       const firstRow = liveRows[0] || (live && typeof live === "object" ? live : {});
-      const lastRow = liveRows[liveRows.length - 1] || firstRow;
 
-      const toLocation = cleanText(
+      // For Speed & Safe, liveRows[0].dest holds the actual destination (e.g., Perumbavoor)
+      let rawDest =
         toParam ||
         params.get("place") ||
         params.get("city") ||
         params.get("address") ||
         live?.destination ||
         live?.place ||
+        live?.consigneeplace ||
         live?.destinationLocation?.city ||
-        lastRow.dest ||
-        lastRow.destination ||
         firstRow.dest ||
+        firstRow.consigneeplace ||
         firstRow.destination ||
-        "-"
-      );
+        "";
+
+      const rawConsignee = params.get("receiver") || params.get("consignee") || firstRow.consignee || live?.receiver || "";
+      if (!rawDest && rawConsignee.includes(" - ")) {
+        rawDest = rawConsignee.split(" - ").pop().trim();
+      }
+
+      const toLocation = cleanText(rawDest || "-");
 
       const consignorName = cleanText(
         params.get("sender") ||
@@ -660,13 +666,7 @@
         ? cleanText(rawModeParam)
         : cleanText(firstRow.travelmode || live?.travelmode || (isIntl ? "Air" : "Surface"));
 
-      const consigneeName = cleanText(
-        params.get("receiver") ||
-        params.get("consignee") ||
-        firstRow.consignee ||
-        live?.receiver ||
-        "Receiver"
-      );
+      const consigneeName = cleanText(rawConsignee || "Receiver");
 
       const consigneeContact = cleanText(
         params.get("receiver_phone") ||

@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BB HOLDING | PRINTING &amp; LOGISTICS — ISO 9001:2015 Certified</title>
-  <meta name="description" content="BB HOLDING in Pathanamthitta — PRINTING &amp; LOGISTICS. ISO 9001:2015 Certified (No: 25-07-2015606). Multi-brand parcel tracking for Sree Gokulam Speed &amp; Safe, Shree Maruti, Atlantic, Delhivery, India Post, Xpressbees, Amazon Shipping, Shadowfax, DHL, FedEx, Aramex &amp; UPS." />
+  <meta name="description" content="BB HOLDING in Pathanamthitta — PRINTING &amp; LOGISTICS. ISO 9001:2015 Certified (No: 25-07-2015606). Multi-brand parcel tracking for Sree Gokulam Speed &amp; Safe, Shree Maruti, Delhivery, India Post, Xpressbees, Amazon Shipping, Shadowfax, DHL, FedEx, Aramex &amp; UPS." />
 
   <!-- Web Icon (Favicon) -->
-  <link rel="icon" type="image/png" href="favicon-b.png?v=13" />
-  <link rel="shortcut icon" href="favicon-b.png?v=13" />
-  <link rel="apple-touch-icon" href="favicon-b.png?v=13" />
+  <link rel="icon" type="image/png" href="favicon-b.png?v=11" />
+  <link rel="shortcut icon" href="favicon-b.png?v=11" />
+  <link rel="apple-touch-icon" href="favicon-b.png?v=11" />
 
   <style>
     :root {
@@ -205,6 +205,7 @@
       background: #eab308;
     }
 
+    /* Quick Hub Strip for Track / Arrival / Booking */
     .hub-quick-bar {
       display: flex;
       flex-wrap: wrap;
@@ -229,50 +230,6 @@
     .hub-quick-link:hover {
       background: var(--gold-bright);
       color: #07090d;
-    }
-
-    .card-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .btn-sm-outline {
-      padding: 6px 11px;
-      border-radius: 5px;
-      font-size: 12px;
-      font-weight: 700;
-      border: 1px solid var(--navy);
-      color: var(--navy);
-      background: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-    }
-
-    .btn-sm-outline:hover {
-      background: var(--navy);
-      color: #ffffff;
-    }
-
-    .btn-sm-wa {
-      padding: 6px 11px;
-      border-radius: 5px;
-      font-size: 12px;
-      font-weight: 700;
-      border: none;
-      color: #ffffff;
-      background: var(--wa-green);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-    }
-
-    .btn-sm-wa:hover {
-      background: var(--wa-hover);
     }
 
     /* Hero Section */
@@ -1180,6 +1137,53 @@
       color: var(--navy);
     }
 
+    .card-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .btn-sm-outline {
+      background: #f8fafc;
+      color: var(--navy);
+      border: 1px solid #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: 0.15s;
+    }
+
+    .btn-sm-outline:hover {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .btn-sm-wa {
+      background: var(--wa-green);
+      color: #ffffff;
+      border: 1px solid var(--wa-green);
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: 0.15s;
+    }
+
+    .btn-sm-wa:hover {
+      background: var(--wa-hover);
+    }
+
     .mens-gallery-strip {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -1627,7 +1631,7 @@
       font-weight: 600;
     }
 
-    /* 16:9 Season Video Showcase Section (Between Google Reviews and Headquarters Location Map) */
+    /* 16:9 Season Video Showcase Section */
     .season-video-section {
       background: linear-gradient(145deg, #0d1320 0%, #131c31 100%);
       border: 1.5px solid rgba(245, 158, 11, 0.45);
@@ -1805,7 +1809,7 @@
       display: block;
     }
 
-    /* ZAMI — B&B HOLDING Virtual Assistant */
+    /* ZAMI — BB HOLDING Virtual Assistant */
     .zami-dock {
       position: fixed;
       bottom: 18px;
@@ -2304,7 +2308,7 @@
       color: #07090d;
     }
 
-    /* Dark-themed Lightbox Modal so ISO Certificate & Photos Stand Out Clearly */
+    /* Dark-themed Lightbox Modal */
     .lightbox-modal {
       display: none;
       position: fixed;
@@ -2517,10 +2521,10 @@
       </a>
 
       <nav class="nav-links">
-        <a href="/track" class="nav-tool-pill">&#128230; Track</a>
-        <a href="/arrival" class="nav-tool-pill">&#128276; Arrival</a>
-        <a href="/book" class="nav-tool-pill">&#128666; Booking</a>
-        <a href="#track-parcel" class="nav-track-pill">&#128269; Live Track</a>
+        <a href="#track-parcel" onclick="focusTrackerInput()" class="nav-tool-pill">&#128230; Track</a>
+        <a href="arrival.html" class="nav-tool-pill">&#128276; Arrival</a>
+        <a href="book.html" class="nav-tool-pill">&#128666; Booking</a>
+        <a href="#track-parcel" onclick="focusTrackerInput()" class="nav-track-pill">&#128269; Live Track</a>
         <a href="#printing-services">Print Work &amp; Quote</a>
         <a href="#logistics-gallery">Logistics Work</a>
         <a href="#courier-network">11 Couriers</a>
@@ -2586,9 +2590,9 @@
             <h1>Commercial <span>DTF Printing</span> &amp; Multi-Brand <span>Courier Hub</span></h1>
             <p style="margin-top: 6px;">Authorized pickup center for 11 domestic &amp; international courier networks alongside commercial DTF, sublimation &amp; mug printing, ID card printing, and corporate uniforms — operated by <strong>bluein black printing &amp; logistics</strong>.</p>
             <div class="hub-quick-bar">
-              <a href="/track" class="hub-quick-link">&#128230; Track Page</a>
-              <a href="/arrival" class="hub-quick-link">&#128276; Arrival Alert</a>
-              <a href="/book" class="hub-quick-link">&#128666; Quick Booking</a>
+              <a href="#track-parcel" onclick="focusTrackerInput()" class="hub-quick-link">&#128230; Live Track</a>
+              <a href="arrival.html" class="hub-quick-link">&#128276; Arrival Alert</a>
+              <a href="book.html" class="hub-quick-link">&#128666; Quick Booking</a>
             </div>
           </div>
 
@@ -2703,15 +2707,14 @@
         <div class="track-grid">
           <div class="q-field">
             <label for="awbInput">Enter Consignment / AWB / Docket Number</label>
-            <input type="text" id="awbInput" placeholder="e.g., 9221442890 or 4718971 or CL686239627IN" />
+            <input type="text" id="awbInput" placeholder="e.g., 4718971 or CL686239627IN" />
           </div>
           <div class="q-field">
             <label for="courierSelect">Select Courier Network</label>
             <select id="courierSelect">
-              <optgroup label="Domestic &amp; Express Networks">
+              <optgroup label="Domestic Courier Networks">
                 <option value="speedandsafe">Sree Gokulam Speed &amp; Safe</option>
                 <option value="shreemaruti">Shree Maruti Courier</option>
-                <option value="atlantic">Bluein Black International</option>
                 <option value="delhivery">Delhivery</option>
                 <option value="indiapost">India Post (Speed Post / Parcel)</option>
                 <option value="xpressbees">Xpressbees</option>
@@ -3085,7 +3088,6 @@
                 <option value="Best Rate / Fastest">Best Rate / Fastest</option>
                 <option value="Sree Gokulam Speed &amp; Safe">Sree Gokulam Speed &amp; Safe</option>
                 <option value="Shree Maruti Courier">Shree Maruti Courier</option>
-                <option value="Bluein Black International">Bluein Black International</option>
                 <option value="Delhivery / Amazon Shipping">Delhivery / Amazon</option>
                 <option value="DHL / FedEx Express">DHL / FedEx</option>
                 <option value="Aramex / UPS">Aramex / UPS</option>
@@ -3103,7 +3105,7 @@
         </div>
       </div>
 
-      <!-- 3. BB HOLDING DIVISIONS (Existing 2 + BB Mens World + BB Kids World) -->
+      <!-- 3. BB HOLDING DIVISIONS -->
       <div id="divisions">
         <div class="sec-title">
           <div>
@@ -3137,18 +3139,18 @@
               <ul class="corp-list">
                 <li>&bull; <strong>XMAS Free Pickup Offer:</strong> Free doorstep pickup within 10 km of Pathanamthitta town (*Conditions apply)</li>
                 <li>&bull; <strong>Kerala &amp; South India:</strong> Sree Gokulam Speed &amp; Safe priority service</li>
-                <li>&bull; <strong>Pan-India &amp; Express:</strong> Shree Maruti, Atlantic, Delhivery, India Post, Xpressbees, Shadowfax &amp; Amazon</li>
+                <li>&bull; <strong>Pan-India Couriers:</strong> Shree Maruti, Delhivery, India Post, Xpressbees, Shadowfax &amp; Amazon</li>
                 <li>&bull; <strong>International Air Express:</strong> DHL, FedEx, Aramex &amp; UPS to 220+ countries</li>
               </ul>
             </div>
             <div class="card-btns">
-              <a href="/track" class="btn-sm-outline">Track</a>
-              <a href="/arrival" class="btn-sm-outline">Arrival</a>
-              <a href="/book" class="btn-sm-wa">Booking</a>
+              <a href="#track-parcel" onclick="focusTrackerInput()" class="btn-sm-outline">Track</a>
+              <a href="arrival.html" class="btn-sm-outline">Arrival</a>
+              <a href="book.html" class="btn-sm-wa">Booking</a>
             </div>
           </div>
 
-          <!-- BB MENS WORLD (With 5 Photo Slots) -->
+          <!-- BB MENS WORLD -->
           <div class="corp-card gold-edge" id="bb-mens-world">
             <div>
               <h3>BB MENS WORLD</h3>
@@ -3177,7 +3179,7 @@
             </div>
           </div>
 
-          <!-- BB KIDS WORLD (Coming Soon — Text Only) -->
+          <!-- BB KIDS WORLD -->
           <div class="corp-card coming-soon-edge" id="bb-kids-world">
             <div>
               <h3>
@@ -3196,7 +3198,7 @@
           </div>
         </div>
 
-        <!-- Single Bluein Black Logo + Full A4 ISO 9001:2015 Certificate on Dark Background -->
+        <!-- Single Bluein Black Logo + Full A4 ISO 9001:2015 Certificate -->
         <div class="bb-iso-dark-showcase" id="iso-certificate-section">
           <div class="bb-logo-dark-card">
             <img src="bnb-logo1.png" alt="Bluein Black Official Logo" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='bnb-logo.png';}" />
@@ -3376,7 +3378,7 @@
         </div>
       </div>
 
-      <!-- Google Reviews Section: Still Text + Sliding Review Cards -->
+      <!-- Google Reviews Section -->
       <div id="google-reviews">
         <div class="sec-title">
           <div>
@@ -3408,7 +3410,7 @@
         </div>
       </div>
 
-      <!-- 16:9 Season Video Showcase Section (Between Google Reviews and Headquarters Location Map) -->
+      <!-- 16:9 Season Video Showcase Section -->
       <div class="season-video-section" id="season-video">
         <div class="season-video-head">
           <h3>Season Showcase &mdash; BB HOLDING</h3>
@@ -3419,7 +3421,7 @@
         </div>
       </div>
 
-      <!-- Office Location + Animated Digital Counters Above Address + Live Embedded Google Map -->
+      <!-- Office Location + Animated Digital Counters + Embedded Google Map -->
       <div id="office">
         <div class="sec-title">
           <div>
@@ -3629,7 +3631,7 @@
 
   <script>
     /* =====================================================================
-       GOOGLE REVIEWS CONFIG (Still Text + Sliding Cards)
+       GOOGLE REVIEWS CONFIG
     ===================================================================== */
     const GOOGLE_REVIEW_LINK = "https://g.page/r/Caq9bVJDwRbuEAE/review";
 
@@ -3712,6 +3714,13 @@
     const TRACK_WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
     const ZAMI_TICKET_ENDPOINT = "https://bib-ticket.blueinblack2025.workers.dev";
 
+    function focusTrackerInput() {
+      setTimeout(() => {
+        const el = document.getElementById("awbInput");
+        if (el) el.focus();
+      }, 250);
+    }
+
     /* =====================================================================
        ZAMI — BB HOLDING Virtual Assistant + Ticket System (Starts at 888789)
     ===================================================================== */
@@ -3792,7 +3801,6 @@
             `<select id="zamiCourierSelect">` +
               `<option value="speedandsafe">Sree Gokulam Speed &amp; Safe</option>` +
               `<option value="shreemaruti">Shree Maruti Courier</option>` +
-              `<option value="atlantic">Bluein Black International</option>` +
               `<option value="delhivery">Delhivery</option>` +
               `<option value="indiapost">India Post (Speed Post / Parcel)</option>` +
               `<option value="xpressbees">Xpressbees</option>` +
@@ -3803,7 +3811,7 @@
               `<option value="aramex">Aramex</option>` +
               `<option value="ups">UPS</option>` +
             `</select>` +
-            `<input type="text" id="zamiAwbInput" placeholder="Enter Consignment / AWB Number *" />` +
+            `<input type="text" id="zamiAwbInput" placeholder="Enter Consignment / AWB Number *" onkeydown="if(event.key==='Enter') submitZamiCourierTrack()" />` +
             `<button type="button" class="zami-pill-btn gold" style="justify-content:center;" onclick="submitZamiCourierTrack()">Check Live Status &rarr;</button>` +
           `</div>`
         );
@@ -3895,7 +3903,6 @@
         const targetUrl = meta.getUrl(awb);
         addZamiBotHtml(
           `<strong>${escHtml(meta.label)} (${escHtml(awb)})</strong><br/>` +
-          `Service Provider: <strong>Bluein Black</strong><br/>` +
           `${escHtml(meta.note)}` +
           `<div class="zami-action-row">` +
             `<a href="${escHtml(targetUrl)}" target="_blank" rel="noopener" class="zami-pill-btn gold">Open ${escHtml(meta.label)} &rarr;</a>` +
@@ -3916,64 +3923,44 @@
       scrollZamiBottom();
 
       try {
-        const res = await fetch(`${TRACK_WORKER_URL}?partner=${encodeURIComponent(partnerKey)}&awb=${encodeURIComponent(cleanAwb)}`);
-        const json = await res.json();
+        const json = await fetchCourierTracking(partnerKey, cleanAwb);
         typingEl.remove();
+        const normalized = normalizeCourierPayload(partnerKey, json);
 
-        if (json && json.ok && json.data) {
-          if (partnerKey === "atlantic") {
-            const detail = Array.isArray(json.data.result) ? json.data.result[0] : (json.data.detail || json.data);
-            const events = Array.isArray(json.data.events) ? json.data.events : [];
-            if (detail || events.length) {
-              const latestEv = events[0] || {};
-              const st = latestEv.Comment || detail?.ExcpName || (detail?.Excp_Code === "null" ? "In Transit" : "Updated");
-              addZamiBotHtml(
-                `<strong>Bluein Black International (${escHtml(cleanAwb)})</strong><br/>` +
-                `Service Provider: <strong>Bluein Black</strong><br/>` +
-                `Status: <strong>${escHtml(String(st).trim())}</strong><br/>` +
-                `Route: ${escHtml(detail?.Origin || latestEv.Location || "-")} &rarr; ${escHtml(detail?.Destination || "-")}`
-              );
-              zamiState = "idle";
-              return;
-            }
-          }
-          if (partnerKey === "speedandsafe" && Array.isArray(json.data) && json.data.length) {
-            const latest = json.data[0];
+        if (partnerKey === "speedandsafe" && Array.isArray(normalized) && normalized.length) {
+          const latest = normalized[0];
+          addZamiBotHtml(
+            `<strong>${escHtml(meta.label)} (${escHtml(cleanAwb)})</strong><br/>` +
+            `Status: <strong>${escHtml((latest.status || "Updated").trim())}</strong><br/>` +
+            `Route: ${escHtml(latest.source || "-")} &rarr; ${escHtml(latest.dest || "-")}<br/>` +
+            `Date: ${escHtml(latest.processdate || latest.date || "-")}`
+          );
+          zamiState = "idle";
+          return;
+        }
+        if (partnerKey === "shreemaruti" && normalized) {
+          const { info, statuses } = normalized;
+          if (info?.trackingId || statuses.length) {
+            const st = statuses[0]?.category || statuses[0]?.status || "Active";
             addZamiBotHtml(
               `<strong>${escHtml(meta.label)} (${escHtml(cleanAwb)})</strong><br/>` +
-              `Status: <strong>${escHtml((latest.status || "Updated").trim())}</strong><br/>` +
-              `Route: ${escHtml(latest.source || "-")} &rarr; ${escHtml(latest.dest || "-")}<br/>` +
-              `Date: ${escHtml(latest.processdate || latest.date || "-")}`
+              `Status: <strong>${escHtml(String(st).replace(/_/g, " "))}</strong><br/>` +
+              `Route: ${escHtml(info?.sourceLocation?.city || "-")} &rarr; ${escHtml(info?.destinationLocation?.city || "-")}`
             );
             zamiState = "idle";
             return;
           }
-          if (partnerKey === "shreemaruti") {
-            const info = json.data?.orderInformation || json.data?.data?.orderInformation || {};
-            const scans = json.data?.statuses || json.data?.data?.statuses || [];
-            if (info.trackingId || scans.length) {
-              const st = scans[0]?.category || scans[0]?.status || "Active";
-              addZamiBotHtml(
-                `<strong>${escHtml(meta.label)} (${escHtml(cleanAwb)})</strong><br/>` +
-                `Status: <strong>${escHtml(String(st).replace(/_/g, " "))}</strong><br/>` +
-                `Route: ${escHtml(info?.sourceLocation?.city || "-")} &rarr; ${escHtml(info?.destinationLocation?.city || "-")}`
-              );
-              zamiState = "idle";
-              return;
-            }
-          }
-          if (partnerKey === "delhivery") {
-            const raw = json.data?.data;
-            const pkg = Array.isArray(raw) ? raw[0] : raw;
-            if (pkg && (pkg.status || pkg.waybill || pkg.awb)) {
-              const st = pkg.status?.status || pkg.current_status || pkg.status || "In Transit";
-              addZamiBotHtml(
-                `<strong>${escHtml(meta.label)} (${escHtml(cleanAwb)})</strong><br/>` +
-                `Status: <strong>${escHtml(String(st))}</strong>`
-              );
-              zamiState = "idle";
-              return;
-            }
+        }
+        if (partnerKey === "delhivery" && Array.isArray(normalized) && normalized.length) {
+          const pkg = normalized[0];
+          if (pkg && (pkg.status || pkg.waybill || pkg.awb)) {
+            const st = pkg.status?.status || pkg.current_status || pkg.status || "In Transit";
+            addZamiBotHtml(
+              `<strong>${escHtml(meta.label)} (${escHtml(cleanAwb)})</strong><br/>` +
+              `Status: <strong>${escHtml(String(st))}</strong>`
+            );
+            zamiState = "idle";
+            return;
           }
         }
       } catch (e) {
@@ -3981,9 +3968,9 @@
       }
 
       addZamiBotHtml(
-        `No instant scan found on <strong>${escHtml(meta.label)}</strong> (Service Provider: <strong>Bluein Black</strong>) for <strong>${escHtml(cleanAwb)}</strong>. You can check with our Logistics Desk on WhatsApp:` +
+        `No instant scan found on <strong>${escHtml(meta.label)}</strong> for <strong>${escHtml(cleanAwb)}</strong>. You can check with our Logistics Desk on WhatsApp:` +
         `<div class="zami-action-row">` +
-          `<a href="https://wa.me/917592888789?text=${encodeURIComponent("Hi ZAMI (BB HOLDING), please check " + meta.label + " (Bluein Black) status for AWB: " + cleanAwb)}" target="_blank" rel="noopener" class="zami-pill-btn wa">Ask Logistics WA &rarr;</a>` +
+          `<a href="https://wa.me/917592888789?text=${encodeURIComponent("Hi ZAMI (BB HOLDING), please check " + meta.label + " status for AWB: " + cleanAwb)}" target="_blank" rel="noopener" class="zami-pill-btn wa">Ask Logistics WA &rarr;</a>` +
         `</div>`
       );
       zamiState = "idle";
@@ -4011,7 +3998,6 @@
     async function lookupAwbInZami(awb) {
       const cleanAwb = awb.trim();
       const partnersToTry = [
-        { key: "atlantic", label: "Bluein Black International" },
         { key: "speedandsafe", label: "Sree Gokulam Speed & Safe" },
         { key: "shreemaruti", label: "Shree Maruti Courier" },
         { key: "delhivery", label: "Delhivery" },
@@ -4026,66 +4012,45 @@
 
       for (const p of partnersToTry) {
         try {
-          const res = await fetch(`${TRACK_WORKER_URL}?partner=${encodeURIComponent(p.key)}&awb=${encodeURIComponent(cleanAwb)}`);
-          const json = await res.json();
-          if (json && json.ok && json.data) {
-            if (p.key === "atlantic") {
-              const detail = Array.isArray(json.data.result) ? json.data.result[0] : (json.data.detail || json.data);
-              const events = Array.isArray(json.data.events) ? json.data.events : [];
-              if (detail || events.length) {
-                const latestEv = events[0] || {};
-                const st = latestEv.Comment || detail?.ExcpName || (detail?.Excp_Code === "null" ? "In Transit" : "Updated");
-                typingEl.remove();
-                addZamiBotHtml(
-                  `<strong>${escHtml(p.label)} (${escHtml(cleanAwb)})</strong><br/>` +
-                  `Service Provider: <strong>Bluein Black</strong><br/>` +
-                  `Status: <strong>${escHtml(String(st).trim())}</strong><br/>` +
-                  `Route: ${escHtml(detail?.Origin || latestEv.Location || "-")} &rarr; ${escHtml(detail?.Destination || "-")}`
-                );
-                zamiState = "idle";
-                return;
-              }
-            }
-            if (p.key === "speedandsafe" && Array.isArray(json.data) && json.data.length) {
-              const latest = json.data[0];
+          const json = await fetchCourierTracking(p.key, cleanAwb);
+          const normalized = normalizeCourierPayload(p.key, json);
+          if (p.key === "speedandsafe" && Array.isArray(normalized) && normalized.length) {
+            const latest = normalized[0];
+            typingEl.remove();
+            addZamiBotHtml(
+              `<strong>${escHtml(p.label)} (${escHtml(cleanAwb)})</strong><br/>` +
+              `Status: <strong>${escHtml((latest.status || "Updated").trim())}</strong><br/>` +
+              `Route: ${escHtml(latest.source || "-")} &rarr; ${escHtml(latest.dest || "-")}<br/>` +
+              `Date: ${escHtml(latest.processdate || latest.date || "-")}`
+            );
+            zamiState = "idle";
+            return;
+          }
+          if (p.key === "shreemaruti" && normalized) {
+            const { info, statuses } = normalized;
+            if (info?.trackingId || statuses.length) {
+              const st = statuses[0]?.category || statuses[0]?.status || "Active";
               typingEl.remove();
               addZamiBotHtml(
                 `<strong>${escHtml(p.label)} (${escHtml(cleanAwb)})</strong><br/>` +
-                `Status: <strong>${escHtml((latest.status || "Updated").trim())}</strong><br/>` +
-                `Route: ${escHtml(latest.source || "-")} &rarr; ${escHtml(latest.dest || "-")}<br/>` +
-                `Date: ${escHtml(latest.processdate || latest.date || "-")}`
+                `Status: <strong>${escHtml(String(st).replace(/_/g, " "))}</strong><br/>` +
+                `Route: ${escHtml(info?.sourceLocation?.city || "-")} &rarr; ${escHtml(info?.destinationLocation?.city || "-")}`
               );
               zamiState = "idle";
               return;
             }
-            if (p.key === "shreemaruti") {
-              const info = json.data?.orderInformation || json.data?.data?.orderInformation || {};
-              const scans = json.data?.statuses || json.data?.data?.statuses || [];
-              if (info.trackingId || scans.length) {
-                const st = scans[0]?.category || scans[0]?.status || "Active";
-                typingEl.remove();
-                addZamiBotHtml(
-                  `<strong>${escHtml(p.label)} (${escHtml(cleanAwb)})</strong><br/>` +
-                  `Status: <strong>${escHtml(String(st).replace(/_/g, " "))}</strong><br/>` +
-                  `Route: ${escHtml(info?.sourceLocation?.city || "-")} &rarr; ${escHtml(info?.destinationLocation?.city || "-")}`
-                );
-                zamiState = "idle";
-                return;
-              }
-            }
-            if (p.key === "delhivery") {
-              const raw = json.data?.data;
-              const pkg = Array.isArray(raw) ? raw[0] : raw;
-              if (pkg && (pkg.status || pkg.waybill || pkg.awb)) {
-                const st = pkg.status?.status || pkg.current_status || pkg.status || "In Transit";
-                typingEl.remove();
-                addZamiBotHtml(
-                  `<strong>${escHtml(p.label)} (${escHtml(cleanAwb)})</strong><br/>` +
-                  `Status: <strong>${escHtml(String(st))}</strong>`
-                );
-                zamiState = "idle";
-                return;
-              }
+          }
+          if (p.key === "delhivery" && Array.isArray(normalized) && normalized.length) {
+            const pkg = normalized[0];
+            if (pkg && (pkg.status || pkg.waybill || pkg.awb)) {
+              const st = pkg.status?.status || pkg.current_status || pkg.status || "In Transit";
+              typingEl.remove();
+              addZamiBotHtml(
+                `<strong>${escHtml(p.label)} (${escHtml(cleanAwb)})</strong><br/>` +
+                `Status: <strong>${escHtml(String(st))}</strong>`
+              );
+              zamiState = "idle";
+              return;
             }
           }
         } catch (e) {}
@@ -4156,12 +4121,18 @@
 
       const targetWa = dept.toLowerCase().includes("print") ? "918891888040" : "917592888789";
       const waMsg =
-        `*BB HOLDING — SUPPORT TICKET*\n` +
-        `Ticket ID: *${ticketNo}*\n` +
-        `Name: ${name}\n` +
-        `Mobile: ${phone}\n` +
-        `Department: ${dept}\n` +
-        `Ref / AWB: ${awb}\n` +
+        `*BB HOLDING — SUPPORT TICKET*
+` +
+        `Ticket ID: *${ticketNo}*
+` +
+        `Name: ${name}
+` +
+        `Mobile: ${phone}
+` +
+        `Department: ${dept}
+` +
+        `Ref / AWB: ${awb}
+` +
         `Issue: ${desc}`;
       const waUrl = `https://wa.me/${targetWa}?text=${encodeURIComponent(waMsg)}`;
 
@@ -4360,7 +4331,6 @@
     const PARTNER_META = {
       speedandsafe: { label: "Sree Gokulam Speed & Safe", mode: "inpage" },
       shreemaruti: { label: "Shree Maruti Courier", mode: "inpage" },
-      atlantic: { label: "Bluein Black International", mode: "inpage" },
       delhivery: { label: "Delhivery", mode: "inpage" },
       indiapost: {
         label: "India Post",
@@ -4445,128 +4415,61 @@
       );
     }
 
-    function formatAtlanticTime(rawTime) {
-      const clean = String(rawTime || "").replace(/\D/g, "").padStart(4, "0");
-      if (clean.length >= 4) {
-        return `${clean.slice(0, 2)}:${clean.slice(2, 4)}`;
+    function normalizeCourierPayload(partner, rawJson) {
+      if (!rawJson) return null;
+      const root = rawJson.data !== undefined ? rawJson.data : rawJson;
+
+      if (partner === "speedandsafe") {
+        if (Array.isArray(root)) return root;
+        if (Array.isArray(root?.data)) return root.data;
+        if (Array.isArray(root?.result)) return root.result;
+        return [];
       }
-      return String(rawTime || "");
+
+      if (partner === "shreemaruti") {
+        const info =
+          root?.orderInformation ||
+          root?.data?.orderInformation ||
+          root?.shipment ||
+          (root?.trackingId ? root : null);
+        const statuses =
+          root?.statuses ||
+          root?.data?.statuses ||
+          info?.statuses ||
+          root?.scanHistory ||
+          [];
+        return { info: info || {}, statuses: Array.isArray(statuses) ? statuses : [] };
+      }
+
+      if (partner === "delhivery") {
+        const list = Array.isArray(root)
+          ? root
+          : Array.isArray(root?.ShipmentData)
+          ? root.ShipmentData.map((s) => s.Shipment || s)
+          : Array.isArray(root?.data)
+          ? root.data
+          : root?.shipment || root?.package || (root && typeof root === "object" && Object.keys(root).length ? [root] : []);
+        return Array.isArray(list) ? list : [list];
+      }
+
+      return root;
     }
 
-    function formatAtlanticResponse(awb, payload) {
-      const root = payload?.data && typeof payload.data === "object" ? payload.data : (payload || {});
-      const detail = Array.isArray(root.result) && root.result.length
-        ? root.result[0]
-        : (root.detail && typeof root.detail === "object" ? root.detail : (root.AwbNo ? root : null));
-      const events = Array.isArray(root.events) ? root.events : (Array.isArray(root.trackList) ? root.trackList : []);
-
-      if (!detail && !events.length) {
-        return `
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-            <div>
-              <strong style="color:#0b1f44; font-size:14px;">Bluein Black International &mdash; AWB: ${escHtml(awb)}</strong>
-              <p style="font-size:12.5px; color:#b45309; margin-top:3px; font-weight:600;">Service Provider: Bluein Black &bull; No live tracking scan rows returned right now.</p>
-            </div>
-            <a href="https://cloud.atlanticcourier.net/Track/Track?AWBNo=${encodeURIComponent(awb)}" target="_blank" rel="noopener" class="btn-top btn-top-navy">Open Tracking Portal &rarr;</a>
-          </div>
-        `;
+    async function fetchCourierTracking(partner, awb) {
+      const url = `${TRACK_WORKER_URL}?partner=${encodeURIComponent(partner)}&awb=${encodeURIComponent(awb)}`;
+      const res = await fetch(url, {
+        method: "GET",
+        headers: { "Accept": "application/json" }
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
       }
-
-      const latestEv = events[0] || {};
-      const statusText = (
-        latestEv.Comment ||
-        (detail?.Excp_Code === "null" ? "In Transit" : detail?.ExcpName) ||
-        detail?.Status ||
-        "Updated"
-      ).toString().trim();
-
-      const origin = detail?.Origin || latestEv.Location || "-";
-      const destination = detail?.Destination || "-";
-      const bookingDate = detail?.Keydate2 || detail?.BookingDate || "-";
-      const delvDate = detail?.Delv_Date || "-";
-      const receiver = detail?.Recver_Name || "-";
-      const fwdNo = detail?.agent_awbno || detail?.agent_awbno1 || "-";
-      const shipper = (detail?.Shipper_Name || "").trim() || "-";
-      const consignee = (detail?.Consignee_name || "").trim() || "-";
-      const pcs = detail?.pcs || "-";
-      const weight = detail?.actl_weight ? `${detail.actl_weight} ${detail.Weight_Unit || ""}`.trim() : "-";
-      const content = detail?.content || "-";
-
-      const tableRows = events.length
-        ? events
-            .map((ev) => {
-              const dt = [ev.ActionDate1 || ev.date || "-", formatAtlanticTime(ev.ActionTime || ev.time || "")].filter(Boolean).join(" • ");
-              const loc = escHtml((ev.Location || "-").toString().trim());
-              const comm = escHtml((ev.Comment || ev.status || "In Transit").toString().trim());
-              return `
-                <tr>
-                  <td>${escHtml(dt)}</td>
-                  <td><span class="status-pill">${comm}</span></td>
-                  <td>${loc}</td>
-                  <td>Bluein Black</td>
-                </tr>
-              `;
-            })
-            .join("")
-        : `
-          <tr>
-            <td>${escHtml(bookingDate)}</td>
-            <td><span class="status-pill">${escHtml(statusText)}</span></td>
-            <td>${escHtml(`${origin} → ${destination}`)}</td>
-            <td>Bluein Black</td>
-          </tr>
-        `;
-
-      return `
-        <div class="track-meta-grid">
-          <div class="track-meta-card">
-            <small>AWB Number</small>
-            <strong>${escHtml(detail?.AwbNo || awb)}</strong>
-          </div>
-          <div class="track-meta-card">
-            <small>Service Provider</small>
-            <strong>Bluein Black</strong>
-          </div>
-          <div class="track-meta-card">
-            <small>Current Status</small>
-            <strong>${escHtml(statusText)}</strong>
-          </div>
-          <div class="track-meta-card">
-            <small>Origin &rarr; Destination</small>
-            <strong>${escHtml(`${origin} → ${destination}`)}</strong>
-          </div>
-          <div class="track-meta-card">
-            <small>Booking Date</small>
-            <strong>${escHtml(String(bookingDate))}</strong>
-          </div>
-          <div class="track-meta-card">
-            <small>Forwarding No</small>
-            <strong>${escHtml(String(fwdNo))}</strong>
-          </div>
-          <div class="track-meta-card">
-            <small>Pieces &amp; Weight</small>
-            <strong>${escHtml(`${pcs} pcs • ${weight}`)}</strong>
-          </div>
-          <div class="track-meta-card">
-            <small>Delivery / Receiver</small>
-            <strong>${escHtml(delvDate !== "-" && delvDate ? `${delvDate} (${receiver})` : receiver)}</strong>
-          </div>
-        </div>
-        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:8px 11px; margin-bottom:10px; font-size:12px; color:#334155;">
-          <strong>Shipper:</strong> ${escHtml(shipper)} &nbsp;|&nbsp; <strong>Consignee:</strong> ${escHtml(consignee)} &nbsp;|&nbsp; <strong>Content:</strong> ${escHtml(content)}
-        </div>
-        <table class="history-table">
-          <thead>
-            <tr>
-              <th>Date &amp; Time</th>
-              <th>Status / Activity</th>
-              <th>Location</th>
-              <th>Service Provider</th>
-            </tr>
-          </thead>
-          <tbody>${tableRows}</tbody>
-        </table>
-      `;
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch {
+        throw new Error("Invalid JSON from tracking server");
+      }
     }
 
     function formatGokulamResponse(awb, payload) {
@@ -4824,10 +4727,61 @@
       `;
     }
 
+    function renderNormalizedTrackingHtml(partner, awb, rawJson) {
+      const meta = PARTNER_META[partner] || { label: partner };
+      const normalized = normalizeCourierPayload(partner, rawJson);
+
+      if (partner === "speedandsafe") {
+        const rows = Array.isArray(normalized) ? normalized : [];
+        if (!rows.length) {
+          return `
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <strong style="color:#0b1f44; font-size:14px;">${escHtml(meta.label)} &mdash; Consignment: ${escHtml(awb)}</strong>
+                <p style="font-size:12.5px; color:#b45309; margin-top:3px; font-weight:600;">No live scan rows returned from server right now.</p>
+              </div>
+              <a href="https://erp.gokulamspeedandsafe.com/online/homepage" target="_blank" rel="noopener" class="btn-top btn-top-navy">Open Speed &amp; Safe &rarr;</a>
+            </div>
+          `;
+        }
+        return formatGokulamResponse(awb, { data: rows });
+      }
+
+      if (partner === "shreemaruti") {
+        const { info, statuses } = normalized || { info: {}, statuses: [] };
+        const hasAny = Boolean(info?.trackingId || info?.sourceLocation?.city || info?.destinationLocation?.city || statuses.length);
+        if (!hasAny) {
+          return `
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <strong style="color:#0b1f44; font-size:14px;">${escHtml(meta.label)} &mdash; AWB: ${escHtml(awb)}</strong>
+                <p style="font-size:12.5px; color:#b45309; margin-top:3px; font-weight:600;">No tracking details found for AWB <strong>${escHtml(awb)}</strong>.</p>
+              </div>
+              <a href="https://www.shreemaruti.com/track-your-shipment/" target="_blank" rel="noopener" class="btn-top btn-top-navy">Check Shree Maruti &rarr;</a>
+            </div>
+          `;
+        }
+        return formatMarutiResponse(awb, { orderInformation: info, statuses });
+      }
+
+      if (partner === "delhivery") {
+        const pkgs = Array.isArray(normalized) ? normalized : [];
+        if (!pkgs.length || !pkgs[0]) {
+          return formatDelhiveryResponse(awb, { data: [] });
+        }
+        return formatDelhiveryResponse(awb, { data: pkgs });
+      }
+
+      return `<div style="color:#b45309; font-weight:700;">Unsupported courier partner selected.</div>`;
+    }
+
     async function trackInPage() {
-      const awb = document.getElementById("awbInput").value.trim();
-      const partner = document.getElementById("courierSelect").value;
+      const awbEl = document.getElementById("awbInput");
+      const partnerEl = document.getElementById("courierSelect");
       const outBox = document.getElementById("inPageTrackResult");
+
+      const awb = (awbEl?.value || "").trim();
+      const partner = partnerEl?.value || "speedandsafe";
       const meta = PARTNER_META[partner] || { label: partner, mode: "inpage" };
 
       if (!awb) {
@@ -4848,10 +4802,10 @@
               <strong style="color:#0b1f44; font-size:14.5px;">${escHtml(meta.label)} &mdash; ${escHtml(awb)}</strong>
               <p style="font-size:13px; color:#334155; margin-top:3px;">${escHtml(meta.note)}</p>
             </div>
-            <a href="${escHtml(targetUrl)}" class="btn-top btn-top-navy">Open ${escHtml(meta.label)} Now &rarr;</a>
+            <a href="${escHtml(targetUrl)}" target="_blank" rel="noopener" class="btn-top btn-top-navy">Open ${escHtml(meta.label)} Now &rarr;</a>
           </div>
         `;
-        window.location.href = targetUrl;
+        window.open(targetUrl, "_blank", "noopener");
         return;
       }
 
@@ -4878,100 +4832,27 @@
       outBox.innerHTML = `<strong>Fetching live tracking history for ${escHtml(awb)} (${escHtml(meta.label)})...</strong>`;
 
       try {
-        const res = await fetch(`${TRACK_WORKER_URL}?partner=${encodeURIComponent(partner)}&awb=${encodeURIComponent(awb)}`);
-        const json = await res.json();
-
-        let resolvedData = json?.data;
-        let hasLiveData = Boolean(json?.ok && resolvedData);
-
-        if ((partner === "atlantic" || partner === "blueinblackinternational") && !hasLiveData) {
-          try {
-            const [detRes, evRes] = await Promise.all([
-              fetch("https://cloud.atlanticcourier.net/Track/TrackDataList", {
-                method: "POST",
-                headers: { "Content-Type": "application/json; charset=utf-8", "Accept": "application/json" },
-                body: JSON.stringify({ awbno: awb }),
-              }),
-              fetch("https://cloud.atlanticcourier.net/Track/GetAWB_DataTrack", {
-                method: "POST",
-                headers: { "Content-Type": "application/json; charset=utf-8", "Accept": "application/json" },
-                body: JSON.stringify({ awbno: awb }),
-              }),
-            ]);
-            const detJson = detRes.ok ? await detRes.json() : null;
-            const evJson = evRes.ok ? await evRes.json() : null;
-            if ((detJson && detJson.result && detJson.result.length) || (Array.isArray(evJson) && evJson.length)) {
-              resolvedData = {
-                result: detJson?.result || [],
-                events: Array.isArray(evJson) ? evJson : [],
-              };
-              hasLiveData = true;
-            }
-          } catch (e) {}
-        }
-
-        if (partner === "speedandsafe" && (!Array.isArray(resolvedData) || resolvedData.length === 0)) {
-          try {
-            const directRes = await fetch(
-              `https://erp.gokulamspeedandsafe.com/online/getconsignmentstatus?consignmentno=${encodeURIComponent(awb)}`,
-              { headers: { "Accept": "application/json, text/javascript, */*; q=0.01" } }
-            );
-            const directJson = await directRes.json();
-            if (Array.isArray(directJson?.data) && directJson.data.length > 0) {
-              resolvedData = directJson.data;
-              hasLiveData = true;
-            }
-          } catch (e) {}
-        }
-
-        if (!hasLiveData) {
-          if (partner === "atlantic" || partner === "blueinblackinternational") {
-            outBox.innerHTML = `
-              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-                <div>
-                  <strong style="color:#0b1f44; font-size:14px;">Bluein Black International &mdash; AWB: ${escHtml(awb)}</strong>
-                  <p style="font-size:12.5px; color:#b45309; margin-top:3px; font-weight:600;">Service Provider: Bluein Black &bull; No live tracking scan rows returned right now.</p>
-                </div>
-                <a href="https://cloud.atlanticcourier.net/Track/Track?AWBNo=${encodeURIComponent(awb)}" target="_blank" rel="noopener" class="btn-top btn-top-navy">Open Tracking Portal &rarr;</a>
-              </div>
-            `;
-            return;
-          }
-          if (partner === "speedandsafe") {
-            outBox.innerHTML = `
-              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-                <div>
-                  <strong style="color:#0b1f44; font-size:14px;">Sree Gokulam Speed &amp; Safe &mdash; Consignment: ${escHtml(awb)}</strong>
-                  <p style="font-size:12.5px; color:#b45309; margin-top:3px; font-weight:600;">No live scan rows returned from server right now (Sucuri/ERP session check).</p>
-                </div>
-                <a href="https://erp.gokulamspeedandsafe.com/online/homepage" target="_blank" rel="noopener" class="btn-top btn-top-navy">Open Speed &amp; Safe &rarr;</a>
-              </div>
-            `;
-            return;
-          }
-          outBox.innerHTML = `<strong style="color:#dc2626;">${escHtml(json?.error || "Unable to fetch tracking details right now.")}</strong>`;
+        const json = await fetchCourierTracking(partner, awb);
+        if (json && json.ok === false && !json.data) {
+          outBox.innerHTML = `<strong style="color:#dc2626;">${escHtml(json.error || "Unable to fetch tracking details right now.")}</strong>`;
           return;
         }
 
-        const providerLabel = (partner === "atlantic" || partner === "blueinblackinternational") ? "Bluein Black International" : "Live on blueinblack.in";
-        const content =
-          (partner === "atlantic" || partner === "blueinblackinternational")
-            ? formatAtlanticResponse(awb, resolvedData)
-            : partner === "shreemaruti"
-            ? formatMarutiResponse(awb, resolvedData)
-            : partner === "delhivery"
-            ? formatDelhiveryResponse(awb, resolvedData)
-            : formatGokulamResponse(awb, { data: Array.isArray(resolvedData) ? resolvedData : resolvedData?.data || resolvedData });
-
+        const content = renderNormalizedTrackingHtml(partner, awb, json);
         outBox.innerHTML = `
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
             <strong style="color:#0b1f44; font-size:14.5px;">${escHtml(meta.label)} &mdash; Tracking History (${escHtml(awb)})</strong>
-            <span style="font-size:11.5px; font-weight:700; color:#15803d;">Service Provider: ${escHtml(providerLabel)}</span>
+            <span style="font-size:11.5px; font-weight:700; color:#15803d;">Live on blueinblack.in</span>
           </div>
           ${content}
         `;
       } catch (err) {
-        outBox.innerHTML = `<strong style="color:#dc2626;">Network error while loading tracking status. Please try again.</strong>`;
+        outBox.innerHTML = `
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+            <strong style="color:#dc2626;">Network error while loading tracking status (${escHtml(err.message)}). Please try again or ask on WhatsApp.</strong>
+            <a href="https://wa.me/917592888789?text=${encodeURIComponent("Hi BB HOLDING Logistics, please check status for AWB: " + awb)}" target="_blank" rel="noopener" class="btn-top btn-top-gold">Ask Logistics WA &rarr;</a>
+          </div>
+        `;
       }
     }
 
@@ -4985,15 +4866,25 @@
       const material = document.getElementById("prtMaterial").value;
       const placement = document.getElementById("prtPlacement").value.trim() || "Standard";
 
-      const msg = `*BLUEIN BLACK PRINTING (BB HOLDING)*\n` +
-        `Customer: ${customer}\n` +
-        `Product: ${product}\n` +
-        `Quantity: ${qty}\n` +
-        `Color: ${color}\n` +
-        `Neck Type: ${neck}\n` +
-        `Sleeve: ${sleeve}\n` +
-        `Material / Type: ${material}\n` +
-        `Print / Pocket: ${placement}\n\n` +
+      const msg = `*BLUEIN BLACK PRINTING (BB HOLDING)*
+` +
+        `Customer: ${customer}
+` +
+        `Product: ${product}
+` +
+        `Quantity: ${qty}
+` +
+        `Color: ${color}
+` +
+        `Neck Type: ${neck}
+` +
+        `Sleeve: ${sleeve}
+` +
+        `Material / Type: ${material}
+` +
+        `Print / Pocket: ${placement}
+
+` +
         `Please share quote & mockup details.`;
 
       window.open(`https://wa.me/918891888040?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
@@ -5008,14 +4899,23 @@
       const courier = document.getElementById("logCourier").value;
       const contents = document.getElementById("logContents").value.trim() || "Standard Parcel";
 
-      const msg = `*BLUEIN BLACK LOGISTICS (BB HOLDING)*\n` +
-        `Sender: ${sender}\n` +
-        `Service / Offer: ${service}\n` +
-        `Pickup: ${pickup}\n` +
-        `Destination: ${dest}\n` +
-        `Weight: ${weight}\n` +
-        `Courier: ${courier}\n` +
-        `Box & Contents: ${contents}\n\n` +
+      const msg = `*BLUEIN BLACK LOGISTICS (BB HOLDING)*
+` +
+        `Sender: ${sender}
+` +
+        `Service / Offer: ${service}
+` +
+        `Pickup: ${pickup}
+` +
+        `Destination: ${dest}
+` +
+        `Weight: ${weight}
+` +
+        `Courier: ${courier}
+` +
+        `Box & Contents: ${contents}
+
+` +
         `Please share shipping rate & pickup details.`;
 
       window.open(`https://wa.me/917592888789?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
@@ -5123,8 +5023,8 @@
       }
     })();
 
-    /* Enter key inside AWB input triggers Track Parcel Now immediately */
-    (function ensureEnterTrackBinding() {
+    /* Enter key inside AWB input & URL query param auto-tracking */
+    (function ensureEnterAndUrlTrackBinding() {
       function attach() {
         const awbEl = document.getElementById("awbInput");
         if (awbEl && !awbEl.dataset.enterReady) {
@@ -5136,6 +5036,20 @@
               trackInPage();
             }
           });
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const queryAwb = params.get("awb") || params.get("tracking") || params.get("id");
+        const queryPartner = params.get("partner") || params.get("courier");
+        if (queryAwb && awbEl) {
+          awbEl.value = queryAwb.trim();
+          const selectEl = document.getElementById("courierSelect");
+          if (queryPartner && selectEl && PARTNER_META[queryPartner]) {
+            selectEl.value = queryPartner;
+          }
+          const trackSec = document.getElementById("track-parcel");
+          if (trackSec) trackSec.scrollIntoView({ behavior: "smooth" });
+          trackInPage();
         }
       }
       if (document.readyState === "loading") {

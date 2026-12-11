@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Book Shipment — Bluein Black Domestic & International</title>
+  <title>Book Shipment — Bluein Black Domestic &amp; International</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
@@ -87,8 +87,8 @@
     <div class="panel">
       <div class="head">
         <span class="tag-gold">BLUEIN BLACK LOGISTICS</span>
-        <h1>BLUEIN BLACK DOMESTIC & INTERNATIONAL — BOOKING</h1>
-        <p>Pathanamthitta • Domestic & International Parcel Booking</p>
+        <h1>BLUEIN BLACK DOMESTIC &amp; INTERNATIONAL — BOOKING</h1>
+        <p>Pathanamthitta • Domestic &amp; International Parcel Booking</p>
       </div>
 
       <form onsubmit="sendBookingMsg(event)">
@@ -107,9 +107,9 @@
           <div>
             <label for="serviceType">Service / Network</label>
             <select id="serviceType">
-              <option value="Bluein Black Domestic & International">Bluein Black Domestic & International</option>
+              <option value="Bluein Black Domestic & International">Bluein Black Domestic &amp; International</option>
               <option value="International">International</option>
-              <option value="Speed & Safe">Speed & Safe</option>
+              <option value="Speed & Safe">Speed &amp; Safe</option>
               <option value="Shree Maruti">Shree Maruti</option>
             </select>
           </div>
@@ -120,7 +120,7 @@
         </div>
 
         <div>
-          <label for="routeInfo">Pickup & Destination Details</label>
+          <label for="routeInfo">Pickup &amp; Destination Details</label>
           <input id="routeInfo" type="text" required placeholder="e.g. Pathanamthitta to Kochi / UK" />
         </div>
 
@@ -137,18 +137,47 @@
   <script>
     const WHATSAPP_NUMBER = "918891888040";
 
+    function mapPartnerKey(serviceText, awbText) {
+      const s = String(serviceText || "").toLowerCase();
+      const a = String(awbText || "").trim();
+      if (s.includes("speed") || s.includes("safe") || s.includes("gokulam")) return "speedandsafe";
+      if (s.includes("intl") || s.includes("internat") || /^922\d{6,}$/.test(a)) return "intl";
+      if (s.includes("maruti") || s.includes("shree")) return "shreemaruti";
+      return "auto";
+    }
+
+    function splitRoute(routeText) {
+      const clean = String(routeText || "").trim();
+      const parts = clean.split(/\s+(?:to|->|→|-)\s+/i);
+      if (parts.length >= 2) {
+        return {
+          from: parts[0].trim(),
+          to: parts.slice(1).join(" - ").trim()
+        };
+      }
+      return { from: "", to: clean };
+    }
+
     function sendBookingMsg(e) {
       e.preventDefault();
       const name = document.getElementById("senderName").value.trim();
       const phone = document.getElementById("phoneNum").value.trim();
-      const service = document.getElementById("serviceType").value;
+      const serviceRaw = document.getElementById("serviceType").value;
+      const service = serviceRaw === "International" ? "BLUEIN BLACK INTERNATIONAL" : serviceRaw;
       const awb = document.getElementById("trackingNo").value.trim();
       const route = document.getElementById("routeInfo").value.trim();
       const notes = document.getElementById("notesBox").value.trim();
 
-      const trackUrl = awb
-        ? `https://blueinblack.in/track.html?awb=${encodeURIComponent(awb)}`
-        : "https://blueinblack.in/track.html";
+      const partnerKey = mapPartnerKey(serviceRaw, awb);
+      const { from, to } = splitRoute(route);
+
+      let trackUrl = "https://blueinblack.in/track.html";
+      if (awb) {
+        const qp = new URLSearchParams({ awb, partner: partnerKey });
+        if (from) qp.set("from", from);
+        if (to) qp.set("to", to);
+        trackUrl = `https://blueinblack.in/track.html?${qp.toString()}`;
+      }
 
       const message = [
         "*BOOKING — BLUEIN BLACK DOMESTIC & INTERNATIONAL*",

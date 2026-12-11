@@ -70,6 +70,10 @@
       border-radius: 7px; padding: 12px 14px; display: flex; flex-wrap: wrap;
       justify-content: space-between; align-items: center; gap: 10px;
     }
+    .diag-note {
+      margin-top: 10px; padding: 8px 10px; border-radius: 6px; background: #fff7ed;
+      border: 1px solid #fed7aa; color: #9a3412; font-size: 11.5px;
+    }
     @media (max-width: 760px) { .form-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -154,13 +158,13 @@
 
     function getAutoBackendOrder(awb, mode) {
       const clean = String(awb || "").trim();
-      if (mode === "intl" || /^922\d{6,}$/.test(clean) || /^[A-Z]{3,}\d{6,}$/i.test(clean)) {
-        return ["atlantics", "international", "speedandsafe", "shreemaruti", "delhivery"];
+      if (mode === "intl" || /^922\d{6,}$/.test(clean) || /^[A-Z]{3,}\d{5,}$/i.test(clean)) {
+        return ["atlantics", "international", "shreemaruti", "speedandsafe", "delhivery"];
       }
       if (mode === "domestic") {
-        return ["speedandsafe", "shreemaruti", "delhivery", "atlantics"];
+        return ["shreemaruti", "speedandsafe", "delhivery", "atlantics"];
       }
-      return ["speedandsafe", "shreemaruti", "delhivery", "atlantics", "international"];
+      return ["shreemaruti", "speedandsafe", "delhivery", "atlantics", "international"];
     }
 
     async function queryWorker(workerKey, awb) {
@@ -170,7 +174,7 @@
       let parsed = null;
       try { parsed = JSON.parse(text); } catch (e) {}
       if (!res.ok) {
-        throw new Error(parsed?.error || `Worker HTTP ${res.status}`);
+        throw new Error(parsed?.error || `HTTP ${res.status}`);
       }
       return parsed;
     }
@@ -195,7 +199,8 @@
         layer1?.events,
         rawRoot?.scans
       ];
-      const scans = scanArrays.find(arr => Array.isArray(arr) && arr.length > 0) || [];
+      const scans = (scanArrays.find(arr => Array.isArray(arr) && arr.length > 0) || [])
+        .filter(ev => ev && typeof ev === "object" && Object.values(ev).some(v => v !== null && v !== undefined && String(v).trim() !== ""));
 
       const docket = pickField(ship, ["awb", "docketNo", "trackingId", "tracking_id", "waybill", "consignmentNo"]) || awb;
       const origin = pickField(ship, ["origin", "originCity", "source", "from", "pickupCity"]) || "COCHIN";
@@ -227,7 +232,7 @@
               <td>${fmtDate(pickField(ev, ["date", "dateTime", "createdAt", "time", "scanDate"]), ev.timestamp)}</td>
               <td><span class="pill">${esc(pickField(ev, ["status", "event", "activity"]) || "In Transit")}</span></td>
               <td>${esc(pickField(ev, ["location", "hub", "city", "branch"]) || origin)}</td>
-              <td>${esc(pickField(ev, ["remarks", "details", "description", "comment"]) || statusText)}</td>
+              <td>${esc(pickField(ev, ["remarks", "details", "description", "comment"]) || statusText || detailSummary)}</td>
             </tr>
           `).join("")
         : `
@@ -351,19 +356,27 @@
       box.innerHTML = `<strong>Checking live tracking for ${esc(awb)} (${esc(UNIFIED_SERVICE_LABEL)})...</strong>`;
 
       const order = getAutoBackendOrder(awb, mode);
+      const errors = [];
 
       for (const backendKey of order) {
         try {
           const json = await queryWorker(backendKey, awb);
+          if (json && json.ok === false && json.error) {
+            errors.push(`${backendKey}: ${json.error}`);
+          }
           const rendered = tryExtractResult(backendKey, awb, json);
           if (rendered) {
             box.innerHTML = rendered;
             return;
           }
         } catch (err) {
-          // try next backend automatically
+          errors.push(`${backendKey}: ${err?.message || "request failed"}`);
         }
       }
+
+      const diagHtml = errors.length
+        ? `<div class="diag-note"><strong>Worker / Carrier Check:</strong> ${esc(errors.join(" | "))}</div>`
+        : "";
 
       box.innerHTML = `
         <div class="meta-grid">
@@ -381,6 +394,7 @@
           </div>
           <a href="https://wa.me/917592888789?text=${encodeURIComponent("Hi " + UNIFIED_SERVICE_LABEL + ", please share tracking update for AWB: " + awb)}" target="_blank" rel="noopener" class="nav-btn gold">WhatsApp Support &rarr;</a>
         </div>
+        ${diagHtml}
       `;
     }
 

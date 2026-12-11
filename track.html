@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Shipment Tracking | BLUE IN BLACK LOGISTIC</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=36" />
+  <link rel="icon" type="image/png" href="favicon-b.png?v=37" />
   <style>
     :root {
       --navy: #0b1f44;
@@ -436,6 +436,21 @@
       cursor: pointer;
     }
 
+    .btn-post-link {
+      background: #991b1b;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+    }
+
     .btn-secondary-link {
       background: #f1f5f9;
       color: var(--text-main);
@@ -563,6 +578,7 @@
     const INTL_FIXED_ORIGIN = "Pathanamthitta";
     const SUPPORT_WA = "917592888789";
     const PRINTING_WA = "918891888040";
+    const INDIA_POST_URL = "https://www.indiapost.gov.in/";
 
     function cleanText(val) {
       return String(val ?? "")
@@ -666,13 +682,15 @@
       const code = String(awb || "").trim();
       const dest = String(toVal || "").toLowerCase().trim();
 
+      if (p.includes("india") || p.includes("post")) return "indiapost";
+      if (/^[A-Z]{2}\d{9}[A-Z]{2}$/i.test(code)) return "indiapost";
+
       if (p.includes("intl") || p.includes("internat") || p.includes("atlant")) return "intl";
       if (/^922\d{6,}$/.test(code) || /^[A-Z]{3,}\d{5,}$/i.test(code)) return "intl";
       if (!p && dest && ["uk", "united kingdom", "uae", "usa", "canada", "malta", "great britain", "dubai", "qatar", "oman", "saudi", "kuwait", "bahrain", "europe", "australia"].some(k => dest.includes(k))) {
         return "intl";
       }
       if (p.includes("speed") || p.includes("gokulam") || p.includes("safe")) return "speedandsafe";
-      if (p.includes("india") || p.includes("post")) return "indiapost";
       if (!p && /^\d{7,9}$/.test(code)) return "speedandsafe";
       return "shreemaruti";
     }
@@ -821,13 +839,28 @@
     }
 
     async function fetchLiveData(modeKey, awb) {
+      if (modeKey === "indiapost") {
+        try {
+          const res = await fetch(`${WORKER_URL}/?partner=indiapost&awb=${encodeURIComponent(awb)}&_t=${Date.now()}`, {
+            cache: "no-store",
+            headers: { "Accept": "application/json" }
+          });
+          if (res.ok) {
+            const json = await res.json();
+            if (json && json.ok !== false) {
+              const payload = json.data || json.result || json;
+              if (payload && typeof payload === "object") return payload;
+            }
+          }
+        } catch (_) {}
+        return null;
+      }
+
       const tryKeys = modeKey === "intl"
         ? ["atlantics", "shreemaruti", "speedandsafe"]
         : modeKey === "speedandsafe"
           ? ["speedandsafe", "shreemaruti"]
-          : modeKey === "indiapost"
-            ? ["indiapost", "shreemaruti"]
-            : ["shreemaruti", "speedandsafe"];
+          : ["shreemaruti", "speedandsafe"];
 
       for (const k of tryKeys) {
         try {
@@ -867,6 +900,7 @@
       const fromParam = params.get("from") || params.get("origin") || params.get("booking_point") || "";
       const modeKey = detectMode(rawPartner, awb, toParam);
       const isIntl = modeKey === "intl";
+      const isIndiaPost = modeKey === "indiapost";
       const brandName = isIntl ? INTL_BRAND : DOMESTIC_BRAND;
 
       const live = await fetchLiveData(modeKey, awb);
@@ -959,7 +993,7 @@
 
       const explicitStageParam = (params.get("stage") || params.get("status") || "").trim();
       const latestLiveStatus = firstRow.status || firstRow.category || kvData?.status || kvData?.currentStatus || "";
-      const latestStatusRaw = explicitStageParam || latestLiveStatus || "In Transit";
+      const latestStatusRaw = explicitStageParam || latestLiveStatus || (isIndiaPost ? "Booking Confirmed" : "In Transit");
       const activeIdx = getStageIndex(latestStatusRaw);
 
       const stages = [
@@ -1011,7 +1045,7 @@
               source: fromLocation,
               dest: franchiseeAddress,
               phone: extractPhoneFromAny(params.get("franchisee_contact") || params.get("contact") || kvData?.contact || ""),
-              status: statusDisplay,
+              status: isIndiaPost && !explicitStageParam ? "Booked / Track on India Post" : statusDisplay,
               date: fallbackDate
             }]);
 
@@ -1038,6 +1072,9 @@
 
       const waUrl = `https://wa.me/${SUPPORT_WA}?text=${encodeURIComponent(`Hi ${brandName}, tracking update for Consignment No: ${awb}`)}`;
       const printWaUrl = `https://wa.me/${PRINTING_WA}?text=${encodeURIComponent("Hi Bluein Black Printing, I would like details on custom printing.")}`;
+      const indiaPostBtn = isIndiaPost
+        ? `<a href="${esc(INDIA_POST_URL)}" target="_blank" rel="noopener" class="btn-post-link">Track on India Post Official Site &rarr;</a>`
+        : "";
 
       sheet.innerHTML = `
         <div class="banner-strip">
@@ -1130,6 +1167,7 @@
 
         <div class="action-bar">
           <button type="button" class="btn-secondary-link" onclick="copyAwb('${esc(awb)}')">Copy Consignment No</button>
+          ${indiaPostBtn}
           <a href="${esc(waUrl)}" target="_blank" rel="noopener" class="btn-primary-link">WhatsApp Support &rarr;</a>
           <span class="copy-feedback" id="copyMsg"></span>
         </div>

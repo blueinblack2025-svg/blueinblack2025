@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Shipment Tracking | BLUEIN BLACK LOGISTIC</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=21" />
+  <link rel="icon" type="image/png" href="favicon-b.png?v=22" />
   <style>
     :root {
       --navy: #0b1f44;
@@ -601,7 +601,8 @@
 
       for (const k of tryKeys) {
         try {
-          const res = await fetch(`${WORKER_URL}/?partner=${encodeURIComponent(k)}&awb=${encodeURIComponent(awb)}`, {
+          const res = await fetch(`${WORKER_URL}/?partner=${encodeURIComponent(k)}&awb=${encodeURIComponent(awb)}&_t=${Date.now()}`, {
+            cache: "no-store",
             headers: { "Accept": "application/json" }
           });
           if (!res.ok) continue;

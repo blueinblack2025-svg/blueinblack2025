@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Shipment Tracking | BLUEIN BLACK LOGISTIC</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=27" />
+  <link rel="icon" type="image/png" href="favicon-b.png?v=29" />
   <style>
     :root {
       --navy: #0b1f44;
@@ -146,6 +146,14 @@
       font-size: 12.5px;
       font-weight: 800;
       color: #b45309;
+      margin-top: 3px;
+    }
+
+    .last-update-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-top: 2px;
     }
 
     .parties-grid {
@@ -481,6 +489,18 @@
         .trim();
     }
 
+    function isDummyPhone(val) {
+      const digits = String(val ?? "").replace(/\D/g, "");
+      return !digits || /^0+$/.test(digits) || digits.length < 7;
+    }
+
+    function extractPhoneFromText(text) {
+      const m = String(text ?? "").match(/(\+?\d[\d\s-]{6,14}\d)/);
+      if (!m) return "";
+      const candidate = m[1].replace(/\s+/g, " ").trim();
+      return isDummyPhone(candidate) ? "" : candidate;
+    }
+
     function formatStatusLabel(raw) {
       const cleaned = cleanText(raw || "");
       if (!cleaned) return "In Transit";
@@ -622,7 +642,7 @@
       if (Array.isArray(rows)) {
         for (const r of rows) {
           const cp = r?.cpDetails || {};
-          if (cp.cpName || cp.cpAddress || cp.cpCity) {
+          if (cp.cpName || cp.cpCity || cp.cpAddress) {
             return cleanText(cp.cpName || cp.cpCity || cp.cpAddress);
           }
         }
@@ -641,19 +661,39 @@
       return cleanText(fallback || "-");
     }
 
-    function findFranchiseeContact(rows, live, params) {
+    function findFranchiseeContact(rows, live, params, targetPlace) {
       const explicit =
         params.get("franchisee_contact") ||
         params.get("receiver_phone") ||
         params.get("r_contact") ||
         params.get("contact") ||
         "";
-      if (explicit) return cleanText(explicit);
+      if (explicit && !isDummyPhone(explicit)) return cleanText(explicit);
+
+      const cleanTarget = stripBranchSuffix(targetPlace || "").toLowerCase();
 
       if (Array.isArray(rows)) {
         for (const r of rows) {
-          const cpMobile = r?.cpDetails?.cpMobile || r?.cpDetails?.mobile || r?.dpDetails?.daMobile;
-          if (cpMobile) return cleanText(cpMobile);
+          const cpMobile = r?.cpDetails?.cpMobile || r?.cpDetails?.mobile;
+          const cpPlace = stripBranchSuffix(r?.cpDetails?.cpCity || r?.cpDetails?.cpName || r?.dest || r?.destination || "").toLowerCase();
+          if (cpMobile && !isDummyPhone(cpMobile) && (!cleanTarget || cpPlace.includes(cleanTarget) || cleanTarget.includes(cpPlace))) {
+            return cleanText(cpMobile);
+          }
+        }
+
+        for (const r of rows) {
+          const rowText = `${r?.dest || ""} ${r?.destination || ""} ${r?.location || ""} ${r?.status || ""}`;
+          const extracted = extractPhoneFromText(rowText);
+          if (extracted && (!cleanTarget || rowText.toLowerCase().includes(cleanTarget))) {
+            return extracted;
+          }
+        }
+
+        for (const r of rows) {
+          const candidate = r?.cpDetails?.cpMobile || r?.cpDetails?.mobile || r?.dpDetails?.daMobile || extractPhoneFromText(`${r?.dest || ""} ${r?.destination || ""} ${r?.location || ""}`);
+          if (candidate && !isDummyPhone(candidate)) {
+            return cleanText(candidate);
+          }
         }
       }
 
@@ -662,9 +702,9 @@
         rows?.[0]?.consigneecontact ||
         rows?.[0]?.consigneemobile ||
         live?.contact ||
-        "-";
+        "";
 
-      return cleanText(fallback || "-");
+      return (!isDummyPhone(fallback)) ? cleanText(fallback) : "-";
     }
 
     async function fetchLiveData(modeKey, awb) {
@@ -702,7 +742,7 @@
           <div class="box-card">
             <div class="box-hdr"><span>${esc(DOMESTIC_BRAND)}</span></div>
             <div style="padding:14px; font-size:13px; color:#334155;">
-              Open using your tracking link (example: <code>track.html?awb=24935949&amp;partner=speedandsafe</code>).
+              Open using your tracking link (example: <code>track.html?awb=24935801&amp;partner=speedandsafe</code>).
             </div>
           </div>
         `;
@@ -778,7 +818,7 @@
         "";
 
       const consigneeName = cleanText(rawConsignee || "-");
-      const consigneeContact = findFranchiseeContact(liveRows, live, params);
+      const consigneeContact = findFranchiseeContact(liveRows, live, params, toClean);
 
       const qtyVal = cleanText(params.get("qty") || firstRow.qty || live?.qty || "1");
       const docTypeVal = cleanText(
@@ -834,7 +874,9 @@
               const rowSrc = cleanText(r.source || r.from || r.origin || fromLocation || "-");
               const rowLoc = cleanText(r.dest || r.destination || r.location || franchiseeAddress || "-");
               const rowSub = cleanText(r.subcategory || r.status || r.process || r.category || statusDisplay);
-              const rowTime = formatIstDateTime(r.createdAt || r.processdate || r.date || r.statusTimestamp || r.time || "-");
+              const rawDateVal = r.createdAt || r.processdate || r.date || r.statusTimestamp || r.time || "";
+              const rawTimeVal = r.time && !String(rawDateVal).includes(String(r.time)) ? ` ${r.time}` : "";
+              const rowTime = formatIstDateTime(`${rawDateVal || "-"}${rawTimeVal}`);
               return {
                 source: rowSrc,
                 dest: rowLoc,
@@ -848,6 +890,13 @@
               status: statusDisplay,
               date: fallbackDate
             }]);
+
+      const lastUpdationRow = displayRows[0] || {
+        source: fromLocation,
+        dest: franchiseeAddress,
+        status: statusDisplay,
+        date: fallbackDate
+      };
 
       const scanRowsHtml = displayRows.map(item => {
         const isDel = /deliver/i.test(item.status) && !/out for/i.test(item.status) && !/undeliver/i.test(item.status);
@@ -867,7 +916,8 @@
         <div class="banner-strip">
           <div>
             <h1>${esc(brandName)}</h1>
-            <div class="sub-brand">Status: ${esc(statusDisplay)}</div>
+            <div class="sub-brand">Last Updation Status: ${esc(lastUpdationRow.status)}</div>
+            <div class="last-update-meta">Location: ${esc(lastUpdationRow.dest)} &bull; Date / Time: ${esc(lastUpdationRow.date)}</div>
           </div>
           <div class="sub-brand">Consignment No - ${esc(awb)}</div>
         </div>

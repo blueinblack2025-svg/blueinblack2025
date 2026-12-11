@@ -369,6 +369,12 @@
       background: #fff7ed;
     }
 
+    .status-pill.delivered {
+      border-color: #16a34a;
+      color: #15803d;
+      background: #f0fdf4;
+    }
+
     .action-bar {
       display: flex;
       flex-wrap: wrap;
@@ -448,6 +454,7 @@
     const WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
     const DOMESTIC_BRAND = "BLUEIN BLACK LOGISTIC";
     const INTL_BRAND = "BLUEIN BLACK INTERNATIONAL";
+    const FIXED_ORIGIN = "Pathanamthitta";
     const SUPPORT_WA = "917592888789";
 
     function cleanText(val) {
@@ -485,10 +492,10 @@
 
     function getStageIndex(rawStage) {
       const s = String(rawStage || "").toLowerCase().trim();
-      if (s.includes("deliver")) return 3;
-      if (s.includes("arriv")) return 2;
-      if (s.includes("transit")) return 1;
-      if (s.includes("book") || s.includes("confirm")) return 0;
+      if (s.includes("deliver") && !s.includes("out for")) return 3;
+      if (s.includes("arriv") || s.includes("out for") || s.includes("hub") || s.includes("destination")) return 2;
+      if (s.includes("transit") || s.includes("dispatch") || s.includes("inscan") || s.includes("bagged")) return 1;
+      if (s.includes("book") || s.includes("confirm") || s.includes("order")) return 0;
       return 1;
     }
 
@@ -500,13 +507,13 @@
       if (el) el.textContent = `Consignment No ${awb} copied.`;
     }
 
-    function parseUrlScans(rawScans, fallbackSrc, fallbackDst, fallbackStatus, fallbackDate) {
+    function parseUrlScans(rawScans, fallbackDst, fallbackStatus, fallbackDate) {
       if (!rawScans) return [];
       try {
         const parsed = JSON.parse(decodeURIComponent(rawScans));
         if (Array.isArray(parsed) && parsed.length) {
           return parsed.map(item => ({
-            source: item.source || item.from || fallbackSrc,
+            source: item.source || item.from || FIXED_ORIGIN,
             dest: item.dest || item.to || fallbackDst,
             status: item.status || fallbackStatus,
             date: item.date || item.time || fallbackDate
@@ -519,12 +526,35 @@
         return parts.map(entry => {
           const cols = entry.split("~").map(c => c.trim());
           return {
-            source: cols[0] || fallbackSrc,
+            source: cols[0] || FIXED_ORIGIN,
             dest: cols[1] || fallbackDst,
             status: cols[2] || fallbackStatus,
             date: cols[3] || fallbackDate
           };
         });
+      }
+      return [];
+    }
+
+    function extractScanRows(live) {
+      if (!live) return [];
+      const candidates = [
+        live,
+        live.scans,
+        live.statuses,
+        live.history,
+        live.tracking,
+        live.events,
+        live.checkpoints,
+        live.data,
+        live.result,
+        live.shipment?.scans,
+        live.shipment?.history
+      ];
+      for (const list of candidates) {
+        if (Array.isArray(list) && list.length) {
+          return list;
+        }
       }
       return [];
     }
@@ -545,8 +575,9 @@
           });
           if (!res.ok) continue;
           const json = await res.json();
-          if (!json || json.ok === false || !json.data) continue;
-          return json.data;
+          if (!json || json.ok === false) continue;
+          const payload = json.data || json.result || json;
+          if (payload && typeof payload === "object") return payload;
         } catch (_) {}
       }
       return null;
@@ -562,7 +593,7 @@
           <div class="box-card">
             <div class="box-hdr"><span>${esc(DOMESTIC_BRAND)}</span></div>
             <div style="padding:14px; font-size:13px; color:#334155;">
-              Open using your tracking link (example: <code>track.html?awb=26018100080703&amp;partner=shreemaruti</code>).
+              Open using your tracking link (example: <code>track.html?awb=26018100080690&amp;partner=shreemaruti&amp;to=CHERTHALA</code>).
             </div>
           </div>
         `;
@@ -576,28 +607,18 @@
       const brandName = isIntl ? INTL_BRAND : DOMESTIC_BRAND;
 
       const live = await fetchLiveData(modeKey, awb);
-      const liveRows = Array.isArray(live)
-        ? live
-        : (Array.isArray(live?.scans) ? live.scans : (Array.isArray(live?.statuses) ? live.statuses : []));
+      const liveRows = extractScanRows(live);
       const firstRow = liveRows[0] || (live && typeof live === "object" ? live : {});
 
-      const fromPlace = cleanText(
-        params.get("from") ||
-        params.get("source") ||
-        firstRow.source ||
-        live?.origin ||
-        live?.sourceLocation?.city ||
-        (isIntl ? "Cochin" : "Pathanamthitta")
-      );
-
-      const consigneePlace = cleanText(
+      const toLocation = cleanText(
+        toParam ||
         params.get("place") ||
         params.get("city") ||
         params.get("address") ||
-        toParam ||
-        firstRow.dest ||
         live?.destination ||
         live?.destinationLocation?.city ||
+        firstRow.dest ||
+        firstRow.destination ||
         (isIntl ? "UK" : "India")
       );
 
@@ -615,10 +636,7 @@
         "+91 7592 888 789"
       );
 
-      const bookingDetails = cleanText(
-        params.get("booking_details") ||
-        `${fromPlace} - ${consigneePlace}`
-      );
+      const bookingDetails = `${FIXED_ORIGIN} - ${toLocation}`;
 
       const qtyVal = cleanText(params.get("qty") || firstRow.qty || live?.qty || "1");
       const docTypeVal = cleanText(
@@ -649,8 +667,11 @@
         "-"
       );
 
-      const latestStatusRaw = params.get("stage") || params.get("status") || firstRow.status || firstRow.category || live?.status || "In Transit";
+      const explicitStageParam = (params.get("stage") || params.get("status") || "").trim();
+      const latestLiveStatus = firstRow.status || firstRow.process || firstRow.category || live?.status || live?.currentStatus || "";
+      const latestStatusRaw = explicitStageParam || latestLiveStatus || "In Transit";
       const activeIdx = getStageIndex(latestStatusRaw);
+
       const stages = [
         { label: "Booking confirmed", icon: "&#128197;", rightFacing: false },
         { label: "In Transit", icon: "&#8987;", rightFacing: false },
@@ -661,7 +682,7 @@
 
       const stepsHtml = stages.map((st, idx) => {
         let cls = "step-node";
-        if (idx < activeIdx) cls += " done";
+        if (idx < activeIdx || activeIdx === 3) cls += " done";
         else if (idx === activeIdx) cls += " active";
         const iconSpan = st.rightFacing
           ? `<span class="truck-right">${st.icon}</span>`
@@ -674,33 +695,37 @@
         `;
       }).join("");
 
-      const fallbackDate = cleanText(params.get("date") || live?.bookingDate || "-");
-      const urlScans = parseUrlScans(params.get("scans") || params.get("history") || "", fromPlace, consigneePlace, stages[activeIdx].label, fallbackDate);
+      const fallbackDate = cleanText(params.get("date") || live?.bookingDate || live?.bookedAt || "-");
+      const statusDisplay = cleanText(explicitStageParam || latestLiveStatus || stages[activeIdx].label);
+      const urlScans = parseUrlScans(params.get("scans") || params.get("history") || "", toLocation, statusDisplay, fallbackDate);
 
-      const displayRows = liveRows.length
-        ? liveRows.map(r => ({
-            source: cleanText(r.source || r.location || fromPlace),
-            dest: cleanText(r.dest || consigneePlace),
-            status: cleanText(r.status || r.category || "In Transit"),
-            date: String(r.processdate || r.date || r.createdAt || "-")
-          }))
-        : (urlScans.length
-          ? urlScans
+      const displayRows = urlScans.length
+        ? urlScans
+        : (liveRows.length
+          ? liveRows.map((r, idx) => ({
+              source: idx === liveRows.length - 1 ? FIXED_ORIGIN : cleanText(r.source || r.location || r.origin || FIXED_ORIGIN),
+              dest: idx === 0 ? toLocation : cleanText(r.dest || r.destination || r.nextLocation || toLocation),
+              status: cleanText(r.status || r.process || r.category || statusDisplay),
+              date: String(r.processdate || r.date || r.datetime || r.createdAt || r.time || "-")
+            }))
           : [{
-              source: fromPlace,
-              dest: consigneePlace,
-              status: stages[activeIdx].label,
+              source: FIXED_ORIGIN,
+              dest: toLocation,
+              status: statusDisplay,
               date: fallbackDate
             }]);
 
-      const scanRowsHtml = displayRows.map(item => `
-        <tr>
-          <td>${esc(item.source)}</td>
-          <td>${esc(item.dest)}</td>
-          <td><span class="status-pill">${esc(item.status)}</span></td>
-          <td>${esc(item.date)}</td>
-        </tr>
-      `).join("");
+      const scanRowsHtml = displayRows.map(item => {
+        const isDel = /deliver/i.test(item.status) && !/out for/i.test(item.status);
+        return `
+          <tr>
+            <td>${esc(item.source)}</td>
+            <td>${esc(item.dest)}</td>
+            <td><span class="status-pill${isDel ? " delivered" : ""}">${esc(item.status)}</span></td>
+            <td>${esc(item.date)}</td>
+          </tr>
+        `;
+      }).join("");
 
       const waUrl = `https://wa.me/${SUPPORT_WA}?text=${encodeURIComponent(`Hi ${brandName}, tracking update for Consignment No: ${awb}`)}`;
 
@@ -708,7 +733,7 @@
         <div class="banner-strip">
           <div>
             <h1>${esc(brandName)}</h1>
-            <div class="sub-brand">Status: ${esc(stages[activeIdx].label)}</div>
+            <div class="sub-brand">Status: ${esc(statusDisplay)}</div>
           </div>
           <div class="sub-brand">Consignment No - ${esc(awb)}</div>
         </div>
@@ -765,7 +790,7 @@
                 </tr>
                 <tr>
                   <td class="info-label">Place :</td>
-                  <td>${esc(consigneePlace)}</td>
+                  <td>${esc(toLocation)}</td>
                 </tr>
                 <tr>
                   <td class="info-label">Contact :</td>

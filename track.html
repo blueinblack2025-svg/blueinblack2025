@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Shipment Tracking | BLUEIN BLACK LOGISTIC</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=15" />
+  <link rel="icon" type="image/png" href="favicon-b.png?v=17" />
   <style>
     :root {
       --navy: #0b1f44;
@@ -487,6 +487,7 @@
       }
       if (p.includes("speed") || p.includes("gokulam") || p.includes("safe")) return "speedandsafe";
       if (p.includes("india") || p.includes("post")) return "indiapost";
+      if (!p && /^\d{7,9}$/.test(code)) return "speedandsafe";
       return "shreemaruti";
     }
 
@@ -593,7 +594,7 @@
           <div class="box-card">
             <div class="box-hdr"><span>${esc(DOMESTIC_BRAND)}</span></div>
             <div style="padding:14px; font-size:13px; color:#334155;">
-              Open using your tracking link (example: <code>track.html?awb=26018100080690&amp;partner=shreemaruti&amp;to=Harohalli</code>).
+              Open using your tracking link (example: <code>track.html?awb=24935908&amp;partner=speedandsafe</code>).
             </div>
           </div>
         `;
@@ -609,6 +610,7 @@
       const live = await fetchLiveData(modeKey, awb);
       const liveRows = extractScanRows(live);
       const firstRow = liveRows[0] || (live && typeof live === "object" ? live : {});
+      const lastRow = liveRows[liveRows.length - 1] || firstRow;
 
       const toLocation = cleanText(
         toParam ||
@@ -616,10 +618,13 @@
         params.get("city") ||
         params.get("address") ||
         live?.destination ||
+        live?.place ||
         live?.destinationLocation?.city ||
+        lastRow.dest ||
+        lastRow.destination ||
         firstRow.dest ||
         firstRow.destination ||
-        (isIntl ? "UK" : "India")
+        "-"
       );
 
       const consignorName = cleanText(
@@ -636,13 +641,16 @@
         "+91 7592 888 789"
       );
 
-      const bookingDetails = `${FIXED_ORIGIN} - ${toLocation}`;
+      const bookingDetails = toLocation && toLocation !== "-"
+        ? `${FIXED_ORIGIN} - ${toLocation}`
+        : FIXED_ORIGIN;
 
       const qtyVal = cleanText(params.get("qty") || firstRow.qty || live?.qty || "1");
       const docTypeVal = cleanText(
         params.get("doc_type") ||
         params.get("type") ||
         firstRow.doctype ||
+        live?.doctype ||
         live?.parcelType ||
         (isIntl ? "International Parcel" : "Docx/Standard")
       );
@@ -650,7 +658,7 @@
       const rawModeParam = (params.get("mode") || params.get("travel_mode") || "").trim();
       const travelModeVal = rawModeParam
         ? cleanText(rawModeParam)
-        : (isIntl ? "Air" : "Surface");
+        : cleanText(firstRow.travelmode || live?.travelmode || (isIntl ? "Air" : "Surface"));
 
       const consigneeName = cleanText(
         params.get("receiver") ||
@@ -664,6 +672,7 @@
         params.get("receiver_phone") ||
         params.get("r_contact") ||
         firstRow.consigneecontact ||
+        live?.contact ||
         "-"
       );
 
@@ -702,9 +711,9 @@
       const displayRows = urlScans.length
         ? urlScans
         : (liveRows.length
-          ? liveRows.map((r, idx) => ({
-              source: idx === liveRows.length - 1 ? FIXED_ORIGIN : cleanText(r.source || r.location || r.origin || FIXED_ORIGIN),
-              dest: idx === 0 ? toLocation : cleanText(r.dest || r.destination || r.nextLocation || toLocation),
+          ? liveRows.map(r => ({
+              source: cleanText(r.source || r.location || r.origin || FIXED_ORIGIN),
+              dest: cleanText(r.dest || r.destination || r.nextLocation || toLocation),
               status: cleanText(r.status || r.process || r.category || statusDisplay),
               date: String(r.processdate || r.date || r.datetime || r.createdAt || r.time || "-")
             }))

@@ -3,439 +3,452 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bluein Black Logistics - Parcel Arrival Alert</title>
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>Parcel Arrival Alert | BLUE IN BLACK LOGISTIC</title>
+  <link rel="icon" type="image/png" href="favicon-b.png?v=43" />
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #111827;
-      --border: #1e293b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --accent: #22c55e;
-      --accent-hover: #16a34a;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --navy: #0b1f44;
+      --slate-hdr: #1e293b;
+      --gold: #f59e0b;
+      --green: #16a34a;
+      --red: #b91c1c;
+      --bg-page: #06080c;
+      --bg-card: #ffffff;
+      --bg-soft: #f8fafc;
+      --border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding: 18px 14px;
-    }
-    .container {
-      width: 100%;
-      max-width: 520px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
-    }
-    .header {
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(37, 99, 235, 0.18);
-      color: #60a5fa;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-      letter-spacing: 0.4px;
-    }
-    h1 { font-size: 18px; font-weight: 800; }
 
-    .scan-box {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 14px;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
-    .scan-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+
+    body {
+      background: radial-gradient(circle at top, #131d33 0%, var(--bg-page) 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 12px 3% 44px;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: #0b0f17;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-bottom: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
       gap: 10px;
     }
-    .btn-scan {
-      background: #1d4ed8;
-      color: #fff;
-      border: none;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .brand img {
+      height: 32px;
+      width: auto;
+      background: #111827;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 14.5px;
+      line-height: 1.15;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 10px;
+      color: #fbbf24;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: #143269;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 12px;
       font-weight: 700;
-      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
+      gap: 5px;
+      cursor: pointer;
     }
-    .btn-scan:hover { background: #1e40af; }
-    .btn-cam-stop {
-      background: #dc2626;
-      color: #fff;
+
+    .nav-btn.gold {
+      background: var(--gold);
+      color: #07090d;
+      border-color: var(--gold);
+      font-weight: 800;
+    }
+
+    .sheet {
+      background: #e2e8f0;
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .card-hdr {
+      background: var(--slate-hdr);
+      color: #ffffff;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-bottom: 2px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-body {
+      padding: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #94a3b8;
+      border-radius: 7px;
+      font-size: 13px;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    .field textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(11, 31, 68, 0.12);
+    }
+
+    .actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-wa {
+      background: #15803d;
+      color: #ffffff;
       border: none;
-      padding: 8px 12px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .btn-copy {
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1px solid #cbd5e1;
+      padding: 9px 14px;
       border-radius: 8px;
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 8px;
-      width: 100%;
     }
-    video {
-      width: 100%;
-      max-height: 220px;
-      border-radius: 10px;
-      background: #000;
-      margin-top: 10px;
-      display: none;
-      object-fit: cover;
-    }
-    .status-bar {
-      margin-top: 8px;
+
+    .status-msg {
       font-size: 12px;
-      color: #fbbf24;
-      min-height: 16px;
-    }
-    .detected-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .chip {
-      background: rgba(34, 197, 94, 0.16);
-      border: 1px solid #22c55e;
-      color: #86efac;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 12.5px;
       font-weight: 700;
-      cursor: pointer;
+      color: var(--green);
+      margin-top: 10px;
     }
 
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 13px; }
-    .full-row { margin-bottom: 13px; }
-    label { display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 5px; }
-    input, select {
-      width: 100%;
-      background: #0f172a;
-      border: 1px solid #334155;
-      color: var(--text);
-      padding: 10px 11px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      outline: none;
+    .status-msg.err {
+      color: var(--red);
     }
-    input:focus, select:focus { border-color: var(--primary); }
 
-    .preview-box {
-      background: #0f172a;
-      border: 1px dashed #334155;
-      border-radius: 10px;
-      padding: 12px;
-      margin-top: 5px;
-      font-size: 12.5px;
-      line-height: 1.55;
-      white-space: pre-wrap;
-      color: #e2e8f0;
-    }
-    .btn-group {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 9px;
-      margin-top: 14px;
-    }
-    button.main-btn, .btn-link {
-      width: 100%;
-      border: none;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .btn-wa { background: var(--accent); color: #052e16; }
-    .btn-wa:hover { background: var(--accent-hover); }
-    .btn-copy { background: var(--primary); color: #fff; }
-    .btn-copy:hover { background: var(--primary-hover); }
-    .btn-map { background: #1e293b; color: #93c5fd; border: 1px solid #334155; font-size: 12.5px; padding: 9px; }
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #22c55e;
-      color: #052e16;
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      display: none;
-      z-index: 99;
+    @media (max-width: 760px) {
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <div class="badge">BLUEIN BLACK LOGISTICS</div>
-      <h1>Parcel Arrival Alert</h1>
-    </div>
-
-    <div class="scan-box">
-      <div class="scan-actions">
-        <button type="button" class="btn-scan" onclick="startLiveCamera()">📷 Live Scan</button>
-        <button type="button" class="btn-scan" onclick="document.getElementById('photoFile').click()">🖼️ Photo Scan</button>
-      </div>
-      <input type="file" id="photoFile" accept="image/*" capture="environment" style="display:none" onchange="scanUploadedPhoto(event)" />
-      <video id="video" playsinline autoplay></video>
-      <button type="button" id="stopCamBtn" class="btn-cam-stop" style="display:none" onclick="stopLiveCamera()">⏹️ Stop Camera</button>
-      <canvas id="canvas" style="display:none"></canvas>
-      <div class="status-bar" id="scanStatus"></div>
-      <div class="detected-chips" id="detectedChips"></div>
-    </div>
-
-    <div class="row">
-      <div>
-        <label for="phone">Customer Mobile *</label>
-        <input type="tel" id="phone" placeholder="10-digit mobile no." oninput="updatePreview()" />
-      </div>
-      <div>
-        <label for="courier">Courier Partner *</label>
-        <select id="courier" onchange="updatePreview()">
-          <option value="Sree Gokulam Speed & Safe Courier">Sree Gokulam Speed & Safe</option>
-          <option value="Shree Maruti Courier Services">Shree Maruti Courier</option>
-          <option value="Delhivery">Delhivery</option>
-          <option value="Blue Dart">Blue Dart</option>
-          <option value="DTDC">DTDC</option>
-          <option value="India Post">India Post</option>
-          <option value="Xpressbees">Xpressbees</option>
-          <option value="Shadowfax">Shadowfax</option>
-          <option value="Amazon Shipping">Amazon Shipping</option>
-        </select>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="index.html" class="brand">
+        <img src="bnb-logo.png" alt="BB HOLDING" onerror="this.style.display='none'" />
+        <div>
+          <strong>BB HOLDING</strong>
+          <span>BLUE IN BLACK LOGISTIC</span>
+        </div>
+      </a>
+      <div class="nav-group">
+        <a href="index.html" class="nav-btn">&larr; Home</a>
+        <a href="book.html" class="nav-btn">New Booking</a>
+        <a href="track.html" class="nav-btn gold">Track Shipment</a>
       </div>
     </div>
 
-    <div class="full-row">
-      <label for="trackUrl">Tracking Link / AWB (Optional)</label>
-      <input type="text" id="trackUrl" placeholder="Paste tracking link or enter AWB number" oninput="updatePreview()" />
-    </div>
+    <div class="sheet">
+      <div class="card">
+        <div class="card-hdr">
+          <span>PARCEL ARRIVAL ALERT &bull; BLUE IN BLACK LOGISTIC</span>
+        </div>
+        <div class="card-body">
+          <div class="grid-3">
+            <div class="field">
+              <label for="customerPhone">Customer Mobile / WhatsApp *</label>
+              <input type="tel" id="customerPhone" placeholder="e.g. 9847000000" required />
+            </div>
 
-    <div>
-      <label>Message Preview</label>
-      <div class="preview-box" id="preview"></div>
-    </div>
+            <div class="field">
+              <label for="awbNo">AWB / Consignment No</label>
+              <input type="text" id="awbNo" placeholder="Optional AWB" />
+            </div>
 
-    <div class="btn-group">
-      <button type="button" class="main-btn btn-wa" onclick="sendWhatsApp()">📲 Send via WhatsApp</button>
-      <button type="button" class="main-btn btn-copy" onclick="copyMessage()">📋 Copy Message</button>
-      <a class="btn-link btn-map" href="https://maps.google.com/?q=9.269020,76.791362" target="_blank" rel="noopener">📍 Office Location Map</a>
+            <div class="field">
+              <label for="partnerName">Service / Partner</label>
+              <select id="partnerName">
+                <option value="Bluein Black Logistics">Bluein Black Logistics</option>
+                <option value="Sree Gokulam Speed & Safe">Sree Gokulam Speed &amp; Safe</option>
+                <option value="Shree Maruti">Shree Maruti</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top: 12px;">
+            <div class="field">
+              <label for="pickupTiming">Pickup Timing</label>
+              <input type="text" id="pickupTiming" value="10:00 AM - 05:00 PM" />
+            </div>
+
+            <div class="field">
+              <label for="trackingLink">Tracking Link (Optional)</label>
+              <input type="url" id="trackingLink" placeholder="https://blueinblack.in/track.html?awb=..." />
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 12px;">
+            <label for="arrivalMsg">WhatsApp Arrival Message</label>
+            <textarea id="arrivalMsg"></textarea>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn-wa" id="sendArrivalBtn">Send Arrival via Meta WhatsApp</button>
+            <button type="button" class="btn-copy" id="copyArrivalBtn">Copy Message</button>
+            <button type="button" class="btn-copy" id="resetArrivalBtn">Reset</button>
+          </div>
+          <div class="status-msg" id="arrivalStatus"></div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="toast" id="toast">Copied!</div>
-
   <script>
-    const MAP_LINK = "https://maps.google.com/?q=9.269020,76.791362";
+    const META_SEND_ENDPOINT = "https://bib-trac.blueinblack2025.workers.dev/send-wa";
+    const SITE_TRACK_URL = "https://blueinblack.in/track.html";
+    const OFFICE_ADDRESS = "Kairali Building, Ring Road, Pathanamthitta";
     const OFFICE_PHONE = "+91 7592 888 789";
-    let stream = null;
-    let scanTimer = null;
-    let isRecognizing = false;
 
-    function buildTrackingSection() {
-      const raw = document.getElementById("trackUrl").value.trim();
-      if (!raw) return "";
-      if (/^https?:\/\//i.test(raw)) {
-        return `
+    const phoneEl = document.getElementById("customerPhone");
+    const awbEl = document.getElementById("awbNo");
+    const partnerEl = document.getElementById("partnerName");
+    const timingEl = document.getElementById("pickupTiming");
+    const trackLinkEl = document.getElementById("trackingLink");
+    const msgEl = document.getElementById("arrivalMsg");
+    const statusEl = document.getElementById("arrivalStatus");
+    const sendBtnEl = document.getElementById("sendArrivalBtn");
+    const copyBtnEl = document.getElementById("copyArrivalBtn");
+    const resetBtnEl = document.getElementById("resetArrivalBtn");
 
-🔎 *Track Parcel:*
-${raw}`;
-      }
-      return `
-
-🔎 *Track Parcel:*
-https://blueinblack.in/track.html?awb=${encodeURIComponent(raw)}`;
+    function setStatus(text, isErr = false) {
+      statusEl.textContent = text;
+      statusEl.classList.toggle("err", Boolean(isErr));
     }
 
-    function buildMessage() {
-      const courier = document.getElementById("courier").value;
-      const trackingLine = buildTrackingSection();
-
-      return `*BLUEIN BLACK LOGISTICS – PARCEL ARRIVAL ALERT*
-
-Dear Customer,
-Your *${courier}* parcel has arrived at our Pathanamthitta Franchisee and is ready for delivery (10:00 AM – 05:00 PM).${trackingLine}
-
-⚠️ *Note:* Please collect your parcel within *3 days* of this notification. Unclaimed parcels after 3 days will be returned to the sender as per courier policy.
-
-🏢 *Office Address:*
-*BLUEIN BLACK LOGISTICS*
-Kairali Building, Ring Road (Sreevalsam Road),
-Pathanamthitta, Kerala
-
-📞 *Contact:* ${OFFICE_PHONE}
-🌐 *Website:* https://blueinblack.in
-
-📍 *Google Maps Location:*
-${MAP_LINK}`;
-    }
-
-    function updatePreview() {
-      document.getElementById("preview").textContent = buildMessage();
-    }
-
-    function extractMobileNumbers(rawText) {
-      const cleaned = rawText.replace(/[\s\-().]/g, "");
-      const matches = cleaned.match(/(?:\+?91|0)?([6-9]\d{9})/g) || [];
-      const unique = [];
-      for (const m of matches) {
-        const digits = m.replace(/\D/g, "");
-        const tenDigit = digits.length > 10 ? digits.slice(-10) : digits;
-        if (tenDigit.length === 10 && !unique.includes(tenDigit)) {
-          unique.push(tenDigit);
-        }
-      }
-      return unique;
-    }
-
-    function applyPhone(num) {
-      document.getElementById("phone").value = num;
-      updatePreview();
-      document.getElementById("scanStatus").textContent = `✅ Captured: ${num}`;
-    }
-
-    function renderPhoneChips(numbers) {
-      const container = document.getElementById("detectedChips");
-      container.innerHTML = "";
-      if (!numbers.length) return;
-
-      applyPhone(numbers[0]);
-      numbers.forEach((num) => {
-        const chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = "chip";
-        chip.textContent = `📞 ${num}`;
-        chip.onclick = () => applyPhone(num);
-        container.appendChild(chip);
-      });
-    }
-
-    async function runOCRFromSource(sourceEl, isLiveFrame = false) {
-      if (isRecognizing) return;
-      isRecognizing = true;
-      const statusEl = document.getElementById("scanStatus");
-      if (!isLiveFrame) statusEl.textContent = "Scanning...";
-
-      try {
-        const result = await Tesseract.recognize(sourceEl, "eng");
-        const found = extractMobileNumbers(result.data.text || "");
-        if (found.length > 0) {
-          renderPhoneChips(found);
-          if (isLiveFrame) stopLiveCamera();
-        } else if (!isLiveFrame) {
-          statusEl.textContent = "No 10-digit number found. Try again.";
-        }
-      } catch (err) {
-        if (!isLiveFrame) statusEl.textContent = "Scan failed. Enter manually.";
-      } finally {
-        isRecognizing = false;
-      }
-    }
-
-    async function startLiveCamera() {
-      const video = document.getElementById("video");
-      const stopBtn = document.getElementById("stopCamBtn");
-      const statusEl = document.getElementById("scanStatus");
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: "environment" } }
-        });
-        video.srcObject = stream;
-        video.style.display = "block";
-        stopBtn.style.display = "block";
-        statusEl.textContent = "Scanning camera...";
-
-        const canvas = document.getElementById("canvas");
-        scanTimer = setInterval(() => {
-          if (video.readyState === video.HAVE_ENOUGH_DATA) {
-            canvas.width = video.videoWidth;
-            canvas.height = video.videoHeight;
-            canvas.getContext("2d").drawImage(video, 0, 0);
-            runOCRFromSource(canvas, true);
-          }
-        }, 1800);
-      } catch (e) {
-        statusEl.textContent = "Camera unavailable. Use Photo Scan.";
-      }
-    }
-
-    function stopLiveCamera() {
-      if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
-      if (stream) {
-        stream.getTracks().forEach((t) => t.stop());
-        stream = null;
-      }
-      document.getElementById("video").style.display = "none";
-      document.getElementById("stopCamBtn").style.display = "none";
-    }
-
-    function scanUploadedPhoto(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const img = new Image();
-      img.onload = () => runOCRFromSource(img, false);
-      img.src = URL.createObjectURL(file);
-    }
-
-    function formatPhone(raw) {
-      let digits = raw.replace(/\D/g, "");
-      if (digits.length === 10) digits = "91" + digits;
+    function normalizePhone(raw) {
+      const digits = String(raw || "").replace(/\D/g, "");
+      if (!digits) return "";
+      if (digits.length === 10) return `91${digits}`;
       return digits;
     }
 
-    function sendWhatsApp() {
-      const phone = formatPhone(document.getElementById("phone").value.trim());
-      if (phone.length < 12) {
-        alert("Please scan or enter a valid 10-digit mobile number.");
+    function resolveTrackingUrl() {
+      const direct = trackLinkEl.value.trim();
+      if (direct) return direct;
+      const awb = awbEl.value.trim();
+      if (awb) return `${SITE_TRACK_URL}?awb=${encodeURIComponent(awb)}`;
+      return "";
+    }
+
+    function buildArrivalMessage() {
+      const awb = awbEl.value.trim();
+      const partner = partnerEl.value;
+      const timing = timingEl.value.trim() || "10:00 AM - 05:00 PM";
+      const link = resolveTrackingUrl();
+
+      const lines = [
+        `Your parcel with ${partner} has arrived at our Franchisee office.`,
+        awb ? `AWB No: ${awb}` : "",
+        `Pickup Timing: ${timing}`,
+        `Location: ${OFFICE_ADDRESS}`,
+        `Contact: ${OFFICE_PHONE}`,
+        link ? `Track here: ${link}` : "",
+        `Note: Unclaimed parcels are subject to a 3-day return policy.`
+      ].filter(Boolean);
+
+      return lines.join("\n");
+    }
+
+    function refreshMessage() {
+      msgEl.value = buildArrivalMessage();
+    }
+
+    [awbEl, partnerEl, timingEl, trackLinkEl].forEach(el => {
+      el.addEventListener("input", refreshMessage);
+      el.addEventListener("change", refreshMessage);
+    });
+
+    sendBtnEl.addEventListener("click", async () => {
+      const waDigits = normalizePhone(phoneEl.value);
+      const message = msgEl.value.trim();
+
+      if (!waDigits) {
+        setStatus("Enter Customer Mobile / WhatsApp number first.", true);
         return;
       }
-      const text = encodeURIComponent(buildMessage());
-      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-      if (isMobile) {
-        window.location.href = `whatsapp://send?phone=${phone}&text=${text}`;
-      } else {
-        const waWin = window.open(`https://web.whatsapp.com/send?phone=${phone}&text=${text}`, "blueinblack_wa");
-        if (waWin) waWin.focus();
+      if (!message) {
+        setStatus("Message cannot be empty.", true);
+        return;
       }
-    }
 
-    function copyMessage() {
-      navigator.clipboard.writeText(buildMessage()).then(() => {
-        const toast = document.getElementById("toast");
-        toast.style.display = "block";
-        setTimeout(() => { toast.style.display = "none"; }, 2200);
-      });
-    }
+      sendBtnEl.disabled = true;
+      setStatus("Sending arrival alert via Meta WhatsApp...");
 
-    updatePreview();
+      try {
+        const res = await fetch(META_SEND_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: "arrival",
+            to: waDigits,
+            awb: awbEl.value.trim(),
+            partner: partnerEl.value,
+            tracking_link: resolveTrackingUrl(),
+            message
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok !== false) {
+          setStatus(`Arrival alert sent via Meta WhatsApp to ${waDigits}.`);
+        } else {
+          setStatus(data.error || "Meta WhatsApp send failed. Check /send-wa in Worker.", true);
+        }
+      } catch (_) {
+        setStatus("Network error calling /send-wa endpoint.", true);
+      } finally {
+        sendBtnEl.disabled = false;
+      }
+    });
+
+    copyBtnEl.addEventListener("click", () => {
+      if (!msgEl.value) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msgEl.value).catch(() => {});
+      }
+      setStatus("Arrival message copied.");
+    });
+
+    resetBtnEl.addEventListener("click", () => {
+      phoneEl.value = "";
+      awbEl.value = "";
+      partnerEl.value = "Bluein Black Logistics";
+      timingEl.value = "10:00 AM - 05:00 PM";
+      trackLinkEl.value = "";
+      refreshMessage();
+      setStatus("");
+    });
+
+    refreshMessage();
   </script>
 </body>
 </html>

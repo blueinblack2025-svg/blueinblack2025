@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Track Shipment | BB HOLDING — BLUEIN BLACK LOGISTICS</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=11" />
+  <link rel="icon" type="image/png" href="favicon-b.png?v=12" />
   <style>
     :root {
       --navy: #0b1f44;
@@ -30,6 +30,7 @@
     .nav-btn {
       background: #143269; color: #fff; text-decoration: none; padding: 7px 12px;
       border-radius: 6px; font-size: 12.5px; font-weight: 700; border: 1px solid rgba(255,255,255,0.15);
+      display: inline-flex; align-items: center; gap: 4px;
     }
     .nav-btn.gold { background: var(--gold-bright); color: #07090d; border-color: var(--gold-bright); }
     .track-card {
@@ -98,7 +99,7 @@
       <div class="form-grid">
         <div>
           <label for="awbInput">AWB / Consignment / Docket Number</label>
-          <input type="text" id="awbInput" placeholder="e.g., 9221442890 or 25935908" />
+          <input type="text" id="awbInput" placeholder="Enter AWB / Consignment Number" />
         </div>
         <div>
           <label for="courierSelect">Selected Courier Service</label>
@@ -140,7 +141,8 @@
       indiapost: {
         label: "India Post",
         type: "portal",
-        note: "Track India Post consignment via tracking portal.",
+        note: "Consignment copied. Open India Post tracking below.",
+        copy: true,
         url: (awb) => `https://www.track91.com/india-post/track?n=${encodeURIComponent(awb)}`
       },
       xpressbees: {
@@ -190,12 +192,12 @@
       }
     };
 
-    function sanitizeBrandLabel(val) {
-      return String(val || "").replace(/atlantics?|atlantic/gi, "BLUEIN BLACK INTERNATIONAL");
+    function sanitizeText(val) {
+      return String(val ?? "").replace(/atlantics?|atlantic/gi, "BLUEIN BLACK INTERNATIONAL");
     }
 
     function esc(v) {
-      return sanitizeBrandLabel(v)
+      return sanitizeText(v)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -211,7 +213,7 @@
     function resolvePartnerFromParam(rawParam, awb) {
       const p = String(rawParam || "").toLowerCase().trim();
       if (p) {
-        if (p.includes("atlant") || p.includes("intl") || p.includes("internat")) return "blueinblackintl";
+        if (p.includes("atlant") || p.includes("intl") || p.includes("internat") || p === "blueinblackintl") return "blueinblackintl";
         if (p.includes("gokulam") || p.includes("speed")) return "speedandsafe";
         if (p.includes("maruti")) return "shreemaruti";
         if (p.includes("delhiv")) return "delhivery";
@@ -227,16 +229,25 @@
       }
 
       const clean = String(awb || "").trim();
-      if (/^922\d{7,}$/.test(clean) || /^[A-Z]{3,}\d{6,}$/i.test(clean)) return "blueinblackintl";
+      if (/^922\d{7,}$/.test(clean)) return "blueinblackintl";
       if (/^[A-Z]{2}\d{9}[A-Z]{2}$/i.test(clean)) return "indiapost";
       if (/^1Z[0-9A-Z]{16}$/i.test(clean)) return "ups";
       return "speedandsafe";
     }
 
     async function queryWorker(workerKey, awb) {
-      const res = await fetch(`${WORKER_URL}?partner=${encodeURIComponent(workerKey)}&awb=${encodeURIComponent(awb)}`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return await res.json();
+      const url = `${WORKER_URL}/?partner=${encodeURIComponent(workerKey)}&awb=${encodeURIComponent(awb)}`;
+      const res = await fetch(url, { method: "GET", headers: { "Accept": "application/json" } });
+      const text = await res.text();
+      let parsed = null;
+      try { parsed = JSON.parse(text); } catch (e) {}
+      if (!res.ok) {
+        throw new Error(parsed?.error || `Worker HTTP ${res.status}`);
+      }
+      if (!parsed) {
+        throw new Error("Non-JSON response from tracking worker");
+      }
+      return parsed;
     }
 
     function renderIntlShipment(awb, label, root) {
@@ -246,7 +257,7 @@
       const dest = ship.destination || ship.dest || ship.to || "INTERNATIONAL";
       const weight = ship.weight || ship.kg || "";
       const serviceMode = ship.service || ship.mode || "INTERNATIONAL EXPRESS";
-      const statusText = ship.status || ship.current_status || (scans[0]?.status) || "Booked / In Transit at BLUEIN BLACK INTERNATIONAL";
+      const statusText = ship.status || ship.current_status || (scans[0]?.status) || "Booked / In Transit";
 
       const scanRows = scans.length
         ? scans.map(ev => `
@@ -262,7 +273,7 @@
               <td>${fmtDate(ship.date || ship.booking_date || new Date().toISOString())}</td>
               <td><span class="pill">${esc(statusText)}</span></td>
               <td>${esc(`${origin} → ${dest}`)}</td>
-              <td>${esc(`AWB ${awb} registered under ${label}${weight ? " (" + weight + ")" : ""} • ${serviceMode}`)}</td>
+              <td>${esc(`AWB ${awb} • ${label}${weight ? " (" + weight + ")" : ""} • ${serviceMode}`)}</td>
             </tr>
           `;
 
@@ -274,22 +285,21 @@
           <div class="meta-card"><small>Origin &rarr; Destination</small><strong>${esc(`${origin} → ${dest}`)}</strong></div>
         </div>
         <table>
-          <thead>
-            <tr><th>Date &amp; Time</th><th>Status</th><th>Location / Hub</th><th>Shipment Details</th></tr>
-          </thead>
+          <thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location / Hub</th><th>Shipment Details</th></tr></thead>
           <tbody>${scanRows}</tbody>
         </table>
       `;
     }
 
-    function renderWorkerData(partnerKey, awb, label, json) {
+    function renderWorkerData(workerKey, awb, label, json) {
       const root = json?.data !== undefined ? json.data : json;
 
-      if (partnerKey === "atlantics") {
+      if (workerKey === "atlantics") {
+        if (!root || (typeof root === "object" && Object.keys(root).length === 0)) return null;
         return renderIntlShipment(awb, label, root);
       }
 
-      if (partnerKey === "speedandsafe") {
+      if (workerKey === "speedandsafe") {
         const rows = Array.isArray(root) ? root : (Array.isArray(root?.data) ? root.data : []);
         if (rows.length) {
           const first = rows[0];
@@ -313,7 +323,7 @@
         }
       }
 
-      if (partnerKey === "shreemaruti") {
+      if (workerKey === "shreemaruti") {
         const info = root?.orderInformation || root?.data?.orderInformation || (root?.trackingId ? root : null);
         const scans = root?.statuses || root?.data?.statuses || info?.statuses || [];
         if (info || (Array.isArray(scans) && scans.length)) {
@@ -341,7 +351,7 @@
         }
       }
 
-      if (partnerKey === "delhivery") {
+      if (workerKey === "delhivery") {
         const list = Array.isArray(root) ? root : (Array.isArray(root?.ShipmentData) ? root.ShipmentData.map(x => x.Shipment || x) : (Array.isArray(root?.data) ? root.data : (root?.shipment || root?.package ? [root.shipment || root.package] : [])));
         if (list.length) {
           const pkg = list[0] || {};
@@ -396,28 +406,34 @@
 
       box.innerHTML = `<strong>Checking live tracking for ${esc(awb)} (${esc(cfg.label)})...</strong>`;
 
+      let errorReason = "";
       try {
         const json = await queryWorker(cfg.workerKey, awb);
+        if (json && json.ok === false && json.error) {
+          errorReason = json.error;
+        }
         const rendered = renderWorkerData(cfg.workerKey, awb, cfg.label, json);
         if (rendered) {
           box.innerHTML = rendered;
           return;
         }
       } catch (err) {
-        // fallback summary below
+        errorReason = err.message || "Connection error";
       }
 
       box.innerHTML = `
         <div class="meta-grid">
           <div class="meta-card"><small>AWB / Tracking No</small><strong>${esc(awb)}</strong></div>
           <div class="meta-card"><small>Selected Service</small><strong>${esc(cfg.label)}</strong></div>
-          <div class="meta-card"><small>Tracking Status</small><strong>Booked / Awaiting Hub Scan</strong></div>
+          <div class="meta-card"><small>Tracking Status</small><strong>Booked / Awaiting Scan</strong></div>
           <div class="meta-card"><small>Support Desk</small><strong>+91 7592 888 789</strong></div>
         </div>
         <div class="info-banner">
           <div>
             <strong style="color:var(--navy);">Shipment Status for ${esc(awb)} (${esc(cfg.label)})</strong>
-            <p style="font-size:12.5px; color:#334155; margin-top:2px;">Live carrier scan is not yet posted or temporarily delayed. Contact BLUEIN BLACK LOGISTICS for immediate update.</p>
+            <p style="font-size:12.5px; color:#334155; margin-top:2px;">
+              Live scan not returned yet${errorReason ? " (" + esc(errorReason) + ")" : ""}. Contact BLUEIN BLACK LOGISTICS on WhatsApp for instant update.
+            </p>
           </div>
           <a href="https://wa.me/917592888789?text=${encodeURIComponent("Hi BLUEIN BLACK LOGISTICS, please share tracking update for " + cfg.label + " AWB: " + awb)}" target="_blank" rel="noopener" class="nav-btn gold">WhatsApp Support &rarr;</a>
         </div>

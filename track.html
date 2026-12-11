@@ -3,14 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BB HOLDING | PRINTING &amp; LOGISTICS — ISO 9001:2015 Certified</title>
-  <meta name="description" content="BB HOLDING in Pathanamthitta — PRINTING &amp; LOGISTICS. ISO 9001:2015 Certified (No: 25-07-2015606). Multi-brand parcel tracking for Sree Gokulam Speed &amp; Safe, Shree Maruti, Delhivery, India Post, Xpressbees, Amazon Shipping, Shadowfax, DHL, FedEx, Aramex &amp; UPS." />
-
-  <!-- Web Icon (Favicon) -->
+  <title>Track Shipment | BB HOLDING — BLUEIN BLACK LOGISTICS</title>
   <link rel="icon" type="image/png" href="favicon-b.png?v=11" />
-  <link rel="shortcut icon" href="favicon-b.png?v=11" />
-  <link rel="apple-touch-icon" href="favicon-b.png?v=11" />
-
   <style>
     :root {
       --navy: #0b1f44;
@@ -18,237 +12,311 @@
       --gold: #d97706;
       --gold-bright: #f59e0b;
       --bg-page: #07090d;
-      --bg-white: #ffffff;
-      --text-dark: #0f172a;
-      --text-muted: #475569;
       --border: #e2e8f0;
       --wa-green: #16a34a;
-      --wa-hover: #15803d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg-page); color: #0f172a; min-height: 100vh; padding: 18px 3% 40px; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .topbar {
+      background: #0d1017; border: 1px solid #1e293b; border-bottom: 2px solid var(--gold-bright);
+      border-radius: 10px; padding: 12px 16px; margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+    .brand img { height: 34px; width: auto; background: #111827; padding: 3px 6px; border-radius: 5px; }
+    .brand strong { display: block; font-size: 15px; }
+    .brand span { display: block; font-size: 10.5px; color: #fbbf24; font-weight: 700; }
+    .nav-btn {
+      background: #143269; color: #fff; text-decoration: none; padding: 7px 12px;
+      border-radius: 6px; font-size: 12.5px; font-weight: 700; border: 1px solid rgba(255,255,255,0.15);
+    }
+    .nav-btn.gold { background: var(--gold-bright); color: #07090d; border-color: var(--gold-bright); }
+    .track-card {
+      background: linear-gradient(145deg, #ffffff 0%, #fffbeb 100%);
+      border: 2.5px solid var(--gold-bright); border-radius: 12px; padding: 20px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.6);
+    }
+    .track-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .track-head h1 { font-size: 19px; font-weight: 900; color: var(--navy); }
+    .live-badge { background: #16a34a; color: #fff; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+    .form-grid { display: grid; grid-template-columns: 1.6fr 1.2fr 0.8fr; gap: 12px; align-items: end; }
+    label { display: block; font-size: 11.5px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    input, select {
+      width: 100%; height: 40px; padding: 0 10px; border: 1px solid #cbd5e1;
+      border-radius: 6px; font-size: 13px; background: #fff; color: #0f172a;
+    }
+    .btn-track {
+      width: 100%; height: 40px; border: none; border-radius: 6px;
+      background: linear-gradient(135deg, #0b1f44 0%, #153775 100%);
+      color: #fbbf24; font-size: 13.5px; font-weight: 900; cursor: pointer;
+    }
+    .result-box {
+      display: none; margin-top: 16px; padding: 14px; border-radius: 8px;
+      background: #f8fafc; border: 1px solid #cbd5e1; overflow-x: auto;
+    }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .meta-card { background: #fff; border: 1px solid #e2e8f0; border-left: 3px solid var(--navy); border-radius: 6px; padding: 8px 11px; }
+    .meta-card small { display: block; font-size: 10.5px; font-weight: 700; color: #475569; text-transform: uppercase; }
+    .meta-card strong { font-size: 13px; color: var(--navy); }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; overflow: hidden; }
+    th { background: var(--navy); color: #fff; text-align: left; padding: 8px 11px; font-size: 12px; }
+    td { padding: 8px 11px; border-bottom: 1px solid #e2e8f0; font-size: 12.5px; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #dcfce7; color: #166534; }
+    @media (max-width: 760px) { .form-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="index.html" class="brand">
+        <img src="bnb-logo.png" alt="BB HOLDING" onerror="this.style.display='none'" />
+        <div>
+          <strong>BB HOLDING</strong>
+          <span>BLUEIN BLACK LOGISTICS &bull; TRACKING</span>
+        </div>
+      </a>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="index.html" class="nav-btn">&larr; Home</a>
+        <a href="arrival.html" class="nav-btn">Arrival</a>
+        <a href="book.html" class="nav-btn gold">Booking</a>
+      </div>
+    </div>
+
+    <div class="track-card">
+      <div class="track-head">
+        <h1>Live Shipment Tracking &mdash; BLUEIN BLACK LOGISTICS</h1>
+        <span class="live-badge">&#9679; LIVE TRACKER</span>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label for="awbInput">AWB / Consignment / Docket Number</label>
+          <input type="text" id="awbInput" placeholder="e.g., 25935908 or CL686239627IN" />
+        </div>
+        <div>
+          <label for="courierSelect">Courier Network</label>
+          <select id="courierSelect">
+            <option value="auto">Auto Detect (Recommended)</option>
+            <option value="speedandsafe">Sree Gokulam Speed &amp; Safe</option>
+            <option value="shreemaruti">Shree Maruti Courier</option>
+            <option value="delhivery">Delhivery</option>
+            <option value="indiapost">India Post</option>
+            <option value="xpressbees">Xpressbees</option>
+            <option value="amazon">Amazon Shipping</option>
+            <option value="shadowfax">Shadowfax</option>
+            <option value="dhl">DHL Express</option>
+            <option value="fedex">FedEx Express</option>
+            <option value="aramex">Aramex</option>
+            <option value="ups">UPS</option>
+          </select>
+        </div>
+        <div>
+          <button type="button" class="btn-track" onclick="runTracking()">Track Now &rarr;</button>
+        </div>
+      </div>
+
+      <div class="result-box" id="resultBox"></div>
+    </div>
+  </div>
+
+  <script>
+    const WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
+
+    const REDIRECT_PARTNERS = {
+      indiapost: { label: "India Post", url: (awb) => `https://www.track91.com/india-post/track?n=${encodeURIComponent(awb)}` },
+      xpressbees: { label: "Xpressbees", url: () => "https://www.xpressbees.com/shipment/tracking" },
+      amazon: { label: "Amazon Shipping", url: () => "https://track.amazon.in/" },
+      shadowfax: { label: "Shadowfax", url: () => "https://tracker.shadowfax.in/#/" },
+      dhl: { label: "DHL Express", url: (awb) => `https://www.dhl.com/in-en/home/tracking.html?tracking-id=${encodeURIComponent(awb)}&submit=1` },
+      fedex: { label: "FedEx Express", url: (awb) => `https://www.fedex.com/fedextrack/?trknbr=${encodeURIComponent(awb)}` },
+      aramex: { label: "Aramex", url: (awb) => `https://www.aramex.com/us/en/track/results?mode=0&ShipmentNumber=${encodeURIComponent(awb)}` },
+      ups: { label: "UPS", url: (awb) => `https://www.ups.com/track?tracknum=${encodeURIComponent(awb)}` }
+    };
+
+    function esc(v) {
+      return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    function fmtDate(raw, ts) {
+      const d = raw ? new Date(raw) : (ts ? new Date(Number(ts)) : null);
+      if (!d || isNaN(d.getTime())) return esc(raw || "-");
+      return esc(d.toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true }));
     }
 
-    html {
-      scroll-behavior: smooth;
+    function detectCandidatePartners(awb) {
+      const s = awb.trim();
+      if (/^[A-Z]{2}\d{9}[A-Z]{2}$/i.test(s)) return ["indiapost"];
+      if (/^\d{12}$/.test(s)) return ["fedex", "delhivery", "shreemaruti"];
+      if (/^1Z[0-9A-Z]{16}$/i.test(s)) return ["ups"];
+      if (/^\d{10}$/.test(s)) return ["dhl", "aramex", "delhivery"];
+      return ["speedandsafe", "shreemaruti", "delhivery"];
     }
 
-    body {
-      background-color: var(--bg-page);
-      color: var(--text-dark);
-      font-size: 14.5px;
-      line-height: 1.45;
-      overflow-x: hidden;
+    async function queryWorker(partner, awb) {
+      const res = await fetch(`${WORKER_URL}?partner=${encodeURIComponent(partner)}&awb=${encodeURIComponent(awb)}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
     }
 
-    a {
-      text-decoration: none;
-      color: inherit;
+    function extractRecords(partner, json) {
+      const root = json?.data !== undefined ? json.data : json;
+      if (!root) return null;
+
+      if (partner === "speedandsafe") {
+        const rows = Array.isArray(root) ? root : (Array.isArray(root.data) ? root.data : []);
+        return rows.length ? { type: "gokulam", rows } : null;
+      }
+
+      if (partner === "shreemaruti") {
+        const info = root.orderInformation || root.data?.orderInformation || (root.trackingId ? root : null);
+        const statuses = root.statuses || root.data?.statuses || info?.statuses || [];
+        return (info || (Array.isArray(statuses) && statuses.length)) ? { type: "maruti", info: info || {}, statuses } : null;
+      }
+
+      if (partner === "delhivery") {
+        const list = Array.isArray(root) ? root : (Array.isArray(root.ShipmentData) ? root.ShipmentData.map(x => x.Shipment || x) : (Array.isArray(root.data) ? root.data : (root.shipment || root.package ? [root.shipment || root.package] : [])));
+        return list.length ? { type: "delhivery", list } : null;
+      }
+
+      return null;
     }
 
-    .container-wide {
-      width: 100%;
-      max-width: 1380px;
-      margin: 0 auto;
+    function renderResult(awb, partnerLabel, extracted) {
+      if (extracted.type === "gokulam") {
+        const first = extracted.rows[0];
+        const bodyRows = extracted.rows.map(r => `
+          <tr>
+            <td>${esc(r.processdate || r.date || "-")}</td>
+            <td><span class="pill">${esc((r.status || "Updated").trim())}</span></td>
+            <td>${esc(`${r.source || ""} ${r.dest ? "→ " + r.dest : ""}`.trim() || "-")}</td>
+            <td>${esc(r.remarks || r.branchcontact || "-")}</td>
+          </tr>
+        `).join("");
+        return `
+          <div class="meta-grid">
+            <div class="meta-card"><small>Consignment</small><strong>${esc(first.consignmentno || awb)}</strong></div>
+            <div class="meta-card"><small>Courier</small><strong>${esc(partnerLabel)}</strong></div>
+            <div class="meta-card"><small>Latest Status</small><strong>${esc((first.status || "Updated").trim())}</strong></div>
+            <div class="meta-card"><small>Route</small><strong>${esc(`${first.source || "-"} → ${first.dest || "-"}`)}</strong></div>
+          </div>
+          <table><thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location</th><th>Remarks</th></tr></thead><tbody>${bodyRows}</tbody></table>
+        `;
+      }
+
+      if (extracted.type === "maruti") {
+        const info = extracted.info || {};
+        const scans = Array.isArray(extracted.statuses) ? extracted.statuses : [];
+        const latest = scans[0] || {};
+        const bodyRows = scans.length ? scans.map(ev => `
+          <tr>
+            <td>${fmtDate(ev.createdAt || ev.updatedAt, ev.statusTimestamp)}</td>
+            <td><span class="pill">${esc((ev.category || ev.status || "In Transit").replace(/_/g, " "))}</span></td>
+            <td>${esc(ev.location || "-")}</td>
+            <td>${esc((ev.subcategory || ev.event || "-").trim())}</td>
+          </tr>
+        `).join("") : `<tr><td>-</td><td><span class="pill">Active</span></td><td>${esc(info.destinationLocation?.city || "-")}</td><td>Shipment registered</td></tr>`;
+
+        return `
+          <div class="meta-grid">
+            <div class="meta-card"><small>Tracking ID</small><strong>${esc(info.trackingId || awb)}</strong></div>
+            <div class="meta-card"><small>Courier</small><strong>${esc(partnerLabel)}</strong></div>
+            <div class="meta-card"><small>Latest Status</small><strong>${esc((latest.category || latest.status || "Active").replace(/_/g, " "))}</strong></div>
+            <div class="meta-card"><small>Origin &rarr; Destination</small><strong>${esc(`${info.sourceLocation?.city || "-"} → ${info.destinationLocation?.city || "-"}`)}</strong></div>
+          </div>
+          <table><thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location / Hub</th><th>Details</th></tr></thead><tbody>${bodyRows}</tbody></table>
+        `;
+      }
+
+      const pkg = extracted.list[0] || {};
+      const st = pkg.status?.status || pkg.current_status || pkg.status || "Updated";
+      return `
+        <div class="meta-grid">
+          <div class="meta-card"><small>Waybill / AWB</small><strong>${esc(pkg.waybill || pkg.awb || awb)}</strong></div>
+          <div class="meta-card"><small>Courier</small><strong>${esc(partnerLabel)}</strong></div>
+          <div class="meta-card"><small>Latest Status</small><strong>${esc(String(st))}</strong></div>
+          <div class="meta-card"><small>Route</small><strong>${esc(`${pkg.origin || "-"} → ${pkg.destination || "-"}`)}</strong></div>
+        </div>
+        <div style="background:#fff; padding:10px 12px; border-radius:6px; border:1px solid #e2e8f0; font-size:12.5px;">
+          Status: <strong>${esc(String(st))}</strong> &bull; ${esc(pkg.status?.instructions || "Tracked via BB HOLDING Logistics")}
+        </div>
+      `;
     }
 
-    /* Top Strip — Phone Numbers Only on Right */
-    .top-strip {
-      background: #05070a;
-      color: #e2e8f0;
-      font-size: 12px;
-      padding: 6px 3%;
-      border-bottom: 2px solid var(--gold-bright);
+    async function runTracking() {
+      const awb = document.getElementById("awbInput").value.trim();
+      const partner = document.getElementById("courierSelect").value;
+      const box = document.getElementById("resultBox");
+
+      if (!awb) {
+        box.style.display = "block";
+        box.innerHTML = `<strong style="color:#dc2626;">Please enter an AWB / Consignment Number.</strong>`;
+        return;
+      }
+
+      if (REDIRECT_PARTNERS[partner]) {
+        const rp = REDIRECT_PARTNERS[partner];
+        if (navigator.clipboard) navigator.clipboard.writeText(awb).catch(() => {});
+        box.style.display = "block";
+        box.innerHTML = `
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+            <div><strong>${esc(rp.label)} &mdash; ${esc(awb)}</strong><br/><span style="font-size:12.5px; color:#334155;">AWB copied. Open official tracker below:</span></div>
+            <a href="${esc(rp.url(awb))}" target="_blank" rel="noopener" class="nav-btn gold">Open ${esc(rp.label)} &rarr;</a>
+          </div>
+        `;
+        return;
+      }
+
+      box.style.display = "block";
+      box.innerHTML = `<strong>Checking live tracking for ${esc(awb)}...</strong>`;
+
+      const candidates = partner === "auto" ? detectCandidatePartners(awb) : [partner];
+      const labels = {
+        speedandsafe: "Sree Gokulam Speed & Safe",
+        shreemaruti: "Shree Maruti Courier",
+        delhivery: "Delhivery"
+      };
+
+      for (const p of candidates) {
+        try {
+          const json = await queryWorker(p, awb);
+          const extracted = extractRecords(p, json);
+          if (extracted) {
+            box.innerHTML = renderResult(awb, labels[p] || p, extracted);
+            return;
+          }
+        } catch (err) {
+          // try next candidate
+        }
+      }
+
+      box.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <strong style="color:#b45309;">No live tracking scan found for ${esc(awb)}.</strong><br/>
+            <span style="font-size:12.5px; color:#334155;">Please select the specific courier above or contact BB HOLDING Logistics (+91 7592 888 789).</span>
+          </div>
+          <a href="https://wa.me/917592888789?text=${encodeURIComponent("Hi BB HOLDING Logistics, please check tracking status for AWB: " + awb)}" target="_blank" rel="noopener" class="nav-btn gold">WhatsApp Support &rarr;</a>
+        </div>
+      `;
     }
 
-    .top-strip-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .top-strip strong {
-      color: #fbbf24;
-    }
-
-    /* Sticky Navbar */
-    header {
-      background: #0d1017;
-      border-bottom: 1px solid #1e293b;
-      padding: 9px 3%;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-    }
-
-    .header-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-box img {
-      height: 38px;
-      width: auto;
-      object-fit: contain;
-      background: #111827;
-      padding: 2px 7px;
-      border-radius: 5px;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-    }
-
-    .brand-titles {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-titles .b-main {
-      font-size: 16px;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.1;
-      letter-spacing: 0.4px;
-    }
-
-    .brand-titles .b-sub {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #fbbf24;
-      letter-spacing: 0.8px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #cbd5e1;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a:hover {
-      color: #fbbf24;
-    }
-
-    .nav-links a.nav-track-pill {
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.55);
-      color: #fbbf24;
-      padding: 3px 9px;
-      border-radius: 5px;
-      font-weight: 700;
-    }
-
-    .nav-links a.nav-tool-pill {
-      background: rgba(59, 130, 246, 0.16);
-      border: 1px solid rgba(96, 165, 250, 0.55);
-      color: #93c5fd;
-      padding: 3px 9px;
-      border-radius: 5px;
-      font-weight: 700;
-    }
-
-    .nav-links a.nav-tool-pill:hover {
-      background: rgba(59, 130, 246, 0.28);
-      color: #ffffff;
-    }
-
-    .nav-actions {
-      display: flex;
-      gap: 7px;
-    }
-
-    .btn-top {
-      padding: 7px 12px;
-      border-radius: 6px;
-      font-size: 12.5px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: 0.15s;
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn-top-navy {
-      background: var(--navy);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .btn-top-navy:hover {
-      background: var(--navy-mid);
-    }
-
-    .btn-top-gold {
-      background: var(--gold-bright);
-      color: #07090d;
-    }
-
-    .btn-top-gold:hover {
-      background: #eab308;
-    }
-
-    /* Quick Hub Strip for Track / Arrival / Booking */
-    .hub-quick-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .hub-quick-link {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: #fbbf24;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: 0.15s;
-    }
-
-    .hub-quick-link:hover {
-      background: var(--gold-bright);
-      color: #07090d;
-    }
-
-    /* Hero Section */
-    .hero-section {
-      background: radial-gradient(circle at top left, #171c28 0%, #07090d 65%, #040508 100%);
-      color: #ffffff;
-      padding: 20px 3% 22px;
-      border-bottom: 1px solid #1e293b;
-    }
-
-    .bb-full-banner {
-      background: linear-gradient(135deg, #0d1320 0%, #131c31 100%);
-      border: 1.5px solid rgba(245, 158, 11, 0.42);
-      border-radius: 10px;
-      padding: 16px 20px;
-      margin-bottom: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const awb = (params.get("awb") || params.get("tracking") || params.get("id") || "").trim();
+      const partner = (params.get("partner") || params.get("courier") || "auto").trim();
+      if (partner && document.querySelector(`#courierSelect option[value="${partner}"]`)) {
+        document.getElementById("courierSelect").value = partner;
+      }
+      if (awb) {
+        document.getElementById("awbInput").value = awb;
+        runTracking();
+      }
+      document.getElementById("awbInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); runTracking(); }
+      });
+    })();
+  </script>
+</body>
+</html>

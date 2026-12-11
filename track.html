@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Shipment Tracking | BLUEIN BLACK LOGISTIC</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=20" />
+  <link rel="icon" type="image/png" href="favicon-b.png?v=21" />
   <style>
     :root {
       --navy: #0b1f44;
@@ -462,7 +462,7 @@
         .replace(/\bdpd\b/gi, "")
         .replace(/\bb&b\b/gi, "BB HOLDING")
         .replace(/atlantics?|atlantic/gi, INTL_BRAND)
-        .replace(/speed\s*&\s*safe|shree\s*maruti|india\s*post|delhivery/gi, DOMESTIC_BRAND)
+        .replace(/speed\s*&\s*safe|shree\s*maruti|india\s*post|delhivery|innofulfill|blazepost|sevasetu/gi, DOMESTIC_BRAND)
         .replace(/\s{2,}/g, " ")
         .trim();
     }
@@ -473,6 +473,37 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function formatStatusLabel(raw) {
+      const cleaned = cleanText(raw || "");
+      if (!cleaned) return "In Transit";
+      if (/^delivered$/i.test(cleaned)) return "Delivered";
+      if (/^out_for_delivery$/i.test(cleaned)) return "Out for Delivery";
+      if (/^inscanned_at_cp$/i.test(cleaned)) return "Arrived at Destination";
+      if (/^outscan_to_cp$/i.test(cleaned)) return "Dispatched to Destination";
+      if (/^inscan_at_hub$/i.test(cleaned)) return "In Transit Hub Scan";
+      if (/^ready_for_dispatch$/i.test(cleaned)) return "Ready for Dispatch";
+      if (/^order_confirmed$/i.test(cleaned)) return "Booking Confirmed";
+      return cleaned.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    function formatIstDateTime(val) {
+      if (!val) return "-";
+      if (typeof val === "number") {
+        const d = new Date(val);
+        if (!Number.isNaN(d.getTime())) {
+          return d.toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
+        }
+      }
+      const str = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}T/.test(str)) {
+        const d = new Date(str);
+        if (!Number.isNaN(d.getTime())) {
+          return d.toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
+        }
+      }
+      return str;
     }
 
     function detectMode(rawPartner, awb, toVal) {
@@ -493,10 +524,10 @@
 
     function getStageIndex(rawStage) {
       const s = String(rawStage || "").toLowerCase().trim();
-      if (s.includes("deliver") && !s.includes("out for") && !s.includes("undeliver")) return 3;
-      if (s.includes("arriv") || s.includes("out for") || s.includes("hub") || s.includes("destination")) return 2;
-      if (s.includes("transit") || s.includes("dispatch") || s.includes("inscan") || s.includes("bagged")) return 1;
-      if (s.includes("book") || s.includes("confirm") || s.includes("order")) return 0;
+      if (s.includes("deliver") && !s.includes("out for") && !s.includes("out_for") && !s.includes("undeliver")) return 3;
+      if (s.includes("arriv") || s.includes("out for") || s.includes("out_for") || s.includes("inscanned_at_cp") || s.includes("hub") || s.includes("destination")) return 2;
+      if (s.includes("transit") || s.includes("dispatch") || s.includes("inscan") || s.includes("outscan") || s.includes("bagged")) return 1;
+      if (s.includes("book") || s.includes("confirm") || s.includes("order") || s.includes("ready_for")) return 0;
       return 1;
     }
 
@@ -516,8 +547,8 @@
           return parsed.map(item => ({
             source: item.source || item.from || FIXED_ORIGIN,
             dest: item.dest || item.to || fallbackDst,
-            status: item.status || fallbackStatus,
-            date: item.date || item.time || fallbackDate
+            status: formatStatusLabel(item.status || fallbackStatus),
+            date: formatIstDateTime(item.date || item.time || fallbackDate)
           }));
         }
       } catch (_) {}
@@ -529,8 +560,8 @@
           return {
             source: cols[0] || FIXED_ORIGIN,
             dest: cols[1] || fallbackDst,
-            status: cols[2] || fallbackStatus,
-            date: cols[3] || fallbackDate
+            status: formatStatusLabel(cols[2] || fallbackStatus),
+            date: formatIstDateTime(cols[3] || fallbackDate)
           };
         });
       }
@@ -540,15 +571,14 @@
     function extractScanRows(live) {
       if (!live) return [];
       const candidates = [
-        live,
-        live.scans,
         live.statuses,
+        live.scans,
         live.history,
         live.tracking,
         live.events,
         live.checkpoints,
-        live.data,
-        live.result,
+        Array.isArray(live.data) ? live.data : null,
+        Array.isArray(live) ? live : null,
         live.shipment?.scans,
         live.shipment?.history
       ];
@@ -594,7 +624,7 @@
           <div class="box-card">
             <div class="box-hdr"><span>${esc(DOMESTIC_BRAND)}</span></div>
             <div style="padding:14px; font-size:13px; color:#334155;">
-              Open using your tracking link (example: <code>track.html?awb=24935901&amp;partner=speedandsafe</code>).
+              Open using your tracking link (example: <code>track.html?awb=26018100046483</code>).
             </div>
           </div>
         `;
@@ -608,6 +638,7 @@
       const brandName = isIntl ? INTL_BRAND : DOMESTIC_BRAND;
 
       const live = await fetchLiveData(modeKey, awb);
+      const orderInfo = live?.orderInformation || {};
       const liveRows = extractScanRows(live);
       const firstRow = liveRows[0] || (live && typeof live === "object" ? live : {});
 
@@ -616,16 +647,24 @@
         params.get("place") ||
         params.get("city") ||
         params.get("address") ||
+        orderInfo?.destinationLocation?.city ||
         live?.destination ||
         live?.place ||
         live?.consigneeplace ||
-        live?.destinationLocation?.city ||
+        firstRow.cpDetails?.cpCity ||
         firstRow.dest ||
         firstRow.consigneeplace ||
         firstRow.destination ||
         "";
 
-      const rawConsignee = params.get("receiver") || params.get("consignee") || firstRow.consignee || live?.receiver || "";
+      const rawConsignee =
+        params.get("receiver") ||
+        params.get("consignee") ||
+        orderInfo?.receiverDetails?.receiver_name ||
+        firstRow.consignee ||
+        live?.receiver ||
+        "";
+
       if (!rawDest && rawConsignee.includes(" - ")) {
         rawDest = rawConsignee.split(" - ").pop().trim();
       }
@@ -635,6 +674,7 @@
       const consignorName = cleanText(
         params.get("sender") ||
         params.get("consignor") ||
+        orderInfo?.senderDetails?.sender_name ||
         firstRow.consignor ||
         live?.sender ||
         "BB HOLDING"
@@ -650,7 +690,7 @@
         params.get("type") ||
         firstRow.doctype ||
         live?.doctype ||
-        live?.parcelType ||
+        orderInfo?.type ||
         (isIntl ? "International Parcel" : "Docx/Standard")
       );
 
@@ -664,13 +704,14 @@
       const consigneeContact = cleanText(
         params.get("receiver_phone") ||
         params.get("r_contact") ||
+        orderInfo?.receiverDetails?.receiver_mobile ||
         firstRow.consigneecontact ||
         live?.contact ||
         "-"
       );
 
       const explicitStageParam = (params.get("stage") || params.get("status") || "").trim();
-      const latestLiveStatus = firstRow.status || firstRow.process || firstRow.category || live?.status || live?.currentStatus || "";
+      const latestLiveStatus = firstRow.status || firstRow.category || live?.status || live?.currentStatus || "";
       const latestStatusRaw = explicitStageParam || latestLiveStatus || "In Transit";
       const activeIdx = getStageIndex(latestStatusRaw);
 
@@ -697,19 +738,24 @@
         `;
       }).join("");
 
-      const fallbackDate = cleanText(params.get("date") || live?.bookingDate || live?.bookedAt || "-");
-      const statusDisplay = cleanText(explicitStageParam || latestLiveStatus || stages[activeIdx].label);
+      const fallbackDate = formatIstDateTime(params.get("date") || live?.bookingDate || orderInfo?.createdAt || "-");
+      const statusDisplay = formatStatusLabel(explicitStageParam || latestLiveStatus || stages[activeIdx].label);
       const urlScans = parseUrlScans(params.get("scans") || params.get("history") || "", toLocation, statusDisplay, fallbackDate);
 
       const displayRows = urlScans.length
         ? urlScans
         : (liveRows.length
-          ? liveRows.map(r => ({
-              source: cleanText(r.source || r.location || r.origin || FIXED_ORIGIN),
-              dest: cleanText(r.dest || r.destination || r.nextLocation || toLocation),
-              status: cleanText(r.status || r.process || r.category || statusDisplay),
-              date: String(r.processdate || r.date || r.datetime || r.createdAt || r.time || "-")
-            }))
+          ? liveRows.map(r => {
+              const rowLoc = cleanText(r.location || r.dest || r.destination || toLocation || FIXED_ORIGIN);
+              const rowSub = cleanText(r.subcategory || r.status || r.process || r.category || statusDisplay);
+              const rowTime = formatIstDateTime(r.createdAt || r.processdate || r.date || r.statusTimestamp || r.time || "-");
+              return {
+                source: FIXED_ORIGIN,
+                dest: rowLoc,
+                status: `${formatStatusLabel(r.status || r.category || statusDisplay)}${rowSub && !formatStatusLabel(r.status || "").toLowerCase().includes(rowSub.toLowerCase()) ? ` - ${rowSub}` : ""}`,
+                date: rowTime
+              };
+            })
           : [{
               source: FIXED_ORIGIN,
               dest: toLocation,

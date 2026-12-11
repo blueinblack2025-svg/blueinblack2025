@@ -43,7 +43,6 @@
       margin: 0 auto;
     }
 
-    /* Top Bar */
     .topbar {
       background: #0d1017;
       border: 1px solid #1e293b;
@@ -116,7 +115,6 @@
       font-weight: 800;
     }
 
-    /* Main Sheet */
     .sheet {
       background: #f1f5f9;
       border-radius: 12px;
@@ -135,7 +133,6 @@
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
-    /* Shipment Header */
     .ship-top {
       display: flex;
       flex-wrap: wrap;
@@ -149,9 +146,6 @@
       font-size: 16px;
       font-weight: 800;
       color: var(--navy);
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .booked-pill {
@@ -214,7 +208,6 @@
       border-radius: 5px;
     }
 
-    /* Source & Destination */
     .route-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -235,7 +228,6 @@
       color: var(--text-main);
     }
 
-    /* EDD Strip */
     .edd-strip {
       background: var(--bg-soft);
       border: 1px solid var(--border);
@@ -276,7 +268,6 @@
       color: #334155;
     }
 
-    /* Specs Row */
     .specs-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -299,7 +290,6 @@
       color: var(--text-main);
     }
 
-    /* Sender / Receiver Sub-Card */
     .party-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -337,7 +327,6 @@
       font-weight: 700;
     }
 
-    /* Action Buttons */
     .action-bar {
       display: flex;
       flex-wrap: wrap;
@@ -380,15 +369,11 @@
       color: var(--green-txt);
     }
 
-    /* Travel Info Table */
     .travel-head {
       font-size: 16px;
       font-weight: 800;
       color: var(--navy);
       margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .table-scroll {
@@ -494,7 +479,7 @@
       const p = String(rawPartner || "").toLowerCase().trim();
       const code = String(awb || "").trim();
 
-      if (p.includes("speed") || p.includes("gokulam")) return "speedandsafe";
+      if (p.includes("speed") || p.includes("gokulam") || p.includes("safe")) return "speedandsafe";
       if (p.includes("intl") || p.includes("internat") || p.includes("atlant")) return "intl";
       if (p.includes("india") || p.includes("post") || p.includes("ip")) return "indiapost";
       if (p.includes("maruti") || p.includes("sm") || p.includes("shree")) return "shreemaruti";
@@ -507,15 +492,15 @@
     function getPortalUrl(partner, awb) {
       const enc = encodeURIComponent(awb);
       if (partner === "speedandsafe") {
-        return `https://erp.gokulamspeedandsafe.com/online/getconsignmentstatus?consignmentno=${enc}`;
+        return `https://www.gokulamspeedandsafe.com/speedandsafe-tracking/?awb=${enc}`;
       }
       if (partner === "indiapost") {
-        return "https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx";
+        return "https://www.indiapost.gov.in/_layouts/15/DOP.Portal.Tracking/TrackConsignment.aspx";
       }
       if (partner === "intl") {
         return `https://wa.me/${SUPPORT_WA}?text=${encodeURIComponent("Hi " + INTL_NAME + ", tracking update for AWB: " + awb)}`;
       }
-      return "https://www.shreemaruti.com/track/";
+      return "https://shreemaruti.com/track-shipment/";
     }
 
     function getServiceTitle(partner) {
@@ -543,36 +528,37 @@
           <div class="section-card">
             <div class="ship-title">Shipment Info</div>
             <p style="margin-top:8px; font-size:13px; color:#475569;">
-              Open using the booking tracking link sent to customer (example: <code>track.html?awb=YOUR_AWB&amp;partner=shreemaruti</code>).
+              Open using the booking tracking link sent to customer (example: <code>track.html?awb=YOUR_AWB&amp;partner=speedandsafe</code>).
             </p>
           </div>
         `;
         return;
       }
 
-      const partner = detectPartner(params.get("partner") || params.get("courier") || params.get("service") || "", awb);
+      const rawPartner = params.get("partner") || params.get("courier") || params.get("service") || params.get("type") || "";
+      const partner = detectPartner(rawPartner, awb);
       const serviceName = getServiceTitle(partner);
       const portalUrl = getPortalUrl(partner, awb);
       const is922 = awb === "9221442890";
 
       const statusBadge = cleanText(params.get("status") || (is922 ? "IN TRANSIT" : "BOOKED / DISPATCHED"));
       const modeBadge = cleanText(params.get("mode") || (partner === "intl" ? "INTERNATIONAL" : "FORWARD"));
-      const bookedAt = cleanText(params.get("booked") || params.get("date") || (is922 ? "09-12-2026" : "-"));
-      const sourceHub = cleanText(params.get("from") || params.get("origin") || (partner === "intl" ? "COCHIN" : "PATHANAMTHITTA"));
+      const bookedAt = cleanText(params.get("booked") || params.get("booked_at") || params.get("date") || (is922 ? "09-12-2026" : "-"));
+      const sourceHub = cleanText(params.get("from") || params.get("source") || params.get("origin") || (partner === "intl" ? "COCHIN" : "PATHANAMTHITTA"));
       const destHub = cleanText(params.get("to") || params.get("dest") || params.get("destination") || (is922 ? "GREAT BRITAIN" : partner === "intl" ? "INTERNATIONAL" : "INDIA"));
 
-      const plannedEdd = cleanText(params.get("edd") || "-");
-      const revisedEdd = cleanText(params.get("rev_edd") || "-");
-      const deliveredDate = cleanText(params.get("del_date") || "-");
+      const plannedEdd = cleanText(params.get("edd") || params.get("planned_edd") || "-");
+      const revisedEdd = cleanText(params.get("rev_edd") || params.get("revised_edd") || "-");
+      const deliveredDate = cleanText(params.get("del_date") || params.get("delivered_date") || "-");
 
       const bookingType = cleanText(params.get("booking_type") || "Courier");
       const serviceType = cleanText(params.get("service_type") || (partner === "intl" ? "International Air" : "Standard"));
-      const fromPin = cleanText(params.get("from_pin") || "-");
-      const toPin = cleanText(params.get("to_pin") || "-");
+      const fromPin = cleanText(params.get("from_pin") || params.get("from_pincode") || params.get("pin_from") || "-");
+      const toPin = cleanText(params.get("to_pin") || params.get("to_pincode") || params.get("pin_to") || "-");
 
-      const senderName = cleanText(params.get("sender") || "");
-      const receiverName = cleanText(params.get("receiver") || "");
-      const remarkText = cleanText(params.get("remark") || params.get("dispatch") || `${serviceName} • ${UNIFIED_LABEL}`);
+      const senderName = cleanText(params.get("sender") || params.get("s_name") || "");
+      const receiverName = cleanText(params.get("receiver") || params.get("r_name") || "");
+      const remarkText = cleanText(params.get("remark") || params.get("remarks") || params.get("dispatch") || `${serviceName} • ${UNIFIED_LABEL}`);
 
       const partyHtml = (senderName || receiverName)
         ? `

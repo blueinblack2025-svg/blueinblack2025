@@ -105,7 +105,7 @@
           <label for="courierSelect">Service Network</label>
           <select id="courierSelect" onchange="runTracking(true)">
             <option value="auto">BB DOMESTIC &amp; INTERNATIONAL (Auto)</option>
-            <option value="intl">BB DOMESTIC &amp; INTERNATIONAL — Global</option>
+            <option value="intl">BB DOMESTIC &amp; INTERNATIONAL — International</option>
             <option value="domestic">BB DOMESTIC &amp; INTERNATIONAL — Domestic</option>
           </select>
         </div>
@@ -121,9 +121,10 @@
   <script>
     const WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
     const UNIFIED_SERVICE_LABEL = "BB DOMESTIC & INTERNATIONAL";
+    const INTL_BRAND_NAME = "BLUEIN BLACK INTERNATIONAL";
 
     function sanitizeText(val) {
-      return String(val ?? "").replace(/atlantics?|atlantic/gi, "BLUEIN BLACK INTERNATIONAL");
+      return String(val ?? "").replace(/atlantics?|atlantic/gi, INTL_BRAND_NAME);
     }
 
     function esc(v) {
@@ -169,36 +170,68 @@
       if (!root) return null;
 
       if (workerKey === "atlantics") {
-        const ship = root?.shipment || root?.data?.shipment || (typeof root === "object" && !Array.isArray(root) ? root : null);
-        const scans = Array.isArray(ship?.scans) ? ship.scans : (Array.isArray(root?.scans) ? root.scans : []);
-        const hasShipmentInfo = Boolean(ship && (ship.awb || ship.status || ship.current_status || ship.destination || ship.origin || scans.length));
-        if (!hasShipmentInfo) return null;
+        const container = root?.data && typeof root.data === "object" ? root.data : root;
+        const ship =
+          (container?.shipment && typeof container.shipment === "object" ? container.shipment : null) ||
+          (container?.tracking && typeof container.tracking === "object" ? container.tracking : null) ||
+          (container && typeof container === "object" && !Array.isArray(container) ? container : null);
+
+        const scans =
+          (Array.isArray(ship?.scans) && ship.scans) ||
+          (Array.isArray(ship?.events) && ship.events) ||
+          (Array.isArray(container?.scans) && container.scans) ||
+          (Array.isArray(root?.scans) && root.scans) ||
+          [];
+
+        const hasMeaningfulData = Boolean(
+          ship &&
+          (ship.awb ||
+            ship.tracking_id ||
+            ship.status ||
+            ship.current_status ||
+            ship.destination ||
+            ship.dest ||
+            ship.origin ||
+            ship.source ||
+            ship.weight ||
+            scans.length)
+        );
+
+        if (!hasMeaningfulData) return null;
 
         const origin = ship.origin || ship.source || ship.from || "COCHIN";
         const dest = ship.destination || ship.dest || ship.to || "INTERNATIONAL";
-        const statusText = ship.status || ship.current_status || (scans[0]?.status) || "Booked / In Transit";
+        const weightStr = ship.weight ? ` • Weight: ${ship.weight}` : "";
+        const modeStr = ship.service || ship.mode || ship.carrier || "INTERNATIONAL PARCEL";
+        const latestScan = scans[0] || {};
+        const statusText =
+          ship.status ||
+          ship.current_status ||
+          latestScan.status ||
+          latestScan.event ||
+          "Booked / In Transit";
 
         const scanRows = scans.length
           ? scans.map(ev => `
               <tr>
-                <td>${fmtDate(ev.date || ev.createdAt || ev.time, ev.timestamp)}</td>
-                <td><span class="pill">${esc(ev.status || ev.event || "Update")}</span></td>
-                <td>${esc(ev.location || ev.hub || origin)}</td>
-                <td>${esc(ev.remarks || ev.details || statusText)}</td>
+                <td>${fmtDate(ev.date || ev.createdAt || ev.time || ev.datetime, ev.timestamp)}</td>
+                <td><span class="pill">${esc(ev.status || ev.event || "Scan Update")}</span></td>
+                <td>${esc(ev.location || ev.hub || ev.city || origin)}</td>
+                <td>${esc(ev.remarks || ev.details || ev.description || statusText)}</td>
               </tr>
             `).join("")
           : `
               <tr>
-                <td>${fmtDate(ship.date || ship.booking_date || new Date().toISOString())}</td>
+                <td>${fmtDate(ship.date || ship.booking_date || ship.createdAt || new Date().toISOString())}</td>
                 <td><span class="pill">${esc(statusText)}</span></td>
                 <td>${esc(`${origin} → ${dest}`)}</td>
-                <td>${esc(`AWB ${awb} • ${UNIFIED_SERVICE_LABEL}`)}</td>
+                <td>${esc(`AWB ${awb} • ${UNIFIED_SERVICE_LABEL} • ${modeStr}${weightStr}`)}</td>
               </tr>
             `;
 
         return `
           <div class="meta-grid">
-            <div class="meta-card"><small>AWB / Tracking No</small><strong>${esc(ship.awb || awb)}</strong></div>
+            <div class="meta-card"><small>AWB / Tracking No</small><strong>${esc(ship.awb || ship.tracking_id || awb)}</strong></div>
             <div class="meta-card"><small>Service</small><strong>${esc(UNIFIED_SERVICE_LABEL)}</strong></div>
             <div class="meta-card"><small>Current Status</small><strong>${esc(statusText)}</strong></div>
             <div class="meta-card"><small>Origin &rarr; Destination</small><strong>${esc(`${origin} → ${dest}`)}</strong></div>

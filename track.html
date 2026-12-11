@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Track Shipment | BB HOLDING — BLUEIN BLACK LOGISTICS</title>
+  <title>Track Shipment | BB HOLDING — BB DOMESTIC &amp; INTERNATIONAL</title>
   <link rel="icon" type="image/png" href="favicon-b.png?v=12" />
   <style>
     :root {
@@ -80,7 +80,7 @@
         <img src="bnb-logo.png" alt="BB HOLDING" onerror="this.style.display='none'" />
         <div>
           <strong>BB HOLDING</strong>
-          <span>BLUEIN BLACK DOMESTIC &amp; INTERNATIONAL</span>
+          <span>BB DOMESTIC &amp; INTERNATIONAL</span>
         </div>
       </a>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -92,7 +92,7 @@
 
     <div class="track-card">
       <div class="track-head">
-        <h1>Live Shipment Tracking &mdash; BLUEIN BLACK DOMESTIC &amp; INTERNATIONAL</h1>
+        <h1>Live Shipment Tracking &mdash; BB DOMESTIC &amp; INTERNATIONAL</h1>
         <span class="live-badge">&#9679; LIVE TRACKING</span>
       </div>
 
@@ -102,20 +102,11 @@
           <input type="text" id="awbInput" placeholder="Enter AWB / Consignment Number" />
         </div>
         <div>
-          <label for="courierSelect">Selected Courier Service</label>
+          <label for="courierSelect">Service Network</label>
           <select id="courierSelect" onchange="runTracking(true)">
-            <option value="blueinblackintl">BLUEIN BLACK INTERNATIONAL</option>
-            <option value="speedandsafe">Sree Gokulam Speed &amp; Safe</option>
-            <option value="shreemaruti">Shree Maruti Courier</option>
-            <option value="delhivery">Delhivery</option>
-            <option value="indiapost">India Post</option>
-            <option value="xpressbees">Xpressbees</option>
-            <option value="amazon">Amazon Shipping</option>
-            <option value="shadowfax">Shadowfax</option>
-            <option value="dhl">DHL Express</option>
-            <option value="fedex">FedEx Express</option>
-            <option value="aramex">Aramex</option>
-            <option value="ups">UPS</option>
+            <option value="auto">BB DOMESTIC &amp; INTERNATIONAL (Auto)</option>
+            <option value="intl">BB DOMESTIC &amp; INTERNATIONAL — Global</option>
+            <option value="domestic">BB DOMESTIC &amp; INTERNATIONAL — Domestic</option>
           </select>
         </div>
         <div>
@@ -129,68 +120,7 @@
 
   <script>
     const WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
-
-    const SERVICE_CONFIG = {
-      blueinblackintl: { label: "BLUEIN BLACK INTERNATIONAL", type: "worker", workerKey: "atlantics" },
-      atlantics: { label: "BLUEIN BLACK INTERNATIONAL", type: "worker", workerKey: "atlantics" },
-      international: { label: "BLUEIN BLACK INTERNATIONAL", type: "worker", workerKey: "atlantics" },
-      intl: { label: "BLUEIN BLACK INTERNATIONAL", type: "worker", workerKey: "atlantics" },
-      speedandsafe: { label: "Sree Gokulam Speed & Safe", type: "worker", workerKey: "speedandsafe" },
-      shreemaruti: { label: "Shree Maruti Courier", type: "worker", workerKey: "shreemaruti" },
-      delhivery: { label: "Delhivery", type: "worker", workerKey: "delhivery" },
-      indiapost: {
-        label: "India Post",
-        type: "portal",
-        note: "Consignment copied. Open India Post tracking below.",
-        copy: true,
-        url: (awb) => `https://www.track91.com/india-post/track?n=${encodeURIComponent(awb)}`
-      },
-      xpressbees: {
-        label: "Xpressbees",
-        type: "portal",
-        note: "AWB copied. Paste on Xpressbees tracking portal.",
-        copy: true,
-        url: () => "https://www.xpressbees.com/shipment/tracking"
-      },
-      amazon: {
-        label: "Amazon Shipping",
-        type: "portal",
-        note: "Tracking ID copied. Paste on Amazon Shipping portal.",
-        copy: true,
-        url: () => "https://track.amazon.in/"
-      },
-      shadowfax: {
-        label: "Shadowfax",
-        type: "portal",
-        note: "AWB copied. Paste on Shadowfax tracking portal.",
-        copy: true,
-        url: () => "https://tracker.shadowfax.in/#/"
-      },
-      dhl: {
-        label: "DHL Express",
-        type: "portal",
-        note: "Open DHL Express live shipment tracking.",
-        url: (awb) => `https://www.dhl.com/in-en/home/tracking.html?tracking-id=${encodeURIComponent(awb)}&submit=1`
-      },
-      fedex: {
-        label: "FedEx Express",
-        type: "portal",
-        note: "Open FedEx Express live shipment tracking.",
-        url: (awb) => `https://www.fedex.com/fedextrack/?trknbr=${encodeURIComponent(awb)}`
-      },
-      aramex: {
-        label: "Aramex",
-        type: "portal",
-        note: "Open Aramex live shipment tracking.",
-        url: (awb) => `https://www.aramex.com/us/en/track/results?mode=0&ShipmentNumber=${encodeURIComponent(awb)}`
-      },
-      ups: {
-        label: "UPS",
-        type: "portal",
-        note: "Open UPS live shipment tracking.",
-        url: (awb) => `https://www.ups.com/track?tracknum=${encodeURIComponent(awb)}`
-      }
-    };
+    const UNIFIED_SERVICE_LABEL = "BB DOMESTIC & INTERNATIONAL";
 
     function sanitizeText(val) {
       return String(val ?? "").replace(/atlantics?|atlantic/gi, "BLUEIN BLACK INTERNATIONAL");
@@ -210,29 +140,15 @@
       return esc(d.toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true }));
     }
 
-    function resolvePartnerFromParam(rawParam, awb) {
-      const p = String(rawParam || "").toLowerCase().trim();
-      if (p) {
-        if (p.includes("atlant") || p.includes("intl") || p.includes("internat") || p === "blueinblackintl") return "blueinblackintl";
-        if (p.includes("gokulam") || p.includes("speed")) return "speedandsafe";
-        if (p.includes("maruti")) return "shreemaruti";
-        if (p.includes("delhiv")) return "delhivery";
-        if (p.includes("post")) return "indiapost";
-        if (p.includes("xpress")) return "xpressbees";
-        if (p.includes("amazon")) return "amazon";
-        if (p.includes("shadow")) return "shadowfax";
-        if (p.includes("dhl")) return "dhl";
-        if (p.includes("fedex")) return "fedex";
-        if (p.includes("aramex")) return "aramex";
-        if (p.includes("ups")) return "ups";
-        if (SERVICE_CONFIG[p]) return p;
-      }
-
+    function getAutoBackendOrder(awb, mode) {
       const clean = String(awb || "").trim();
-      if (/^922\d{7,}$/.test(clean)) return "blueinblackintl";
-      if (/^[A-Z]{2}\d{9}[A-Z]{2}$/i.test(clean)) return "indiapost";
-      if (/^1Z[0-9A-Z]{16}$/i.test(clean)) return "ups";
-      return "speedandsafe";
+      if (mode === "intl" || /^922\d{7,}$/.test(clean) || /^[A-Z]{3,}\d{6,}$/i.test(clean)) {
+        return ["atlantics", "speedandsafe", "shreemaruti", "delhivery"];
+      }
+      if (mode === "domestic") {
+        return ["speedandsafe", "shreemaruti", "delhivery", "atlantics"];
+      }
+      return ["speedandsafe", "shreemaruti", "delhivery", "atlantics"];
     }
 
     async function queryWorker(workerKey, awb) {
@@ -244,130 +160,123 @@
       if (!res.ok) {
         throw new Error(parsed?.error || `Worker HTTP ${res.status}`);
       }
-      if (!parsed) {
-        throw new Error("Non-JSON response from tracking worker");
-      }
       return parsed;
     }
 
-    function renderIntlShipment(awb, label, root) {
-      const ship = root?.shipment || root?.data?.shipment || root?.data || root || {};
-      const scans = Array.isArray(ship?.scans) ? ship.scans : (Array.isArray(root?.scans) ? root.scans : []);
-      const origin = ship.origin || ship.source || ship.from || "COCHIN";
-      const dest = ship.destination || ship.dest || ship.to || "INTERNATIONAL";
-      const weight = ship.weight || ship.kg || "";
-      const serviceMode = ship.service || ship.mode || "INTERNATIONAL EXPRESS";
-      const statusText = ship.status || ship.current_status || (scans[0]?.status) || "Booked / In Transit";
-
-      const scanRows = scans.length
-        ? scans.map(ev => `
-            <tr>
-              <td>${fmtDate(ev.date || ev.createdAt || ev.time, ev.timestamp)}</td>
-              <td><span class="pill">${esc(ev.status || ev.event || "Update")}</span></td>
-              <td>${esc(ev.location || ev.hub || origin)}</td>
-              <td>${esc(ev.remarks || ev.details || statusText)}</td>
-            </tr>
-          `).join("")
-        : `
-            <tr>
-              <td>${fmtDate(ship.date || ship.booking_date || new Date().toISOString())}</td>
-              <td><span class="pill">${esc(statusText)}</span></td>
-              <td>${esc(`${origin} → ${dest}`)}</td>
-              <td>${esc(`AWB ${awb} • ${label}${weight ? " (" + weight + ")" : ""} • ${serviceMode}`)}</td>
-            </tr>
-          `;
-
-      return `
-        <div class="meta-grid">
-          <div class="meta-card"><small>AWB / Tracking No</small><strong>${esc(ship.awb || awb)}</strong></div>
-          <div class="meta-card"><small>Service</small><strong>${esc(label)}</strong></div>
-          <div class="meta-card"><small>Current Status</small><strong>${esc(statusText)}</strong></div>
-          <div class="meta-card"><small>Origin &rarr; Destination</small><strong>${esc(`${origin} → ${dest}`)}</strong></div>
-        </div>
-        <table>
-          <thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location / Hub</th><th>Shipment Details</th></tr></thead>
-          <tbody>${scanRows}</tbody>
-        </table>
-      `;
-    }
-
-    function renderWorkerData(workerKey, awb, label, json) {
-      const root = json?.data !== undefined ? json.data : json;
+    function tryExtractResult(workerKey, awb, json) {
+      if (!json || json.ok === false) return null;
+      const root = json.data !== undefined ? json.data : json;
+      if (!root) return null;
 
       if (workerKey === "atlantics") {
-        if (!root || (typeof root === "object" && Object.keys(root).length === 0)) return null;
-        return renderIntlShipment(awb, label, root);
+        const ship = root?.shipment || root?.data?.shipment || (typeof root === "object" && !Array.isArray(root) ? root : null);
+        const scans = Array.isArray(ship?.scans) ? ship.scans : (Array.isArray(root?.scans) ? root.scans : []);
+        const hasShipmentInfo = Boolean(ship && (ship.awb || ship.status || ship.current_status || ship.destination || ship.origin || scans.length));
+        if (!hasShipmentInfo) return null;
+
+        const origin = ship.origin || ship.source || ship.from || "COCHIN";
+        const dest = ship.destination || ship.dest || ship.to || "INTERNATIONAL";
+        const statusText = ship.status || ship.current_status || (scans[0]?.status) || "Booked / In Transit";
+
+        const scanRows = scans.length
+          ? scans.map(ev => `
+              <tr>
+                <td>${fmtDate(ev.date || ev.createdAt || ev.time, ev.timestamp)}</td>
+                <td><span class="pill">${esc(ev.status || ev.event || "Update")}</span></td>
+                <td>${esc(ev.location || ev.hub || origin)}</td>
+                <td>${esc(ev.remarks || ev.details || statusText)}</td>
+              </tr>
+            `).join("")
+          : `
+              <tr>
+                <td>${fmtDate(ship.date || ship.booking_date || new Date().toISOString())}</td>
+                <td><span class="pill">${esc(statusText)}</span></td>
+                <td>${esc(`${origin} → ${dest}`)}</td>
+                <td>${esc(`AWB ${awb} • ${UNIFIED_SERVICE_LABEL}`)}</td>
+              </tr>
+            `;
+
+        return `
+          <div class="meta-grid">
+            <div class="meta-card"><small>AWB / Tracking No</small><strong>${esc(ship.awb || awb)}</strong></div>
+            <div class="meta-card"><small>Service</small><strong>${esc(UNIFIED_SERVICE_LABEL)}</strong></div>
+            <div class="meta-card"><small>Current Status</small><strong>${esc(statusText)}</strong></div>
+            <div class="meta-card"><small>Origin &rarr; Destination</small><strong>${esc(`${origin} → ${dest}`)}</strong></div>
+          </div>
+          <table>
+            <thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location / Hub</th><th>Shipment Details</th></tr></thead>
+            <tbody>${scanRows}</tbody>
+          </table>
+        `;
       }
 
       if (workerKey === "speedandsafe") {
         const rows = Array.isArray(root) ? root : (Array.isArray(root?.data) ? root.data : []);
-        if (rows.length) {
-          const first = rows[0];
-          const bodyRows = rows.map(r => `
-            <tr>
-              <td>${esc(r.processdate || r.date || "-")}</td>
-              <td><span class="pill">${esc((r.status || "Updated").trim())}</span></td>
-              <td>${esc(`${r.source || ""} ${r.dest ? "→ " + r.dest : ""}`.trim() || "-")}</td>
-              <td>${esc(r.remarks || r.branchcontact || "-")}</td>
-            </tr>
-          `).join("");
-          return `
-            <div class="meta-grid">
-              <div class="meta-card"><small>Consignment</small><strong>${esc(first.consignmentno || awb)}</strong></div>
-              <div class="meta-card"><small>Service</small><strong>${esc(label)}</strong></div>
-              <div class="meta-card"><small>Latest Status</small><strong>${esc((first.status || "Updated").trim())}</strong></div>
-              <div class="meta-card"><small>Route</small><strong>${esc(`${first.source || "-"} → ${first.dest || "-"}`)}</strong></div>
-            </div>
-            <table><thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location</th><th>Remarks</th></tr></thead><tbody>${bodyRows}</tbody></table>
-          `;
-        }
+        if (!rows.length) return null;
+        const first = rows[0];
+        const bodyRows = rows.map(r => `
+          <tr>
+            <td>${esc(r.processdate || r.date || "-")}</td>
+            <td><span class="pill">${esc((r.status || "Updated").trim())}</span></td>
+            <td>${esc(`${r.source || ""} ${r.dest ? "→ " + r.dest : ""}`.trim() || "-")}</td>
+            <td>${esc(r.remarks || r.branchcontact || "-")}</td>
+          </tr>
+        `).join("");
+        return `
+          <div class="meta-grid">
+            <div class="meta-card"><small>Consignment</small><strong>${esc(first.consignmentno || awb)}</strong></div>
+            <div class="meta-card"><small>Service</small><strong>${esc(UNIFIED_SERVICE_LABEL)}</strong></div>
+            <div class="meta-card"><small>Latest Status</small><strong>${esc((first.status || "Updated").trim())}</strong></div>
+            <div class="meta-card"><small>Route</small><strong>${esc(`${first.source || "-"} → ${first.dest || "-"}`)}</strong></div>
+          </div>
+          <table><thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location</th><th>Remarks</th></tr></thead><tbody>${bodyRows}</tbody></table>
+        `;
       }
 
       if (workerKey === "shreemaruti") {
         const info = root?.orderInformation || root?.data?.orderInformation || (root?.trackingId ? root : null);
         const scans = root?.statuses || root?.data?.statuses || info?.statuses || [];
-        if (info || (Array.isArray(scans) && scans.length)) {
-          const latest = scans[0] || {};
-          const bodyRows = Array.isArray(scans) && scans.length
-            ? scans.map(ev => `
-                <tr>
-                  <td>${fmtDate(ev.createdAt || ev.updatedAt, ev.statusTimestamp)}</td>
-                  <td><span class="pill">${esc((ev.category || ev.status || "In Transit").replace(/_/g, " "))}</span></td>
-                  <td>${esc(ev.location || "-")}</td>
-                  <td>${esc((ev.subcategory || ev.event || "-").trim())}</td>
-                </tr>
-              `).join("")
-            : `<tr><td>-</td><td><span class="pill">Active</span></td><td>${esc(info?.destinationLocation?.city || "-")}</td><td>Shipment active</td></tr>`;
+        if (!info && (!Array.isArray(scans) || !scans.length)) return null;
+        const latest = scans[0] || {};
+        const bodyRows = Array.isArray(scans) && scans.length
+          ? scans.map(ev => `
+              <tr>
+                <td>${fmtDate(ev.createdAt || ev.updatedAt, ev.statusTimestamp)}</td>
+                <td><span class="pill">${esc((ev.category || ev.status || "In Transit").replace(/_/g, " "))}</span></td>
+                <td>${esc(ev.location || "-")}</td>
+                <td>${esc((ev.subcategory || ev.event || "-").trim())}</td>
+              </tr>
+            `).join("")
+          : `<tr><td>-</td><td><span class="pill">Active</span></td><td>${esc(info?.destinationLocation?.city || "-")}</td><td>Shipment active</td></tr>`;
 
-          return `
-            <div class="meta-grid">
-              <div class="meta-card"><small>Tracking ID</small><strong>${esc(info?.trackingId || awb)}</strong></div>
-              <div class="meta-card"><small>Service</small><strong>${esc(label)}</strong></div>
-              <div class="meta-card"><small>Latest Status</small><strong>${esc((latest.category || latest.status || "Active").replace(/_/g, " "))}</strong></div>
-              <div class="meta-card"><small>Origin &rarr; Destination</small><strong>${esc(`${info?.sourceLocation?.city || "-"} → ${info?.destinationLocation?.city || "-"}`)}</strong></div>
-            </div>
-            <table><thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location / Hub</th><th>Details</th></tr></thead><tbody>${bodyRows}</tbody></table>
-          `;
-        }
+        return `
+          <div class="meta-grid">
+            <div class="meta-card"><small>Tracking ID</small><strong>${esc(info?.trackingId || awb)}</strong></div>
+            <div class="meta-card"><small>Service</small><strong>${esc(UNIFIED_SERVICE_LABEL)}</strong></div>
+            <div class="meta-card"><small>Latest Status</small><strong>${esc((latest.category || latest.status || "Active").replace(/_/g, " "))}</strong></div>
+            <div class="meta-card"><small>Origin &rarr; Destination</small><strong>${esc(`${info?.sourceLocation?.city || "-"} → ${info?.destinationLocation?.city || "-"}`)}</strong></div>
+          </div>
+          <table><thead><tr><th>Date &amp; Time</th><th>Status</th><th>Location / Hub</th><th>Details</th></tr></thead><tbody>${bodyRows}</tbody></table>
+        `;
       }
 
       if (workerKey === "delhivery") {
         const list = Array.isArray(root) ? root : (Array.isArray(root?.ShipmentData) ? root.ShipmentData.map(x => x.Shipment || x) : (Array.isArray(root?.data) ? root.data : (root?.shipment || root?.package ? [root.shipment || root.package] : [])));
-        if (list.length) {
-          const pkg = list[0] || {};
-          const st = pkg.status?.status || pkg.current_status || pkg.status || "In Transit";
-          return `
-            <div class="meta-grid">
-              <div class="meta-card"><small>Waybill / AWB</small><strong>${esc(pkg.waybill || pkg.awb || awb)}</strong></div>
-              <div class="meta-card"><small>Service</small><strong>${esc(label)}</strong></div>
-              <div class="meta-card"><small>Latest Status</small><strong>${esc(String(st))}</strong></div>
-              <div class="meta-card"><small>Route</small><strong>${esc(`${pkg.origin || "-"} → ${pkg.destination || "-"}`)}</strong></div>
-            </div>
-            <div style="background:#fff; padding:10px 12px; border-radius:6px; border:1px solid #e2e8f0; font-size:12.5px;">
-              Status: <strong>${esc(String(st))}</strong> &bull; ${esc(pkg.status?.instructions || "Tracked via BLUEIN BLACK LOGISTICS")}
-            </div>
-          `;
-        }
+        if (!list.length || !list[0]) return null;
+        const pkg = list[0];
+        const st = pkg.status?.status || pkg.current_status || pkg.status;
+        if (!st && !pkg.waybill && !pkg.awb) return null;
+        return `
+          <div class="meta-grid">
+            <div class="meta-card"><small>Waybill / AWB</small><strong>${esc(pkg.waybill || pkg.awb || awb)}</strong></div>
+            <div class="meta-card"><small>Service</small><strong>${esc(UNIFIED_SERVICE_LABEL)}</strong></div>
+            <div class="meta-card"><small>Latest Status</small><strong>${esc(String(st || "In Transit"))}</strong></div>
+            <div class="meta-card"><small>Route</small><strong>${esc(`${pkg.origin || "-"} → ${pkg.destination || "-"}`)}</strong></div>
+          </div>
+          <div style="background:#fff; padding:10px 12px; border-radius:6px; border:1px solid #e2e8f0; font-size:12.5px;">
+            Status: <strong>${esc(String(st || "In Transit"))}</strong> &bull; ${esc(pkg.status?.instructions || "Tracked via " + UNIFIED_SERVICE_LABEL)}
+          </div>
+        `;
       }
 
       return null;
@@ -375,8 +284,7 @@
 
     async function runTracking(fromSelectChange) {
       const awb = document.getElementById("awbInput").value.trim();
-      const selectedVal = document.getElementById("courierSelect").value;
-      const cfg = SERVICE_CONFIG[selectedVal] || SERVICE_CONFIG.blueinblackintl;
+      const mode = document.getElementById("courierSelect").value || "auto";
       const box = document.getElementById("resultBox");
 
       if (!awb) {
@@ -388,54 +296,38 @@
       }
 
       box.style.display = "block";
+      box.innerHTML = `<strong>Checking live tracking for ${esc(awb)} (${esc(UNIFIED_SERVICE_LABEL)})...</strong>`;
 
-      if (cfg.type === "portal") {
-        if (cfg.copy && navigator.clipboard) navigator.clipboard.writeText(awb).catch(() => {});
-        const portalUrl = cfg.url(awb);
-        box.innerHTML = `
-          <div class="info-banner">
-            <div>
-              <strong style="color:var(--navy); font-size:14px;">${esc(cfg.label)} &mdash; AWB: ${esc(awb)}</strong>
-              <p style="font-size:12.5px; color:#334155; margin-top:3px;">${esc(cfg.note)}</p>
-            </div>
-            <a href="${esc(portalUrl)}" target="_blank" rel="noopener" class="nav-btn gold">Open ${esc(cfg.label)} &rarr;</a>
-          </div>
-        `;
-        return;
-      }
+      const order = getAutoBackendOrder(awb, mode);
 
-      box.innerHTML = `<strong>Checking live tracking for ${esc(awb)} (${esc(cfg.label)})...</strong>`;
-
-      let errorReason = "";
-      try {
-        const json = await queryWorker(cfg.workerKey, awb);
-        if (json && json.ok === false && json.error) {
-          errorReason = json.error;
+      for (const backendKey of order) {
+        try {
+          const json = await queryWorker(backendKey, awb);
+          const rendered = tryExtractResult(backendKey, awb, json);
+          if (rendered) {
+            box.innerHTML = rendered;
+            return;
+          }
+        } catch (err) {
+          // try next backend automatically
         }
-        const rendered = renderWorkerData(cfg.workerKey, awb, cfg.label, json);
-        if (rendered) {
-          box.innerHTML = rendered;
-          return;
-        }
-      } catch (err) {
-        errorReason = err.message || "Connection error";
       }
 
       box.innerHTML = `
         <div class="meta-grid">
           <div class="meta-card"><small>AWB / Tracking No</small><strong>${esc(awb)}</strong></div>
-          <div class="meta-card"><small>Selected Service</small><strong>${esc(cfg.label)}</strong></div>
+          <div class="meta-card"><small>Service</small><strong>${esc(UNIFIED_SERVICE_LABEL)}</strong></div>
           <div class="meta-card"><small>Tracking Status</small><strong>Booked / Awaiting Scan</strong></div>
           <div class="meta-card"><small>Support Desk</small><strong>+91 7592 888 789</strong></div>
         </div>
         <div class="info-banner">
           <div>
-            <strong style="color:var(--navy);">Shipment Status for ${esc(awb)} (${esc(cfg.label)})</strong>
+            <strong style="color:var(--navy);">Shipment Status for ${esc(awb)} (${esc(UNIFIED_SERVICE_LABEL)})</strong>
             <p style="font-size:12.5px; color:#334155; margin-top:2px;">
-              Live scan not returned yet${errorReason ? " (" + esc(errorReason) + ")" : ""}. Contact BLUEIN BLACK LOGISTICS on WhatsApp for instant update.
+              Live scan not posted yet. Contact ${esc(UNIFIED_SERVICE_LABEL)} on WhatsApp for latest update.
             </p>
           </div>
-          <a href="https://wa.me/917592888789?text=${encodeURIComponent("Hi BLUEIN BLACK LOGISTICS, please share tracking update for " + cfg.label + " AWB: " + awb)}" target="_blank" rel="noopener" class="nav-btn gold">WhatsApp Support &rarr;</a>
+          <a href="https://wa.me/917592888789?text=${encodeURIComponent("Hi " + UNIFIED_SERVICE_LABEL + ", please share tracking update for AWB: " + awb)}" target="_blank" rel="noopener" class="nav-btn gold">WhatsApp Support &rarr;</a>
         </div>
       `;
     }
@@ -443,12 +335,15 @@
     (function init() {
       const params = new URLSearchParams(window.location.search);
       const awb = (params.get("awb") || params.get("tracking") || params.get("id") || "").trim();
-      const rawPartner = params.get("partner") || params.get("courier") || params.get("service") || "";
-      const resolved = resolvePartnerFromParam(rawPartner, awb);
+      const rawPartner = (params.get("partner") || params.get("courier") || params.get("service") || "").toLowerCase();
 
       const selectEl = document.getElementById("courierSelect");
-      if (selectEl && SERVICE_CONFIG[resolved]) {
-        selectEl.value = resolved;
+      if (rawPartner.includes("intl") || rawPartner.includes("internat") || rawPartner.includes("atlant")) {
+        selectEl.value = "intl";
+      } else if (rawPartner.includes("dom")) {
+        selectEl.value = "domestic";
+      } else {
+        selectEl.value = "auto";
       }
 
       if (awb) {

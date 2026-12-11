@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>New Booking | BLUE IN BLACK LOGISTIC</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=40" />
+  <title>New Booking | BLUEIN BLACK LOGISTIC</title>
+  <link rel="icon" type="image/png" href="favicon-b.png?v=41" />
   <style>
     :root {
       --navy: #0b1f44;
@@ -185,7 +185,7 @@
     }
 
     .field textarea {
-      min-height: 112px;
+      min-height: 124px;
       resize: vertical;
       line-height: 1.45;
     }
@@ -328,7 +328,7 @@
     <div class="sheet">
       <div class="card">
         <div class="card-hdr">
-          <span>NEW SHIPMENT BOOKING &bull; BLUE IN BLACK LOGISTIC</span>
+          <span>NEW SHIPMENT BOOKING &bull; BLUEIN BLACK LOGISTIC</span>
         </div>
         <div class="card-body">
           <form id="bookingForm">
@@ -367,25 +367,20 @@
               </div>
 
               <div class="field">
-                <label for="receiver">Consignee Name</label>
-                <input type="text" id="receiver" name="receiver" placeholder="e.g. JOCELYN JOJI / More Solution" />
+                <label for="receiver">Consignee Name (Customer)</label>
+                <input type="text" id="receiver" name="receiver" placeholder="e.g. JOCELYN JOJI" />
               </div>
             </div>
 
-            <div class="grid-3" style="margin-top: 12px;">
+            <div class="grid-2" style="margin-top: 12px;">
               <div class="field">
                 <label for="fromPlace">Origin / Booking From</label>
                 <input type="text" id="fromPlace" name="fromPlace" value="Pathanamthitta" />
               </div>
 
               <div class="field">
-                <label for="toPlace">Destination / Address</label>
-                <input type="text" id="toPlace" name="toPlace" placeholder="e.g. MYSURU / Kollam / Guruvayoor" />
-              </div>
-
-              <div class="field">
-                <label for="branchContact">Franchisee / Branch Contact</label>
-                <input type="text" id="branchContact" name="branchContact" placeholder="e.g. 9995011868" />
+                <label for="toPlace">Destination</label>
+                <input type="text" id="toPlace" name="toPlace" placeholder="e.g. MYSURU / Kollam / UK" required />
               </div>
             </div>
 
@@ -409,15 +404,23 @@
               </div>
             </div>
 
-            <div class="grid-2" style="margin-top: 12px;">
+            <div class="grid-3" style="margin-top: 12px;">
               <div class="field">
-                <label for="invoiceLink">Invoice Link (URL)</label>
-                <input type="url" id="invoiceLink" name="invoiceLink" placeholder="https://... (Vyapar / PDF / Invoice link)" />
+                <label for="invoiceLink">Invoice Link (Vyapar / PDF URL)</label>
+                <input type="url" id="invoiceLink" name="invoiceLink" placeholder="Optional: https://..." />
               </div>
 
               <div class="field">
                 <label for="customerWa">Customer WhatsApp Number</label>
-                <input type="tel" id="customerWa" name="customerWa" placeholder="e.g. 919847000000" />
+                <input type="tel" id="customerWa" name="customerWa" placeholder="e.g. 9847000000" />
+              </div>
+
+              <div class="field">
+                <label for="msgStyle">Message Style</label>
+                <select id="msgStyle" name="msgStyle">
+                  <option value="standard">Standard Pattern (Clean)</option>
+                  <option value="bold">Highlight Pattern (WhatsApp Bold)</option>
+                </select>
               </div>
             </div>
 
@@ -431,12 +434,12 @@
       </div>
 
       <div class="result-box" id="resultBox">
-        <div class="result-title" id="resultTitle">Tracking &amp; Invoice Ready</div>
+        <div class="result-title" id="resultTitle">Tracking &amp; Message Ready</div>
         <div class="hint" id="resultNote"></div>
         <input type="text" class="link-preview" id="linkPreview" readonly />
 
         <div class="field" style="margin-top: 8px;">
-          <label for="waMessageBox">WhatsApp Message Template (AWB + Tracking Link + Invoice Link)</label>
+          <label for="waMessageBox">WhatsApp Message</label>
           <textarea id="waMessageBox"></textarea>
         </div>
 
@@ -462,12 +465,12 @@
     const receiverEl = document.getElementById("receiver");
     const fromEl = document.getElementById("fromPlace");
     const toEl = document.getElementById("toPlace");
-    const contactEl = document.getElementById("branchContact");
     const qtyEl = document.getElementById("qty");
     const docTypeEl = document.getElementById("docType");
     const modeEl = document.getElementById("travelMode");
     const invoiceEl = document.getElementById("invoiceLink");
     const customerWaEl = document.getElementById("customerWa");
+    const msgStyleEl = document.getElementById("msgStyle");
     const saveStatusEl = document.getElementById("saveStatus");
     const resultBoxEl = document.getElementById("resultBox");
     const resultTitleEl = document.getElementById("resultTitle");
@@ -513,17 +516,37 @@
       }
     });
 
-    function buildWhatsAppMessage({ awb, receiver, toVal, partnerLabel, finalLink, invoiceUrl }) {
-      const forText = receiver ? ` for ${receiver}` : "";
-      const destText = toVal ? ` to ${toVal}` : "";
+    function buildWhatsAppMessage({ awb, receiver, toVal, finalLink, invoiceUrl, style }) {
+      const namePart = receiver || "Customer";
+      const destPart = toVal || "Destination";
+
+      if (style === "bold") {
+        const lines = [
+          `*Shipment Booked — Bluein Black Logistics*`,
+          ``,
+          `Hi *${namePart}*, your parcel to *${destPart}* is successfully booked.`,
+          `*AWB No:* ${awb}`
+        ];
+        if (invoiceUrl) {
+          lines.push(`*Download your invoice:* ${invoiceUrl}`);
+        }
+        lines.push(`*Track your shipment anytime:* ${finalLink}`);
+        lines.push(``);
+        lines.push(`Thank you for choosing *Bluein Black*.`);
+        return lines.join("\n");
+      }
+
       const lines = [
-        `Your shipment having this AWB ${awb} is successfully booked${forText}${destText} with BLUE IN BLACK LOGISTIC (${partnerLabel}).`
+        `Your shipment having this AWB ${awb} is successfully booked for ${namePart} for ${destPart} with Bluein Black Logistics.`
       ];
       if (invoiceUrl) {
+        lines.push(``);
         lines.push(`Download your invoice: ${invoiceUrl}`);
       }
+      lines.push(``);
       lines.push(`Track your shipment anytime: ${finalLink}`);
-      lines.push(`Thank you for choosing BLUE IN BLACK.`);
+      lines.push(``);
+      lines.push(`Thank you for choosing Bluein Black.`);
       return lines.join("\n");
     }
 
@@ -533,7 +556,6 @@
       if (!awb) return;
 
       const partner = partnerEl.value;
-      const partnerLabel = partnerEl.options[partnerEl.selectedIndex]?.text || partner;
       const isIndiaPost = partner === "indiapost" || /^[A-Z]{2}\d{9}[A-Z]{2}$/i.test(awb);
       const isIntl = partner === "intl" || /^922\d{6,}$/.test(awb);
 
@@ -541,13 +563,13 @@
       const receiverVal = receiverEl.value.trim();
       const fromVal = isIntl ? "Pathanamthitta" : fromEl.value.trim();
       const toVal = toEl.value.trim();
-      const contactVal = contactEl.value.trim();
       const qtyVal = qtyEl.value.trim() || "1";
       const docVal = docTypeEl.value.trim() || (isIntl ? "International Parcel" : "Docx/Standard");
       const travelVal = modeEl.value;
       const stageVal = stageEl.value;
       const invoiceUrl = invoiceEl.value.trim();
       const waDigits = normalizePhone(customerWaEl.value);
+      const style = msgStyleEl.value;
 
       saveStatusEl.textContent = "Saving booking details...";
 
@@ -558,7 +580,6 @@
         receiver: receiverVal,
         from: fromVal,
         to: toVal,
-        contact: contactVal,
         qty: qtyVal,
         doc_type: docVal,
         mode: travelVal,
@@ -576,7 +597,7 @@
       if (isIndiaPost) {
         finalLink = INDIA_POST_LIVE_URL;
         resultTitleEl.textContent = `India Post Booking Ready (${awb})`;
-        resultNoteEl.textContent = "Direct link set to Live Speed Post Tracking portal for India Post.";
+        resultNoteEl.textContent = "Direct link set to Live Speed Post Tracking portal.";
         openLinkBtnEl.textContent = "Open India Post Tracker ->";
       } else {
         const trackParams = new URLSearchParams({
@@ -587,10 +608,9 @@
         if (receiverVal) trackParams.set("receiver", receiverVal);
         if (fromVal) trackParams.set("from", fromVal);
         if (toVal) trackParams.set("to", toVal);
-        if (contactVal) trackParams.set("contact", contactVal);
         finalLink = `${SITE_TRACK_URL}?${trackParams.toString()}`;
         resultTitleEl.textContent = `Tracking Link Ready (${awb})`;
-        resultNoteEl.textContent = "Booking saved. Copy or send the WhatsApp message below.";
+        resultNoteEl.textContent = "Booking saved. Send or copy the message below.";
         openLinkBtnEl.textContent = "Open Tracking Link ->";
       }
 
@@ -598,9 +618,9 @@
         awb,
         receiver: receiverVal,
         toVal,
-        partnerLabel,
         finalLink,
-        invoiceUrl
+        invoiceUrl,
+        style
       });
 
       linkPreviewEl.value = finalLink;

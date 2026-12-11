@@ -539,13 +539,12 @@
       const partner = detectPartner(rawPartner, awb);
       const serviceName = getServiceTitle(partner);
       const portalUrl = getPortalUrl(partner, awb);
-      const is922 = awb === "9221442890";
 
-      const statusBadge = cleanText(params.get("status") || (is922 ? "IN TRANSIT" : "BOOKED / DISPATCHED"));
+      const statusBadge = cleanText(params.get("status") || "BOOKED / DISPATCHED");
       const modeBadge = cleanText(params.get("mode") || (partner === "intl" ? "INTERNATIONAL" : "FORWARD"));
-      const bookedAt = cleanText(params.get("booked") || params.get("booked_at") || params.get("date") || (is922 ? "09-12-2026" : "-"));
+      const bookedAt = cleanText(params.get("booked") || params.get("booked_at") || params.get("date") || "-");
       const sourceHub = cleanText(params.get("from") || params.get("source") || params.get("origin") || (partner === "intl" ? "COCHIN" : "PATHANAMTHITTA"));
-      const destHub = cleanText(params.get("to") || params.get("dest") || params.get("destination") || (is922 ? "GREAT BRITAIN" : partner === "intl" ? "INTERNATIONAL" : "INDIA"));
+      const destHub = cleanText(params.get("to") || params.get("dest") || params.get("destination") || (partner === "intl" ? "INTERNATIONAL" : "INDIA"));
 
       const plannedEdd = cleanText(params.get("edd") || params.get("planned_edd") || "-");
       const revisedEdd = cleanText(params.get("rev_edd") || params.get("revised_edd") || "-");

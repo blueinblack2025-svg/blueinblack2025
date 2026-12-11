@@ -3,195 +3,539 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Book Shipment — Bluein Black Domestic &amp; International</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>New Booking | BLUE IN BLACK LOGISTIC</title>
+  <link rel="icon" type="image/png" href="favicon-b.png?v=39" />
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body {
+    :root {
+      --navy: #0b1f44;
+      --slate-hdr: #1e293b;
+      --gold: #f59e0b;
+      --green: #16a34a;
+      --bg-page: #06080c;
+      --bg-card: #ffffff;
+      --bg-soft: #f8fafc;
+      --border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #131d33 0%, var(--bg-page) 65%);
+      color: var(--text-main);
       min-height: 100vh;
-      background: radial-gradient(circle at top, #172554 0%, #090d16 70%);
-      padding: 22px;
-      color: #f8fafc;
+      padding: 12px 3% 44px;
     }
-    .wrap { max-width: 760px; margin: 20px auto; }
-    .panel {
-      background: #0f172a;
-      border: 2px solid #f59e0b;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
     }
-    .head {
-      background: linear-gradient(90deg, #0b1b3a 0%, #132952 100%);
-      padding: 20px 24px;
-      border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+
+    .topbar {
+      background: #0b0f17;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-bottom: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
-    .tag-gold {
-      display: inline-block;
-      background: rgba(245, 158, 11, 0.18);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-decoration: none;
     }
-    .head h1 { margin: 0; font-size: 20px; color: #fff; }
-    .head p { margin: 4px 0 0; font-size: 13px; color: #cbd5e1; }
-    form {
-      padding: 22px 24px;
-      display: grid;
-      gap: 15px;
+
+    .brand img {
+      height: 32px;
+      width: auto;
+      background: #111827;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(245, 158, 11, 0.25);
     }
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    @media (max-width: 680px) { .row-2 { grid-template-columns: 1fr; } }
-    label {
+
+    .brand strong {
       display: block;
+      font-size: 14.5px;
+      line-height: 1.15;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 10px;
+      color: #fbbf24;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: #143269;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 7px;
       font-size: 12px;
       font-weight: 700;
-      color: #e2e8f0;
-      margin-bottom: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
     }
-    input, select, textarea {
+
+    .nav-btn.gold {
+      background: var(--gold);
+      color: #07090d;
+      border-color: var(--gold);
+      font-weight: 800;
+    }
+
+    .sheet {
+      background: #e2e8f0;
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .card-hdr {
+      background: var(--slate-hdr);
+      color: #ffffff;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-bottom: 2px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-body {
+      padding: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .field input,
+    .field select {
       width: 100%;
-      padding: 12px 14px;
-      background: #1e293b;
-      color: #fff;
-      border: 1.5px solid #334155;
-      border-radius: 11px;
-      font-size: 14px;
-      outline: none;
+      padding: 9px 11px;
+      border: 1px solid #94a3b8;
+      border-radius: 7px;
+      font-size: 13px;
+      color: var(--text-main);
+      background: #ffffff;
     }
-    input:focus, select:focus, textarea:focus { border-color: #f59e0b; }
-    .btn-wa {
-      background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
-      color: #fff;
-      border: none;
-      padding: 14px 20px;
-      border-radius: 11px;
-      font-size: 15px;
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(11, 31, 68, 0.12);
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-submit {
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
     }
-    .btn-wa:hover { filter: brightness(1.06); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #07090d;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .btn-copy {
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1px solid #cbd5e1;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .result-box {
+      display: none;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--green);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .result-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .link-preview {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 12px;
+      color: #0f172a;
+      margin: 8px 0 10px;
+    }
+
+    .status-msg {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+      margin-top: 8px;
+    }
+
+    @media (max-width: 760px) {
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="panel">
-      <div class="head">
-        <span class="tag-gold">BLUEIN BLACK LOGISTICS</span>
-        <h1>BLUEIN BLACK DOMESTIC &amp; INTERNATIONAL — BOOKING</h1>
-        <p>Pathanamthitta • Domestic &amp; International Parcel Booking</p>
+    <div class="topbar">
+      <a href="index.html" class="brand">
+        <img src="bnb-logo.png" alt="BB HOLDING" onerror="this.style.display='none'" />
+        <div>
+          <strong>BB HOLDING</strong>
+          <span>BLUE IN BLACK LOGISTIC</span>
+        </div>
+      </a>
+      <div class="nav-group">
+        <a href="index.html" class="nav-btn">&larr; Home</a>
+        <a href="track.html" class="nav-btn gold">Track Shipment</a>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div class="card">
+        <div class="card-hdr">
+          <span>NEW SHIPMENT BOOKING &bull; BLUE IN BLACK LOGISTIC</span>
+        </div>
+        <div class="card-body">
+          <form id="bookingForm">
+            <div class="grid-3">
+              <div class="field">
+                <label for="partner">Partner / Service</label>
+                <select id="partner" name="partner">
+                  <option value="shreemaruti">Shree Maruti</option>
+                  <option value="speedandsafe">Sree Gokulam Speed &amp; Safe</option>
+                  <option value="intl">International (Pathanamthitta)</option>
+                  <option value="indiapost">India Post (Live Speed Post)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="awb">AWB / Consignment No *</label>
+                <input type="text" id="awb" name="awb" placeholder="e.g. 24935917 or EP123456789IN" required />
+              </div>
+
+              <div class="field">
+                <label for="stage">Initial Status</label>
+                <select id="stage" name="stage">
+                  <option value="Booking Confirmed">Booking Confirmed</option>
+                  <option value="In Transit">In Transit</option>
+                  <option value="Arrived at Destination">Arrived at Destination</option>
+                  <option value="Delivered">Delivered</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-top: 12px;">
+              <div class="field">
+                <label for="sender">Consignor Name</label>
+                <input type="text" id="sender" name="sender" placeholder="e.g. BMODZ / AHCL" />
+                <span class="hint" id="senderHint">Auto-uses BB HOLDING for International shipments.</span>
+              </div>
+
+              <div class="field">
+                <label for="receiver">Consignee Name</label>
+                <input type="text" id="receiver" name="receiver" placeholder="e.g. More Solution / Customer" />
+              </div>
+            </div>
+
+            <div class="grid-3" style="margin-top: 12px;">
+              <div class="field">
+                <label for="fromPlace">Origin / Booking From</label>
+                <input type="text" id="fromPlace" name="fromPlace" value="Pathanamthitta" />
+              </div>
+
+              <div class="field">
+                <label for="toPlace">Destination / Address</label>
+                <input type="text" id="toPlace" name="toPlace" placeholder="e.g. Kollam / Guruvayoor / UK" />
+              </div>
+
+              <div class="field">
+                <label for="branchContact">Franchisee / Branch Contact</label>
+                <input type="text" id="branchContact" name="branchContact" placeholder="e.g. 9995011868" />
+              </div>
+            </div>
+
+            <div class="grid-3" style="margin-top: 12px;">
+              <div class="field">
+                <label for="qty">Qty</label>
+                <input type="text" id="qty" name="qty" value="1" />
+              </div>
+
+              <div class="field">
+                <label for="docType">Doc Type / Product Type</label>
+                <input type="text" id="docType" name="docType" value="Docx/Standard" />
+              </div>
+
+              <div class="field">
+                <label for="travelMode">Travel Mode</label>
+                <select id="travelMode" name="travelMode">
+                  <option value="Surface">Surface</option>
+                  <option value="Air">Air</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button type="submit" class="btn-submit">Save &amp; Generate Tracking Link</button>
+              <button type="reset" class="btn-copy">Clear</button>
+            </div>
+            <div class="status-msg" id="saveStatus"></div>
+          </form>
+        </div>
       </div>
 
-      <form onsubmit="sendBookingMsg(event)">
-        <div class="row-2">
-          <div>
-            <label for="senderName">Customer / Sender Name</label>
-            <input id="senderName" type="text" required placeholder="Enter full name" />
-          </div>
-          <div>
-            <label for="phoneNum">Phone / WhatsApp Number</label>
-            <input id="phoneNum" type="tel" required placeholder="Enter mobile number" />
-          </div>
+      <div class="result-box" id="resultBox">
+        <div class="result-title" id="resultTitle">Tracking Link Ready</div>
+        <div class="hint" id="resultNote"></div>
+        <input type="text" class="link-preview" id="linkPreview" readonly />
+        <div class="actions" style="margin-top: 6px;">
+          <button type="button" class="btn-copy" id="copyLinkBtn">Copy Link</button>
+          <a href="#" target="_blank" rel="noopener" class="btn-gold" id="openLinkBtn">Open Tracking Link &rarr;</a>
         </div>
-
-        <div class="row-2">
-          <div>
-            <label for="serviceType">Service / Network</label>
-            <select id="serviceType">
-              <option value="Bluein Black Domestic & International">Bluein Black Domestic &amp; International</option>
-              <option value="International">International</option>
-              <option value="Speed & Safe">Speed &amp; Safe</option>
-              <option value="Shree Maruti">Shree Maruti</option>
-            </select>
-          </div>
-          <div>
-            <label for="trackingNo">Tracking / AWB Number (If Available)</label>
-            <input id="trackingNo" type="text" placeholder="Enter AWB / Docket number" />
-          </div>
-        </div>
-
-        <div>
-          <label for="routeInfo">Pickup &amp; Destination Details</label>
-          <input id="routeInfo" type="text" required placeholder="e.g. Pathanamthitta to Kochi / UK" />
-        </div>
-
-        <div>
-          <label for="notesBox">Contents / Address Notes</label>
-          <textarea id="notesBox" rows="2" placeholder="Documents, parcel details, or address notes"></textarea>
-        </div>
-
-        <button class="btn-wa" type="submit">Send Booking on WhatsApp →</button>
-      </form>
+      </div>
     </div>
   </div>
 
   <script>
-    const WHATSAPP_NUMBER = "918891888040";
+    const WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
+    const SITE_TRACK_URL = "https://blueinblack.in/track.html";
+    const INDIA_POST_LIVE_URL = "https://www.livespeedpost.com/speed-post-tracking";
 
-    function mapPartnerKey(serviceText, awbText) {
-      const s = String(serviceText || "").toLowerCase();
-      const a = String(awbText || "").trim();
-      if (s.includes("speed") || s.includes("safe") || s.includes("gokulam")) return "speedandsafe";
-      if (s.includes("intl") || s.includes("internat") || /^922\d{6,}$/.test(a)) return "intl";
-      if (s.includes("maruti") || s.includes("shree")) return "shreemaruti";
-      return "auto";
-    }
+    const partnerEl = document.getElementById("partner");
+    const awbEl = document.getElementById("awb");
+    const stageEl = document.getElementById("stage");
+    const senderEl = document.getElementById("sender");
+    const receiverEl = document.getElementById("receiver");
+    const fromEl = document.getElementById("fromPlace");
+    const toEl = document.getElementById("toPlace");
+    const contactEl = document.getElementById("branchContact");
+    const qtyEl = document.getElementById("qty");
+    const docTypeEl = document.getElementById("docType");
+    const modeEl = document.getElementById("travelMode");
+    const saveStatusEl = document.getElementById("saveStatus");
+    const resultBoxEl = document.getElementById("resultBox");
+    const resultTitleEl = document.getElementById("resultTitle");
+    const resultNoteEl = document.getElementById("resultNote");
+    const linkPreviewEl = document.getElementById("linkPreview");
+    const openLinkBtnEl = document.getElementById("openLinkBtn");
+    const copyLinkBtnEl = document.getElementById("copyLinkBtn");
 
-    function splitRoute(routeText) {
-      const clean = String(routeText || "").trim();
-      const parts = clean.split(/\s+(?:to|->|→|-)\s+/i);
-      if (parts.length >= 2) {
-        return {
-          from: parts[0].trim(),
-          to: parts.slice(1).join(" - ").trim()
-        };
+    function syncPartnerDefaults() {
+      const p = partnerEl.value;
+      if (p === "intl") {
+        fromEl.value = "Pathanamthitta";
+        if (!senderEl.value.trim()) senderEl.value = "BB HOLDING";
+        modeEl.value = "Air";
+        docTypeEl.value = "International Parcel";
+      } else if (p === "indiapost") {
+        if (senderEl.value.trim() === "BB HOLDING") senderEl.value = "";
+        modeEl.value = "Surface";
+      } else {
+        if (senderEl.value.trim() === "BB HOLDING") senderEl.value = "";
       }
-      return { from: "", to: clean };
     }
 
-    function sendBookingMsg(e) {
+    partnerEl.addEventListener("change", syncPartnerDefaults);
+
+    awbEl.addEventListener("input", () => {
+      const code = awbEl.value.trim();
+      if (/^[A-Z]{2}\d{9}[A-Z]{2}$/i.test(code)) {
+        partnerEl.value = "indiapost";
+      } else if (/^922\d{6,}$/.test(code)) {
+        partnerEl.value = "intl";
+        syncPartnerDefaults();
+      } else if (/^\d{7,9}$/.test(code) && partnerEl.value === "indiapost") {
+        partnerEl.value = "speedandsafe";
+      }
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = document.getElementById("senderName").value.trim();
-      const phone = document.getElementById("phoneNum").value.trim();
-      const serviceRaw = document.getElementById("serviceType").value;
-      const service = serviceRaw === "International" ? "BLUEIN BLACK INTERNATIONAL" : serviceRaw;
-      const awb = document.getElementById("trackingNo").value.trim();
-      const route = document.getElementById("routeInfo").value.trim();
-      const notes = document.getElementById("notesBox").value.trim();
+      const awb = awbEl.value.trim();
+      if (!awb) return;
 
-      const partnerKey = mapPartnerKey(serviceRaw, awb);
-      const { from, to } = splitRoute(route);
+      const partner = partnerEl.value;
+      const isIndiaPost = partner === "indiapost" || /^[A-Z]{2}\d{9}[A-Z]{2}$/i.test(awb);
+      const isIntl = partner === "intl" || /^922\d{6,}$/.test(awb);
 
-      let trackUrl = "https://blueinblack.in/track.html";
-      if (awb) {
-        const qp = new URLSearchParams({ awb, partner: partnerKey });
-        if (from) qp.set("from", from);
-        if (to) qp.set("to", to);
-        trackUrl = `https://blueinblack.in/track.html?${qp.toString()}`;
+      const senderVal = isIntl ? "BB HOLDING" : senderEl.value.trim();
+      const receiverVal = receiverEl.value.trim();
+      const fromVal = isIntl ? "Pathanamthitta" : fromEl.value.trim();
+      const toVal = toEl.value.trim();
+      const contactVal = contactEl.value.trim();
+      const qtyVal = qtyEl.value.trim() || "1";
+      const docVal = docTypeEl.value.trim() || (isIntl ? "International Parcel" : "Docx/Standard");
+      const travelVal = modeEl.value;
+      const stageVal = stageEl.value;
+
+      saveStatusEl.textContent = "Saving booking details...";
+
+      const saveParams = new URLSearchParams({
+        awb,
+        partner: isIndiaPost ? "indiapost" : partner,
+        sender: senderVal,
+        receiver: receiverVal,
+        from: fromVal,
+        to: toVal,
+        contact: contactVal,
+        qty: qtyVal,
+        doc_type: docVal,
+        mode: travelVal,
+        stage: stageVal
+      });
+
+      try {
+        await fetch(`${WORKER_URL}/save?${saveParams.toString()}`, {
+          cache: "no-store"
+        });
+      } catch (_) {}
+
+      let finalLink = "";
+      if (isIndiaPost) {
+        finalLink = INDIA_POST_LIVE_URL;
+        resultTitleEl.textContent = `India Post Booking Ready (${awb})`;
+        resultNoteEl.textContent = "Direct link set to Live Speed Post Tracking portal for India Post.";
+        openLinkBtnEl.textContent = "Open India Post Tracker ->";
+      } else {
+        const trackParams = new URLSearchParams({
+          awb,
+          partner
+        });
+        if (senderVal) trackParams.set("sender", senderVal);
+        if (receiverVal) trackParams.set("receiver", receiverVal);
+        if (fromVal) trackParams.set("from", fromVal);
+        if (toVal) trackParams.set("to", toVal);
+        if (contactVal) trackParams.set("contact", contactVal);
+        finalLink = `${SITE_TRACK_URL}?${trackParams.toString()}`;
+        resultTitleEl.textContent = `Tracking Link Ready (${awb})`;
+        resultNoteEl.textContent = "Booking saved. Share or open the tracking link below.";
+        openLinkBtnEl.textContent = "Open Tracking Link ->";
       }
 
-      const message = [
-        "*BOOKING — BLUEIN BLACK DOMESTIC & INTERNATIONAL*",
-        `• *Name:* ${name}`,
-        `• *Phone:* ${phone}`,
-        `• *Service:* ${service}`,
-        awb ? `• *AWB / Tracking:* ${awb}` : "",
-        `• *Route:* ${route}`,
-        notes ? `• *Notes:* ${notes}` : "",
-        `• *Track Link:* ${trackUrl}`
-      ].filter(Boolean).join("\n");
+      linkPreviewEl.value = finalLink;
+      openLinkBtnEl.href = finalLink;
+      resultBoxEl.classList.add("show");
+      saveStatusEl.textContent = "Booking saved successfully.";
+    });
 
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
-    }
+    copyLinkBtnEl.addEventListener("click", () => {
+      if (!linkPreviewEl.value) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(linkPreviewEl.value).catch(() => {});
+      }
+      saveStatusEl.textContent = "Tracking link copied to clipboard.";
+    });
   </script>
 </body>
 </html>

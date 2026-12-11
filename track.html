@@ -492,7 +492,7 @@
 
     function getStageIndex(rawStage) {
       const s = String(rawStage || "").toLowerCase().trim();
-      if (s.includes("deliver") && !s.includes("out for")) return 3;
+      if (s.includes("deliver") && !s.includes("out for") && !s.includes("undeliver")) return 3;
       if (s.includes("arriv") || s.includes("out for") || s.includes("hub") || s.includes("destination")) return 2;
       if (s.includes("transit") || s.includes("dispatch") || s.includes("inscan") || s.includes("bagged")) return 1;
       if (s.includes("book") || s.includes("confirm") || s.includes("order")) return 0;
@@ -593,7 +593,7 @@
           <div class="box-card">
             <div class="box-hdr"><span>${esc(DOMESTIC_BRAND)}</span></div>
             <div style="padding:14px; font-size:13px; color:#334155;">
-              Open using your tracking link (example: <code>track.html?awb=26018100080690&amp;partner=shreemaruti&amp;to=CHERTHALA</code>).
+              Open using your tracking link (example: <code>track.html?awb=26018100080690&amp;partner=shreemaruti&amp;to=Harohalli</code>).
             </div>
           </div>
         `;
@@ -716,7 +716,7 @@
             }]);
 
       const scanRowsHtml = displayRows.map(item => {
-        const isDel = /deliver/i.test(item.status) && !/out for/i.test(item.status);
+        const isDel = /deliver/i.test(item.status) && !/out for/i.test(item.status) && !/undeliver/i.test(item.status);
         return `
           <tr>
             <td>${esc(item.source)}</td>

@@ -4,18 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Parcel Arrival Alert | BLUE IN BLACK LOGISTIC</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=49" />
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <title>Shipment Tracking | BLUE IN BLACK LOGISTIC</title>
+  <link rel="icon" type="image/png" href="favicon-b.png?v=55" />
   <style>
     :root {
       --navy: #0b1f44;
       --slate-hdr: #1e293b;
+      --blue-line: #1d4ed8;
+      --step-orange: #ea580c;
+      --step-green: #16a34a;
       --gold: #f59e0b;
-      --green: #16a34a;
-      --red: #b91c1c;
       --bg-page: #06080c;
       --bg-card: #ffffff;
+      --bg-soft: #f8fafc;
       --border: #cbd5e1;
       --text-main: #0f172a;
       --text-muted: #475569;
@@ -36,7 +37,7 @@
     }
 
     .wrap {
-      max-width: 980px;
+      max-width: 1140px;
       margin: 0 auto;
     }
 
@@ -46,7 +47,7 @@
       border-bottom: 2px solid var(--gold);
       border-radius: 12px;
       padding: 10px 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -75,6 +76,7 @@
       display: block;
       font-size: 14.5px;
       line-height: 1.15;
+      letter-spacing: 0.3px;
     }
 
     .brand span {
@@ -114,6 +116,94 @@
       font-weight: 800;
     }
 
+    /* Separate Tracking Search Column Card (Matching Screenshot Style) */
+    .search-col-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+    }
+
+    .search-col-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 10px;
+      letter-spacing: 0.2px;
+    }
+
+    .search-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-lbl {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(11, 31, 68, 0.15);
+    }
+
+    .search-select {
+      padding: 9px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    .btn-track-main {
+      background: #2563eb;
+      color: #ffffff;
+      border: 1px solid #1d4ed8;
+      padding: 9px 20px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-track-main:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-clear-main {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .sheet {
       background: #e2e8f0;
       border: 1px solid rgba(245, 158, 11, 0.28);
@@ -125,7 +215,85 @@
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
     }
 
-    .card {
+    .loading-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 3px solid #cbd5e1;
+      border-top-color: #2563eb;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .banner-strip {
+      background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--gold);
+      border-radius: 10px;
+      padding: 13px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .banner-strip h1 {
+      font-size: 16.5px;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: 0.2px;
+    }
+
+    .banner-strip .sub-brand {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #b45309;
+      margin-top: 4px;
+    }
+
+    .last-update-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .awb-badge {
+      background: var(--navy);
+      color: #fbbf24;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .parties-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .box-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -133,157 +301,367 @@
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
     }
 
-    .card-hdr {
+    .box-hdr {
       background: var(--slate-hdr);
       color: #ffffff;
-      padding: 10px 14px;
-      font-size: 13.5px;
+      padding: 9px 14px;
+      font-size: 13px;
       font-weight: 700;
       border-bottom: 2px solid var(--gold);
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
-    .card-body {
-      padding: 14px;
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+    .info-table td {
+      padding: 9px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 13px;
+      color: var(--text-main);
+      word-break: break-word;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+    .info-table tr:last-child td {
+      border-bottom: none;
     }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .field label {
-      font-size: 12px;
-      font-weight: 800;
+    .info-label {
+      width: 150px;
+      background: var(--bg-soft);
+      font-weight: 700;
       color: #1e293b;
     }
 
-    .field input,
-    .field select,
-    .field textarea {
+    .meta-strip-table {
       width: 100%;
-      padding: 9px 11px;
-      border: 1px solid #94a3b8;
-      border-radius: 7px;
-      font-size: 13px;
-      color: var(--text-main);
-      background: #ffffff;
+      border-collapse: collapse;
+      border-top: 1px solid #cbd5e1;
     }
 
-    .input-with-scan {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .input-with-scan input {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .btn-mini-scan {
-      background: var(--navy);
-      color: #ffffff;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      padding: 9px 10px;
-      border-radius: 7px;
+    .meta-strip-table th {
+      background: #cbd5e1;
+      color: #0f172a;
       font-size: 11.5px;
       font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
+      text-align: left;
+      padding: 7px 12px;
+      border-right: 1px solid #94a3b8;
     }
 
-    .field textarea.msg-box {
-      min-height: 185px;
-      resize: vertical;
-      line-height: 1.45;
+    .meta-strip-table th:last-child {
+      border-right: none;
     }
 
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: var(--navy);
-      box-shadow: 0 0 0 2px rgba(11, 31, 68, 0.12);
+    .meta-strip-table td {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-right: 1px solid #cbd5e1;
     }
 
-    .ocr-preview {
-      margin-top: 8px;
-      max-height: 130px;
-      width: auto;
+    .meta-strip-table td:last-child {
+      border-right: none;
+    }
+
+    .progress-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 14px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      overflow-x: auto;
+    }
+
+    .stepper {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      min-width: 480px;
+      align-items: start;
+    }
+
+    .stepper::before {
+      content: "";
+      position: absolute;
+      top: 22px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 5px;
+      background: #e2e8f0;
+      z-index: 1;
+    }
+
+    .stepper-fill {
+      position: absolute;
+      top: 22px;
+      left: 12.5%;
+      height: 5px;
+      background: var(--blue-line);
+      z-index: 2;
+      transition: width 0.25s ease;
+    }
+
+    .step-node {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      padding: 0 4px;
+    }
+
+    .step-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      background: #94a3b8;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14);
+    }
+
+    .truck-right {
+      display: inline-block;
+      transform: scaleX(-1);
+    }
+
+    .step-node.active .step-circle {
+      background: var(--step-orange);
+    }
+
+    .step-node.done .step-circle {
+      background: var(--step-green);
+    }
+
+    .step-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.25;
+    }
+
+    .step-node.active .step-label {
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    .history-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .scan-table {
+      width: 100%;
+      min-width: 640px;
+      border-collapse: collapse;
+    }
+
+    .scan-table th {
+      background: var(--slate-hdr);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .scan-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+
+    .scan-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .dest-phone {
+      font-weight: 700;
+      color: var(--navy);
+      margin-left: 6px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 9px;
       border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      display: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid #ea580c;
+      color: #c2410c;
+      background: #fff7ed;
     }
 
-    .ocr-preview.show {
-      display: block;
+    .status-pill.delivered {
+      border-color: #16a34a;
+      color: #15803d;
+      background: #f0fdf4;
     }
 
-    .actions {
-      margin-top: 14px;
+    .action-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
+      padding: 12px 16px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
     }
 
-    .btn-wa {
-      background: #15803d;
+    .btn-primary-link {
+      background: var(--navy);
       color: #ffffff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      cursor: pointer;
+    }
+
+    .btn-post-link {
+      background: #991b1b;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+    }
+
+    .btn-secondary-link {
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1px solid #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       cursor: pointer;
     }
 
-    .btn-copy {
-      background: #f1f5f9;
-      color: var(--text-main);
-      border: 1px solid #cbd5e1;
-      padding: 9px 14px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .status-msg {
+    .copy-feedback {
       font-size: 12px;
       font-weight: 700;
-      color: var(--green);
-      margin-top: 10px;
+      color: var(--step-green);
     }
 
-    .status-msg.err {
-      color: var(--red);
+    .print-promo-card {
+      background: linear-gradient(135deg, #0b1f44 0%, #111827 100%);
+      color: #ffffff;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-left: 5px solid var(--gold);
+      border-radius: 10px;
+      padding: 13px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(11, 31, 68, 0.16);
     }
 
-    @media (max-width: 760px) {
-      .grid-2,
-      .grid-3 {
+    .print-promo-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: #fbbf24;
+      letter-spacing: 0.3px;
+    }
+
+    .print-promo-sub {
+      font-size: 12.5px;
+      color: #e2e8f0;
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .print-promo-loc {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .btn-print-wa {
+      background: var(--gold);
+      color: #07090d;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 820px) {
+      body {
+        padding: 10px 2.5% 36px;
+      }
+      .sheet {
+        padding: 10px;
+        gap: 10px;
+      }
+      .parties-grid {
         grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .info-label {
+        width: 115px;
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+      .info-table td {
+        padding: 8px 10px;
+        font-size: 12.5px;
+      }
+      .meta-strip-table th,
+      .meta-strip-table td {
+        padding: 7px 8px;
+        font-size: 11.5px;
+      }
+      .banner-strip h1 {
+        font-size: 15px;
       }
     }
   </style>
@@ -300,326 +678,720 @@
       </a>
       <div class="nav-group">
         <a href="index.html" class="nav-btn">&larr; Home</a>
-        <a href="book.html" class="nav-btn">New Booking</a>
-        <a href="track.html" class="nav-btn gold">Track Shipment</a>
+        <a href="book.html" class="nav-btn gold">New Booking</a>
       </div>
     </div>
 
-    <div class="sheet">
-      <div class="card">
-        <div class="card-hdr">
-          <span>PARCEL ARRIVAL ALERT &bull; BLUE IN BLACK LOGISTIC</span>
-        </div>
-        <div class="card-body">
-          <input type="file" id="scanFileInput" accept="image/*" capture="environment" style="display:none;" />
-
-          <div class="grid-3">
-            <div class="field">
-              <label for="customerPhone">Customer Mobile / WhatsApp *</label>
-              <div class="input-with-scan">
-                <input type="tel" id="customerPhone" placeholder="e.g. 9847000000" required />
-                <button type="button" class="btn-mini-scan" id="scanPhoneBtn">Scan No</button>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="awbNo">AWB / Consignment No</label>
-              <div class="input-with-scan">
-                <input type="text" id="awbNo" placeholder="AWB / Tracking No" />
-                <button type="button" class="btn-mini-scan" id="scanAwbBtn">Scan AWB</button>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="partnerName">Service / Partner</label>
-              <select id="partnerName">
-                <option value="Sree Gokulam Speed & Safe">Sree Gokulam Speed &amp; Safe</option>
-                <option value="Bluein Black Logistics">Bluein Black Logistics</option>
-                <option value="Shree Maruti">Shree Maruti</option>
-                <option value="India Post">India Post</option>
-              </select>
-            </div>
-          </div>
-
-          <img id="ocrPreviewImg" class="ocr-preview" alt="Scanned Label Preview" />
-          <div class="status-msg" id="ocrStatus" style="margin-top:6px;"></div>
-
-          <div class="grid-3" style="margin-top: 12px;">
-            <div class="field">
-              <label for="pickupTiming">Pickup Timing</label>
-              <input type="text" id="pickupTiming" value="10:00 AM - 05:00 PM" />
-            </div>
-
-            <div class="field">
-              <label for="trackingLink">Tracking Link (Auto / Custom)</label>
-              <input type="url" id="trackingLink" placeholder="Auto from AWB or paste URL" />
-            </div>
-
-            <div class="field">
-              <label for="mapLink">Google Maps / Location Link</label>
-              <input type="url" id="mapLink" value="https://maps.google.com/?q=Kairali+Building+Ring+Road+Pathanamthitta" />
-            </div>
-          </div>
-
-          <div class="field" style="margin-top: 12px;">
-            <label for="arrivalMsg">WhatsApp Arrival Message</label>
-            <textarea id="arrivalMsg" class="msg-box"></textarea>
-          </div>
-
-          <div class="actions">
-            <a href="#" id="sendArrivalWaLink" class="btn-wa">Open in WhatsApp &rarr;</a>
-            <button type="button" class="btn-copy" id="copyArrivalBtn">Copy Message</button>
-            <button type="button" class="btn-copy" id="resetArrivalBtn">Reset</button>
-          </div>
-          <div class="status-msg" id="arrivalStatus"></div>
-        </div>
-      </div>
+    <!-- Separate Tracking Search Column -->
+    <div class="search-col-card">
+      <div class="search-col-title">Tracking</div>
+      <form id="separateTrackForm" class="search-form">
+        <label for="separateAwbInput" class="search-lbl">Consignment No:</label>
+        <input
+          type="text"
+          id="separateAwbInput"
+          class="search-input"
+          placeholder="CONSIGNMENT NO."
+          autocomplete="off"
+          required
+        />
+        <select id="separatePartnerSelect" class="search-select">
+          <option value="">Auto Detect</option>
+          <option value="speedandsafe">Sree Gokulam Speed &amp; Safe</option>
+          <option value="shreemaruti">Shree Maruti</option>
+          <option value="intl">International</option>
+          <option value="indiapost">India Post</option>
+        </select>
+        <button type="submit" class="btn-track-main">Track</button>
+        <button type="button" id="clearSearchBtn" class="btn-clear-main">Clear</button>
+      </form>
     </div>
+
+    <div class="sheet" id="trackingSheet"></div>
   </div>
 
   <script>
-    const SITE_TRACK_URL = "https://blueinblack.in/track.html";
-    const INDIA_POST_LIVE_URL = "https://www.livespeedpost.com/speed-post-tracking";
-    const OFFICE_ADDRESS = "Kairali Building, Ring Road, Pathanamthitta";
-    const OFFICE_PHONE = "+91 7592 888 789";
+    const WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
+    const DOMESTIC_BRAND = "BLUE IN BLACK LOGISTIC";
+    const INTL_BRAND = "BLUE IN BLACK INTERNATIONAL";
+    const INTL_FIXED_ORIGIN = "Pathanamthitta";
+    const SUPPORT_WA = "917592888789";
+    const PRINTING_WA = "918891888040";
+    const SESSION_CACHE_MS = 180000; // 3 minutes instant browser cache
 
-    const scanFileInputEl = document.getElementById("scanFileInput");
-    const scanPhoneBtnEl = document.getElementById("scanPhoneBtn");
-    const scanAwbBtnEl = document.getElementById("scanAwbBtn");
-    const previewImgEl = document.getElementById("ocrPreviewImg");
-    const ocrStatusEl = document.getElementById("ocrStatus");
+    let activeFetchController = null;
 
-    const phoneEl = document.getElementById("customerPhone");
-    const awbEl = document.getElementById("awbNo");
-    const partnerEl = document.getElementById("partnerName");
-    const timingEl = document.getElementById("pickupTiming");
-    const trackLinkEl = document.getElementById("trackingLink");
-    const mapLinkEl = document.getElementById("mapLink");
-    const msgEl = document.getElementById("arrivalMsg");
-    const statusEl = document.getElementById("arrivalStatus");
-    const waLinkEl = document.getElementById("sendArrivalWaLink");
-    const copyBtnEl = document.getElementById("copyArrivalBtn");
-    const resetBtnEl = document.getElementById("resetArrivalBtn");
-
-    let activeScanTarget = "both";
-
-    function setStatus(text, isErr = false) {
-      statusEl.textContent = text;
-      statusEl.classList.toggle("err", Boolean(isErr));
+    function cleanText(val) {
+      return String(val ?? "")
+        .replace(/\bdpd\b/gi, "")
+        .replace(/\bb&b\b/gi, "BB HOLDING")
+        .replace(/atlantics?|atlantic/gi, INTL_BRAND)
+        .replace(/speed\s*&\s*safe|shree\s*maruti|delhivery|innofulfill|blazepost|sevasetu/gi, DOMESTIC_BRAND)
+        .replace(/\s{2,}/g, " ")
+        .trim();
     }
 
-    function setOcrStatus(text, isErr = false) {
-      ocrStatusEl.textContent = text;
-      ocrStatusEl.style.color = isErr ? "#b91c1c" : "#15803d";
+    function esc(val) {
+      return cleanText(val)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    function normalizePhone(raw) {
-      const digits = String(raw || "").replace(/\D/g, "");
-      if (!digits) return "";
-      if (digits.length === 10) return `91${digits}`;
-      return digits;
+    function stripBranchSuffix(place) {
+      return cleanText(place)
+        .replace(/-(Franchisee|Hub|Branch|Office|Center|Centre)$/i, "")
+        .trim();
     }
 
-    function isLikelyPincode(val, contextAround = "") {
-      const digits = String(val || "").replace(/\D/g, "");
-      if (!/^\d{6}$/.test(digits)) return false;
-      if (/\b(pin|pincode|pin\s*code|po|p\.o|post\s*office)\b/i.test(contextAround)) {
-        return true;
+    function isDummyPhone(val) {
+      const digits = String(val ?? "").replace(/\D/g, "");
+      return !digits || /^0+$/.test(digits) || digits.length < 7;
+    }
+
+    function extractPhoneFromAny(val) {
+      if (!val) return "";
+      const str = typeof val === "string" || typeof val === "number" ? String(val) : JSON.stringify(val);
+      const m = str.match(/(\+?\d[\d\s-]{6,14}\d)/);
+      if (!m) return "";
+      const candidate = m[1].replace(/\s+/g, " ").trim();
+      return isDummyPhone(candidate) ? "" : candidate;
+    }
+
+    function parseConsignmentRoute(rawConsignmentNo) {
+      const s = String(rawConsignmentNo || "").trim();
+      if (!s) return { from: "", to: "", rawRoute: "" };
+      const withoutAwb = s.replace(/-\d{6,}$/, "").trim();
+      const dashIdx = withoutAwb.indexOf("-");
+      if (dashIdx > 0) {
+        return {
+          from: withoutAwb.slice(0, dashIdx).trim(),
+          to: withoutAwb.slice(dashIdx + 1).trim(),
+          rawRoute: withoutAwb,
+        };
       }
-      const num = Number(digits);
-      return num >= 670000 && num <= 699999;
+      return { from: "", to: "", rawRoute: "" };
     }
 
-    function extractMobileFromText(text) {
-      const cleaned = String(text || "");
-      const matches = cleaned.match(/(?:\+91[\s-]*)?([6-9]\d{9})\b/g) || [];
-      for (const m of matches) {
-        const d = m.replace(/\D/g, "");
-        const ten = d.length > 10 ? d.slice(-10) : d;
-        if (ten !== "7592888789" && ten !== "8891888040") {
-          return ten;
+    function formatStatusLabel(raw) {
+      const cleaned = cleanText(raw || "");
+      if (!cleaned) return "In Transit";
+      if (/^delivered$/i.test(cleaned)) return "Delivered";
+      if (/^out_for_delivery$/i.test(cleaned)) return "Out for Delivery";
+      if (/^inscanned_at_cp$/i.test(cleaned)) return "Arrived at Destination";
+      if (/^outscan_to_cp$/i.test(cleaned)) return "Dispatched to Destination";
+      if (/^inscan_at_hub$/i.test(cleaned)) return "In Transit Hub Scan";
+      if (/^ready_for_dispatch$/i.test(cleaned)) return "Ready for Dispatch";
+      if (/^order_confirmed$/i.test(cleaned)) return "Booking Confirmed";
+      return cleaned.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    function formatIstDateTime(val) {
+      if (!val) return "-";
+      let dateObj = null;
+
+      if (typeof val === "number") {
+        dateObj = new Date(val);
+      } else {
+        const str = String(val).trim();
+        if (!str || str === "-") return "-";
+        const normalized = str.replace(/^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})/, "$1T$2");
+        const parsed = new Date(normalized);
+        if (!Number.isNaN(parsed.getTime())) {
+          dateObj = parsed;
+        } else {
+          return str;
         }
+      }
+
+      if (!dateObj || Number.isNaN(dateObj.getTime())) return String(val);
+
+      return dateObj.toLocaleString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+      }).toUpperCase();
+    }
+
+    function detectMode(rawPartner, awb, toVal) {
+      const p = String(rawPartner || "").toLowerCase().trim();
+      const code = String(awb || "").trim();
+      const dest = String(toVal || "").toLowerCase().trim();
+
+      if (p.includes("india") || p.includes("post")) return "indiapost";
+      if (/^[A-Z]{2}\d{9}[A-Z]{2}$/i.test(code)) return "indiapost";
+
+      if (p.includes("intl") || p.includes("internat") || p.includes("atlant")) return "intl";
+      if (/^922\d{6,}$/.test(code) || /^[A-Z]{3,}\d{5,}$/i.test(code)) return "intl";
+      if (!p && dest && ["uk", "united kingdom", "uae", "usa", "canada", "malta", "great britain", "dubai", "qatar", "oman", "saudi", "kuwait", "bahrain", "europe", "australia"].some(k => dest.includes(k))) {
+        return "intl";
+      }
+      if (p.includes("speed") || p.includes("gokulam") || p.includes("safe")) return "speedandsafe";
+      if (!p && /^\d{6,9}$/.test(code)) return "speedandsafe";
+      return "shreemaruti";
+    }
+
+    function getStageIndex(rawStage) {
+      const s = String(rawStage || "").toLowerCase().trim();
+      if (s.includes("deliver") && !s.includes("out for") && !s.includes("out_for") && !s.includes("undeliver")) return 3;
+      if (s.includes("arriv") || s.includes("out for") || s.includes("out_for") || s.includes("inscanned_at_cp") || s.includes("hub") || s.includes("destination")) return 2;
+      if (s.includes("transit") || s.includes("dispatch") || s.includes("inscan") || s.includes("outscan") || s.includes("bagged")) return 1;
+      if (s.includes("book") || s.includes("confirm") || s.includes("order") || s.includes("ready_for")) return 0;
+      return 1;
+    }
+
+    function copyAwb(awb) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(awb).catch(() => {});
+      }
+      const el = document.getElementById("copyMsg");
+      if (el) el.textContent = `Consignment No ${awb} copied.`;
+    }
+
+    function getSessionCache(key) {
+      try {
+        const raw = sessionStorage.getItem(key);
+        if (!raw) return null;
+        const obj = JSON.parse(raw);
+        if (Date.now() - obj.ts < SESSION_CACHE_MS) return obj.data;
+      } catch (_) {}
+      return null;
+    }
+
+    function setSessionCache(key, data) {
+      try {
+        sessionStorage.setItem(key, JSON.stringify({ ts: Date.now(), data }));
+      } catch (_) {}
+    }
+
+    async function fetchSinglePartner(partnerKey, awb, signal) {
+      const res = await fetch(
+        `${WORKER_URL}/?partner=${encodeURIComponent(partnerKey)}&awb=${encodeURIComponent(awb)}`,
+        { signal, headers: { "Accept": "application/json" } }
+      );
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const json = await res.json();
+      if (!json || json.ok === false) throw new Error("Not found");
+      const payload = json.data || json.result || json;
+      if (payload && typeof payload === "object") return payload;
+      throw new Error("Empty payload");
+    }
+
+    async function fetchLiveData(modeKey, awb, hasExplicitPartner) {
+      const cacheKey = `BIB_TRK_${modeKey}_${awb}`;
+      const cached = getSessionCache(cacheKey);
+      if (cached) return cached;
+
+      if (activeFetchController) {
+        try { activeFetchController.abort(); } catch (_) {}
+      }
+      const controller = new AbortController();
+      activeFetchController = controller;
+      const timer = setTimeout(() => controller.abort(), 3200);
+
+      try {
+        const primaryKey = modeKey === "intl"
+          ? "atlantics"
+          : modeKey === "indiapost"
+            ? "indiapost"
+            : modeKey === "speedandsafe"
+              ? "speedandsafe"
+              : "shreemaruti";
+
+        const keys = hasExplicitPartner
+          ? [primaryKey]
+          : (primaryKey === "speedandsafe"
+              ? ["speedandsafe", "shreemaruti"]
+              : primaryKey === "shreemaruti"
+                ? ["shreemaruti", "speedandsafe"]
+                : [primaryKey]);
+
+        // Parallel race: fastest valid response wins immediately with zero serial lag
+        const result = await Promise.any(
+          keys.map(k => fetchSinglePartner(k, awb, controller.signal))
+        );
+        setSessionCache(cacheKey, result);
+        return result;
+      } catch (_) {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function parseUrlScans(rawScans, fallbackSrc, fallbackDst, fallbackStatus, fallbackDate, fallbackPhone) {
+      if (!rawScans) return [];
+      try {
+        const parsed = JSON.parse(decodeURIComponent(rawScans));
+        if (Array.isArray(parsed) && parsed.length) {
+          return parsed.map(item => ({
+            source: item.source || item.from || fallbackSrc,
+            dest: item.dest || item.to || fallbackDst,
+            phone: extractPhoneFromAny(item.phone || item.branchcontact || fallbackPhone),
+            status: formatStatusLabel(item.status || fallbackStatus),
+            date: formatIstDateTime(item.date || item.time || fallbackDate)
+          }));
+        }
+      } catch (_) {}
+
+      const parts = String(rawScans).split("|").map(s => s.trim()).filter(Boolean);
+      if (parts.length) {
+        return parts.map(entry => {
+          const cols = entry.split("~").map(c => c.trim());
+          return {
+            source: cols[0] || fallbackSrc,
+            dest: cols[1] || fallbackDst,
+            phone: extractPhoneFromAny(cols[4] || fallbackPhone),
+            status: formatStatusLabel(cols[2] || fallbackStatus),
+            date: formatIstDateTime(cols[3] || fallbackDate)
+          };
+        });
+      }
+      return [];
+    }
+
+    function extractScanRows(live) {
+      if (!live) return [];
+      const candidates = [
+        live.statuses,
+        live.scans,
+        live.history,
+        live.tracking,
+        live.events,
+        live.checkpoints,
+        Array.isArray(live.data) ? live.data : null,
+        Array.isArray(live) ? live : null,
+        live.shipment?.scans,
+        live.shipment?.history
+      ];
+      for (const list of candidates) {
+        if (Array.isArray(list) && list.length) {
+          return list;
+        }
+      }
+      return [];
+    }
+
+    function findBookingPointFromRows(rows) {
+      if (!Array.isArray(rows) || !rows.length) return "";
+      for (let i = rows.length - 1; i >= 0; i--) {
+        const r = rows[i] || {};
+        const candidate = r.source || r.from || r.origin || r.location || "";
+        const cleaned = stripBranchSuffix(candidate);
+        if (cleaned && cleaned !== "-") return cleaned;
       }
       return "";
     }
 
-    function extractAwbFromText(text, foundMobile = "", partnerName = "") {
-      const cleaned = String(text || "");
+    function findFranchiseeAddress(rows, live, params, parsedRoute) {
+      const explicit =
+        params.get("address") ||
+        params.get("franchisee") ||
+        params.get("to") ||
+        params.get("dest") ||
+        params.get("destination") ||
+        params.get("place") ||
+        params.get("city") ||
+        "";
+      if (explicit) return cleanText(explicit);
 
-      const speedPostMatch = cleaned.match(/\b[A-Z]{2}\d{9}[A-Z]{2}\b/i);
-      if (speedPostMatch) return speedPostMatch[0].toUpperCase();
-
-      const lines = cleaned.split(/\r?\n/);
-      for (const line of lines) {
-        if (/\b(pin|pincode|pin\s*code|addr|address|mob|mobile|ph|phone|tel|gst)\b/i.test(line) && !/\b(awb|waybill|consignment|track|docket|lr)\b/i.test(line)) {
-          continue;
-        }
-
-        const tokens = line.match(/\b[A-Z0-9]{6,16}\b/gi) || [];
-        for (const t of tokens) {
-          const upper = t.toUpperCase();
-          const digitsOnly = upper.replace(/\D/g, "");
-
-          if (digitsOnly === foundMobile) continue;
-          if (digitsOnly === "7592888789" || digitsOnly === "8891888040") continue;
-
-          if (/^\d{6}$/.test(upper) && isLikelyPincode(upper, line)) {
-            continue;
-          }
-
-          if (partnerName === "Sree Gokulam Speed & Safe") {
-            if (/^\d{6,9}$/.test(upper)) return upper;
-          } else {
-            if (/^\d{7,16}$/.test(upper) || (/[A-Z]/.test(upper) && /\d/.test(upper) && upper.length >= 7)) {
-              return upper;
-            }
+      if (Array.isArray(rows)) {
+        for (const r of rows) {
+          const cp = r?.cpDetails || {};
+          if (cp.cpName || cp.cpCity || cp.cpAddress) {
+            return cleanText(cp.cpName || cp.cpCity || cp.cpAddress);
           }
         }
       }
 
+      const fallback =
+        live?.orderInformation?.destinationLocation?.city ||
+        live?.destination ||
+        live?.place ||
+        live?.consigneeplace ||
+        parsedRoute?.to ||
+        rows?.[0]?.dest ||
+        rows?.[0]?.destination ||
+        rows?.[0]?.location ||
+        "";
+
+      return cleanText(fallback || "-");
+    }
+
+    function resolveRowPhone(r, kvData, live, params) {
+      const bc = extractPhoneFromAny(r?.branchcontact || r?.branch_contact);
+      if (bc) return bc;
+      const cp = extractPhoneFromAny(r?.cpDetails?.cpMobile || r?.cpDetails?.mobile);
+      if (cp) return cp;
+      const paramPhone = extractPhoneFromAny(params.get("franchisee_contact") || params.get("contact"));
+      if (paramPhone) return paramPhone;
+      const kvPhone = extractPhoneFromAny(kvData?.contact);
+      if (kvPhone) return kvPhone;
       return "";
     }
 
-    async function runOcrOnFile(file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        previewImgEl.src = reader.result;
-        previewImgEl.classList.add("show");
-      };
-      reader.readAsDataURL(file);
+    function buildRowStatusText(r, fallbackStatus) {
+      const baseLabel = formatStatusLabel(r.status || r.category || fallbackStatus);
+      const subText = cleanText(r.subcategory || r.remarks || "");
+      const drsMatch = (r.status || r.remarks || r.subcategory || "").match(/(DRS\/[^\s)]+(?:\s*\([^)]+\))?)/i);
+      const drsPart = drsMatch ? drsMatch[1].trim() : "";
 
-      if (!window.Tesseract) {
-        setOcrStatus("OCR not available. Type number & AWB manually.", true);
+      if (drsPart && !baseLabel.toLowerCase().includes(drsPart.toLowerCase())) {
+        return `${baseLabel} - ${drsPart}`;
+      }
+      if (subText && !baseLabel.toLowerCase().includes(subText.toLowerCase()) && !/^order\s+(is\s+ready|has\s+been\s+confirmed)$/i.test(subText)) {
+        return `${baseLabel} - ${subText}`;
+      }
+      return baseLabel;
+    }
+
+    const inputEl = document.getElementById("separateAwbInput");
+    const partnerSelectEl = document.getElementById("separatePartnerSelect");
+
+    document.getElementById("separateTrackForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const enteredAwb = inputEl.value.trim();
+      const chosenPartner = partnerSelectEl.value;
+      if (!enteredAwb) return;
+      const nextUrl = new URL(window.location.href);
+      nextUrl.search = "";
+      nextUrl.searchParams.set("awb", enteredAwb);
+      if (chosenPartner) nextUrl.searchParams.set("partner", chosenPartner);
+      window.history.replaceState({}, "", nextUrl.toString());
+      renderSheet();
+    });
+
+    document.getElementById("clearSearchBtn").addEventListener("click", () => {
+      inputEl.value = "";
+      inputEl.focus();
+    });
+
+    async function renderSheet() {
+      const params = new URLSearchParams(window.location.search);
+      const awb = (params.get("awb") || params.get("tracking") || params.get("id") || params.get("consignmentno") || "").trim();
+      const rawPartner = params.get("partner") || params.get("courier") || params.get("service") || "";
+      const sheet = document.getElementById("trackingSheet");
+
+      inputEl.value = awb;
+      partnerSelectEl.value = rawPartner;
+
+      if (!awb) {
+        sheet.innerHTML = `
+          <div class="box-card">
+            <div class="box-hdr"><span>${esc(DOMESTIC_BRAND)}</span></div>
+            <div style="padding:14px; font-size:13px; color:#334155;">
+              Enter Consignment No in the box above and click <strong>Track</strong>.
+            </div>
+          </div>
+        `;
+        inputEl.focus();
         return;
       }
 
-      setOcrStatus("Scanning label...");
-      try {
-        const result = await window.Tesseract.recognize(file, "eng");
-        const raw = result?.data?.text || "";
-        const foundMobile = extractMobileFromText(raw);
-        const foundAwb = extractAwbFromText(raw, foundMobile, partnerEl.value);
+      sheet.innerHTML = `
+        <div class="loading-card">
+          <div class="spinner"></div>
+          <span>Tracking Consignment No ${esc(awb)}...</span>
+        </div>
+      `;
 
-        if (activeScanTarget === "phone" || activeScanTarget === "both") {
-          if (foundMobile) phoneEl.value = foundMobile;
-        }
-        if (activeScanTarget === "awb" || activeScanTarget === "both") {
-          if (foundAwb) awbEl.value = foundAwb;
-        }
+      const toParam = params.get("to") || params.get("dest") || params.get("destination") || "";
+      const fromParam = params.get("from") || params.get("origin") || params.get("booking_point") || "";
+      const modeKey = detectMode(rawPartner, awb, toParam);
+      const isIntl = modeKey === "intl";
+      const isIndiaPost = modeKey === "indiapost";
+      const brandName = isIntl ? INTL_BRAND : DOMESTIC_BRAND;
 
-        const partMsg = activeScanTarget === "phone"
-          ? (foundMobile ? `Mobile: ${foundMobile}` : "Mobile not found")
-          : activeScanTarget === "awb"
-            ? (foundAwb ? `AWB: ${foundAwb}` : "AWB not found (pincode skipped)")
-            : `${foundMobile ? `Mobile: ${foundMobile}` : "No mobile"} | ${foundAwb ? `AWB: ${foundAwb}` : "No AWB"}`;
+      const live = await fetchLiveData(modeKey, awb, Boolean(rawPartner));
+      const kvData = (live && !Array.isArray(live) && !live.orderInformation && !Array.isArray(live.statuses)) ? live : null;
+      const orderInfo = live?.orderInformation || {};
+      const liveRows = extractScanRows(live);
+      const firstRow = liveRows[0] || (kvData || {});
+      const parsedRoute = parseConsignmentRoute(firstRow.consignmentno || kvData?.bookingDetails || "");
 
-        setOcrStatus(`Scan done — ${partMsg}`);
-        refreshAll();
-      } catch (_) {
-        setOcrStatus("Could not read clearly. Try a clearer photo.", true);
-      }
+      const rawBookingDetails =
+        params.get("booking_details") ||
+        kvData?.bookingDetails ||
+        parsedRoute.rawRoute ||
+        firstRow.bookingdetails ||
+        firstRow.booking_details ||
+        "";
+
+      const earliestBookingPoint = findBookingPointFromRows(liveRows);
+
+      const rawOrigin = isIntl
+        ? INTL_FIXED_ORIGIN
+        : (
+            fromParam ||
+            orderInfo?.sourceLocation?.city ||
+            kvData?.origin ||
+            kvData?.from ||
+            kvData?.bookingPoint ||
+            parsedRoute.from ||
+            (rawBookingDetails.includes("-") ? rawBookingDetails.split("-")[0].trim() : "") ||
+            earliestBookingPoint ||
+            firstRow.origin ||
+            firstRow.from ||
+            "-"
+          );
+
+      const fromLocation = cleanText(rawOrigin || "-");
+
+      const franchiseeAddress = findFranchiseeAddress(liveRows, live, params, parsedRoute);
+      const toClean = stripBranchSuffix(franchiseeAddress) || franchiseeAddress;
+
+      const bookingDetails = isIntl
+        ? (toClean && toClean !== "-" ? `${INTL_FIXED_ORIGIN} - ${toClean}` : INTL_FIXED_ORIGIN)
+        : (rawBookingDetails
+            ? cleanText(rawBookingDetails)
+            : ((fromLocation && fromLocation !== "-" && toClean && toClean !== "-")
+                ? `${fromLocation} - ${toClean}`
+                : (toClean && toClean !== "-" ? toClean : (fromLocation || "-"))));
+
+      const rawSender =
+        params.get("sender") ||
+        params.get("consignor") ||
+        orderInfo?.senderDetails?.sender_name ||
+        firstRow.consignor ||
+        firstRow.consignorname ||
+        kvData?.sender ||
+        "";
+
+      const consignorName = isIntl ? "BB HOLDING" : cleanText(rawSender || "Sender");
+
+      const rawConsignee =
+        params.get("receiver") ||
+        params.get("consignee") ||
+        orderInfo?.receiverDetails?.receiver_name ||
+        firstRow.consignee ||
+        firstRow.consigneename ||
+        kvData?.receiver ||
+        "";
+
+      const consigneeName = cleanText(rawConsignee || "Receiver");
+
+      const explicitReceiverPhone = extractPhoneFromAny(params.get("receiver_phone") || params.get("r_contact") || "");
+      const consigneeContactRow = explicitReceiverPhone
+        ? `<tr><td class="info-label">Contact :</td><td>${esc(explicitReceiverPhone)}</td></tr>`
+        : "";
+
+      const qtyVal = cleanText(params.get("qty") || firstRow.qty || kvData?.qty || "1");
+      const docTypeVal = cleanText(
+        params.get("doc_type") ||
+        params.get("type") ||
+        firstRow.doctype ||
+        kvData?.doctype ||
+        orderInfo?.type ||
+        (isIntl ? "International Parcel" : "Docx/Standard")
+      );
+
+      const rawModeParam = (params.get("mode") || params.get("travel_mode") || "").trim();
+      const travelModeVal = rawModeParam
+        ? cleanText(rawModeParam)
+        : cleanText(firstRow.travelmode || kvData?.travelmode || (isIntl ? "Air" : "Surface"));
+
+      const explicitStageParam = (params.get("stage") || params.get("status") || "").trim();
+      const latestLiveStatus = firstRow.status || firstRow.category || kvData?.status || kvData?.currentStatus || "";
+      const latestStatusRaw = explicitStageParam || latestLiveStatus || (isIndiaPost ? "Booking Confirmed" : "In Transit");
+      const activeIdx = getStageIndex(latestStatusRaw);
+
+      const stages = [
+        { label: "Booking confirmed", icon: "&#128197;", rightFacing: false },
+        { label: "In Transit", icon: "&#8987;", rightFacing: false },
+        { label: "Arrived at Destination", icon: "&#128666;", rightFacing: true },
+        { label: "Delivered", icon: "&#10003;", rightFacing: false }
+      ];
+      const fillWidthPct = activeIdx === 0 ? "0%" : activeIdx === 1 ? "25%" : activeIdx === 2 ? "50%" : "75%";
+
+      const stepsHtml = stages.map((st, idx) => {
+        let cls = "step-node";
+        if (idx < activeIdx || activeIdx === 3) cls += " done";
+        else if (idx === activeIdx) cls += " active";
+        const iconSpan = st.rightFacing
+          ? `<span class="truck-right">${st.icon}</span>`
+          : st.icon;
+        return `
+          <div class="${cls}">
+            <div class="step-circle">${iconSpan}</div>
+            <div class="step-label">${esc(st.label)}</div>
+          </div>
+        `;
+      }).join("");
+
+      const fallbackDate = formatIstDateTime(params.get("date") || kvData?.bookingDate || orderInfo?.createdAt || "-");
+      const statusDisplay = buildRowStatusText(firstRow, explicitStageParam || latestLiveStatus || stages[activeIdx].label);
+      const urlScans = parseUrlScans(params.get("scans") || params.get("history") || "", fromLocation, franchiseeAddress, statusDisplay, fallbackDate, "");
+
+      const displayRows = urlScans.length
+        ? urlScans
+        : (liveRows.length
+          ? liveRows.map(r => {
+              const rowSrc = cleanText(r.source || r.from || r.origin || fromLocation || "-");
+              const rowLoc = cleanText(r.dest || r.destination || r.location || franchiseeAddress || "-");
+              const rowPhone = resolveRowPhone(r, kvData, live, params);
+              const rawDateVal = r.createdAt || r.processdate || r.date || r.statusTimestamp || r.time || "";
+              const rawTimeVal = r.time && !String(rawDateVal).includes(String(r.time)) ? ` ${r.time}` : "";
+              const rowTime = formatIstDateTime(`${rawDateVal || "-"}${rawTimeVal}`);
+              return {
+                source: rowSrc,
+                dest: rowLoc,
+                phone: rowPhone,
+                status: buildRowStatusText(r, statusDisplay),
+                date: rowTime
+              };
+            })
+          : [{
+              source: fromLocation,
+              dest: franchiseeAddress,
+              phone: extractPhoneFromAny(params.get("franchisee_contact") || params.get("contact") || kvData?.contact || ""),
+              status: isIndiaPost && !explicitStageParam ? "Booked / Live Speed Post" : statusDisplay,
+              date: fallbackDate
+            }]);
+
+      const lastUpdationRow = displayRows[0] || {
+        source: fromLocation,
+        dest: franchiseeAddress,
+        phone: "",
+        status: statusDisplay,
+        date: fallbackDate
+      };
+
+      const scanRowsHtml = displayRows.map(item => {
+        const isDel = /deliver/i.test(item.status) && !/out for/i.test(item.status) && !/undeliver/i.test(item.status);
+        const phoneBadge = item.phone ? ` <span class="dest-phone">( ${esc(item.phone)} )</span>` : "";
+        return `
+          <tr>
+            <td>${esc(item.source)}</td>
+            <td>${esc(item.dest)}${phoneBadge}</td>
+            <td><span class="status-pill${isDel ? " delivered" : ""}">${esc(item.status)}</span></td>
+            <td>${esc(item.date)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const waUrl = `https://wa.me/${SUPPORT_WA}?text=${encodeURIComponent(`Hi ${brandName}, tracking update for Consignment No: ${awb}`)}`;
+      const printWaUrl = `https://wa.me/${PRINTING_WA}?text=${encodeURIComponent("Hi Bluein Black Printing, I would like details on custom printing.")}`;
+      const indiaPostBtn = isIndiaPost
+        ? '<a href="https://www.livespeedpost.com/speed-post-tracking" target="_blank" rel="noopener" class="btn-post-link">Track on Live Speed Post &rarr;</a>'
+        : "";
+
+      sheet.innerHTML = `
+        <div class="banner-strip">
+          <div>
+            <h1>${esc(brandName)}</h1>
+            <div class="sub-brand">Last Updation Status: ${esc(lastUpdationRow.status)}</div>
+            <div class="last-update-meta">Location: ${esc(lastUpdationRow.dest)}${lastUpdationRow.phone ? ` ( ${esc(lastUpdationRow.phone)} )` : ""} &bull; Date / Time: ${esc(lastUpdationRow.date)}</div>
+          </div>
+          <div class="awb-badge">Consignment No - ${esc(awb)}</div>
+        </div>
+
+        <div class="parties-grid">
+          <div class="box-card">
+            <div class="box-hdr">
+              <span>Consignor</span>
+              <span>Consignment No - ${esc(awb)}</span>
+            </div>
+            <table class="info-table">
+              <tbody>
+                <tr>
+                  <td class="info-label">Name :</td>
+                  <td>${esc(consignorName)}</td>
+                </tr>
+                <tr>
+                  <td class="info-label">Booking Details :</td>
+                  <td>${esc(bookingDetails)}</td>
+                </tr>
+              </tbody>
+            </table>
+            <table class="meta-strip-table">
+              <thead>
+                <tr>
+                  <th>Qty :</th>
+                  <th>Doc Type/Product Type :</th>
+                  <th>Travel Mode :</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>${esc(qtyVal)}</td>
+                  <td>${esc(docTypeVal)}</td>
+                  <td>${esc(travelModeVal)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="box-card">
+            <div class="box-hdr">
+              <span>Consignee</span>
+            </div>
+            <table class="info-table">
+              <tbody>
+                <tr>
+                  <td class="info-label">Name :</td>
+                  <td>${esc(consigneeName)}</td>
+                </tr>
+                <tr>
+                  <td class="info-label">Address :</td>
+                  <td>${esc(franchiseeAddress)}</td>
+                </tr>
+                ${consigneeContactRow}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="progress-card">
+          <div class="stepper">
+            <div class="stepper-fill" style="width:${fillWidthPct};"></div>
+            ${stepsHtml}
+          </div>
+        </div>
+
+        <div class="history-card">
+          <div class="table-scroll">
+            <table class="scan-table">
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th>Destination</th>
+                  <th>Transit status</th>
+                  <th>Date / Time</th>
+                </tr>
+              </thead>
+              <tbody>${scanRowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button type="button" class="btn-secondary-link" onclick="copyAwb('${esc(awb)}')">Copy Consignment No</button>
+          ${indiaPostBtn}
+          <a href="${esc(waUrl)}" target="_blank" rel="noopener" class="btn-primary-link">WhatsApp Support &rarr;</a>
+          <span class="copy-feedback" id="copyMsg"></span>
+        </div>
+
+        <div class="print-promo-card">
+          <div>
+            <div class="print-promo-title">BLUE IN BLACK PRINTING</div>
+            <div class="print-promo-sub">DTF &amp; Sublimation Printing &bull; Polo T-Shirts, Jerseys, Mugs &amp; IDs</div>
+            <div class="print-promo-loc">Kairali Building, Ring Road, Pathanamthitta</div>
+          </div>
+          <a href="${esc(printWaUrl)}" target="_blank" rel="noopener" class="btn-print-wa">WhatsApp Printing &rarr;</a>
+        </div>
+      `;
+
+      // Auto-select the Consignment No input so typing the next AWB overwrites immediately without backspace
+      inputEl.focus();
+      inputEl.select();
     }
 
-    scanPhoneBtnEl.addEventListener("click", () => {
-      activeScanTarget = "phone";
-      scanFileInputEl.value = "";
-      scanFileInputEl.click();
-    });
-
-    scanAwbBtnEl.addEventListener("click", () => {
-      activeScanTarget = "awb";
-      scanFileInputEl.value = "";
-      scanFileInputEl.click();
-    });
-
-    scanFileInputEl.addEventListener("change", (e) => runOcrOnFile(e.target.files?.[0]));
-
-    function resolveTrackingUrl() {
-      const direct = trackLinkEl.value.trim();
-      if (direct) return direct;
-      const awb = awbEl.value.trim();
-      if (/^[A-Z]{2}\d{9}[A-Z]{2}$/i.test(awb) || partnerEl.value === "India Post") {
-        return INDIA_POST_LIVE_URL;
-      }
-      if (awb) {
-        return `${SITE_TRACK_URL}?awb=${encodeURIComponent(awb)}`;
-      }
-      return "";
-    }
-
-    function buildArrivalMessage() {
-      const awb = awbEl.value.trim();
-      const partner = partnerEl.value;
-      const timing = timingEl.value.trim() || "10:00 AM - 05:00 PM";
-      const link = resolveTrackingUrl();
-      const mapUrl = mapLinkEl.value.trim();
-
-      const lines = [
-        `Your parcel with ${partner} has arrived at our Franchisee office.`,
-        awb ? `AWB No: ${awb}` : "",
-        `Pickup Timing: ${timing}`,
-        `Location: ${OFFICE_ADDRESS}`,
-        mapUrl ? `Map Location: ${mapUrl}` : "",
-        `Contact: ${OFFICE_PHONE}`,
-        link ? `Track your parcel: ${link}` : "",
-        `Note: Unclaimed parcels are subject to a 3-day return policy.`
-      ].filter(Boolean);
-
-      return lines.join("\n");
-    }
-
-    function syncWaHref() {
-      const digits = normalizePhone(phoneEl.value);
-      const encoded = encodeURIComponent(msgEl.value);
-      waLinkEl.href = digits
-        ? `https://wa.me/${digits}?text=${encoded}`
-        : `https://wa.me/?text=${encoded}`;
-    }
-
-    function refreshAll() {
-      msgEl.value = buildArrivalMessage();
-      syncWaHref();
-    }
-
-    [phoneEl, awbEl, partnerEl, timingEl, trackLinkEl, mapLinkEl].forEach(el => {
-      el.addEventListener("input", refreshAll);
-      el.addEventListener("change", refreshAll);
-    });
-
-    msgEl.addEventListener("input", syncWaHref);
-
-    waLinkEl.addEventListener("click", (e) => {
-      const digits = normalizePhone(phoneEl.value);
-      if (!digits) {
-        e.preventDefault();
-        setStatus("Enter Customer Mobile / WhatsApp number first.", true);
-      }
-    });
-
-    copyBtnEl.addEventListener("click", () => {
-      if (!msgEl.value) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(msgEl.value).catch(() => {});
-      }
-      setStatus("Arrival message copied.");
-    });
-
-    resetBtnEl.addEventListener("click", () => {
-      phoneEl.value = "";
-      awbEl.value = "";
-      partnerEl.value = "Sree Gokulam Speed & Safe";
-      timingEl.value = "10:00 AM - 05:00 PM";
-      trackLinkEl.value = "";
-      mapLinkEl.value = "https://maps.google.com/?q=Kairali+Building+Ring+Road+Pathanamthitta";
-      previewImgEl.src = "";
-      previewImgEl.classList.remove("show");
-      setOcrStatus("");
-      refreshAll();
-      setStatus("");
-    });
-
-    refreshAll();
+    renderSheet();
   </script>
 </body>
 </html>

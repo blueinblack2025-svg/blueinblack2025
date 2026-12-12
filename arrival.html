@@ -146,3 +146,480 @@
     }
 
     .card-body {
+      padding: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #94a3b8;
+      border-radius: 7px;
+      font-size: 13px;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    .input-with-scan {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .input-with-scan input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .btn-mini-scan {
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 9px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .field textarea.msg-box {
+      min-height: 185px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(11, 31, 68, 0.12);
+    }
+
+    .ocr-preview {
+      margin-top: 8px;
+      max-height: 130px;
+      width: auto;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      display: none;
+    }
+
+    .ocr-preview.show {
+      display: block;
+    }
+
+    .actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-wa {
+      background: #15803d;
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .btn-copy {
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1px solid #cbd5e1;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-msg {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+      margin-top: 10px;
+    }
+
+    .status-msg.err {
+      color: var(--red);
+    }
+
+    @media (max-width: 760px) {
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="index.html" class="brand">
+        <img src="bnb-logo.png" alt="BB HOLDING" onerror="this.style.display='none'" />
+        <div>
+          <strong>BB HOLDING</strong>
+          <span>BLUE IN BLACK LOGISTIC</span>
+        </div>
+      </a>
+      <div class="nav-group">
+        <a href="index.html" class="nav-btn">&larr; Home</a>
+        <a href="book.html" class="nav-btn">New Booking</a>
+        <a href="track.html" class="nav-btn gold">Track Shipment</a>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div class="card">
+        <div class="card-hdr">
+          <span>PARCEL ARRIVAL ALERT &bull; BLUE IN BLACK LOGISTIC</span>
+        </div>
+        <div class="card-body">
+          <input type="file" id="scanFileInput" accept="image/*" capture="environment" style="display:none;" />
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="customerPhone">Customer Mobile / WhatsApp *</label>
+              <div class="input-with-scan">
+                <input type="tel" id="customerPhone" placeholder="e.g. 9847000000" required />
+                <button type="button" class="btn-mini-scan" id="scanPhoneBtn">Scan No</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="awbNo">AWB / Consignment No</label>
+              <div class="input-with-scan">
+                <input type="text" id="awbNo" placeholder="AWB / Tracking No" />
+                <button type="button" class="btn-mini-scan" id="scanAwbBtn">Scan AWB</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="partnerName">Service / Partner</label>
+              <select id="partnerName">
+                <option value="Sree Gokulam Speed & Safe">Sree Gokulam Speed &amp; Safe</option>
+                <option value="Bluein Black Logistics">Bluein Black Logistics</option>
+                <option value="Shree Maruti">Shree Maruti</option>
+                <option value="India Post">India Post</option>
+              </select>
+            </div>
+          </div>
+
+          <img id="ocrPreviewImg" class="ocr-preview" alt="Scanned Label Preview" />
+          <div class="status-msg" id="ocrStatus" style="margin-top:6px;"></div>
+
+          <div class="grid-3" style="margin-top: 12px;">
+            <div class="field">
+              <label for="pickupTiming">Pickup Timing</label>
+              <input type="text" id="pickupTiming" value="10:00 AM - 05:00 PM" />
+            </div>
+
+            <div class="field">
+              <label for="trackingLink">Tracking Link (Auto / Custom)</label>
+              <input type="url" id="trackingLink" placeholder="Auto from AWB or paste URL" />
+            </div>
+
+            <div class="field">
+              <label for="mapLink">Google Maps / Location Link</label>
+              <input type="url" id="mapLink" value="https://maps.google.com/?q=Kairali+Building+Ring+Road+Pathanamthitta" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 12px;">
+            <label for="arrivalMsg">WhatsApp Arrival Message</label>
+            <textarea id="arrivalMsg" class="msg-box"></textarea>
+          </div>
+
+          <div class="actions">
+            <a href="#" id="sendArrivalWaLink" class="btn-wa">Open in WhatsApp &rarr;</a>
+            <button type="button" class="btn-copy" id="copyArrivalBtn">Copy Message</button>
+            <button type="button" class="btn-copy" id="resetArrivalBtn">Reset</button>
+          </div>
+          <div class="status-msg" id="arrivalStatus"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SITE_TRACK_URL = "https://blueinblack.in/track.html";
+    const INDIA_POST_LIVE_URL = "https://www.livespeedpost.com/speed-post-tracking";
+    const OFFICE_ADDRESS = "Kairali Building, Ring Road, Pathanamthitta";
+    const OFFICE_PHONE = "+91 7592 888 789";
+
+    const scanFileInputEl = document.getElementById("scanFileInput");
+    const scanPhoneBtnEl = document.getElementById("scanPhoneBtn");
+    const scanAwbBtnEl = document.getElementById("scanAwbBtn");
+    const previewImgEl = document.getElementById("ocrPreviewImg");
+    const ocrStatusEl = document.getElementById("ocrStatus");
+
+    const phoneEl = document.getElementById("customerPhone");
+    const awbEl = document.getElementById("awbNo");
+    const partnerEl = document.getElementById("partnerName");
+    const timingEl = document.getElementById("pickupTiming");
+    const trackLinkEl = document.getElementById("trackingLink");
+    const mapLinkEl = document.getElementById("mapLink");
+    const msgEl = document.getElementById("arrivalMsg");
+    const statusEl = document.getElementById("arrivalStatus");
+    const waLinkEl = document.getElementById("sendArrivalWaLink");
+    const copyBtnEl = document.getElementById("copyArrivalBtn");
+    const resetBtnEl = document.getElementById("resetArrivalBtn");
+
+    let activeScanTarget = "both";
+
+    function setStatus(text, isErr = false) {
+      statusEl.textContent = text;
+      statusEl.classList.toggle("err", Boolean(isErr));
+    }
+
+    function setOcrStatus(text, isErr = false) {
+      ocrStatusEl.textContent = text;
+      ocrStatusEl.style.color = isErr ? "#b91c1c" : "#15803d";
+    }
+
+    function normalizePhone(raw) {
+      const digits = String(raw || "").replace(/\D/g, "");
+      if (!digits) return "";
+      if (digits.length === 10) return `91${digits}`;
+      return digits;
+    }
+
+    function isLikelyPincode(val, contextAround = "") {
+      const digits = String(val || "").replace(/\D/g, "");
+      if (!/^\d{6}$/.test(digits)) return false;
+      if (/\b(pin|pincode|pin\s*code|po|p\.o|post\s*office)\b/i.test(contextAround)) {
+        return true;
+      }
+      const num = Number(digits);
+      return num >= 670000 && num <= 699999;
+    }
+
+    function extractMobileFromText(text) {
+      const cleaned = String(text || "");
+      const matches = cleaned.match(/(?:\+91[\s-]*)?([6-9]\d{9})\b/g) || [];
+      for (const m of matches) {
+        const d = m.replace(/\D/g, "");
+        const ten = d.length > 10 ? d.slice(-10) : d;
+        if (ten !== "7592888789" && ten !== "8891888040") {
+          return ten;
+        }
+      }
+      return "";
+    }
+
+    function extractAwbFromText(text, foundMobile = "", partnerName = "") {
+      const cleaned = String(text || "");
+
+      const speedPostMatch = cleaned.match(/\b[A-Z]{2}\d{9}[A-Z]{2}\b/i);
+      if (speedPostMatch) return speedPostMatch[0].toUpperCase();
+
+      const lines = cleaned.split(/\r?\n/);
+      for (const line of lines) {
+        if (/\b(pin|pincode|pin\s*code|addr|address|mob|mobile|ph|phone|tel|gst)\b/i.test(line) && !/\b(awb|waybill|consignment|track|docket|lr)\b/i.test(line)) {
+          continue;
+        }
+
+        const tokens = line.match(/\b[A-Z0-9]{6,16}\b/gi) || [];
+        for (const t of tokens) {
+          const upper = t.toUpperCase();
+          const digitsOnly = upper.replace(/\D/g, "");
+
+          if (digitsOnly === foundMobile) continue;
+          if (digitsOnly === "7592888789" || digitsOnly === "8891888040") continue;
+
+          if (/^\d{6}$/.test(upper) && isLikelyPincode(upper, line)) {
+            continue;
+          }
+
+          if (partnerName === "Sree Gokulam Speed & Safe") {
+            if (/^\d{6,9}$/.test(upper)) return upper;
+          } else {
+            if (/^\d{7,16}$/.test(upper) || (/[A-Z]/.test(upper) && /\d/.test(upper) && upper.length >= 7)) {
+              return upper;
+            }
+          }
+        }
+      }
+
+      return "";
+    }
+
+    async function runOcrOnFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        previewImgEl.src = reader.result;
+        previewImgEl.classList.add("show");
+      };
+      reader.readAsDataURL(file);
+
+      if (!window.Tesseract) {
+        setOcrStatus("OCR not available. Type number & AWB manually.", true);
+        return;
+      }
+
+      setOcrStatus("Scanning label...");
+      try {
+        const result = await window.Tesseract.recognize(file, "eng");
+        const raw = result?.data?.text || "";
+        const foundMobile = extractMobileFromText(raw);
+        const foundAwb = extractAwbFromText(raw, foundMobile, partnerEl.value);
+
+        if (activeScanTarget === "phone" || activeScanTarget === "both") {
+          if (foundMobile) phoneEl.value = foundMobile;
+        }
+        if (activeScanTarget === "awb" || activeScanTarget === "both") {
+          if (foundAwb) awbEl.value = foundAwb;
+        }
+
+        const partMsg = activeScanTarget === "phone"
+          ? (foundMobile ? `Mobile: ${foundMobile}` : "Mobile not found")
+          : activeScanTarget === "awb"
+            ? (foundAwb ? `AWB: ${foundAwb}` : "AWB not found (pincode skipped)")
+            : `${foundMobile ? `Mobile: ${foundMobile}` : "No mobile"} | ${foundAwb ? `AWB: ${foundAwb}` : "No AWB"}`;
+
+        setOcrStatus(`Scan done — ${partMsg}`);
+        refreshAll();
+      } catch (_) {
+        setOcrStatus("Could not read clearly. Try a clearer photo.", true);
+      }
+    }
+
+    scanPhoneBtnEl.addEventListener("click", () => {
+      activeScanTarget = "phone";
+      scanFileInputEl.value = "";
+      scanFileInputEl.click();
+    });
+
+    scanAwbBtnEl.addEventListener("click", () => {
+      activeScanTarget = "awb";
+      scanFileInputEl.value = "";
+      scanFileInputEl.click();
+    });
+
+    scanFileInputEl.addEventListener("change", (e) => runOcrOnFile(e.target.files?.[0]));
+
+    function resolveTrackingUrl() {
+      const direct = trackLinkEl.value.trim();
+      if (direct) return direct;
+      const awb = awbEl.value.trim();
+      if (/^[A-Z]{2}\d{9}[A-Z]{2}$/i.test(awb) || partnerEl.value === "India Post") {
+        return INDIA_POST_LIVE_URL;
+      }
+      if (awb) {
+        return `${SITE_TRACK_URL}?awb=${encodeURIComponent(awb)}`;
+      }
+      return "";
+    }
+
+    function buildArrivalMessage() {
+      const awb = awbEl.value.trim();
+      const partner = partnerEl.value;
+      const timing = timingEl.value.trim() || "10:00 AM - 05:00 PM";
+      const link = resolveTrackingUrl();
+      const mapUrl = mapLinkEl.value.trim();
+
+      const lines = [
+        `Your parcel with ${partner} has arrived at our Franchisee office.`,
+        awb ? `AWB No: ${awb}` : "",
+        `Pickup Timing: ${timing}`,
+        `Location: ${OFFICE_ADDRESS}`,
+        mapUrl ? `Map Location: ${mapUrl}` : "",
+        `Contact: ${OFFICE_PHONE}`,
+        link ? `Track your parcel: ${link}` : "",
+        `Note: Unclaimed parcels are subject to a 3-day return policy.`
+      ].filter(Boolean);
+
+      return lines.join("\n");
+    }
+
+    function syncWaHref() {
+      const digits = normalizePhone(phoneEl.value);
+      const encoded = encodeURIComponent(msgEl.value);
+      waLinkEl.href = digits
+        ? `https://wa.me/${digits}?text=${encoded}`
+        : `https://wa.me/?text=${encoded}`;
+    }
+
+    function refreshAll() {
+      msgEl.value = buildArrivalMessage();
+      syncWaHref();
+    }
+
+    [phoneEl, awbEl, partnerEl, timingEl, trackLinkEl, mapLinkEl].forEach(el => {
+      el.addEventListener("input", refreshAll);
+      el.addEventListener("change", refreshAll);
+    });
+
+    msgEl.addEventListener("input", syncWaHref);
+
+    waLinkEl.addEventListener("click", (e) => {
+      const digits = normalizePhone(phoneEl.value);
+      if (!digits) {
+        e.preventDefault();
+        setStatus("Enter Customer Mobile / WhatsApp number first.", true);
+      }
+    });
+
+    copyBtnEl.addEventListener("click", () => {
+      if (!msgEl.value) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msgEl.value).catch(() => {});
+      }
+      setStatus("Arrival message copied.");
+    });
+
+    resetBtnEl.addEventListener("click", () => {
+      phoneEl.value = "";
+      awbEl.value = "";
+      partnerEl.value = "Sree Gokulam Speed & Safe";
+      timingEl.value = "10:00 AM - 05:00 PM";
+      trackLinkEl.value = "";
+      mapLinkEl.value = "https://maps.google.com/?q=Kairali+Building+Ring+Road+Pathanamthitta";
+      previewImgEl.src = "";
+      previewImgEl.classList.remove("show");
+      setOcrStatus("");
+      refreshAll();
+      setStatus("");
+    });
+
+    refreshAll();
+  </script>
+</body>
+</html>

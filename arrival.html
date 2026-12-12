@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Parcel Arrival Alert | BLUE IN BLACK LOGISTIC</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=43" />
+  <link rel="icon" type="image/png" href="favicon-b.png?v=46" />
   <style>
     :root {
       --navy: #0b1f44;
@@ -15,7 +15,6 @@
       --red: #b91c1c;
       --bg-page: #06080c;
       --bg-card: #ffffff;
-      --bg-soft: #f8fafc;
       --border: #cbd5e1;
       --text-main: #0f172a;
       --text-muted: #475569;
@@ -215,6 +214,7 @@
       border-radius: 8px;
       font-size: 13px;
       font-weight: 800;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -313,7 +313,7 @@
           </div>
 
           <div class="actions">
-            <button type="button" class="btn-wa" id="sendArrivalBtn">Send Arrival via Meta WhatsApp</button>
+            <a href="#" id="sendArrivalWaLink" class="btn-wa">Open in WhatsApp &rarr;</a>
             <button type="button" class="btn-copy" id="copyArrivalBtn">Copy Message</button>
             <button type="button" class="btn-copy" id="resetArrivalBtn">Reset</button>
           </div>
@@ -324,7 +324,6 @@
   </div>
 
   <script>
-    const META_SEND_ENDPOINT = "https://bib-trac.blueinblack2025.workers.dev/send-wa";
     const SITE_TRACK_URL = "https://blueinblack.in/track.html";
     const OFFICE_ADDRESS = "Kairali Building, Ring Road, Pathanamthitta";
     const OFFICE_PHONE = "+91 7592 888 789";
@@ -336,7 +335,7 @@
     const trackLinkEl = document.getElementById("trackingLink");
     const msgEl = document.getElementById("arrivalMsg");
     const statusEl = document.getElementById("arrivalStatus");
-    const sendBtnEl = document.getElementById("sendArrivalBtn");
+    const waLinkEl = document.getElementById("sendArrivalWaLink");
     const copyBtnEl = document.getElementById("copyArrivalBtn");
     const resetBtnEl = document.getElementById("resetArrivalBtn");
 
@@ -379,54 +378,31 @@
       return lines.join("\n");
     }
 
-    function refreshMessage() {
-      msgEl.value = buildArrivalMessage();
+    function syncWaHref() {
+      const digits = normalizePhone(phoneEl.value);
+      const encoded = encodeURIComponent(msgEl.value);
+      waLinkEl.href = digits
+        ? `https://wa.me/${digits}?text=${encoded}`
+        : `https://wa.me/?text=${encoded}`;
     }
 
-    [awbEl, partnerEl, timingEl, trackLinkEl].forEach(el => {
-      el.addEventListener("input", refreshMessage);
-      el.addEventListener("change", refreshMessage);
+    function refreshAll() {
+      msgEl.value = buildArrivalMessage();
+      syncWaHref();
+    }
+
+    [phoneEl, awbEl, partnerEl, timingEl, trackLinkEl].forEach(el => {
+      el.addEventListener("input", refreshAll);
+      el.addEventListener("change", refreshAll);
     });
 
-    sendBtnEl.addEventListener("click", async () => {
-      const waDigits = normalizePhone(phoneEl.value);
-      const message = msgEl.value.trim();
+    msgEl.addEventListener("input", syncWaHref);
 
-      if (!waDigits) {
+    waLinkEl.addEventListener("click", (e) => {
+      const digits = normalizePhone(phoneEl.value);
+      if (!digits) {
+        e.preventDefault();
         setStatus("Enter Customer Mobile / WhatsApp number first.", true);
-        return;
-      }
-      if (!message) {
-        setStatus("Message cannot be empty.", true);
-        return;
-      }
-
-      sendBtnEl.disabled = true;
-      setStatus("Sending arrival alert via Meta WhatsApp...");
-
-      try {
-        const res = await fetch(META_SEND_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            type: "arrival",
-            to: waDigits,
-            awb: awbEl.value.trim(),
-            partner: partnerEl.value,
-            tracking_link: resolveTrackingUrl(),
-            message
-          })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (res.ok && data.ok !== false) {
-          setStatus(`Arrival alert sent via Meta WhatsApp to ${waDigits}.`);
-        } else {
-          setStatus(data.error || "Meta WhatsApp send failed. Check /send-wa in Worker.", true);
-        }
-      } catch (_) {
-        setStatus("Network error calling /send-wa endpoint.", true);
-      } finally {
-        sendBtnEl.disabled = false;
       }
     });
 
@@ -444,11 +420,11 @@
       partnerEl.value = "Bluein Black Logistics";
       timingEl.value = "10:00 AM - 05:00 PM";
       trackLinkEl.value = "";
-      refreshMessage();
+      refreshAll();
       setStatus("");
     });
 
-    refreshMessage();
+    refreshAll();
   </script>
 </body>
 </html>

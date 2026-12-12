@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Shipment Tracking | BLUE IN BLACK LOGISTIC</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=44" />
+  <link rel="icon" type="image/png" href="favicon-b.png?v=60" />
   <style>
     :root {
       --navy: #0b1f44;
@@ -47,7 +47,7 @@
       border-bottom: 2px solid var(--gold);
       border-radius: 12px;
       padding: 10px 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -116,6 +116,82 @@
       font-weight: 800;
     }
 
+    .search-col-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+    }
+
+    .search-col-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .search-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-lbl {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .search-select {
+      padding: 9px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    .btn-track-main {
+      background: #2563eb;
+      color: #ffffff;
+      border: 1px solid #1d4ed8;
+      padding: 9px 20px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-clear-main {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .sheet {
       background: #e2e8f0;
       border: 1px solid rgba(245, 158, 11, 0.28);
@@ -127,31 +203,30 @@
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
     }
 
-    .search-form {
+    .loading-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
       align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
     }
 
-    .search-input {
-      flex: 1;
-      min-width: 220px;
-      padding: 10px 12px;
-      border: 1px solid #94a3b8;
-      border-radius: 7px;
-      font-size: 13px;
-      color: var(--text-main);
-      background: #ffffff;
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 3px solid #cbd5e1;
+      border-top-color: #2563eb;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
     }
 
-    .search-select {
-      padding: 10px 12px;
-      border: 1px solid #94a3b8;
-      border-radius: 7px;
-      font-size: 13px;
-      color: var(--text-main);
-      background: #ffffff;
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
 
     .banner-strip {
@@ -595,6 +670,30 @@
       </div>
     </div>
 
+    <div class="search-col-card">
+      <div class="search-col-title">Tracking</div>
+      <form id="separateTrackForm" class="search-form">
+        <label for="separateAwbInput" class="search-lbl">Consignment No:</label>
+        <input
+          type="text"
+          id="separateAwbInput"
+          class="search-input"
+          placeholder="CONSIGNMENT NO."
+          autocomplete="off"
+          required
+        />
+        <select id="separatePartnerSelect" class="search-select">
+          <option value="">Auto Detect</option>
+          <option value="speedandsafe">Sree Gokulam Speed &amp; Safe</option>
+          <option value="shreemaruti">Shree Maruti</option>
+          <option value="intl">International</option>
+          <option value="indiapost">India Post</option>
+        </select>
+        <button type="submit" class="btn-track-main">Track</button>
+        <button type="button" id="clearSearchBtn" class="btn-clear-main">Clear</button>
+      </form>
+    </div>
+
     <div class="sheet" id="trackingSheet"></div>
   </div>
 
@@ -605,6 +704,9 @@
     const INTL_FIXED_ORIGIN = "Pathanamthitta";
     const SUPPORT_WA = "917592888789";
     const PRINTING_WA = "918891888040";
+    const SESSION_CACHE_MS = 180000;
+
+    let activeFetchController = null;
 
     function cleanText(val) {
       return String(val ?? "")
@@ -717,7 +819,7 @@
         return "intl";
       }
       if (p.includes("speed") || p.includes("gokulam") || p.includes("safe")) return "speedandsafe";
-      if (!p && /^\d{7,9}$/.test(code)) return "speedandsafe";
+      if (!p && /^\d{6,9}$/.test(code)) return "speedandsafe";
       return "shreemaruti";
     }
 
@@ -736,6 +838,76 @@
       }
       const el = document.getElementById("copyMsg");
       if (el) el.textContent = `Consignment No ${awb} copied.`;
+    }
+
+    function getSessionCache(key) {
+      try {
+        const raw = sessionStorage.getItem(key);
+        if (!raw) return null;
+        const obj = JSON.parse(raw);
+        if (Date.now() - obj.ts < SESSION_CACHE_MS) return obj.data;
+      } catch (_) {}
+      return null;
+    }
+
+    function setSessionCache(key, data) {
+      try {
+        sessionStorage.setItem(key, JSON.stringify({ ts: Date.now(), data }));
+      } catch (_) {}
+    }
+
+    async function fetchSinglePartner(partnerKey, awb, signal) {
+      const res = await fetch(
+        `${WORKER_URL}/?partner=${encodeURIComponent(partnerKey)}&awb=${encodeURIComponent(awb)}`,
+        { signal, headers: { "Accept": "application/json" } }
+      );
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const json = await res.json();
+      if (!json || json.ok === false) throw new Error("Not found");
+      const payload = json.data || json.result || json;
+      if (payload && typeof payload === "object") return payload;
+      throw new Error("Empty payload");
+    }
+
+    async function fetchLiveData(modeKey, awb, hasExplicitPartner) {
+      const cacheKey = `BIB_TRK_${modeKey}_${awb}`;
+      const cached = getSessionCache(cacheKey);
+      if (cached) return cached;
+
+      if (activeFetchController) {
+        try { activeFetchController.abort(); } catch (_) {}
+      }
+      const controller = new AbortController();
+      activeFetchController = controller;
+      const timer = setTimeout(() => controller.abort(), 3200);
+
+      try {
+        const primaryKey = modeKey === "intl"
+          ? "atlantics"
+          : modeKey === "indiapost"
+            ? "indiapost"
+            : modeKey === "speedandsafe"
+              ? "speedandsafe"
+              : "shreemaruti";
+
+        const keys = hasExplicitPartner
+          ? [primaryKey]
+          : (primaryKey === "speedandsafe"
+              ? ["speedandsafe", "shreemaruti"]
+              : primaryKey === "shreemaruti"
+                ? ["shreemaruti", "speedandsafe"]
+                : [primaryKey]);
+
+        const result = await Promise.any(
+          keys.map(k => fetchSinglePartner(k, awb, controller.signal))
+        );
+        setSessionCache(cacheKey, result);
+        return result;
+      } catch (_) {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
     }
 
     function parseUrlScans(rawScans, fallbackSrc, fallbackDst, fallbackStatus, fallbackDate, fallbackPhone) {
@@ -864,93 +1036,56 @@
       return baseLabel;
     }
 
-    async function fetchLiveData(modeKey, awb) {
-      if (modeKey === "indiapost") {
-        try {
-          const res = await fetch(`${WORKER_URL}/?partner=indiapost&awb=${encodeURIComponent(awb)}&_t=${Date.now()}`, {
-            cache: "no-store",
-            headers: { "Accept": "application/json" }
-          });
-          if (res.ok) {
-            const json = await res.json();
-            if (json && json.ok !== false) {
-              const payload = json.data || json.result || json;
-              if (payload && typeof payload === "object") return payload;
-            }
-          }
-        } catch (_) {}
-        return null;
-      }
+    const inputEl = document.getElementById("separateAwbInput");
+    const partnerSelectEl = document.getElementById("separatePartnerSelect");
 
-      const tryKeys = modeKey === "intl"
-        ? ["atlantics", "shreemaruti", "speedandsafe"]
-        : modeKey === "speedandsafe"
-          ? ["speedandsafe", "shreemaruti"]
-          : ["shreemaruti", "speedandsafe"];
+    document.getElementById("separateTrackForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const enteredAwb = inputEl.value.trim();
+      const chosenPartner = partnerSelectEl.value;
+      if (!enteredAwb) return;
+      const nextUrl = new URL(window.location.href);
+      nextUrl.search = "";
+      nextUrl.searchParams.set("awb", enteredAwb);
+      if (chosenPartner) nextUrl.searchParams.set("partner", chosenPartner);
+      window.history.replaceState({}, "", nextUrl.toString());
+      renderSheet();
+    });
 
-      for (const k of tryKeys) {
-        try {
-          const res = await fetch(`${WORKER_URL}/?partner=${encodeURIComponent(k)}&awb=${encodeURIComponent(awb)}&_t=${Date.now()}`, {
-            cache: "no-store",
-            headers: { "Accept": "application/json" }
-          });
-          if (!res.ok) continue;
-          const json = await res.json();
-          if (!json || json.ok === false) continue;
-          const payload = json.data || json.result || json;
-          if (payload && typeof payload === "object") return payload;
-        } catch (_) {}
-      }
-      return null;
-    }
+    document.getElementById("clearSearchBtn").addEventListener("click", () => {
+      inputEl.value = "";
+      inputEl.focus();
+    });
 
     async function renderSheet() {
       const params = new URLSearchParams(window.location.search);
       const awb = (params.get("awb") || params.get("tracking") || params.get("id") || params.get("consignmentno") || "").trim();
+      const rawPartner = params.get("partner") || params.get("courier") || params.get("service") || "";
       const sheet = document.getElementById("trackingSheet");
+
+      inputEl.value = awb;
+      partnerSelectEl.value = rawPartner;
 
       if (!awb) {
         sheet.innerHTML = `
           <div class="box-card">
-            <div class="box-hdr"><span>${esc(DOMESTIC_BRAND)} &mdash; DIRECT TRACKING</span></div>
-            <div style="padding:16px;">
-              <form id="directTrackForm" class="search-form">
-                <input
-                  type="text"
-                  id="directAwbInput"
-                  class="search-input"
-                  placeholder="Enter AWB / Consignment No"
-                  required
-                />
-                <select id="directPartnerSelect" class="search-select">
-                  <option value="">Auto Detect</option>
-                  <option value="speedandsafe">Sree Gokulam Speed &amp; Safe</option>
-                  <option value="shreemaruti">Shree Maruti</option>
-                  <option value="intl">International</option>
-                  <option value="indiapost">India Post</option>
-                </select>
-                <button type="submit" class="btn-primary-link">Track Shipment</button>
-              </form>
+            <div class="box-hdr"><span>${esc(DOMESTIC_BRAND)}</span></div>
+            <div style="padding:14px; font-size:13px; color:#334155;">
+              Enter Consignment No in the box above and click <strong>Track</strong>.
             </div>
           </div>
         `;
-
-        document.getElementById("directTrackForm").addEventListener("submit", (e) => {
-          e.preventDefault();
-          const enteredAwb = document.getElementById("directAwbInput").value.trim();
-          const chosenPartner = document.getElementById("directPartnerSelect").value;
-          if (!enteredAwb) return;
-          const nextParams = new URLSearchParams(window.location.search);
-          nextParams.set("awb", enteredAwb);
-          if (chosenPartner) nextParams.set("partner", chosenPartner);
-          else nextParams.delete("partner");
-          window.history.replaceState({}, "", `${window.location.pathname}?${nextParams.toString()}`);
-          renderSheet();
-        });
+        inputEl.focus();
         return;
       }
 
-      const rawPartner = params.get("partner") || params.get("courier") || params.get("service") || "";
+      sheet.innerHTML = `
+        <div class="loading-card">
+          <div class="spinner"></div>
+          <span>Tracking Consignment No ${esc(awb)}...</span>
+        </div>
+      `;
+
       const toParam = params.get("to") || params.get("dest") || params.get("destination") || "";
       const fromParam = params.get("from") || params.get("origin") || params.get("booking_point") || "";
       const modeKey = detectMode(rawPartner, awb, toParam);
@@ -958,7 +1093,7 @@
       const isIndiaPost = modeKey === "indiapost";
       const brandName = isIntl ? INTL_BRAND : DOMESTIC_BRAND;
 
-      const live = await fetchLiveData(modeKey, awb);
+      const live = await fetchLiveData(modeKey, awb, Boolean(rawPartner));
       const kvData = (live && !Array.isArray(live) && !live.orderInformation && !Array.isArray(live.statuses)) ? live : null;
       const orderInfo = live?.orderInformation || {};
       const liveRows = extractScanRows(live);
@@ -1236,6 +1371,9 @@
           <a href="${esc(printWaUrl)}" target="_blank" rel="noopener" class="btn-print-wa">WhatsApp Printing &rarr;</a>
         </div>
       `;
+
+      inputEl.focus();
+      inputEl.select();
     }
 
     renderSheet();

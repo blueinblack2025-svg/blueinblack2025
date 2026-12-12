@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Parcel Arrival Alert | BLUE IN BLACK LOGISTIC</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=46" />
+  <link rel="icon" type="image/png" href="favicon-b.png?v=48" />
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
       --navy: #0b1f44;
@@ -35,7 +36,7 @@
     }
 
     .wrap {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
     }
 
@@ -184,10 +185,18 @@
       background: #ffffff;
     }
 
-    .field textarea {
-      min-height: 150px;
+    .field textarea.msg-box {
+      min-height: 180px;
       resize: vertical;
       line-height: 1.45;
+    }
+
+    .field textarea.ocr-box {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.35;
+      background: #f8fafc;
+      font-size: 12px;
     }
 
     .field input:focus,
@@ -196,6 +205,35 @@
       outline: none;
       border-color: var(--navy);
       box-shadow: 0 0 0 2px rgba(11, 31, 68, 0.12);
+    }
+
+    .scan-box {
+      background: #f8fafc;
+      border: 1px dashed #64748b;
+      border-radius: 9px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .scan-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ocr-preview {
+      margin-top: 10px;
+      max-height: 150px;
+      width: auto;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      display: none;
+    }
+
+    .ocr-preview.show {
+      display: block;
     }
 
     .actions {
@@ -230,6 +268,20 @@
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .btn-scan {
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .status-msg {
@@ -274,6 +326,27 @@
           <span>PARCEL ARRIVAL ALERT &bull; BLUE IN BLACK LOGISTIC</span>
         </div>
         <div class="card-body">
+          <div class="scan-box">
+            <div class="scan-top">
+              <div>
+                <strong style="font-size:13px; color:#0f172a;">Scan Label Photo / Camera (Mobile No &amp; AWB)</strong>
+                <div style="font-size:11.5px; color:#475569; margin-top:2px;">Take photo or pick image to auto-extract 10-digit mobile and AWB number.</div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;" />
+                <input type="file" id="galleryInput" accept="image/*" style="display:none;" />
+                <button type="button" class="btn-scan" id="openCameraBtn">Take Photo</button>
+                <button type="button" class="btn-copy" id="openGalleryBtn">Choose Photo</button>
+              </div>
+            </div>
+            <img id="ocrPreviewImg" class="ocr-preview" alt="Scanned Label Preview" />
+            <div class="status-msg" id="ocrStatus" style="margin-top:6px;"></div>
+            <div class="field" style="margin-top:8px;">
+              <label for="ocrRawText">Scanned Text (Editable — copy any extra details if needed)</label>
+              <textarea id="ocrRawText" class="ocr-box" placeholder="Scanned label text will appear here..."></textarea>
+            </div>
+          </div>
+
           <div class="grid-3">
             <div class="field">
               <label for="customerPhone">Customer Mobile / WhatsApp *</label>
@@ -282,7 +355,7 @@
 
             <div class="field">
               <label for="awbNo">AWB / Consignment No</label>
-              <input type="text" id="awbNo" placeholder="Optional AWB" />
+              <input type="text" id="awbNo" placeholder="AWB / Tracking No" />
             </div>
 
             <div class="field">
@@ -291,25 +364,31 @@
                 <option value="Bluein Black Logistics">Bluein Black Logistics</option>
                 <option value="Sree Gokulam Speed & Safe">Sree Gokulam Speed &amp; Safe</option>
                 <option value="Shree Maruti">Shree Maruti</option>
+                <option value="India Post">India Post</option>
               </select>
             </div>
           </div>
 
-          <div class="grid-2" style="margin-top: 12px;">
+          <div class="grid-3" style="margin-top: 12px;">
             <div class="field">
               <label for="pickupTiming">Pickup Timing</label>
               <input type="text" id="pickupTiming" value="10:00 AM - 05:00 PM" />
             </div>
 
             <div class="field">
-              <label for="trackingLink">Tracking Link (Optional)</label>
-              <input type="url" id="trackingLink" placeholder="https://blueinblack.in/track.html?awb=..." />
+              <label for="trackingLink">Tracking Link (Auto / Custom)</label>
+              <input type="url" id="trackingLink" placeholder="Auto from AWB or paste URL" />
+            </div>
+
+            <div class="field">
+              <label for="mapLink">Google Maps / Location Link</label>
+              <input type="url" id="mapLink" value="https://maps.google.com/?q=Kairali+Building+Ring+Road+Pathanamthitta" />
             </div>
           </div>
 
           <div class="field" style="margin-top: 12px;">
             <label for="arrivalMsg">WhatsApp Arrival Message</label>
-            <textarea id="arrivalMsg"></textarea>
+            <textarea id="arrivalMsg" class="msg-box"></textarea>
           </div>
 
           <div class="actions">
@@ -325,14 +404,24 @@
 
   <script>
     const SITE_TRACK_URL = "https://blueinblack.in/track.html";
+    const INDIA_POST_LIVE_URL = "https://www.livespeedpost.com/speed-post-tracking";
     const OFFICE_ADDRESS = "Kairali Building, Ring Road, Pathanamthitta";
     const OFFICE_PHONE = "+91 7592 888 789";
+
+    const cameraInputEl = document.getElementById("cameraInput");
+    const galleryInputEl = document.getElementById("galleryInput");
+    const openCameraBtnEl = document.getElementById("openCameraBtn");
+    const openGalleryBtnEl = document.getElementById("openGalleryBtn");
+    const previewImgEl = document.getElementById("ocrPreviewImg");
+    const ocrStatusEl = document.getElementById("ocrStatus");
+    const ocrTextEl = document.getElementById("ocrRawText");
 
     const phoneEl = document.getElementById("customerPhone");
     const awbEl = document.getElementById("awbNo");
     const partnerEl = document.getElementById("partnerName");
     const timingEl = document.getElementById("pickupTiming");
     const trackLinkEl = document.getElementById("trackingLink");
+    const mapLinkEl = document.getElementById("mapLink");
     const msgEl = document.getElementById("arrivalMsg");
     const statusEl = document.getElementById("arrivalStatus");
     const waLinkEl = document.getElementById("sendArrivalWaLink");
@@ -344,6 +433,11 @@
       statusEl.classList.toggle("err", Boolean(isErr));
     }
 
+    function setOcrStatus(text, isErr = false) {
+      ocrStatusEl.textContent = text;
+      ocrStatusEl.style.color = isErr ? "#b91c1c" : "#15803d";
+    }
+
     function normalizePhone(raw) {
       const digits = String(raw || "").replace(/\D/g, "");
       if (!digits) return "";
@@ -351,11 +445,89 @@
       return digits;
     }
 
+    function extractMobileAndAwb(text) {
+      const cleaned = String(text || "");
+      const mobileMatches = cleaned.match(/(?:\+91[\s-]*)?([6-9]\d{9})\b/g) || [];
+      let foundMobile = "";
+      for (const m of mobileMatches) {
+        const d = m.replace(/\D/g, "");
+        const ten = d.length > 10 ? d.slice(-10) : d;
+        if (ten !== "7592888789" && ten !== "8891888040") {
+          foundMobile = ten;
+          break;
+        }
+      }
+
+      const speedPostMatch = cleaned.match(/\b[A-Z]{2}\d{9}[A-Z]{2}\b/i);
+      let foundAwb = speedPostMatch ? speedPostMatch[0].toUpperCase() : "";
+
+      if (!foundAwb) {
+        const tokens = cleaned.match(/\b[A-Z0-9]{7,16}\b/gi) || [];
+        for (const t of tokens) {
+          const digitsOnly = t.replace(/\D/g, "");
+          if (digitsOnly === foundMobile) continue;
+          if (/^\d{7,16}$/.test(t) || /[A-Z]/i.test(t) && /\d/.test(t)) {
+            foundAwb = t.toUpperCase();
+            break;
+          }
+        }
+      }
+
+      return { foundMobile, foundAwb };
+    }
+
+    async function runOcrOnFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        previewImgEl.src = reader.result;
+        previewImgEl.classList.add("show");
+      };
+      reader.readAsDataURL(file);
+
+      if (!window.Tesseract) {
+        setOcrStatus("OCR library not loaded. Enter number & AWB manually.", true);
+        return;
+      }
+
+      setOcrStatus("Scanning label text...");
+      try {
+        const result = await window.Tesseract.recognize(file, "eng");
+        const raw = result?.data?.text || "";
+        ocrTextEl.value = raw.trim();
+
+        const { foundMobile, foundAwb } = extractMobileAndAwb(raw);
+        if (foundMobile && !phoneEl.value.trim()) {
+          phoneEl.value = foundMobile;
+        }
+        if (foundAwb && !awbEl.value.trim()) {
+          awbEl.value = foundAwb;
+        }
+
+        setOcrStatus(
+          `Scan complete. ${foundMobile ? `Mobile: ${foundMobile}` : "Mobile not detected"} | ${foundAwb ? `AWB: ${foundAwb}` : "AWB not detected"}`
+        );
+        refreshAll();
+      } catch (_) {
+        setOcrStatus("Could not scan image clearly. Try a clearer photo.", true);
+      }
+    }
+
+    openCameraBtnEl.addEventListener("click", () => cameraInputEl.click());
+    openGalleryBtnEl.addEventListener("click", () => galleryInputEl.click());
+    cameraInputEl.addEventListener("change", (e) => runOcrOnFile(e.target.files?.[0]));
+    galleryInputEl.addEventListener("change", (e) => runOcrOnFile(e.target.files?.[0]));
+
     function resolveTrackingUrl() {
       const direct = trackLinkEl.value.trim();
       if (direct) return direct;
       const awb = awbEl.value.trim();
-      if (awb) return `${SITE_TRACK_URL}?awb=${encodeURIComponent(awb)}`;
+      if (/^[A-Z]{2}\d{9}[A-Z]{2}$/i.test(awb) || partnerEl.value === "India Post") {
+        return INDIA_POST_LIVE_URL;
+      }
+      if (awb) {
+        return `${SITE_TRACK_URL}?awb=${encodeURIComponent(awb)}`;
+      }
       return "";
     }
 
@@ -364,14 +536,16 @@
       const partner = partnerEl.value;
       const timing = timingEl.value.trim() || "10:00 AM - 05:00 PM";
       const link = resolveTrackingUrl();
+      const mapUrl = mapLinkEl.value.trim();
 
       const lines = [
         `Your parcel with ${partner} has arrived at our Franchisee office.`,
         awb ? `AWB No: ${awb}` : "",
         `Pickup Timing: ${timing}`,
         `Location: ${OFFICE_ADDRESS}`,
+        mapUrl ? `Map Location: ${mapUrl}` : "",
         `Contact: ${OFFICE_PHONE}`,
-        link ? `Track here: ${link}` : "",
+        link ? `Track your parcel: ${link}` : "",
         `Note: Unclaimed parcels are subject to a 3-day return policy.`
       ].filter(Boolean);
 
@@ -391,7 +565,7 @@
       syncWaHref();
     }
 
-    [phoneEl, awbEl, partnerEl, timingEl, trackLinkEl].forEach(el => {
+    [phoneEl, awbEl, partnerEl, timingEl, trackLinkEl, mapLinkEl].forEach(el => {
       el.addEventListener("input", refreshAll);
       el.addEventListener("change", refreshAll);
     });
@@ -420,6 +594,11 @@
       partnerEl.value = "Bluein Black Logistics";
       timingEl.value = "10:00 AM - 05:00 PM";
       trackLinkEl.value = "";
+      mapLinkEl.value = "https://maps.google.com/?q=Kairali+Building+Ring+Road+Pathanamthitta";
+      ocrTextEl.value = "";
+      previewImgEl.src = "";
+      previewImgEl.classList.remove("show");
+      setOcrStatus("");
       refreshAll();
       setStatus("");
     });

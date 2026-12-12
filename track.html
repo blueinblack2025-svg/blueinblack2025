@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Shipment Tracking | BLUE IN BLACK LOGISTIC</title>
-  <link rel="icon" type="image/png" href="favicon-b.png?v=39" />
+  <link rel="icon" type="image/png" href="favicon-b.png?v=44" />
   <style>
     :root {
       --navy: #0b1f44;
@@ -125,6 +125,33 @@
       flex-direction: column;
       gap: 14px;
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+    }
+
+    .search-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 7px;
+      font-size: 13px;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    .search-select {
+      padding: 10px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 7px;
+      font-size: 13px;
+      color: var(--text-main);
+      background: #ffffff;
     }
 
     .banner-strip {
@@ -424,7 +451,7 @@
     .btn-primary-link {
       background: var(--navy);
       color: #ffffff;
-      padding: 8px 14px;
+      padding: 9px 16px;
       border-radius: 7px;
       font-size: 12.5px;
       font-weight: 700;
@@ -885,12 +912,41 @@
       if (!awb) {
         sheet.innerHTML = `
           <div class="box-card">
-            <div class="box-hdr"><span>${esc(DOMESTIC_BRAND)}</span></div>
-            <div style="padding:14px; font-size:13px; color:#334155;">
-              Open using your tracking link (example: <code>track.html?awb=24935917&amp;partner=speedandsafe</code>).
+            <div class="box-hdr"><span>${esc(DOMESTIC_BRAND)} &mdash; DIRECT TRACKING</span></div>
+            <div style="padding:16px;">
+              <form id="directTrackForm" class="search-form">
+                <input
+                  type="text"
+                  id="directAwbInput"
+                  class="search-input"
+                  placeholder="Enter AWB / Consignment No"
+                  required
+                />
+                <select id="directPartnerSelect" class="search-select">
+                  <option value="">Auto Detect</option>
+                  <option value="speedandsafe">Sree Gokulam Speed &amp; Safe</option>
+                  <option value="shreemaruti">Shree Maruti</option>
+                  <option value="intl">International</option>
+                  <option value="indiapost">India Post</option>
+                </select>
+                <button type="submit" class="btn-primary-link">Track Shipment</button>
+              </form>
             </div>
           </div>
         `;
+
+        document.getElementById("directTrackForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const enteredAwb = document.getElementById("directAwbInput").value.trim();
+          const chosenPartner = document.getElementById("directPartnerSelect").value;
+          if (!enteredAwb) return;
+          const nextParams = new URLSearchParams(window.location.search);
+          nextParams.set("awb", enteredAwb);
+          if (chosenPartner) nextParams.set("partner", chosenPartner);
+          else nextParams.delete("partner");
+          window.history.replaceState({}, "", `${window.location.pathname}?${nextParams.toString()}`);
+          renderSheet();
+        });
         return;
       }
 

@@ -6,11 +6,11 @@
   <title>BLUEIN BLACK | GST Billing & Accounts</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
     body { font-family: 'Inter', sans-serif; background: #f1f5f9; }
     
-    /* A4 Print Styling */
     @media print {
       body * { visibility: hidden; }
       #printArea, #printArea * { visibility: visible; }
@@ -40,11 +40,15 @@
   </div>
 </div>
 
+<!-- AUTO-SUGGEST DATALIST -->
+<datalist id="itemSuggestionsList"></datalist>
+
 <!-- TOP NAVBAR -->
 <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
   <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
     <div class="flex items-center gap-3">
-      <div class="bg-blue-600 px-3 py-1.5 rounded-lg font-extrabold tracking-wide text-sm">BB HOLDING</div>
+      <img id="navLogoImg" src="" alt="" class="h-10 w-auto rounded bg-white p-0.5 hidden" />
+      <div id="navLogoBadge" class="bg-blue-600 px-3 py-1.5 rounded-lg font-extrabold tracking-wide text-sm">BB HOLDING</div>
       <div>
         <h1 class="font-bold text-base leading-tight">BLUEIN BLACK</h1>
         <p class="text-[11px] text-slate-400">GSTIN: 32BEVPMN4252C1ZK | Pathanamthitta</p>
@@ -58,6 +62,10 @@
     </div>
 
     <div class="flex items-center gap-2">
+      <label class="cursor-pointer bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs px-3 py-1.5 rounded-lg font-semibold">
+        🖼️ Set Logo
+        <input type="file" accept="image/*" onchange="uploadLogo(event)" class="hidden" />
+      </label>
       <span id="syncStatus" class="text-[11px] bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full">● Cloud Synced</span>
     </div>
   </div>
@@ -65,10 +73,10 @@
   <!-- NAVIGATION TABS -->
   <nav class="bg-slate-800 border-t border-slate-700 overflow-x-auto">
     <div class="max-w-7xl mx-auto px-4 flex gap-1 text-xs font-semibold">
-      <button onclick="showTab('invoiceTab', this)" class="nav-btn px-4 py-3 border-b-2 border-blue-500 text-white whitespace-nowrap">+ New GST Bill</button>
-      <button onclick="showTab('historyTab', this)" class="nav-btn px-4 py-3 border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap">Invoices List</button>
+      <button onclick="showTab('invoiceTab', this)" id="tabBtnNew" class="nav-btn px-4 py-3 border-b-2 border-blue-500 text-white whitespace-nowrap">+ New GST Bill</button>
+      <button onclick="showTab('historyTab', this)" id="tabBtnHist" class="nav-btn px-4 py-3 border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap">Invoices List</button>
       <button onclick="showTab('itemsTab', this)" class="nav-btn px-4 py-3 border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap">Items & Services</button>
-      <button onclick="showTab('partiesTab', this)" class="nav-btn px-4 py-3 border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap">Parties & Ledger</button>
+      <button onclick="showTab('partiesTab', this)" class="nav-btn px-4 py-3 border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap">Parties & Credit Ledger</button>
       <button onclick="showTab('cashTab', this)" class="nav-btn px-4 py-3 border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap">Pay-In & Pay-Out</button>
       <button onclick="showTab('gstTab', this)" class="nav-btn px-4 py-3 border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap">Monthly GST Report</button>
     </div>
@@ -77,17 +85,18 @@
 
 <main class="max-w-7xl mx-auto p-4">
 
-  <!-- TAB 1: NEW GST INVOICE -->
+  <!-- TAB 1: NEW / EDIT INVOICE -->
   <section id="invoiceTab" class="tab-content space-y-4">
     <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
       <div class="flex flex-wrap justify-between items-center border-b pb-3 mb-4 gap-2">
         <div>
           <span id="activeDivBadge" class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full">BLUEIN BLACK PRINTING</span>
-          <h2 class="text-lg font-bold mt-1">Create GST Tax Invoice</h2>
+          <span id="editModeBadge" class="hidden bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full ml-2">✏️ EDITING INVOICE</span>
+          <h2 class="text-lg font-bold mt-1" id="formHeading">Create GST Tax Invoice</h2>
         </div>
         <div class="flex gap-3 text-xs">
           <div>
-            <label class="block text-slate-500 font-semibold">Invoice No (Single Series)</label>
+            <label class="block text-slate-500 font-semibold">Invoice No</label>
             <input type="text" id="invNo" class="border rounded px-2.5 py-1.5 font-bold bg-slate-50 w-40" />
           </div>
           <div>
@@ -97,35 +106,27 @@
         </div>
       </div>
 
-      <!-- PARTY SELECTION -->
+      <!-- CUSTOMER TYPE & GST TYPE BAR -->
       <div class="grid md:grid-cols-4 gap-3 mb-4 bg-slate-50 p-3.5 rounded-lg border">
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Select Saved Party</label>
-          <select id="invPartySelect" onchange="fillPartyDetails()" class="w-full border rounded-lg px-3 py-2 text-sm bg-white">
-            <option value="">-- Walk-in / Cash Customer --</option>
+          <label class="block text-xs font-bold text-slate-700 mb-1">1. Sale / Customer Type *</label>
+          <select id="invCustType" onchange="handleCustTypeChange()" class="w-full border border-blue-400 rounded-lg px-3 py-2 text-sm font-bold bg-white text-blue-900">
+            <option value="WALKIN">🚶 Walk-in / Cash Customer</option>
+            <option value="CREDIT">📒 Credit Customer (Account)</option>
           </select>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Customer / Party Name *</label>
-          <input type="text" id="invPartyName" placeholder="Party Name" class="w-full border rounded-lg px-3 py-2 text-sm" />
+          <label class="block text-xs font-bold text-slate-700 mb-1">2. GST Tax Setup *</label>
+          <select id="invGstMode" onchange="recalcTotals()" class="w-full border border-emerald-500 rounded-lg px-3 py-2 text-sm font-bold bg-white text-emerald-900">
+            <option value="KERALA">Kerala (32) - CGST + SGST</option>
+            <option value="IGST">Outside Kerala - IGST</option>
+            <option value="NONE">None (No GST / Non-Tax Bill)</option>
+          </select>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Phone / WhatsApp *</label>
-          <input type="tel" id="invPartyPhone" placeholder="10-digit mobile" class="w-full border rounded-lg px-3 py-2 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Customer GSTIN (Optional)</label>
-          <input type="text" id="invPartyGst" placeholder="32XXXXX..." class="w-full border rounded-lg px-3 py-2 text-sm uppercase" />
-        </div>
-        <div class="md:col-span-2">
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Billing Address</label>
-          <input type="text" id="invPartyAddr" placeholder="Place / District" class="w-full border rounded-lg px-3 py-2 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Place of Supply (State)</label>
-          <select id="invState" onchange="recalcTotals()" class="w-full border rounded-lg px-3 py-2 text-sm bg-white">
-            <option value="32">Kerala (32) - CGST + SGST</option>
-            <option value="OUT">Outside Kerala - IGST</option>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Select Saved Party</label>
+          <select id="invPartySelect" onchange="fillPartyDetails()" class="w-full border rounded-lg px-3 py-2 text-sm bg-white">
+            <option value="">-- Choose Saved Party --</option>
           </select>
         </div>
         <div>
@@ -136,10 +137,51 @@
             <option value="CREDIT">Credit (Pay Later)</option>
           </select>
         </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Customer / Party Name *</label>
+          <input type="text" id="invPartyName" placeholder="Walk-in or Party Name" class="w-full border rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Phone / WhatsApp *</label>
+          <input type="tel" id="invPartyPhone" placeholder="10-digit mobile" class="w-full border rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Customer GSTIN (B2B)</label>
+          <input type="text" id="invPartyGst" placeholder="32XXXXX..." class="w-full border rounded-lg px-3 py-2 text-sm uppercase" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Billing Address</label>
+          <input type="text" id="invPartyAddr" placeholder="Place / District" class="w-full border rounded-lg px-3 py-2 text-sm" />
+        </div>
+      </div>
+
+      <!-- LOGISTICS AWB / DESTINATION / MODE OF TRANSPORT (SURFACE & AIR) -->
+      <div id="logisticsFieldsBox" class="hidden grid md:grid-cols-4 gap-3 mb-4 bg-amber-50 p-3.5 rounded-lg border border-amber-300">
+        <div>
+          <label class="block text-xs font-bold text-amber-900 mb-1">AWB / Docket Number *</label>
+          <input type="text" id="invAwbNo" placeholder="e.g. SM123456789" class="w-full border border-amber-400 rounded-lg px-3 py-2 text-sm font-bold uppercase bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-amber-900 mb-1">Destination City / Country *</label>
+          <input type="text" id="invDest" placeholder="e.g. Kochi / Dubai / UK" class="w-full border border-amber-400 rounded-lg px-3 py-2 text-sm bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-amber-900 mb-1">Mode of Transport *</label>
+          <select id="invTransportMode" class="w-full border border-amber-400 rounded-lg px-3 py-2 text-sm font-bold bg-white">
+            <option value="Surface">🚛 Surface (Road / Rail)</option>
+            <option value="Air">✈️ Air Cargo / Express</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-amber-900 mb-1">Carrier & Weight</label>
+          <input type="text" id="invCarrierWeight" placeholder="e.g. Shree Maruti - 2.5 Kg" class="w-full border border-amber-400 rounded-lg px-3 py-2 text-sm bg-white" />
+        </div>
       </div>
 
       <!-- LINE ITEMS TABLE -->
       <div class="overflow-x-auto mb-4">
+        <div class="text-[11px] text-blue-700 font-semibold mb-1.5">💡 Type "BB" in Description for quick item auto-fill (Supports 5%, 12%, 18% GST & No-GST)</div>
         <table class="w-full text-left border-collapse text-sm">
           <thead>
             <tr class="bg-slate-800 text-white text-xs">
@@ -165,15 +207,15 @@
           </select>
         </div>
 
-        <!-- TOTALS BOX -->
+        <!-- TOTALS & DISCOUNT BOX -->
         <div class="w-full md:w-80 bg-slate-50 p-4 rounded-xl border space-y-1.5 text-sm">
-          <div class="flex justify-between"><span>Taxable Amount:</span><span class="font-semibold">₹<span id="subTotal">0.00</span></span></div>
+          <div class="flex justify-between"><span>Sub Total (Taxable):</span><span class="font-semibold">₹<span id="subTotal">0.00</span></span></div>
           <div id="cgstRow" class="flex justify-between text-xs text-slate-600"><span>CGST:</span><span>₹<span id="cgstTotal">0.00</span></span></div>
           <div id="sgstRow" class="flex justify-between text-xs text-slate-600"><span>SGST:</span><span>₹<span id="sgstTotal">0.00</span></span></div>
           <div id="igstRow" class="flex justify-between text-xs text-slate-600 hidden"><span>IGST:</span><span>₹<span id="igstTotal">0.00</span></span></div>
           <div class="flex justify-between items-center pt-1 border-t">
-            <span class="text-xs">Discount (₹):</span>
-            <input type="number" id="invDiscount" value="0" oninput="recalcTotals()" class="border rounded px-2 py-1 w-24 text-right text-xs" />
+            <span class="text-xs font-semibold text-amber-800">Discount (₹):</span>
+            <input type="number" id="invDiscount" value="0" oninput="recalcTotals()" class="border border-amber-300 rounded px-2 py-1 w-24 text-right text-xs font-bold" />
           </div>
           <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t">
             <span>GRAND TOTAL:</span><span>₹<span id="grandTotal">0.00</span></span>
@@ -186,17 +228,24 @@
       </div>
 
       <div class="mt-5 pt-4 border-t flex flex-wrap justify-end gap-3">
-        <button onclick="saveAndPrintInvoice(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-3 rounded-xl shadow-md">📲 Save & Share on WhatsApp</button>
-        <button onclick="saveAndPrintInvoice(false)" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl shadow-md">💾 Save & Generate A4 Bill</button>
+        <button id="cancelEditBtn" onclick="cancelEdit()" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-4 py-3 rounded-xl">Cancel Edit</button>
+        <button onclick="saveAndPrintInvoice()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl shadow-md">💾 Save & Open A4 Bill / PDF Share</button>
       </div>
     </div>
   </section>
 
-  <!-- TAB 2: INVOICES LIST -->
+  <!-- TAB 2: INVOICES LIST (WITH WALK-IN vs CREDIT FILTER & EDIT) -->
   <section id="historyTab" class="tab-content hidden bg-white p-5 rounded-xl shadow-sm border">
-    <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
-      <h2 class="text-lg font-bold">Saved GST Invoices (<span id="histDivLabel">ALL DIVISIONS</span>)</h2>
-      <input type="text" id="searchInv" onkeyup="renderInvoices()" placeholder="Search invoice no or party..." class="border rounded-lg px-3 py-1.5 text-sm" />
+    <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+      <div>
+        <h2 class="text-lg font-bold">Saved Invoices (<span id="histDivLabel">ALL DIVISIONS</span>)</h2>
+        <div class="flex gap-2 mt-2">
+          <button onclick="setHistFilter('ALL')" id="fltAll" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-900 text-white">All Bills</button>
+          <button onclick="setHistFilter('CREDIT')" id="fltCredit" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900">📒 Credit Customers</button>
+          <button onclick="setHistFilter('WALKIN')" id="fltWalkin" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">🚶 Walk-in / Cash</button>
+        </div>
+      </div>
+      <input type="text" id="searchInv" onkeyup="renderInvoices()" placeholder="Search invoice no, AWB or party..." class="border rounded-lg px-3 py-2 text-sm w-64" />
     </div>
     <div class="overflow-x-auto">
       <table class="w-full text-left text-sm border-collapse">
@@ -204,8 +253,8 @@
           <tr class="bg-slate-100 border-b text-xs uppercase text-slate-600">
             <th class="p-3">Date</th>
             <th class="p-3">Invoice No</th>
-            <th class="p-3">Party Name</th>
-            <th class="p-3">GSTIN</th>
+            <th class="p-3">Type</th>
+            <th class="p-3">Party / AWB</th>
             <th class="p-3 text-right">Total (₹)</th>
             <th class="p-3 text-right">Balance (₹)</th>
             <th class="p-3 text-center">Actions</th>
@@ -221,7 +270,7 @@
     <div class="bg-white p-5 rounded-xl shadow-sm border h-fit">
       <h3 class="font-bold text-base mb-3">+ Add Item / Service (<span class="divText">PRINTING</span>)</h3>
       <div class="space-y-3 text-sm">
-        <input type="text" id="itemName" placeholder="Item Name (e.g., DTF Print / Polo T-Shirt / Courier)" class="w-full border rounded-lg px-3 py-2" />
+        <input type="text" id="itemName" placeholder="Item Name (e.g. BB Polo T-Shirt / Courier)" class="w-full border rounded-lg px-3 py-2" />
         <div class="grid grid-cols-2 gap-2">
           <input type="text" id="itemHsn" placeholder="HSN/SAC (e.g. 4901)" class="w-full border rounded-lg px-3 py-2" />
           <input type="text" id="itemUnit" placeholder="Unit (Pcs / Kg / Box)" value="Pcs" class="w-full border rounded-lg px-3 py-2" />
@@ -249,24 +298,25 @@
     </div>
   </section>
 
-  <!-- TAB 4: PARTIES & LEDGER SUMMARY -->
+  <!-- TAB 4: PARTIES & CREDIT LEDGER -->
   <section id="partiesTab" class="tab-content hidden grid md:grid-cols-3 gap-4">
     <div class="bg-white p-5 rounded-xl shadow-sm border h-fit">
-      <h3 class="font-bold text-base mb-3">+ Add Party (Customer / Vendor)</h3>
+      <h3 class="font-bold text-base mb-3">+ Add Credit / Regular Party</h3>
       <div class="space-y-3 text-sm">
         <input type="text" id="pName" placeholder="Party / Business Name *" class="w-full border rounded-lg px-3 py-2" />
         <input type="tel" id="pPhone" placeholder="Mobile / WhatsApp Number" class="w-full border rounded-lg px-3 py-2" />
         <input type="text" id="pGst" placeholder="GSTIN (Optional for B2B)" class="w-full border rounded-lg px-3 py-2 uppercase" />
         <input type="text" id="pAddr" placeholder="Address / Place" class="w-full border rounded-lg px-3 py-2" />
         <select id="pState" class="w-full border rounded-lg px-3 py-2">
-          <option value="32">Kerala (32)</option>
-          <option value="OUT">Outside Kerala</option>
+          <option value="KERALA">Kerala (32) - CGST + SGST</option>
+          <option value="IGST">Outside Kerala - IGST</option>
+          <option value="NONE">Without GST (None)</option>
         </select>
         <button onclick="addParty()" class="w-full bg-blue-600 text-white font-semibold py-2.5 rounded-lg">Save Party</button>
       </div>
     </div>
     <div class="md:col-span-2 bg-white p-5 rounded-xl shadow-sm border">
-      <h3 class="font-bold text-base mb-3">Party Summary & Credit Balance</h3>
+      <h3 class="font-bold text-base mb-3">Credit Customers Summary & Balance Ledger</h3>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-sm">
           <thead>
@@ -304,7 +354,7 @@
           <option value="Cash">Cash</option>
           <option value="Bank Transfer">Bank Transfer</option>
         </select>
-        <input type="text" id="txNote" placeholder="Notes (e.g. DTF Ink, Courier Settlement, Balance Received)" class="w-full border rounded-lg px-3 py-2" />
+        <input type="text" id="txNote" placeholder="Notes (e.g. DTF Ink, Courier Settlement)" class="w-full border rounded-lg px-3 py-2" />
         <button onclick="addTransaction()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-lg">Save Entry</button>
       </div>
     </div>
@@ -330,7 +380,7 @@
     <div class="flex flex-wrap justify-between items-center gap-3 mb-4 border-b pb-3">
       <div>
         <h2 class="text-lg font-bold">Monthly GST Filing Report (GSTR-1 & GSTR-3B)</h2>
-        <p class="text-xs text-slate-500">Combined report for GSTIN: 32BEVPMN4252C1ZK (Printing + Logistics)</p>
+        <p class="text-xs text-slate-500">GSTIN: 32BEVPMN4252C1ZK (Includes GST Bills; Excludes Non-GST Bills from Tax Summary)</p>
       </div>
       <div class="flex gap-2">
         <input type="month" id="gstMonth" onchange="renderGstReport()" class="border rounded-lg px-3 py-2 text-sm" />
@@ -358,13 +408,13 @@
 
 </main>
 
-<!-- A4 INVOICE PRINT PREVIEW MODAL -->
+<!-- A4 INVOICE PRINT & PDF SHARE MODAL -->
 <div id="printModal" class="fixed inset-0 bg-slate-900/80 z-50 hidden overflow-y-auto p-4">
-  <div class="max-w-4xl mx-auto mb-4 flex justify-between items-center bg-white p-3 rounded-xl shadow">
-    <span class="font-bold text-sm">A4 GST Tax Invoice Preview</span>
-    <div class="space-x-2">
-      <button id="waShareBtn" class="bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-lg">📲 Share on WhatsApp</button>
-      <button onclick="window.print()" class="bg-blue-600 text-white text-xs font-bold px-4 py-2 rounded-lg">🖨️ Print A4 / Save PDF</button>
+  <div class="max-w-4xl mx-auto mb-4 flex flex-wrap justify-between items-center gap-2 bg-white p-3 rounded-xl shadow">
+    <span class="font-bold text-sm">A4 Invoice Preview</span>
+    <div class="flex flex-wrap gap-2">
+      <button id="pdfShareBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg">📄 Share / Download A4 PDF</button>
+      <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-lg">🖨️ Print A4</button>
       <button onclick="closePrintModal()" class="bg-slate-200 text-slate-800 text-xs font-bold px-3 py-2 rounded-lg">Close</button>
     </div>
   </div>
@@ -372,29 +422,32 @@
   <!-- PROFESSIONAL A4 SHEET -->
   <div id="printArea" class="a4-preview text-slate-900 flex flex-col justify-between">
     <div>
-      <!-- TOP HEADER -->
+      <!-- TOP HEADER WITH LOGO -->
       <div class="flex justify-between items-start border-b-2 border-slate-900 pb-4">
-        <div>
-          <div class="text-xs font-bold tracking-widest text-blue-700 uppercase">BB HOLDING</div>
-          <h1 class="text-2xl font-extrabold tracking-tight text-slate-900" id="pDivTitle">BLUEIN BLACK</h1>
-          <p class="text-xs text-slate-600 mt-0.5">Kairali Building, Ring Road (Sreevalsam Road), Pathanamthitta, Kerala - 689645</p>
-          <p class="text-xs font-semibold text-slate-800 mt-1" id="pContactLine">Ph / WhatsApp: +91 8891 888 040 | Web: https://blueinblack.in</p>
-          <p class="text-xs font-extrabold text-slate-900 mt-1 bg-slate-100 inline-block px-2 py-0.5 rounded">GSTIN: 32BEVPMN4252C1ZK</p>
+        <div class="flex items-start gap-3">
+          <img id="pInvoiceLogo" src="" alt="BLUEIN BLACK" class="h-16 w-auto object-contain hidden" />
+          <div>
+            <div class="text-[11px] font-bold tracking-widest text-blue-700 uppercase">BB HOLDING</div>
+            <h1 class="text-2xl font-extrabold tracking-tight text-slate-900" id="pDivTitle">BLUEIN BLACK</h1>
+            <p class="text-xs text-slate-600 mt-0.5">Kairali Building, Ring Road (Sreevalsam Road), Pathanamthitta, Kerala - 689645</p>
+            <p class="text-xs font-semibold text-slate-800 mt-1" id="pContactLine">Ph / WhatsApp: +91 8891 888 040 | Web: https://blueinblack.in</p>
+            <p id="pCompanyGstBadge" class="text-xs font-extrabold text-slate-900 mt-1 bg-slate-100 inline-block px-2 py-0.5 rounded">GSTIN: 32BEVPMN4252C1ZK</p>
+          </div>
         </div>
         <div class="text-right">
-          <div class="bg-slate-900 text-white text-xs font-bold px-3 py-1 uppercase tracking-wider inline-block">Tax Invoice</div>
+          <div id="pDocTitle" class="bg-slate-900 text-white text-xs font-bold px-3 py-1 uppercase tracking-wider inline-block">Tax Invoice</div>
           <table class="text-xs mt-2 ml-auto text-right">
             <tr><td class="text-slate-500 pr-2">Invoice No:</td><td class="font-bold" id="pInvNo"></td></tr>
             <tr><td class="text-slate-500 pr-2">Date:</td><td class="font-semibold" id="pInvDate"></td></tr>
-            <tr><td class="text-slate-500 pr-2">Place of Supply:</td><td class="font-semibold" id="pSupply">Kerala (32)</td></tr>
+            <tr><td class="text-slate-500 pr-2">Supply:</td><td class="font-semibold" id="pSupply">Kerala (32)</td></tr>
           </table>
         </div>
       </div>
 
       <!-- BILL TO -->
-      <div class="grid grid-cols-2 gap-4 my-4 bg-slate-50 p-3 rounded border border-slate-200 text-xs">
+      <div class="grid grid-cols-2 gap-4 my-3 bg-slate-50 p-3 rounded border border-slate-200 text-xs">
         <div>
-          <div class="text-[10px] font-bold uppercase text-slate-400">Billed To</div>
+          <div class="text-[10px] font-bold uppercase text-slate-400">Billed To (<span id="pCustTypeLabel">Walk-in</span>)</div>
           <div class="font-bold text-sm text-slate-900" id="pCustName"></div>
           <div class="text-slate-600" id="pCustAddr"></div>
           <div class="text-slate-600" id="pCustPhone"></div>
@@ -402,11 +455,19 @@
         </div>
         <div class="text-right flex flex-col justify-between">
           <div>
-            <div class="text-[10px] font-bold uppercase text-slate-400">Payment Status</div>
+            <div class="text-[10px] font-bold uppercase text-slate-400">Payment Mode</div>
             <div class="font-bold text-slate-800" id="pPayStatus"></div>
           </div>
           <div class="text-[11px] text-blue-700 font-semibold">Online Booking & Tracking: https://blueinblack.in</div>
         </div>
+      </div>
+
+      <!-- LOGISTICS AWB STRIP ON A4 PRINT -->
+      <div id="pLogisticsStrip" class="hidden grid grid-cols-4 gap-2 mb-3 bg-amber-50 border border-amber-300 rounded p-2.5 text-xs">
+        <div><span class="text-[10px] text-amber-800 block uppercase font-bold">AWB / Docket No</span><span class="font-extrabold text-slate-900" id="pAwb"></span></div>
+        <div><span class="text-[10px] text-amber-800 block uppercase font-bold">Destination</span><span class="font-bold text-slate-900" id="pDest"></span></div>
+        <div><span class="text-[10px] text-amber-800 block uppercase font-bold">Mode of Transport</span><span class="font-bold text-slate-900" id="pMode"></span></div>
+        <div><span class="text-[10px] text-amber-800 block uppercase font-bold">Carrier / Weight</span><span class="font-semibold text-slate-900" id="pWeight"></span></div>
       </div>
 
       <!-- ITEMS TABLE -->
@@ -425,7 +486,7 @@
         <tbody id="pItemsBody"></tbody>
       </table>
 
-      <!-- TOTALS & BANK/QR -->
+      <!-- TOTALS & QR -->
       <div class="grid grid-cols-12 gap-4 mt-4">
         <div class="col-span-7 border border-slate-200 rounded p-3 flex items-center gap-3 bg-slate-50">
           <img id="pBookingQr" src="" alt="Booking QR" class="w-20 h-20 border bg-white p-1" />
@@ -437,11 +498,11 @@
         </div>
 
         <div class="col-span-5 text-xs space-y-1.5 border border-slate-200 rounded p-3">
-          <div class="flex justify-between"><span>Taxable Value:</span><span class="font-semibold">₹<span id="pSub">0.00</span></span></div>
+          <div class="flex justify-between"><span>Sub Total:</span><span class="font-semibold">₹<span id="pSub">0.00</span></span></div>
           <div class="flex justify-between" id="pCgstLine"><span>CGST:</span><span>₹<span id="pCgst">0.00</span></span></div>
           <div class="flex justify-between" id="pSgstLine"><span>SGST:</span><span>₹<span id="pSgst">0.00</span></span></div>
           <div class="flex justify-between hidden" id="pIgstLine"><span>IGST:</span><span>₹<span id="pIgst">0.00</span></span></div>
-          <div class="flex justify-between" id="pDiscLine"><span>Discount:</span><span>- ₹<span id="pDisc">0.00</span></span></div>
+          <div class="flex justify-between text-amber-800 font-semibold" id="pDiscLine"><span>Discount:</span><span>- ₹<span id="pDisc">0.00</span></span></div>
           <div class="flex justify-between text-sm font-extrabold bg-slate-900 text-white px-2 py-1.5 rounded">
             <span>Grand Total:</span><span>₹<span id="pGrand">0.00</span></span>
           </div>
@@ -456,7 +517,7 @@
       <div class="text-slate-500 space-y-0.5">
         <div class="font-bold text-slate-700">Terms & Conditions:</div>
         <div>1. Goods once sold / custom printed items will not be taken back.</div>
-        <div>2. Subject to Pathanamthitta Jurisdiction. Computer generated GST invoice.</div>
+        <div>2. Subject to Pathanamthitta Jurisdiction. Computer generated invoice.</div>
       </div>
       <div class="text-right">
         <div class="font-bold text-slate-900 mb-8">For BLUEIN BLACK (BB Holding)</div>
@@ -471,9 +532,22 @@
   const START_INV_NUMBER = 1013;
   const INV_PREFIX = "BBINV26-";
 
+  const DEFAULT_ITEMS = [
+    { id: 101, division: "PRINTING", name: "BB Premium Poly-Cotton Polo T-Shirt", hsn: "6109", unit: "Pcs", rate: 450, gst: 5 },
+    { id: 102, division: "PRINTING", name: "BB Custom DTF Printing", hsn: "4901", unit: "Pcs", rate: 150, gst: 18 },
+    { id: 103, division: "PRINTING", name: "BB Sublimation Jersey Set", hsn: "6112", unit: "Set", rate: 550, gst: 5 },
+    { id: 104, division: "PRINTING", name: "BB Custom Printed Mug", hsn: "6912", unit: "Pcs", rate: 200, gst: 12 },
+    { id: 105, division: "PRINTING", name: "BB Vinyl Sticker / Label", hsn: "4911", unit: "Sheet", rate: 100, gst: 18 },
+    { id: 201, division: "LOGISTICS", name: "BB Domestic Courier Charges", hsn: "9968", unit: "Box", rate: 120, gst: 18 },
+    { id: 202, division: "LOGISTICS", name: "BB Express Air Cargo Charges", hsn: "9968", unit: "Kg", rate: 350, gst: 18 },
+    { id: 203, division: "LOGISTICS", name: "BB International Cargo Service", hsn: "9968", unit: "Kg", rate: 850, gst: 18 }
+  ];
+
   let PIN = "";
   let currentDivision = "PRINTING";
-  let db = { items: [], parties: [], invoices: [], transactions: [] };
+  let histFilter = "ALL";
+  let editingInvoiceId = null;
+  let db = { items: [], parties: [], invoices: [], transactions: [], logo: "" };
 
   const today = new Date().toISOString().split("T")[0];
   document.getElementById("invDate").value = today;
@@ -486,12 +560,13 @@
       const res = await fetch(WORKER_URL, { headers: { "X-Auth-Pin": PIN } });
       if (!res.ok) throw new Error("Unauthorized");
       db = await res.json();
+      if (!db.items || db.items.length === 0) db.items = [...DEFAULT_ITEMS];
       document.getElementById("loginModal").classList.add("hidden");
       initApp();
     } catch (e) {
       if (PIN === "2026") {
         const local = localStorage.getItem("bib_local_db");
-        if (local) db = JSON.parse(local);
+        db = local ? JSON.parse(local) : { items: [...DEFAULT_ITEMS], parties: [], invoices: [], transactions: [], logo: "" };
         document.getElementById("syncStatus").innerText = "● Local Backup Mode";
         document.getElementById("loginModal").classList.add("hidden");
         initApp();
@@ -517,8 +592,32 @@
   }
 
   function initApp() {
+    applyLogo();
     setDivision("PRINTING");
     addInvoiceRow();
+  }
+
+  function uploadLogo(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      db.logo = evt.target.result;
+      applyLogo();
+      saveDB();
+      alert("BLUEIN BLACK Logo saved! It will now appear on all A4 invoices.");
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function applyLogo() {
+    if (db.logo) {
+      document.getElementById("navLogoImg").src = db.logo;
+      document.getElementById("navLogoImg").classList.remove("hidden");
+      document.getElementById("navLogoBadge").classList.add("hidden");
+      document.getElementById("pInvoiceLogo").src = db.logo;
+      document.getElementById("pInvoiceLogo").classList.remove("hidden");
+    }
   }
 
   function setDivision(div) {
@@ -526,11 +625,19 @@
     document.getElementById("divPrinting").className = div === "PRINTING" ? "px-4 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white" : "px-4 py-1.5 rounded-lg text-xs font-bold text-slate-300";
     document.getElementById("divLogistics").className = div === "LOGISTICS" ? "px-4 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white" : "px-4 py-1.5 rounded-lg text-xs font-bold text-slate-300";
     document.getElementById("activeDivBadge").innerText = div === "PRINTING" ? "BLUEIN BLACK PRINTING" : "BLUEIN BLACK LOGISTICS";
-    document.getElementById("histDivLabel").innerText = "ALL DIVISIONS (SINGLE SERIES)";
     document.querySelectorAll(".divText").forEach(el => el.innerText = div);
 
-    const nextNum = START_INV_NUMBER + db.invoices.length;
-    document.getElementById("invNo").value = INV_PREFIX + nextNum;
+    // Show/Hide Logistics AWB Box
+    if (div === "LOGISTICS") {
+      document.getElementById("logisticsFieldsBox").classList.remove("hidden");
+    } else {
+      document.getElementById("logisticsFieldsBox").classList.add("hidden");
+    }
+
+    if (!editingInvoiceId) {
+      const nextNum = START_INV_NUMBER + db.invoices.length;
+      document.getElementById("invNo").value = INV_PREFIX + nextNum;
+    }
 
     refreshDropdowns();
     renderItems();
@@ -553,6 +660,17 @@
     }
   }
 
+  function handleCustTypeChange() {
+    const type = document.getElementById("invCustType").value;
+    if (type === "CREDIT") {
+      document.getElementById("invPayMode").value = "CREDIT";
+    } else {
+      document.getElementById("invPayMode").value = "PAID_UPI";
+    }
+    recalcTotals();
+  }
+
+  // ITEMS
   function addItem() {
     const name = document.getElementById("itemName").value.trim();
     const hsn = document.getElementById("itemHsn").value.trim();
@@ -586,6 +704,7 @@
     saveDB(); renderItems(); refreshDropdowns();
   }
 
+  // PARTIES
   function addParty() {
     const name = document.getElementById("pName").value.trim();
     const phone = document.getElementById("pPhone").value.trim();
@@ -624,46 +743,46 @@
     }).join("");
   }
 
-  function formatWaPhone(raw) {
-    const digits = (raw || "").replace(/\D/g, "");
-    if (!digits) return "";
-    return digits.length === 10 ? "91" + digits : digits;
-  }
-
   function sharePartySummary(name, phone, billed, paid, bal) {
-    const msg = `*BLUEIN BLACK - Party Ledger Summary*%0AParty: *${name}*%0ATotal Billed: ₹${billed.toFixed(2)}%0ATotal Paid: ₹${paid.toFixed(2)}%0A*Balance Due: ₹${bal.toFixed(2)}*%0A%0ABook & Track Online: https://blueinblack.in`;
-    const waNum = formatWaPhone(phone);
+    const msg = `*BLUEIN BLACK - Credit Ledger Summary*%0AParty: *${name}*%0ATotal Billed: ₹${billed.toFixed(2)}%0ATotal Paid: ₹${paid.toFixed(2)}%0A*Balance Due: ₹${bal.toFixed(2)}*%0A%0ABook & Track Online: https://blueinblack.in`;
+    const digits = (phone || "").replace(/\D/g, "");
+    const waNum = digits.length === 10 ? "91" + digits : digits;
     window.open(waNum ? `https://wa.me/${waNum}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank");
   }
 
   function refreshDropdowns() {
-    const partyOpts = `<option value="">-- Walk-in / Cash Customer --</option>` + db.parties.map(p => `<option value="${p.id}">${p.name} (${p.phone})</option>`).join("");
+    const partyOpts = `<option value="">-- Choose Saved Party --</option>` + db.parties.map(p => `<option value="${p.id}">${p.name} (${p.phone})</option>`).join("");
     document.getElementById("invPartySelect").innerHTML = partyOpts;
     document.getElementById("txParty").innerHTML = `<option value="">-- Select Party --</option>` + db.parties.map(p => `<option value="${p.name}">${p.name}</option>`).join("");
 
     const divItems = db.items.filter(i => i.division === currentDivision);
     document.getElementById("quickItemPicker").innerHTML = `<option value="">⚡ Quick Pick Saved Item...</option>` + divItems.map(i => `<option value="${i.id}">${i.name} - ₹${i.rate} (${i.gst}% GST)</option>`).join("");
+    
+    // Update Datalist for "BB" Auto-Suggest
+    document.getElementById("itemSuggestionsList").innerHTML = divItems.map(i => `<option value="${i.name}">₹${i.rate} | GST ${i.gst}%</option>`).join("");
   }
 
   function fillPartyDetails() {
     const id = document.getElementById("invPartySelect").value;
     const p = db.parties.find(x => x.id == id);
     if (!p) return;
+    document.getElementById("invCustType").value = "CREDIT";
     document.getElementById("invPartyName").value = p.name;
     document.getElementById("invPartyPhone").value = p.phone;
     document.getElementById("invPartyGst").value = p.gst;
     document.getElementById("invPartyAddr").value = p.addr;
-    document.getElementById("invState").value = p.state || "32";
+    document.getElementById("invGstMode").value = p.state || "KERALA";
     recalcTotals();
   }
 
+  // INVOICE ROWS
   function addInvoiceRow(item = { name: "", hsn: "", qty: 1, rate: 0, gst: 18 }) {
     const tbody = document.getElementById("invoiceRows");
     const tr = document.createElement("tr");
     tr.className = "border-b";
     tr.innerHTML = `
       <td class="p-2 text-center row-idx"></td>
-      <td class="p-2"><input type="text" class="w-full border rounded px-2 py-1 i-name" value="${item.name}" placeholder="Item / Service" /></td>
+      <td class="p-2"><input type="text" list="itemSuggestionsList" oninput="autoFillItemFromInput(this)" class="w-full border rounded px-2 py-1 i-name" value="${item.name}" placeholder="Type BB or Item..." /></td>
       <td class="p-2"><input type="text" class="w-full border rounded px-2 py-1 i-hsn" value="${item.hsn || ''}" placeholder="HSN" /></td>
       <td class="p-2"><input type="number" class="w-full border rounded px-2 py-1 i-qty" value="${item.qty || 1}" oninput="recalcTotals()" /></td>
       <td class="p-2"><input type="number" class="w-full border rounded px-2 py-1 i-rate" value="${item.rate || 0}" oninput="recalcTotals()" /></td>
@@ -682,6 +801,17 @@
     recalcTotals();
   }
 
+  function autoFillItemFromInput(inputEl) {
+    const matched = db.items.find(i => i.division === currentDivision && i.name.toLowerCase() === inputEl.value.trim().toLowerCase());
+    if (matched) {
+      const tr = inputEl.closest("tr");
+      tr.querySelector(".i-hsn").value = matched.hsn || "";
+      tr.querySelector(".i-rate").value = matched.rate || 0;
+      tr.querySelector(".i-gst").value = matched.gst || 18;
+      recalcTotals();
+    }
+  }
+
   function addSelectedItem(sel) {
     const item = db.items.find(i => i.id == sel.value);
     if (item) addInvoiceRow(item);
@@ -689,13 +819,14 @@
   }
 
   function recalcTotals() {
+    const gstMode = document.getElementById("invGstMode").value; // KERALA, IGST, NONE
     let sub = 0, totalTax = 0;
-    const rows = document.querySelectorAll("#invoiceRows tr");
-    rows.forEach((tr, idx) => {
+
+    document.querySelectorAll("#invoiceRows tr").forEach((tr, idx) => {
       tr.querySelector(".row-idx").innerText = idx + 1;
       const qty = parseFloat(tr.querySelector(".i-qty").value) || 0;
       const rate = parseFloat(tr.querySelector(".i-rate").value) || 0;
-      const gst = parseFloat(tr.querySelector(".i-gst").value) || 0;
+      const gst = gstMode === "NONE" ? 0 : (parseFloat(tr.querySelector(".i-gst").value) || 0);
       const taxable = qty * rate;
       const tax = taxable * (gst / 100);
       const rowTotal = taxable + tax;
@@ -704,45 +835,35 @@
       tr.querySelector(".i-total").innerText = rowTotal.toFixed(2);
     });
 
-    const isKerala = document.getElementById("invState").value === "32";
     const disc = parseFloat(document.getElementById("invDiscount").value) || 0;
     const grand = Math.max(0, sub + totalTax - disc);
 
     document.getElementById("subTotal").innerText = sub.toFixed(2);
-    if (isKerala) {
+    if (gstMode === "KERALA") {
       document.getElementById("cgstRow").classList.remove("hidden");
       document.getElementById("sgstRow").classList.remove("hidden");
       document.getElementById("igstRow").classList.add("hidden");
       document.getElementById("cgstTotal").innerText = (totalTax / 2).toFixed(2);
       document.getElementById("sgstTotal").innerText = (totalTax / 2).toFixed(2);
-    } else {
+    } else if (gstMode === "IGST") {
       document.getElementById("cgstRow").classList.add("hidden");
       document.getElementById("sgstRow").classList.add("hidden");
       document.getElementById("igstRow").classList.remove("hidden");
       document.getElementById("igstTotal").innerText = totalTax.toFixed(2);
-    }
-    document.getElementById("grandTotal").innerText = grand.toFixed(2);
-    if (document.getElementById("invPayMode").value !== "CREDIT") {
-      document.getElementById("invReceived").value = grand.toFixed(2);
     } else {
-      document.getElementById("invReceived").value = "0.00";
+      document.getElementById("cgstRow").classList.add("hidden");
+      document.getElementById("sgstRow").classList.add("hidden");
+      document.getElementById("igstRow").classList.add("hidden");
+    }
+
+    document.getElementById("grandTotal").innerText = grand.toFixed(2);
+    if (!editingInvoiceId) {
+      document.getElementById("invReceived").value = document.getElementById("invPayMode").value === "CREDIT" ? "0.00" : grand.toFixed(2);
     }
   }
 
-  function buildWhatsAppMessage(inv) {
-    const bookingUrl = inv.division === "LOGISTICS" ? "https://blueinblack.in/track.html" : "https://blueinblack.in";
-    const itemLines = inv.items.map((it, idx) => `${idx + 1}. ${it.name} (${it.qty} x ₹${it.rate}) = ₹${it.total.toFixed(2)}`).join("%0A");
-    const bal = Math.max(0, inv.grandTotal - inv.received);
-    return `*BLUEIN BLACK (${inv.division})*%0AGSTIN: 32BEVPMN4252C1ZK%0A*Tax Invoice: ${inv.invNo}*%0ADate: ${inv.date}%0ACustomer: *${inv.partyName}*%0A%0A*Items:*%0A${itemLines}%0A%0ATaxable: ₹${inv.subTotal.toFixed(2)}%0AGST: ₹${(inv.cgst + inv.sgst + inv.igst).toFixed(2)}%0A*Grand Total: ₹${inv.grandTotal.toFixed(2)}*%0APaid: ₹${inv.received.toFixed(2)}${bal > 0 ? `%0A*Balance Due: ₹${bal.toFixed(2)}*` : ""}%0A%0A🔗 *Book & Track Online:* ${bookingUrl}%0AThank you for your business!`;
-  }
-
-  function sendInvoiceToWhatsApp(inv) {
-    const msg = buildWhatsAppMessage(inv);
-    const waNum = formatWaPhone(inv.partyPhone);
-    window.open(waNum ? `https://wa.me/${waNum}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank");
-  }
-
-  function saveAndPrintInvoice(directWhatsApp = false) {
+  function saveAndPrintInvoice() {
+    const gstMode = document.getElementById("invGstMode").value;
     const items = [];
     document.querySelectorAll("#invoiceRows tr").forEach(tr => {
       const name = tr.querySelector(".i-name").value.trim();
@@ -752,69 +873,148 @@
           hsn: tr.querySelector(".i-hsn").value.trim(),
           qty: parseFloat(tr.querySelector(".i-qty").value) || 0,
           rate: parseFloat(tr.querySelector(".i-rate").value) || 0,
-          gst: parseFloat(tr.querySelector(".i-gst").value) || 0,
+          gst: gstMode === "NONE" ? 0 : (parseFloat(tr.querySelector(".i-gst").value) || 0),
           total: parseFloat(tr.querySelector(".i-total").innerText) || 0
         });
       }
     });
     if (!items.length) return alert("Add at least 1 item");
 
-    const isKerala = document.getElementById("invState").value === "32";
     const subTotal = parseFloat(document.getElementById("subTotal").innerText);
-    const cgst = isKerala ? parseFloat(document.getElementById("cgstTotal").innerText) : 0;
-    const sgst = isKerala ? parseFloat(document.getElementById("sgstTotal").innerText) : 0;
-    const igst = !isKerala ? parseFloat(document.getElementById("igstTotal").innerText) : 0;
+    const cgst = gstMode === "KERALA" ? parseFloat(document.getElementById("cgstTotal").innerText) : 0;
+    const sgst = gstMode === "KERALA" ? parseFloat(document.getElementById("sgstTotal").innerText) : 0;
+    const igst = gstMode === "IGST" ? parseFloat(document.getElementById("igstTotal").innerText) : 0;
     const discount = parseFloat(document.getElementById("invDiscount").value) || 0;
     const grandTotal = parseFloat(document.getElementById("grandTotal").innerText);
     const received = parseFloat(document.getElementById("invReceived").value) || 0;
 
     const inv = {
-      id: Date.now(),
+      id: editingInvoiceId || Date.now(),
       division: currentDivision,
+      custType: document.getElementById("invCustType").value,
+      gstMode,
       invNo: document.getElementById("invNo").value,
       date: document.getElementById("invDate").value,
       partyName: document.getElementById("invPartyName").value.trim() || "Walk-in Customer",
       partyPhone: document.getElementById("invPartyPhone").value.trim(),
       partyGst: document.getElementById("invPartyGst").value.trim().toUpperCase(),
       partyAddr: document.getElementById("invPartyAddr").value.trim(),
-      state: document.getElementById("invState").value,
       payMode: document.getElementById("invPayMode").value,
+      awbNo: document.getElementById("invAwbNo").value.trim().toUpperCase(),
+      dest: document.getElementById("invDest").value.trim(),
+      transportMode: document.getElementById("invTransportMode").value,
+      carrierWeight: document.getElementById("invCarrierWeight").value.trim(),
       items, subTotal, cgst, sgst, igst, discount, grandTotal, received
     };
 
-    db.invoices.unshift(inv);
-    saveDB();
-
-    if (directWhatsApp) {
-      sendInvoiceToWhatsApp(inv);
+    if (editingInvoiceId) {
+      const idx = db.invoices.findIndex(x => x.id === editingInvoiceId);
+      if (idx !== -1) db.invoices[idx] = inv;
+      editingInvoiceId = null;
+      document.getElementById("editModeBadge").classList.add("hidden");
+      document.getElementById("cancelEditBtn").classList.add("hidden");
+      document.getElementById("formHeading").innerText = "Create GST Tax Invoice";
     } else {
-      openPrintPreview(inv);
+      db.invoices.unshift(inv);
     }
-    
+
+    saveDB();
+    openPrintPreview(inv);
+    resetInvoiceForm();
+  }
+
+  function resetInvoiceForm() {
     document.getElementById("invoiceRows").innerHTML = "";
+    document.getElementById("invPartySelect").value = "";
     document.getElementById("invPartyName").value = "";
     document.getElementById("invPartyPhone").value = "";
     document.getElementById("invPartyGst").value = "";
     document.getElementById("invPartyAddr").value = "";
+    document.getElementById("invAwbNo").value = "";
+    document.getElementById("invDest").value = "";
+    document.getElementById("invCarrierWeight").value = "";
     document.getElementById("invDiscount").value = "0";
     addInvoiceRow();
     setDivision(currentDivision);
   }
 
+  function editInvoice(id) {
+    const inv = db.invoices.find(x => x.id === id);
+    if (!inv) return;
+    editingInvoiceId = inv.id;
+    setDivision(inv.division);
+    showTab("invoiceTab", document.getElementById("tabBtnNew"));
+
+    document.getElementById("editModeBadge").classList.remove("hidden");
+    document.getElementById("cancelEditBtn").classList.remove("hidden");
+    document.getElementById("formHeading").innerText = "Edit Invoice: " + inv.invNo;
+
+    document.getElementById("invNo").value = inv.invNo;
+    document.getElementById("invDate").value = inv.date;
+    document.getElementById("invCustType").value = inv.custType || "WALKIN";
+    document.getElementById("invGstMode").value = inv.gstMode || "KERALA";
+    document.getElementById("invPartyName").value = inv.partyName;
+    document.getElementById("invPartyPhone").value = inv.partyPhone;
+    document.getElementById("invPartyGst").value = inv.partyGst;
+    document.getElementById("invPartyAddr").value = inv.partyAddr;
+    document.getElementById("invPayMode").value = inv.payMode;
+    document.getElementById("invAwbNo").value = inv.awbNo || "";
+    document.getElementById("invDest").value = inv.dest || "";
+    document.getElementById("invTransportMode").value = inv.transportMode || "Surface";
+    document.getElementById("invCarrierWeight").value = inv.carrierWeight || "";
+    document.getElementById("invDiscount").value = inv.discount || 0;
+    document.getElementById("invReceived").value = inv.received || 0;
+
+    document.getElementById("invoiceRows").innerHTML = "";
+    inv.items.forEach(it => addInvoiceRow(it));
+    recalcTotals();
+  }
+
+  function cancelEdit() {
+    editingInvoiceId = null;
+    document.getElementById("editModeBadge").classList.add("hidden");
+    document.getElementById("cancelEditBtn").classList.add("hidden");
+    document.getElementById("formHeading").innerText = "Create GST Tax Invoice";
+    resetInvoiceForm();
+  }
+
   function openPrintPreview(inv) {
+    applyLogo();
     document.getElementById("pDivTitle").innerText = inv.division === "PRINTING" ? "BLUEIN BLACK PRINTING" : "BLUEIN BLACK LOGISTICS";
     document.getElementById("pContactLine").innerText = inv.division === "PRINTING"
       ? "Ph / WhatsApp: +91 8891 888 040 | Web: https://blueinblack.in"
       : "Ph / WhatsApp: +91 7592 888 789 | Tracking: https://blueinblack.in/track.html";
 
+    // Handle GST vs Non-GST Title
+    if (inv.gstMode === "NONE") {
+      document.getElementById("pDocTitle").innerText = "Invoice / Estimate";
+      document.getElementById("pCompanyGstBadge").classList.add("hidden");
+      document.getElementById("pSupply").innerText = "Non-GST Supply";
+    } else {
+      document.getElementById("pDocTitle").innerText = "Tax Invoice";
+      document.getElementById("pCompanyGstBadge").classList.remove("hidden");
+      document.getElementById("pSupply").innerText = inv.gstMode === "KERALA" ? "Kerala (32)" : "Inter-State (IGST)";
+    }
+
     document.getElementById("pInvNo").innerText = inv.invNo;
     document.getElementById("pInvDate").innerText = inv.date;
-    document.getElementById("pSupply").innerText = inv.state === "32" ? "Kerala (32)" : "Inter-State";
+    document.getElementById("pCustTypeLabel").innerText = inv.custType === "CREDIT" ? "Credit Account" : "Walk-in / Cash";
     document.getElementById("pCustName").innerText = inv.partyName;
     document.getElementById("pCustAddr").innerText = inv.partyAddr;
     document.getElementById("pCustPhone").innerText = inv.partyPhone ? "Ph: " + inv.partyPhone : "";
     document.getElementById("pCustGst").innerText = inv.partyGst ? "GSTIN: " + inv.partyGst : "";
     document.getElementById("pPayStatus").innerText = inv.payMode.replace("_", " ");
+
+    // Logistics AWB Strip
+    if (inv.division === "LOGISTICS" && (inv.awbNo || inv.dest)) {
+      document.getElementById("pLogisticsStrip").classList.remove("hidden");
+      document.getElementById("pAwb").innerText = inv.awbNo || "-";
+      document.getElementById("pDest").innerText = inv.dest || "-";
+      document.getElementById("pMode").innerText = inv.transportMode || "Surface";
+      document.getElementById("pWeight").innerText = inv.carrierWeight || "-";
+    } else {
+      document.getElementById("pLogisticsStrip").classList.add("hidden");
+    }
 
     document.getElementById("pItemsBody").innerHTML = inv.items.map((it, idx) => `
       <tr>
@@ -837,43 +1037,95 @@
     document.getElementById("pRec").innerText = inv.received.toFixed(2);
     document.getElementById("pBal").innerText = Math.max(0, inv.grandTotal - inv.received).toFixed(2);
 
+    document.getElementById("pCgstLine").style.display = inv.gstMode === "KERALA" ? "flex" : "none";
+    document.getElementById("pSgstLine").style.display = inv.gstMode === "KERALA" ? "flex" : "none";
+    document.getElementById("pIgstLine").style.display = inv.gstMode === "IGST" ? "flex" : "none";
+    document.getElementById("pDiscLine").style.display = inv.discount > 0 ? "flex" : "none";
+
     const bookingUrl = inv.division === "LOGISTICS" ? "https://blueinblack.in/track.html" : "https://blueinblack.in";
     document.getElementById("pBookingQr").src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(bookingUrl)}`;
 
-    document.getElementById("waShareBtn").onclick = () => sendInvoiceToWhatsApp(inv);
-
+    document.getElementById("pdfShareBtn").onclick = () => shareOrDownloadPdf(inv);
     document.getElementById("printModal").classList.remove("hidden");
+  }
+
+  async function shareOrDownloadPdf(inv) {
+    const element = document.getElementById("printArea");
+    const fileName = `${inv.invNo}_${inv.partyName.replace(/\s+/g, "_")}.pdf`;
+    const opt = {
+      margin: 0,
+      filename: fileName,
+      image: { type: "jpeg", quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true },
+      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+    };
+
+    try {
+      const pdfBlob = await html2pdf().set(opt).from(element).outputPdf("blob");
+      const file = new File([pdfBlob], fileName, { type: "application/pdf" });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: `BLUEIN BLACK Invoice ${inv.invNo}`,
+          text: `Invoice ${inv.invNo} from BLUEIN BLACK. Book & Track Online: https://blueinblack.in`
+        });
+      } else {
+        html2pdf().set(opt).from(element).save();
+        alert("PDF Downloaded! You can now attach and send this PDF file in WhatsApp.");
+      }
+    } catch (err) {
+      html2pdf().set(opt).from(element).save();
+    }
   }
 
   function closePrintModal() {
     document.getElementById("printModal").classList.add("hidden");
   }
 
+  function setHistFilter(f) {
+    histFilter = f;
+    document.getElementById("fltAll").className = f === "ALL" ? "px-3 py-1 rounded-full text-xs font-bold bg-slate-900 text-white" : "px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-800";
+    document.getElementById("fltCredit").className = f === "CREDIT" ? "px-3 py-1 rounded-full text-xs font-bold bg-amber-600 text-white" : "px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900";
+    document.getElementById("fltWalkin").className = f === "WALKIN" ? "px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white" : "px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900";
+    renderInvoices();
+  }
+
   function renderInvoices() {
     const q = document.getElementById("searchInv").value.toLowerCase();
-    const list = db.invoices.filter(i => i.invNo.toLowerCase().includes(q) || i.partyName.toLowerCase().includes(q));
+    const list = db.invoices.filter(i => {
+      const matchFilter = histFilter === "ALL" || (i.custType || "WALKIN") === histFilter;
+      const matchSearch = i.invNo.toLowerCase().includes(q) || i.partyName.toLowerCase().includes(q) || (i.awbNo || "").toLowerCase().includes(q);
+      return matchFilter && matchSearch;
+    });
+
     document.getElementById("invoiceListBody").innerHTML = list.map(i => {
       const bal = Math.max(0, i.grandTotal - i.received);
-      const badge = i.division === "PRINTING" 
+      const divBadge = i.division === "PRINTING" 
         ? `<span class="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded text-[10px] font-bold">PRINTING</span>` 
         : `<span class="bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded text-[10px] font-bold">LOGISTICS</span>`;
+      const typeBadge = (i.custType === "CREDIT")
+        ? `<span class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full text-[10px] font-bold">CREDIT</span>`
+        : `<span class="bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-full text-[10px] font-bold">WALK-IN</span>`;
+
       return `
         <tr class="border-b hover:bg-slate-50">
           <td class="p-3">${i.date}</td>
-          <td class="p-3 font-bold text-blue-700">${i.invNo} ${badge}</td>
-          <td class="p-3 font-semibold">${i.partyName}</td>
-          <td class="p-3 text-xs">${i.partyGst || "B2C"}</td>
+          <td class="p-3 font-bold text-blue-700">${i.invNo} ${divBadge}</td>
+          <td class="p-3">${typeBadge}</td>
+          <td class="p-3 font-semibold">${i.partyName}${i.awbNo ? `<div class="text-[11px] text-amber-800">AWB: ${i.awbNo} (${i.transportMode || 'Surface'})</div>` : ''}</td>
           <td class="p-3 text-right font-bold">₹${i.grandTotal.toFixed(2)}</td>
           <td class="p-3 text-right ${bal>0?'text-red-600 font-bold':''}">₹${bal.toFixed(2)}</td>
           <td class="p-3 text-center space-x-1">
-            <button onclick='openPrintPreview(${JSON.stringify(i)})' class="bg-slate-800 text-white px-2.5 py-1 rounded text-xs">A4 Print</button>
-            <button onclick='sendInvoiceToWhatsApp(${JSON.stringify(i)})' class="bg-emerald-600 text-white px-2.5 py-1 rounded text-xs">WhatsApp</button>
+            <button onclick='openPrintPreview(${JSON.stringify(i)})' class="bg-slate-800 text-white px-2.5 py-1 rounded text-xs">A4 / PDF</button>
+            <button onclick='editInvoice(${i.id})' class="bg-amber-500 text-white px-2.5 py-1 rounded text-xs">✏️ Edit</button>
           </td>
         </tr>
       `;
     }).join("");
   }
 
+  // PAY-IN / PAY-OUT
   function addTransaction() {
     const type = document.getElementById("txType").value;
     const date = document.getElementById("txDate").value;
@@ -910,9 +1162,10 @@
     document.getElementById("sumOut").innerText = totalOut.toFixed(2);
   }
 
+  // GST MONTHLY REPORT (ONLY GST BILLS)
   function renderGstReport() {
     const m = document.getElementById("gstMonth").value;
-    const list = db.invoices.filter(i => i.date.startsWith(m));
+    const list = db.invoices.filter(i => i.date.startsWith(m) && i.gstMode !== "NONE");
     let taxVal = 0, cgst = 0, sgst = 0, igst = 0, grand = 0;
 
     document.getElementById("gstTableBody").innerHTML = list.map(i => {

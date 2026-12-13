@@ -2357,7 +2357,20 @@
   @media (prefers-reduced-motion: reduce) {
       .slider-track { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
     }
-  </style>
+  
+    header .header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px}
+    header .bb-full-banner{grid-column:1/-1;width:100%;margin:0;padding:14px 20px;flex-wrap:nowrap}
+    header .bb-full-left{flex-wrap:nowrap;min-width:0}
+    header .bb-full-logo{height:70px;max-width:150px}
+    header .hero-brand-main{font-size:clamp(25px,3.6vw,48px)}
+    header .bb-full-meta{flex-direction:row;align-items:center;gap:14px}
+    header .iso-badge{width:86px;height:auto;order:2;flex-shrink:0}
+    header .nav-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+    header .ops-lock{background:#202938;color:#fbbf24;border:1px solid #a17b35;cursor:pointer;font:inherit;font-weight:700}
+    .season-video-frame-16x9{width:86%;aspect-ratio:16 / 10;max-height:560px}
+    @media(max-width:850px){header{position:relative}header .header-inner{grid-template-columns:1fr}header .bb-full-banner{padding:10px;gap:8px}header .bb-full-logo{height:46px;max-width:90px}header .bb-full-subline{display:none}header .iso-badge{width:58px}header .hero-brand-main{font-size:clamp(17px,4vw,30px)}header .hero-brand-sub{font-size:10px;letter-spacing:1px}header .nav-actions{justify-content:flex-start}.season-video-frame-16x9{width:100%;aspect-ratio:4 / 3;max-height:none}}
+
+</style>
 </head>
 <body>
 
@@ -2371,13 +2384,22 @@
   <!-- Compact Header -->
   <header>
     <div class="container-wide header-inner">
-      <a href="#" class="brand-box">
-        <img src="bnb-logo.png" alt="BB HOLDING" onerror="this.style.display='none'" />
-        <div class="brand-titles">
-          <span class="b-main">BLUEIN BLACK</span>
-          <span class="b-sub">PRINTING &amp; LOGISTICS</span>
+      <div class="bb-full-banner">
+        <div class="bb-full-left">
+          <img src="bnb-logo.png" alt="BB HOLDING" class="bb-full-logo" onerror="this.style.display='none'" />
+          <div>
+            <div class="hero-brand-main">BLUEIN BLACK</div>
+            <div class="hero-brand-sub">PRINTING &amp; LOGISTICS</div>
+          </div>
         </div>
-      </a>
+
+        <div class="bb-full-meta">
+          <img class="iso-badge" src="iso-9001-badge.png" alt="ISO 9001:2015 certification badge" />
+          <div class="bb-full-subline">
+            PRINTING &amp; LOGISTICS &bull; Pathanamthitta &bull; Printing: <strong>+91 8891 888 040</strong> &bull; Logistics: <strong>+91 7592 888 789</strong>
+          </div>
+        </div>
+      </div>
 
       <nav class="nav-links">
         <a href="#printing-services">Print Work &amp; Quote</a>
@@ -2390,6 +2412,7 @@
       </nav>
 
       <div class="nav-actions">
+        <button type="button" class="btn-top ops-lock" onclick="openOperationFolder()">&#128274; BB OPS</button>
         <a href="https://wa.me/918891888040?text=Hello%20BLUEIN%20BLACK%20PRINTING%20(BB%20HOLDING),%20I%20need%20a%20printing%20quote." target="_blank" rel="noopener" class="btn-top btn-top-navy">Printing WA</a>
         <a href="https://wa.me/917592888789?text=Hello%20BLUEIN%20BLACK%20LOGISTICS%20(BB%20HOLDING),%20I%20need%20courier%20details." target="_blank" rel="noopener" class="btn-top btn-top-gold">Logistics WA</a>
       </div>
@@ -2400,21 +2423,7 @@
   <section class="hero-section" id="special-offers">
     <div class="container-wide">
 
-      <div class="bb-full-banner">
-        <div class="bb-full-left">
-          <img src="bnb-logo.png" alt="BB HOLDING" class="bb-full-logo" onerror="this.style.display='none'" />
-          <div>
-            <div class="hero-brand-main">BLUEIN BLACK</div>
-            <div class="hero-brand-sub">PRINTING &amp; LOGISTICS</div>
-          </div>
-        </div>
 
-        <div class="bb-full-meta">
-          <div class="bb-full-subline">
-            PRINTING &amp; LOGISTICS &bull; Pathanamthitta &bull; Printing: <strong>+91 8891 888 040</strong> &bull; Logistics: <strong>+91 7592 888 789</strong>
-          </div>
-        </div>
-      </div>
 
       <section class="campaign-hero" aria-label="BLUEIN BLACK Printing and Logistics campaign">
         <img src="campaign-printing-logistics.jpg" alt="BLUEIN BLACK Printing and Logistics — custom printing and courier logistics" />

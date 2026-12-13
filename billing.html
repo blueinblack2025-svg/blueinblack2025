@@ -311,7 +311,7 @@
 
       <div class="mt-5 pt-4 border-t flex flex-wrap justify-end gap-3">
         <button id="cancelEditBtn" onclick="cancelEdit()" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-4 py-3 rounded-xl">Cancel Edit</button>
-        <button onclick="saveAndPrintInvoice(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl shadow-md">📲 Save & Direct Send to WhatsApp</button>
+        <button onclick="saveAndPrintInvoice(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl shadow-md">📲 Save & Share Pic + Link on WhatsApp</button>
         <button onclick="saveAndPrintInvoice(false)" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl shadow-md">💾 Save & Preview A5 Landscape</button>
       </div>
     </div>
@@ -571,7 +571,7 @@
   <div class="max-w-4xl mx-auto mb-3 flex flex-wrap justify-between items-center gap-2 bg-white p-2.5 rounded-xl shadow">
     <span class="font-bold text-xs" id="modalPreviewTitle">A5 Landscape Preview</span>
     <div class="flex flex-wrap gap-1.5">
-      <button id="directWaChatBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg">📲 Direct Customer WhatsApp (Link + Copy Pic)</button>
+      <button id="directWaChatBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg">📲 Share A5 Pic + Link on WhatsApp</button>
       <button id="copyImgBtn" class="bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-bold px-3 py-2 rounded-lg">🖼️ Copy / Save A5 Image</button>
       <button id="pdfShareBtn" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-lg">📄 Download PDF</button>
       <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-2 rounded-lg">🖨️ Print</button>
@@ -964,29 +964,35 @@
     return lines.join("\n");
   }
 
-  // SAME DIRECT WHATSAPP SETUP AS ARRIVAL & BOOKING (NO CONTACT SAVING NEEDED + TRACKING LINK + COPIES A5 IMAGE)
+  // SHARES A5 BILL IMAGE + TEXT TOGETHER ON MOBILE (iPHONE/ANDROID), OR COPIES IMAGE & OPENS WHATSAPP ON PC
   async function directSendCustomerWhatsApp(inv) {
     const textMsg = buildVyaparStyleMessage(inv);
     const waNum = formatWaPhone(inv.partyPhone);
+    const element = document.getElementById("printArea");
 
-    // 1. Copy A5 Bill Image to Clipboard (so user can Paste / Ctrl+V inside the opened chat)
     try {
-      const element = document.getElementById("printArea");
-      if (element && navigator.clipboard && window.ClipboardItem) {
+      if (element) {
         const canvas = await html2canvas(element, { scale: 2.5, useCORS: true });
         const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
-        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        const file = new File([blob], `${inv.invNo}.png`, { type: "image/png" });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: `BLUEIN BLACK™ ${inv.invNo}`,
+            text: textMsg
+          });
+          return;
+        }
+
+        if (navigator.clipboard && window.ClipboardItem) {
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        }
       }
     } catch (e) {}
 
-    // 2. Open Direct WhatsApp Chat to Customer Number (works without saving contact, includes tracking link)
-    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    const encoded = encodeURIComponent(textMsg);
-    const waUrl = isMobile
-      ? (waNum ? `whatsapp://send?phone=${waNum}&text=${encoded}` : `whatsapp://send?text=${encoded}`)
-      : (waNum ? `https://api.whatsapp.com/send?phone=${waNum}&text=${encoded}` : `https://api.whatsapp.com/send?text=${encoded}`);
-
-    window.location.href = waUrl;
+    const url = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(textMsg)}` : `https://wa.me/?text=${encodeURIComponent(textMsg)}`;
+    window.open(url, "_blank");
   }
 
   async function copyOrSaveA5Image(inv) {
@@ -1336,10 +1342,7 @@
     document.getElementById("directWaChatBtn").onclick = () => {
       const msg = encodeURIComponent(`Greetings from BLUEIN BLACK™\nWe are pleased to have you as a valuable customer. Please find the details of your statement.\n\nCustomer: ${partyName}\nTotal Billed: ₹${sumBilled.toFixed(2)}\nTotal Paid: ₹${sumPaid.toFixed(2)}\nNet Balance Due: ₹${runningBal.toFixed(2)}\n\nThanks for doing business with us.\nRegards,\nBLUEIN BLACK™ Acc Dept.`);
       const waNum = formatWaPhone(partyObj.phone);
-      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-      window.location.href = isMobile
-        ? (waNum ? `whatsapp://send?phone=${waNum}&text=${msg}` : `whatsapp://send?text=${msg}`)
-        : (waNum ? `https://api.whatsapp.com/send?phone=${waNum}&text=${msg}` : `https://api.whatsapp.com/send?text=${msg}`);
+      window.open(waNum ? `https://wa.me/${waNum}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank");
     };
     document.getElementById("copyImgBtn").onclick = () => copyOrSaveA5Image({ invNo: "STMT" });
     document.getElementById("pdfShareBtn").onclick = () => downloadPdfOnly({ invNo: "STMT", partyName }, "a4", "portrait");
@@ -1385,10 +1388,7 @@
     if (!selectedWaParty) return alert("Select a party first");
     const msg = encodeURIComponent(document.getElementById("waMessageBox").value);
     const waNum = formatWaPhone(selectedWaParty.phone);
-    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    window.location.href = isMobile
-      ? (waNum ? `whatsapp://send?phone=${waNum}&text=${msg}` : `whatsapp://send?text=${msg}`)
-      : (waNum ? `https://api.whatsapp.com/send?phone=${waNum}&text=${msg}` : `https://api.whatsapp.com/send?text=${msg}`);
+    window.open(waNum ? `https://wa.me/${waNum}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank");
   }
 
   function addInvoiceRow(item = {}) {
@@ -1568,12 +1568,9 @@
 
     saveDB();
     openPrintPreview(inv);
+    if (directWhatsApp) directSendCustomerWhatsApp(inv);
     resetInvoiceForm();
     renderDashboard();
-
-    if (directWhatsApp) {
-      directSendCustomerWhatsApp(inv);
-    }
   }
 
   function deleteInvoice(id) {
@@ -1856,10 +1853,7 @@
     const { bal } = tx.party ? getPartyFinancials(tx.party) : { bal: 0 };
     const msg = encodeURIComponent(`Greetings from BLUEIN BLACK™\nWe are pleased to have you as a valuable customer. Please find the details of your transaction.\n\nPayment-In: ₹${tx.amount.toFixed(2)}\nDate: ${tx.date}\nMode: ${tx.mode}${tx.party ? `\nCustomer: ${tx.party}\nCurrent Balance: ₹${Math.max(0, bal).toFixed(2)}` : ""}\n\nThanks for doing business with us.\nRegards,\nBLUEIN BLACK™ Acc Dept.`);
     const waNum = partyObj ? formatWaPhone(partyObj.phone) : "";
-    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    window.location.href = isMobile
-      ? (waNum ? `whatsapp://send?phone=${waNum}&text=${msg}` : `whatsapp://send?text=${msg}`)
-      : (waNum ? `https://api.whatsapp.com/send?phone=${waNum}&text=${msg}` : `https://api.whatsapp.com/send?text=${msg}`);
+    window.open(waNum ? `https://wa.me/${waNum}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank");
   }
 
   function addTransaction(sendWa = false) {

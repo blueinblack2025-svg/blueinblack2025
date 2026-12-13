@@ -145,23 +145,31 @@
       color: #fbbf24;
     }
 
-    .nav-links a.nav-tool-pill {
-      background: rgba(59, 130, 246, 0.16);
-      border: 1px solid rgba(96, 165, 250, 0.55);
-      color: #93c5fd;
-      padding: 3px 9px;
-      border-radius: 5px;
-      font-weight: 700;
+    .nav-links button.nav-op-pill {
+      background: linear-gradient(135deg, #0b1f44 0%, #143269 100%);
+      border: 1.5px solid var(--gold-bright);
+      color: #fbbf24;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.3px;
+      transition: 0.15s;
     }
 
-    .nav-links a.nav-tool-pill:hover {
-      background: rgba(59, 130, 246, 0.28);
-      color: #ffffff;
+    .nav-links button.nav-op-pill:hover {
+      background: var(--gold-bright);
+      color: #07090d;
     }
 
     .nav-actions {
       display: flex;
       gap: 7px;
+      align-items: center;
     }
 
     .btn-top {
@@ -201,22 +209,24 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .hub-quick-link {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: linear-gradient(135deg, #0b1f44 0%, #143269 100%);
+      border: 1.5px solid var(--gold-bright);
       color: #fbbf24;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 12px;
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-size: 12.5px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 7px;
       transition: 0.15s;
       cursor: pointer;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
 
     .hub-quick-link:hover {
@@ -1134,7 +1144,7 @@
       color: var(--text-muted);
     }
 
-    /* Google Reviews Section: Still Text + Sliding Review Cards */
+    /* Google Reviews Section */
     .reviews-panel {
       background: var(--bg-white);
       border: 1px solid var(--border);
@@ -1981,7 +1991,7 @@
       color: #07090d;
     }
 
-    /* Dark-themed Lightbox & Passcode Modals */
+    /* Dark-themed Lightbox & B&B HOLDING OPERATION Modal */
     .lightbox-modal, .passcode-modal {
       display: none;
       position: fixed;
@@ -2091,46 +2101,70 @@
       background: var(--gold-bright);
       color: #07090d;
       border: none;
-      padding: 6px 14px;
-      border-radius: 5px;
+      padding: 7px 14px;
+      border-radius: 6px;
       font-weight: 800;
       cursor: pointer;
     }
 
+    /* B&B HOLDING OPERATION FOLDER MODAL */
     .passcode-card {
       background: #0d111a;
       border: 2px solid var(--gold-bright);
-      border-radius: 12px;
-      max-width: 390px;
+      border-radius: 14px;
+      max-width: 440px;
       width: 100%;
-      padding: 20px;
+      padding: 22px;
       color: #ffffff;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      position: relative;
+    }
+
+    .op-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .op-modal-close:hover {
+      background: var(--gold-bright);
+      color: #07090d;
     }
 
     .passcode-card h3 {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 900;
       color: #fbbf24;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
+      letter-spacing: 0.4px;
     }
 
     .passcode-card p {
       font-size: 12.5px;
       color: #cbd5e1;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .passcode-card input {
       width: 100%;
-      height: 38px;
-      padding: 0 11px;
-      border-radius: 6px;
-      border: 1px solid #334155;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 7px;
+      border: 1.5px solid #334155;
       background: #07090d;
       color: #ffffff;
-      font-size: 13.5px;
-      margin-bottom: 10px;
+      font-size: 16px;
+      text-align: center;
+      letter-spacing: 5px;
+      margin-bottom: 8px;
       outline: none;
     }
 
@@ -2144,12 +2178,65 @@
       font-weight: 700;
       min-height: 18px;
       margin-bottom: 8px;
+      text-align: center;
     }
 
     .passcode-actions {
       display: flex;
       gap: 8px;
       justify-content: flex-end;
+    }
+
+    /* 4-Item Operation Folder Grid */
+    .op-folder-grid {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .op-folder-item {
+      background: linear-gradient(145deg, #131a29 0%, #0b1f44 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      border-radius: 10px;
+      padding: 16px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: 0.18s;
+      cursor: pointer;
+    }
+
+    .op-folder-item:hover {
+      background: var(--gold-bright);
+      border-color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .op-folder-item:hover .op-f-title,
+    .op-folder-item:hover .op-f-sub {
+      color: #07090d;
+    }
+
+    .op-f-icon {
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .op-f-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+
+    .op-f-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fbbf24;
     }
 
     /* Footer */
@@ -2245,8 +2332,7 @@
       </a>
 
       <nav class="nav-links">
-        <a href="arrival.html" onclick="openProtectedPage(event, 'arrival.html')" class="nav-tool-pill">&#128276; Arrival</a>
-        <a href="book.html" onclick="openProtectedPage(event, 'book.html')" class="nav-tool-pill">&#128666; Booking</a>
+        <button type="button" onclick="openOperationFolder()" class="nav-op-pill">&#128193; B&amp;B HOLDING OPERATION</button>
         <a href="#printing-services">Print Work &amp; Quote</a>
         <a href="#logistics-gallery">Logistics Work</a>
         <a href="#courier-network">Services</a>
@@ -2311,8 +2397,7 @@
             <h1>Commercial <span>DTF Printing</span> &amp; <span>BB Domestic &amp; International</span> Hub</h1>
             <p style="margin-top: 6px;">Authorized pickup center for domestic &amp; international courier networks alongside commercial DTF, sublimation &amp; mug printing, ID card printing, and corporate uniforms — operated by <strong>BLUEIN BLACK PRINTING &amp; LOGISTICS</strong>.</p>
             <div class="hub-quick-bar">
-              <a href="arrival.html" onclick="openProtectedPage(event, 'arrival.html')" class="hub-quick-link">&#128276; Arrival Alert</a>
-              <a href="book.html" onclick="openProtectedPage(event, 'book.html')" class="hub-quick-link">&#128666; Quick Booking</a>
+              <button type="button" onclick="openOperationFolder()" class="hub-quick-link">&#128193; B&amp;B HOLDING OPERATION</button>
             </div>
           </div>
 
@@ -2802,8 +2887,7 @@
               </ul>
             </div>
             <div class="card-btns">
-              <a href="arrival.html" onclick="openProtectedPage(event, 'arrival.html')" class="btn-sm-outline">Arrival</a>
-              <a href="book.html" onclick="openProtectedPage(event, 'book.html')" class="btn-sm-wa">Booking</a>
+              <button type="button" onclick="openOperationFolder()" class="btn-sm-wa">&#128193; B&amp;B HOLDING OPERATION</button>
             </div>
           </div>
 
@@ -2889,7 +2973,7 @@
         </div>
       </div>
 
-      <!-- Google Reviews Section: Still Text + Sliding Review Cards -->
+      <!-- Google Reviews Section -->
       <div id="google-reviews">
         <div class="sec-title">
           <div>
@@ -3131,16 +3215,48 @@
     </div>
   </div>
 
-  <!-- Staff Password Modal for Arrival & Booking -->
+  <!-- B&B HOLDING OPERATION FOLDER & PASSWORD MODAL (NO PASSWORD HINT) -->
   <div class="passcode-modal" id="passcodeModal" onclick="closePasscodeModal()">
     <div class="passcode-card" onclick="event.stopPropagation()">
-      <h3 id="passcodeTitle">Staff Access Required</h3>
-      <p id="passcodeDesc">Enter password to access Arrival / Booking.</p>
-      <input type="password" id="passcodeInput" placeholder="Enter Password" onkeydown="if(event.key==='Enter') verifyPasscodeModal()" />
-      <div class="passcode-err" id="passcodeErr"></div>
-      <div class="passcode-actions">
-        <button type="button" class="modal-btn" style="background:#334155; color:#fff;" onclick="closePasscodeModal()">Cancel</button>
-        <button type="button" class="modal-btn" onclick="verifyPasscodeModal()">Unlock &rarr;</button>
+      <button type="button" class="op-modal-close" onclick="closePasscodeModal()">&times;</button>
+      <h3 id="passcodeTitle">&#128193; B&amp;B HOLDING OPERATION</h3>
+      <p id="passcodeDesc">Authorized Personnel Only</p>
+
+      <!-- Step 1: Password Input (No Hint) -->
+      <div id="opLockSection">
+        <input type="password" id="passcodeInput" placeholder="Enter Password" onkeydown="if(event.key==='Enter') verifyPasscodeModal()" />
+        <div class="passcode-err" id="passcodeErr"></div>
+        <div class="passcode-actions">
+          <button type="button" class="modal-btn" style="background:#334155; color:#fff;" onclick="closePasscodeModal()">Cancel</button>
+          <button type="button" class="modal-btn" onclick="verifyPasscodeModal()">Unlock &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Step 2: 4 Operation Folders (Booking, Arrival, Billing, Tracking) -->
+      <div class="op-folder-grid" id="opFolderGrid">
+        <a href="book.html" class="op-folder-item">
+          <span class="op-f-icon">&#128230;</span>
+          <span class="op-f-title">BOOKING</span>
+          <span class="op-f-sub">Courier &amp; Cargo</span>
+        </a>
+
+        <a href="arrival.html" class="op-folder-item">
+          <span class="op-f-icon">&#128666;</span>
+          <span class="op-f-title">ARRIVAL</span>
+          <span class="op-f-sub">Inward &amp; Hub</span>
+        </a>
+
+        <a href="billing.html" class="op-folder-item">
+          <span class="op-f-icon">&#129534;</span>
+          <span class="op-f-title">BILLING</span>
+          <span class="op-f-sub">GST &amp; Accounts</span>
+        </a>
+
+        <a href="track.html" class="op-folder-item">
+          <span class="op-f-icon">&#128269;</span>
+          <span class="op-f-title">TRACKING</span>
+          <span class="op-f-sub">Live AWB Status</span>
+        </a>
       </div>
     </div>
   </div>
@@ -3160,7 +3276,6 @@
       const UNIFIED_LABEL = "BB DOMESTIC & INTERNATIONAL";
       const INTL_BRAND = "BLUEIN BLACK INTERNATIONAL";
 
-      let pendingProtectedUrl = "";
       let zamiState = "idle";
       let zamiRateZone = "";
       let activeGalleryKey = null;
@@ -3183,25 +3298,29 @@
         return `track.html?awb=${clean}&partner=auto`;
       }
 
-      window.openProtectedPage = function (event, url) {
-        if (event) event.preventDefault();
-        if (sessionStorage.getItem("bb_staff_auth") === "1") {
-          window.location.href = url;
-          return;
-        }
-        pendingProtectedUrl = url;
-        document.getElementById("passcodeTitle").textContent =
-          url.includes("arrival") ? "Arrival Alert — Password Required" : "Booking — Password Required";
-        document.getElementById("passcodeDesc").textContent = "Enter password to open this page.";
+      // B&B HOLDING OPERATION FOLDER HANDLER
+      window.openOperationFolder = function () {
         document.getElementById("passcodeErr").textContent = "";
-        const input = document.getElementById("passcodeInput");
-        if (input) input.value = "";
+        const lockSec = document.getElementById("opLockSection");
+        const folderGrid = document.getElementById("opFolderGrid");
+        const desc = document.getElementById("passcodeDesc");
+
+        if (sessionStorage.getItem("bb_staff_auth") === "1") {
+          lockSec.style.display = "none";
+          folderGrid.style.display = "grid";
+          desc.textContent = "Select Operation Module";
+        } else {
+          lockSec.style.display = "block";
+          folderGrid.style.display = "none";
+          desc.textContent = "Authorized Personnel Only";
+          const input = document.getElementById("passcodeInput");
+          if (input) input.value = "";
+          setTimeout(() => input?.focus(), 80);
+        }
         document.getElementById("passcodeModal").classList.add("open");
-        setTimeout(() => input?.focus(), 80);
       };
 
       window.closePasscodeModal = function () {
-        pendingProtectedUrl = "";
         document.getElementById("passcodeModal").classList.remove("open");
       };
 
@@ -3209,11 +3328,12 @@
         const val = (document.getElementById("passcodeInput")?.value || "").trim();
         if (val === STAFF_PASSCODE) {
           sessionStorage.setItem("bb_staff_auth", "1");
-          const target = pendingProtectedUrl || "book.html";
-          window.closePasscodeModal();
-          window.location.href = target;
+          document.getElementById("opLockSection").style.display = "none";
+          document.getElementById("opFolderGrid").style.display = "grid";
+          document.getElementById("passcodeDesc").textContent = "Select Operation Module";
         } else {
-          document.getElementById("passcodeErr").textContent = "Invalid password. Please try again.";
+          document.getElementById("passcodeErr").textContent = "Access Denied";
+          document.getElementById("passcodeInput").value = "";
         }
       };
 

@@ -1684,8 +1684,8 @@
         </div>
       </div>
 
-      <!-- LOGISTICS PROVIDER (BB OPS INTERNAL ONLY — HIDDEN ON CUSTOMER INVOICE) + AWB / DESTINATION / MODE / PIECES / WEIGHT -->
-      <div id="logisticsFieldsBox" class="hidden grid md:grid-cols-6 gap-3 mb-4 bg-amber-50 p-3.5 rounded-lg border border-amber-300">
+      <!-- LOGISTICS PROVIDER (BB OPS INTERNAL ONLY — HIDDEN ON CUSTOMER INVOICE) + AWB / DESTINATION / MODE / PIECES -->
+      <div id="logisticsFieldsBox" class="hidden grid md:grid-cols-5 gap-3 mb-4 bg-amber-50 p-3.5 rounded-lg border border-amber-300">
         <div>
           <label class="block text-xs font-bold text-amber-900 mb-1">Provider (BB OPS Internal)</label>
           <select id="invProviderSelect" onchange="onProviderChange()" class="w-full border border-amber-400 rounded-lg px-3 py-2 text-sm font-bold bg-white">
@@ -1727,10 +1727,6 @@
             <option value="9">9 Pieces</option>
             <option value="10">10 Pieces</option>
           </select>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-amber-900 mb-1">Weight</label>
-          <input type="text" id="invCarrierWeight" placeholder="e.g. 2.5 Kg" class="w-full border border-amber-400 rounded-lg px-3 py-2 text-sm bg-white" />
         </div>
       </div>
 
@@ -2159,7 +2155,7 @@
             <div><strong>AWB No:</strong> <span id="pAwb"></span></div>
             <div><strong>Destination:</strong> <span id="pDest"></span></div>
             <div><strong>Mode:</strong> <span id="pMode"></span></div>
-            <div><strong>Pieces / Wt:</strong> <span id="pPiecesWt"></span></div>
+            <div><strong>Pieces:</strong> <span id="pPiecesWt"></span></div>
           </div>
           <div class="text-right text-[9px] text-blue-800 font-bold mt-auto" id="pTrackUrlBanner">https://blueinblack.in</div>
         </div>
@@ -2233,7 +2229,6 @@
   const BACKUP_SNOOZE_KEY = "bib_billing_backup_snooze";
   const BACKUP_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000;
   const BB_OPS_ONLINE_AWB_KEY = "bib_bb_ops_online_awb_v1";
-  const BB_OPS_STOCK_KEY = "bib_awb_stock_v2";
 
   const DEFAULT_BANK = {
     bankName: "KERALA GRAMIN BANK, PATHANAMTHITTA",
@@ -2270,7 +2265,7 @@
   document.getElementById("gstMonth").value = today.slice(0, 7);
   document.getElementById("stmtMonth").value = today.slice(0, 7);
 
-  // NEW UPDATION: BB OPS Provider Lookup (Internal only; never printed on customer invoice)
+  // BB OPS Provider Lookup (Internal only; never printed on customer invoice)
   function getBbOpsBookingRecords() {
     try {
       const online = JSON.parse(localStorage.getItem(BB_OPS_ONLINE_AWB_KEY) || "[]");
@@ -2957,6 +2952,7 @@
     db.items.push({ id: Date.now(), division: currentDivision, name, hsn, unit, rate, gst, taxMode });
     saveDB();
     document.getElementById("itemName").value = "";
+    document.getElementById("itemHsn").value = "";
     document.getElementById("itemRate").value = "";
     renderItems();
     refreshDropdowns();
@@ -2966,7 +2962,7 @@
     const list = db.items.filter(i => i.division === currentDivision);
     document.getElementById("itemsTableBody").innerHTML = list.map(i => `
       <tr class="border-b">
-        <td class="p-2.5 font-semibold">${i.name}</td>
+        <td class="p-2.5 font-semibold">${i.name}${i.hsn ? `<div class="text-[10px] text-slate-500">HSN: ${i.hsn}</div>` : ""}</td>
         <td class="p-2.5 font-bold text-blue-700">${i.unit}</td>
         <td class="p-2.5 num-col">₹${i.rate}</td>
         <td class="p-2.5">${i.gst}%</td>
@@ -3036,7 +3032,7 @@
 
     const divItems = db.items.filter(i => i.division === currentDivision);
     document.getElementById("quickItemPicker").innerHTML = `<option value="">⚡ Quick Pick Saved Item...</option>` + divItems.map(i => `<option value="${i.id}">${i.name} - ₹${i.rate}/${i.unit} (${i.gst}%)</option>`).join("");
-    document.getElementById("itemSuggestionsList").innerHTML = divItems.map(i => `<option value="${i.name}">₹${i.rate} | ${i.gst}% GST</option>`).join("");
+    document.getElementById("itemSuggestionsList").innerHTML = divItems.map(i => `<option value="${i.name}">${i.hsn ? `HSN: ${i.hsn} | ` : ""}₹${i.rate} | ${i.gst}% GST</option>`).join("");
   }
 
   function fillPartyDetails() {
@@ -3214,9 +3210,9 @@
     `;
 
     if (currentDivision === "LOGISTICS") {
-      tr.innerHTML = `<td class="p-1.5 text-center row-idx"></td><td class="p-1.5"><input type="text" list="itemSuggestionsList" oninput="autoFillItemFromInput(this)" class="w-full border rounded px-2 py-1 i-name" value="${name}" placeholder="Type BB..." /></td><td class="p-1.5"><input type="text" class="w-full border rounded px-1.5 py-1 i-hsn" value="${hsn}" /></td><td class="p-1.5"><select class="w-full border rounded px-1 py-1 i-dtype font-semibold"><option value="DOX" ${dType==='DOX'?'selected':''}>DOX</option><option value="NON-DOX" ${dType==='NON-DOX'?'selected':''}>NON-DOX</option></select></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-qty num-col" value="${qty}" oninput="isManualGrandOverride=false; recalcTotals()" /></td><td class="p-1.5"><select class="w-full border rounded px-1 py-1 i-unit">${unitOptions}</select></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-rate num-col" value="${rate}" oninput="isManualGrandOverride=false; recalcTotals()" /></td><td class="p-1.5">${taxSelectHtml}</td><td class="p-1.5">${gstSelectHtml}</td><td class="p-1.5 text-right font-bold i-total num-col">0.00</td><td class="p-1.5 text-center"><button onclick="this.closest('tr').remove(); isManualGrandOverride=false; recalcTotals();" class="text-red-500 font-bold">×</button></td>`;
+      tr.innerHTML = `<td class="p-1.5 text-center row-idx"></td><td class="p-1.5"><input type="text" list="itemSuggestionsList" oninput="autoFillItemFromInput(this)" onchange="autoFillItemFromInput(this)" class="w-full border rounded px-2 py-1 i-name" value="${name}" placeholder="Type BB..." /></td><td class="p-1.5"><input type="text" class="w-full border rounded px-1.5 py-1 i-hsn" value="${hsn}" /></td><td class="p-1.5"><select class="w-full border rounded px-1 py-1 i-dtype font-semibold"><option value="DOX" ${dType==='DOX'?'selected':''}>DOX</option><option value="NON-DOX" ${dType==='NON-DOX'?'selected':''}>NON-DOX</option></select></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-qty num-col" value="${qty}" oninput="isManualGrandOverride=false; recalcTotals()" /></td><td class="p-1.5"><select class="w-full border rounded px-1 py-1 i-unit">${unitOptions}</select></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-rate num-col" value="${rate}" oninput="isManualGrandOverride=false; recalcTotals()" /></td><td class="p-1.5">${taxSelectHtml}</td><td class="p-1.5">${gstSelectHtml}</td><td class="p-1.5 text-right font-bold i-total num-col">0.00</td><td class="p-1.5 text-center"><button onclick="this.closest('tr').remove(); isManualGrandOverride=false; recalcTotals();" class="text-red-500 font-bold">×</button></td>`;
     } else {
-      tr.innerHTML = `<td class="p-1.5 text-center row-idx"></td><td class="p-1.5"><input type="text" list="itemSuggestionsList" oninput="autoFillItemFromInput(this)" class="w-full border rounded px-2 py-1 i-name" value="${name}" placeholder="Type BB..." /></td><td class="p-1.5"><input type="text" class="w-full border rounded px-1.5 py-1 i-hsn" value="${hsn}" /></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-qty num-col" value="${qty}" oninput="isManualGrandOverride=false; recalcTotals()" /></td><td class="p-1.5"><select class="w-full border rounded px-1 py-1 i-unit">${unitOptions}</select></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-rate num-col" value="${rate}" oninput="isManualGrandOverride=false; recalcTotals()" /></td><td class="p-1.5">${taxSelectHtml}</td><td class="p-1.5">${gstSelectHtml}</td><td class="p-1.5 text-right font-bold i-total num-col">0.00</td><td class="p-1.5 text-center"><button onclick="this.closest('tr').remove(); isManualGrandOverride=false; recalcTotals();" class="text-red-500 font-bold">×</button></td>`;
+      tr.innerHTML = `<td class="p-1.5 text-center row-idx"></td><td class="p-1.5"><input type="text" list="itemSuggestionsList" oninput="autoFillItemFromInput(this)" onchange="autoFillItemFromInput(this)" class="w-full border rounded px-2 py-1 i-name" value="${name}" placeholder="Type BB..." /></td><td class="p-1.5"><input type="text" class="w-full border rounded px-1.5 py-1 i-hsn" value="${hsn}" /></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-qty num-col" value="${qty}" oninput="isManualGrandOverride=false; recalcTotals()" /></td><td class="p-1.5"><select class="w-full border rounded px-1 py-1 i-unit">${unitOptions}</select></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-rate num-col" value="${rate}" oninput="isManualGrandOverride=false; recalcTotals()" /></td><td class="p-1.5">${taxSelectHtml}</td><td class="p-1.5">${gstSelectHtml}</td><td class="p-1.5 text-right font-bold i-total num-col">0.00</td><td class="p-1.5 text-center"><button onclick="this.closest('tr').remove(); isManualGrandOverride=false; recalcTotals();" class="text-red-500 font-bold">×</button></td>`;
     }
 
     tbody.appendChild(tr);
@@ -3227,6 +3223,7 @@
     const matched = db.items.find(i => i.division === currentDivision && i.name.toLowerCase() === inputEl.value.trim().toLowerCase());
     if (matched) {
       const tr = inputEl.closest("tr");
+      if (tr.querySelector(".i-hsn")) tr.querySelector(".i-hsn").value = matched.hsn || "";
       tr.querySelector(".i-rate").value = matched.rate || 0;
       tr.querySelector(".i-gst").value = matched.gst !== undefined ? matched.gst : 0;
       if (matched.taxMode && tr.querySelector(".i-taxmode")) tr.querySelector(".i-taxmode").value = matched.taxMode;
@@ -3396,7 +3393,6 @@
       provider: document.getElementById("invProviderSelect")?.value || "",
       awbNo: document.getElementById("invAwbNo").value.trim().toUpperCase(), dest: document.getElementById("invDest").value.trim(),
       transportMode: document.getElementById("invTransportMode").value, pieces: document.getElementById("invPieces").value,
-      carrierWeight: document.getElementById("invCarrierWeight").value.trim(),
       items, subTotal, cgst, sgst, igst, discount, grandTotal, received, prevBalance
     };
 
@@ -3458,7 +3454,6 @@
     document.getElementById("invAwbNo").value = "";
     document.getElementById("invDest").value = "";
     document.getElementById("invPieces").value = "1";
-    document.getElementById("invCarrierWeight").value = "";
     document.getElementById("invDiscount").value = "0";
     document.getElementById("invDocType").value = "INVOICE";
     document.getElementById("invB2Type").value = "B2C";
@@ -3493,7 +3488,6 @@
     document.getElementById("invAwbNo").value = inv.awbNo || "";
     document.getElementById("invDest").value = inv.dest || "";
     document.getElementById("invPieces").value = inv.pieces || "1";
-    document.getElementById("invCarrierWeight").value = inv.carrierWeight || "";
     document.getElementById("invDiscount").value = inv.discount || 0;
     if (inv.payMode && inv.payMode !== "UNPAID / CREDIT") document.getElementById("invPayMode").value = inv.payMode;
     document.getElementById("invoiceRows").innerHTML = "";
@@ -3576,7 +3570,7 @@
       document.getElementById("pAwb").innerText = inv.awbNo || "-";
       document.getElementById("pDest").innerText = inv.dest || "-";
       document.getElementById("pMode").innerText = inv.transportMode || "Surface";
-      document.getElementById("pPiecesWt").innerText = `${inv.pieces || 1} Pcs${inv.carrierWeight ? ' / ' + inv.carrierWeight : ''}`;
+      document.getElementById("pPiecesWt").innerText = `${inv.pieces || 1} Pcs`;
       document.getElementById("pPrintingNoticeBox").classList.add("hidden");
     } else {
       document.getElementById("pLogisticsStrip").classList.add("hidden");

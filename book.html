@@ -385,6 +385,7 @@
     const WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
     const TRACK_BASE = "https://blueinblack.in/track.html";
     const INDIA_POST_URL = "https://www.livespeedpost.com/speed-post-tracking";
+    const STOCK_STORAGE_KEY = "bib_awb_stock_v2";
 
     const partnerEl = document.getElementById("partnerSel");
     const awbEl = document.getElementById("awbInput");
@@ -410,6 +411,32 @@
     function setStatus(txt, isErr = false) {
       statusEl.textContent = txt;
       statusEl.className = isErr ? "status-msg err" : "status-msg";
+    }
+
+    function syncStockAsUsed(awbCode, bookDateVal, receiverVal, destVal) {
+      try {
+        const cleanAwb = String(awbCode || "").trim().toLowerCase();
+        if (!cleanAwb) return false;
+        const raw = localStorage.getItem(STOCK_STORAGE_KEY);
+        if (!raw) return false;
+        const list = JSON.parse(raw);
+        if (!Array.isArray(list)) return false;
+
+        const target = list.find(x => String(x.code || "").trim().toLowerCase() === cleanAwb && x.status === "AVAILABLE")
+          || list.find(x => String(x.code || "").trim().toLowerCase() === cleanAwb);
+        if (!target) return false;
+
+        target.status = "USED";
+        target.usedAt = (bookDateVal || new Date().toISOString().slice(0, 10));
+        const refParts = [receiverVal, destVal].filter(Boolean);
+        if (refParts.length) target.refNote = refParts.join(" - ");
+
+        localStorage.setItem(STOCK_STORAGE_KEY, JSON.stringify(list));
+        if (typeof window.bbOpsRender === "function") window.bbOpsRender();
+        return true;
+      } catch (_) {
+        return false;
+      }
     }
 
     function normalizePhone(raw) {
@@ -487,7 +514,6 @@
             `Thank you for choosing Bluein Black.`
           ];
 
-      // Clean extra blank lines if invoice/link empty
       const cleanMsg = lines
         .filter((line, idx, arr) => !(line === "" && (idx === 0 || arr[idx - 1] === "")))
         .join("\n")
@@ -541,7 +567,11 @@
         });
         const data = await res.json();
         if (data && data.ok) {
-          setStatus(`Saved AWB ${awb} successfully.`);
+          const marked = syncStockAsUsed(awb, dateEl.value, receiverEl.value.trim(), destEl.value.trim());
+          setStatus(marked
+            ? `Saved AWB ${awb} successfully · Marked USED in stock.`
+            : `Saved AWB ${awb} successfully.`
+          );
         } else {
           setStatus(data?.error || "Could not save booking.", true);
         }

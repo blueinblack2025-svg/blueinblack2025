@@ -1509,9 +1509,11 @@
       <button id="divLogistics" onclick="setDivision('LOGISTICS')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">🚚 LOGISTICS & COURIER</button>
     </div>
 
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2">
       <button onclick="openNewBill('INVOICE')" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">+ Add Sale</button>
       <button onclick="openNewBill('PROFORMA')" class="bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-full shadow">+ Proforma</button>
+      <button onclick="exportBillingBackup('json')" title="Download Full JSON Backup" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg shadow">💾 JSON</button>
+      <button onclick="exportBillingBackup('csv')" title="Download Invoices CSV Backup" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg shadow">📊 CSV</button>
       <label class="cursor-pointer bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs px-2.5 py-1.5 rounded-lg font-semibold">🖼️ Logo <input type="file" accept="image/*" onchange="uploadLogo(event)" class="hidden" /></label>
       <span id="syncStatus" class="text-[11px] bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full">● Synced</span>
     </div>
@@ -1533,6 +1535,22 @@
 </header>
 
 <main class="max-w-7xl mx-auto p-4">
+
+  <!-- 7-DAY BILLING BACKUP REMINDER BANNER -->
+  <div id="bibBackupBanner" class="hidden mb-4 bg-amber-100 border border-amber-400 text-amber-900 px-4 py-3 rounded-xl shadow-sm flex flex-wrap items-center justify-between gap-3 text-xs">
+    <div class="flex items-center gap-2">
+      <span class="text-base">⚠️</span>
+      <div>
+        <strong class="font-extrabold">Billing Backup Reminder:</strong>
+        <span id="bibBackupMsg" class="font-medium ml-1">7 ദിവസമായി ബില്ലിംഗ് ബാക്കപ്പ് എടുത്തിട്ടില്ല — സുരക്ഷയ്ക്കായി ഇപ്പോൾ ഡൗൺലോഡ് ചെയ്യുക.</span>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <button type="button" onclick="exportBillingBackup('json')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg shadow">💾 Download JSON</button>
+      <button type="button" onclick="exportBillingBackup('csv')" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-3 py-1.5 rounded-lg shadow">📊 Download CSV</button>
+      <button type="button" onclick="snoozeBackupReminder()" class="bg-white hover:bg-amber-50 border border-amber-400 text-amber-900 font-semibold px-2.5 py-1.5 rounded-lg">ഇന്ന് മറയ്ക്കുക</button>
+    </div>
+  </div>
 
   <!-- TAB 0: DASHBOARD -->
   <section id="dashTab" class="tab-content hidden space-y-4">
@@ -1776,7 +1794,7 @@
     </div>
   </section>
 
-  <!-- TAB 2: SALE & PROFORMA LIST (RESET BUTTON REMOVED) -->
+  <!-- TAB 2: SALE & PROFORMA LIST -->
   <section id="historyTab" class="tab-content hidden space-y-4">
     <div class="bg-white p-4 rounded-xl shadow-sm border flex flex-wrap justify-between items-center gap-4">
       <div>
@@ -1895,9 +1913,8 @@
     </div>
   </section>
 
-  <!-- TAB 5: PAY-IN & PAY-OUT (WITH BANK/UPI & CASH TOTAL COLUMN) -->
+  <!-- TAB 5: PAY-IN & PAY-OUT -->
   <section id="cashTab" class="tab-content hidden space-y-4">
-    <!-- BANK / UPI vs CASH SUMMARY BAR -->
     <div class="grid md:grid-cols-4 gap-3">
       <div class="bg-indigo-50 border border-indigo-200 p-4 rounded-xl">
         <div class="text-xs font-bold text-indigo-700 uppercase">🏦 Bank / UPI Total (In)</div>
@@ -1973,7 +1990,7 @@
     </div>
   </section>
 
-  <!-- TAB 6: ITEMS MASTER (UPDATED WITH PRINTING & LOGISTICS UNIT SELECTOR) -->
+  <!-- TAB 6: ITEMS MASTER -->
   <section id="itemsTab" class="tab-content hidden grid md:grid-cols-3 gap-4">
     <div class="bg-white p-5 rounded-xl shadow-sm border h-fit">
       <h3 class="font-bold text-base mb-3">+ Add Item / Service (<span class="divText">PRINTING</span>)</h3>
@@ -2201,6 +2218,9 @@
   const START_INV_NUMBER = 1013;
   const INV_PREFIX = "BBINV26-";
   const PRO_PREFIX = "BBPRO26-";
+  const BACKUP_LAST_TS_KEY = "bib_billing_last_backup_ts";
+  const BACKUP_SNOOZE_KEY = "bib_billing_backup_snooze";
+  const BACKUP_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000;
 
   const DEFAULT_BANK = {
     bankName: "KERALA GRAMIN BANK, PATHANAMTHITTA",
@@ -2237,7 +2257,111 @@
   document.getElementById("gstMonth").value = today.slice(0, 7);
   document.getElementById("stmtMonth").value = today.slice(0, 7);
 
+  function checkBackupReminder() {
+    const banner = document.getElementById("bibBackupBanner");
+    if (!banner) return;
+    if (localStorage.getItem(BACKUP_SNOOZE_KEY) === today) {
+      banner.classList.add("hidden");
+      return;
+    }
+    const lastTs = Number(localStorage.getItem(BACKUP_LAST_TS_KEY) || 0);
+    const isOverdue = !lastTs || (Date.now() - lastTs) >= BACKUP_INTERVAL_MS;
+    const msgEl = document.getElementById("bibBackupMsg");
+    if (msgEl) {
+      if (!lastTs) {
+        msgEl.innerText = "ഇതുവരെ ബില്ലിംഗ് ബാക്കപ്പ് എടുത്തിട്ടില്ല — സുരക്ഷയ്ക്കായി JSON അല്ലെങ്കിൽ CSV ഡൗൺലോഡ് ചെയ്യുക.";
+      } else {
+        const days = Math.floor((Date.now() - lastTs) / (24 * 60 * 60 * 1000));
+        msgEl.innerText = `${days} ദിവസമായി ബില്ലിംഗ് ബാക്കപ്പ് എടുത്തിട്ടില്ല — ഇപ്പോൾ ഡൗൺലോഡ് ചെയ്യുക.`;
+      }
+    }
+    if (isOverdue) banner.classList.remove("hidden");
+    else banner.classList.add("hidden");
+  }
+
+  function snoozeBackupReminder() {
+    localStorage.setItem(BACKUP_SNOOZE_KEY, today);
+    document.getElementById("bibBackupBanner").classList.add("hidden");
+  }
+
+  function downloadBlobFile(content, filename, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    localStorage.setItem(BACKUP_LAST_TS_KEY, String(Date.now()));
+    localStorage.removeItem(BACKUP_SNOOZE_KEY);
+    checkBackupReminder();
+  }
+
+  function buildBillingCsv(rows) {
+    const list = Array.isArray(rows) && rows.length ? rows : [{}];
+    const headers = Array.from(new Set(list.flatMap(r => Object.keys(r || {}))));
+    const esc = val => `"${String(typeof val === "object" && val !== null ? JSON.stringify(val) : (val ?? "")).replace(/"/g, '""')}"`;
+    return "\uFEFF" + [
+      headers.map(esc).join(","),
+      ...list.map(r => headers.map(h => esc(r[h])).join(","))
+    ].join("\n");
+  }
+
+  async function exportBillingBackup(format = "json") {
+    const dateStr = new Date().toISOString().slice(0, 10);
+    let backupObj = {
+      key: "bib_db_v1",
+      exportedAt: new Date().toISOString(),
+      data: db
+    };
+
+    try {
+      const res = await fetch(`${WORKER_URL}/api/billing/backup?key=bib_db_v1&pin=${encodeURIComponent(WORKER_PIN)}`, {
+        headers: { "X-Auth-Pin": WORKER_PIN }
+      });
+      if (res.ok) {
+        const remote = await res.json();
+        if (remote && remote.data) backupObj = remote;
+      }
+    } catch (e) {
+      // Fallback to in-memory/local db if offline
+    }
+
+    if (format === "csv") {
+      const dataNode = backupObj.data || db;
+      const rows = (Array.isArray(dataNode.invoices) && dataNode.invoices.length)
+        ? dataNode.invoices.map(inv => ({
+            Date: inv.date,
+            DocType: inv.docType,
+            Number: inv.invNo,
+            Division: inv.division,
+            Category: inv.b2Type,
+            Customer: inv.partyName,
+            Phone: inv.partyPhone,
+            GSTIN: inv.partyGst,
+            SubTotal: inv.subTotal,
+            CGST: inv.cgst,
+            SGST: inv.sgst,
+            IGST: inv.igst,
+            Discount: inv.discount,
+            GrandTotal: inv.grandTotal,
+            Received: inv.received,
+            PayMode: inv.payMode,
+            AWB: inv.awbNo || ""
+          }))
+        : (Array.isArray(dataNode.items) ? dataNode.items : [{}]);
+
+      downloadBlobFile(buildBillingCsv(rows), `blueinblack-billing-${dateStr}.csv`, "text/csv;charset=utf-8;");
+      return;
+    }
+
+    downloadBlobFile(JSON.stringify(backupObj, null, 2), `bib_db_v1-backup-${dateStr}.json`, "application/json;charset=utf-8;");
+  }
+
   async function bootApp() {
+    checkBackupReminder();
     try {
       const res = await fetch(WORKER_URL, { headers: { "X-Auth-Pin": WORKER_PIN } });
       if (!res.ok) throw new Error("Offline");
@@ -2484,7 +2608,6 @@
     return lines.join("\n");
   }
 
-  // Invoice image export: start clipboard write within the original click.
   async function captureBillPng() {
     const element = document.getElementById("printArea");
     if (!element || typeof html2canvas !== "function") throw new Error("Image renderer unavailable");
@@ -2540,14 +2663,12 @@
       if (result === "failed") return;
       alert(result === "copied" ? "Invoice image copied successfully. In WhatsApp, click the message box and press Ctrl+V. If paste fails, return to the preview and click Download PNG." : "Clipboard unavailable. Invoice PNG download requested. Attach the PNG from Downloads in WhatsApp.");
     }
-    // Keep billing preview available if the browser permits a new tab.
     const tab = window.open(url, "_blank");
     if (tab) tab.opener = null;
     else window.location.href = url;
   }
 
   async function shareBillImageToWhatsApp(inv, customMessage) {
-    // On mobile, prepare the image then offer a fresh click for native sharing.
     if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) && navigator.share && navigator.canShare) {
       try {
         const blob = await captureBillPng();
@@ -2618,7 +2739,6 @@
     document.getElementById("activeDivBadge").innerText = div === "PRINTING" ? "BLUEIN BLACK PRINTING" : "BLUEIN BLACK LOGISTICS";
     document.querySelectorAll(".divText").forEach(el => el.innerText = div);
 
-    // Also set smart default unit in Items tab
     const itemUnitEl = document.getElementById("itemUnit");
     if (itemUnitEl) itemUnitEl.value = div === "LOGISTICS" ? "Kg" : "Pcs";
 
@@ -2656,7 +2776,6 @@
     if (tabId === "cashTab") renderTransactions();
   }
 
-  // HELPER: CALCULATE BANK/UPI VS CASH TOTALS ACROSS INVOICES & TRANSACTIONS
   function getPaymentModeTotals() {
     let bankUpiTotal = 0;
     let cashTotal = 0;
@@ -3122,7 +3241,6 @@
     updateLivePrevBalance();
   }
 
-  // IMPROVED: WHEN TOTAL AMOUNT IS EDITED MANUALLY, RE-ALIGN TAXABLE & GST PROPORTIONALLY
   function onManualGrandTotalChange() {
     isManualGrandOverride = true;
     const manualGrand = parseFloat(document.getElementById("grandTotalInput").value) || 0;
@@ -3130,7 +3248,6 @@
     const disc = parseFloat(document.getElementById("invDiscount").value) || 0;
     const targetGross = manualGrand + disc;
 
-    // Check active GST rate across rows
     let activeGst = 0;
     const rows = Array.from(document.querySelectorAll("#invoiceRows tr"));
     rows.forEach(tr => {
@@ -3203,7 +3320,6 @@
     const received = docType === "PROFORMA" ? 0 : (parseFloat(document.getElementById("invReceived").value) || 0);
     const prevBalance = docType === "PROFORMA" ? 0 : getPartyPreviousBalance(partyName, editingInvoiceId);
 
-    // If user entered received amount > 0 even without ticking checkbox, record selected payMode
     const effectivePayMode = (received > 0 || isPaidChecked) ? document.getElementById("invPayMode").value : "UNPAID / CREDIT";
 
     const inv = {
@@ -3400,7 +3516,6 @@
 
     const hasAnyHsn = inv.items.some(it => (it.hsn || "").trim() !== "");
 
-    // CLEAN ALIGNED TABLE COLUMNS & PADDING
     if (inv.division === "LOGISTICS") {
       document.getElementById("pTableHead").innerHTML = `<tr class="bg-slate-100 text-slate-900 font-bold"><th class="border border-slate-400 px-1.5 py-1 w-7 text-center">#</th><th class="border border-slate-400 px-2 py-1 text-left">Item Name</th>${hasAnyHsn ? `<th class="border border-slate-400 px-1.5 py-1 w-14 text-center">HSN</th>` : ""}<th class="border border-slate-400 px-1.5 py-1 w-16 text-center">Type</th><th class="border border-slate-400 px-1.5 py-1 w-16 text-center">Weight</th><th class="border border-slate-400 px-2 py-1 w-20 text-right">Price/Unit</th>${hasTax ? `<th class="border border-slate-400 px-2 py-1 w-20 text-right">GST(₹)</th>` : ""}<th class="border border-slate-400 px-2 py-1 w-22 text-right">Amount(₹)</th></tr>`;
       document.getElementById("pItemsBody").innerHTML = inv.items.map((it, idx) => `<tr><td class="border border-slate-400 px-1.5 py-1 text-center">${idx + 1}</td><td class="border border-slate-400 px-2 py-1 font-semibold">${it.name}</td>${hasAnyHsn ? `<td class="border border-slate-400 px-1.5 py-1 text-center">${it.hsn || ""}</td>` : ""}<td class="border border-slate-400 px-1.5 py-1 text-center font-bold">${it.dType || "DOX"}</td><td class="border border-slate-400 px-1.5 py-1 text-center">${it.qty} ${it.unit || "Kg"}</td><td class="border border-slate-400 px-2 py-1 text-right">₹${it.rate.toFixed(2)}</td>${hasTax ? `<td class="border border-slate-400 px-2 py-1 text-right">₹${(it.taxAmt || 0).toFixed(2)} (${it.gst}%)</td>` : ""}<td class="border border-slate-400 px-2 py-1 text-right font-bold">₹${it.total.toFixed(2)}</td></tr>`).join("");

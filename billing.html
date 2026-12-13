@@ -12,29 +12,18 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
     body { font-family: 'Inter', sans-serif; background: #f1f5f9; }
-    
     @media print {
       body * { visibility: hidden; }
       #printArea, #printArea * { visibility: visible; }
-      #printArea {
-        position: fixed; left: 0; top: 0;
-        background: white; margin: 0; box-shadow: none;
-      }
+      #printArea { position: fixed; left: 0; top: 0; background: white; margin: 0; box-shadow: none; }
       @page { size: A5 landscape; margin: 0; }
     }
-    .a5-landscape {
-      width: 210mm; min-height: 148mm; background: white;
-      padding: 6mm 8mm; margin: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.22);
-    }
-    .a4-portrait {
-      width: 210mm; min-height: 297mm; background: white;
-      padding: 12mm; margin: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.22);
-    }
+    .a5-landscape { width: 210mm; min-height: 148mm; background: white; padding: 6mm 8mm; margin: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.22); }
+    .a4-portrait { width: 210mm; min-height: 297mm; background: white; padding: 12mm; margin: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.22); }
   </style>
 </head>
 <body class="text-slate-800">
 
-<!-- AUTO-SUGGEST DATALIST -->
 <datalist id="itemSuggestionsList"></datalist>
 
 <!-- QUICK ADD PARTY MODAL -->
@@ -51,7 +40,7 @@
       </select>
       <input type="text" id="qpName" placeholder="Customer / Business Name *" class="w-full border rounded-lg px-3 py-2" />
       <input type="tel" id="qpPhone" placeholder="WhatsApp Mobile Number *" class="w-full border rounded-lg px-3 py-2" />
-      <input type="text" id="qpGst" oninput="autoDetectGstState(this.value, 'qpState', 'qpB2Type')" placeholder="GSTIN (Optional - Auto detects State & B2B)" class="w-full border rounded-lg px-3 py-2 uppercase" />
+      <input type="text" id="qpGst" oninput="autoDetectGstState(this.value, 'qpState', 'qpB2Type')" placeholder="GSTIN (Auto detects State & B2B)" class="w-full border rounded-lg px-3 py-2 uppercase" />
       <input type="text" id="qpAddr" placeholder="Place / Billing Address" class="w-full border rounded-lg px-3 py-2" />
       <select id="qpState" class="w-full border rounded-lg px-3 py-2">
         <option value="KERALA">32 - Kerala (CGST + SGST)</option>
@@ -75,7 +64,6 @@
       </div>
     </div>
 
-    <!-- DIVISION SWITCHER -->
     <div class="flex bg-slate-800 p-1 rounded-xl border border-slate-700">
       <button id="divPrinting" onclick="setDivision('PRINTING')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition">🖨️ PRINTING & RETAIL</button>
       <button id="divLogistics" onclick="setDivision('LOGISTICS')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">🚚 LOGISTICS & COURIER</button>
@@ -84,15 +72,11 @@
     <div class="flex items-center gap-2">
       <button onclick="openNewBill('INVOICE')" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">+ Add Sale</button>
       <button onclick="openNewBill('PROFORMA')" class="bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-full shadow">+ Proforma</button>
-      <label class="cursor-pointer bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs px-2.5 py-1.5 rounded-lg font-semibold" title="Upload Logo">
-        🖼️ Logo
-        <input type="file" accept="image/*" onchange="uploadLogo(event)" class="hidden" />
-      </label>
+      <label class="cursor-pointer bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs px-2.5 py-1.5 rounded-lg font-semibold">🖼️ Logo <input type="file" accept="image/*" onchange="uploadLogo(event)" class="hidden" /></label>
       <span id="syncStatus" class="text-[11px] bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full">● Synced</span>
     </div>
   </div>
 
-  <!-- NAVIGATION TABS -->
   <nav class="bg-slate-800 border-t border-slate-700 overflow-x-auto">
     <div class="max-w-7xl mx-auto px-4 flex gap-1 text-xs font-semibold">
       <button onclick="showTab('dashTab', this)" id="tabBtnDash" class="nav-btn px-3 py-2.5 border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap">🏠 Dashboard</button>
@@ -110,7 +94,7 @@
 
 <main class="max-w-7xl mx-auto p-4">
 
-  <!-- TAB 0: HOME DASHBOARD -->
+  <!-- TAB 0: DASHBOARD -->
   <section id="dashTab" class="tab-content hidden space-y-4">
     <div class="grid md:grid-cols-3 gap-4">
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex justify-between items-center">
@@ -121,7 +105,6 @@
         </div>
         <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-lg">↓</div>
       </div>
-
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex justify-between items-center">
         <div>
           <div class="text-xs font-semibold text-slate-500">Total Pay-Out / Expenses</div>
@@ -130,7 +113,6 @@
         </div>
         <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center font-bold text-lg">↑</div>
       </div>
-
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
         <div class="flex justify-between items-center">
           <div class="text-xs font-semibold text-slate-500">Total Sale</div>
@@ -143,19 +125,13 @@
         <div class="text-xs text-emerald-600 font-semibold mt-1">Received: ₹<span id="dashReceived">0</span> | Due: ₹<span id="dashDue">0</span></div>
       </div>
     </div>
-
     <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
-      <div class="flex justify-between items-center mb-3">
-        <h3 class="font-bold text-sm text-slate-800">Daily Sale Trend (BLUEIN BLACK™)</h3>
-        <span class="text-xs text-slate-400">Excludes Proforma Invoices</span>
-      </div>
-      <div class="h-60">
-        <canvas id="salesChart"></canvas>
-      </div>
+      <h3 class="font-bold text-sm text-slate-800 mb-3">Daily Sale Trend (BLUEIN BLACK™)</h3>
+      <div class="h-60"><canvas id="salesChart"></canvas></div>
     </div>
   </section>
 
-  <!-- TAB 1: NEW / EDIT INVOICE -->
+  <!-- TAB 1: CREATE / EDIT INVOICE -->
   <section id="invoiceTab" class="tab-content space-y-4">
     <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
       <div class="flex flex-wrap justify-between items-center border-b pb-3 mb-4 gap-2">
@@ -183,7 +159,6 @@
         </div>
       </div>
 
-      <!-- CUSTOMER, B2B/B2C & GST BAR -->
       <div class="grid md:grid-cols-4 gap-3 mb-4 bg-slate-50 p-3.5 rounded-lg border">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">1. Sale Category (B2B / B2C) *</label>
@@ -251,7 +226,7 @@
           </select>
         </div>
         <div>
-          <label class="block text-xs font-bold text-amber-900 mb-1">Pieces (1 - 5+) *</label>
+          <label class="block text-xs font-bold text-amber-900 mb-1">Pieces (1 - 10) *</label>
           <select id="invPieces" class="w-full border border-amber-400 rounded-lg px-3 py-2 text-sm font-bold bg-white">
             <option value="1">1 Piece</option>
             <option value="2">2 Pieces</option>
@@ -273,7 +248,7 @@
 
       <!-- LINE ITEMS TABLE -->
       <div class="overflow-x-auto mb-4">
-        <div class="text-[11px] text-blue-700 font-semibold mb-1.5">💡 Select <strong>Without GST / With GST (Excl / Incl)</strong> and <strong>GST % (0, 5, 12, 18)</strong>. Even on "Without GST" items, choosing 5/12/18% automatically adds GST to the final price.</div>
+        <div class="text-[11px] text-blue-700 font-semibold mb-1.5">💡 Select <strong>Without GST / With GST (Excl / Incl)</strong> and <strong>GST % (0, 5, 12, 18)</strong>. Even on "Without GST" items, choosing 5/12/18% adds GST to the final price.</div>
         <table class="w-full text-left border-collapse text-sm">
           <thead id="invItemsThead"></thead>
           <tbody id="invoiceRows"></tbody>
@@ -288,7 +263,6 @@
           </select>
         </div>
 
-        <!-- TOTALS, AUTO ROUNDING, EDITABLE GRAND TOTAL & PAID TICK-BOX -->
         <div class="w-full md:w-96 bg-slate-50 p-4 rounded-xl border space-y-2 text-sm">
           <div class="flex justify-between"><span>Taxable Sub Total:</span><span class="font-semibold">₹<span id="subTotal">0.00</span></span></div>
           <div id="cgstRow" class="flex justify-between text-xs text-slate-600"><span>CGST:</span><span>₹<span id="cgstTotal">0.00</span></span></div>
@@ -302,8 +276,6 @@
             <span>Auto Round-Off (&lt;0.50 drop / ≥0.50 +1):</span>
             <span id="roundOffDisplay">0.00</span>
           </div>
-
-          <!-- EDITABLE GRAND TOTAL -->
           <div class="flex justify-between items-center text-base font-extrabold text-slate-900 pt-2 border-t">
             <span>TOTAL AMOUNT (Editable):</span>
             <div class="flex items-center gap-1">
@@ -312,7 +284,6 @@
             </div>
           </div>
 
-          <!-- TICK TO MARK PAID -->
           <div class="bg-emerald-50 border border-emerald-300 rounded-lg p-2.5 mt-2 space-y-2">
             <div class="flex items-center justify-between">
               <label class="flex items-center gap-2 cursor-pointer font-bold text-xs text-emerald-900">
@@ -331,7 +302,6 @@
             </div>
           </div>
 
-          <!-- LIVE CREDIT ACCOUNT SUMMARY -->
           <div id="liveCreditBox" class="hidden mt-2 pt-2 border-t border-dashed border-rose-300 bg-rose-50/70 p-2.5 rounded-lg text-xs space-y-1">
             <div class="flex justify-between text-slate-700"><span>Previous Credit Balance:</span><span class="font-bold">₹<span id="livePrevBal">0.00</span></span></div>
             <div class="flex justify-between text-rose-700 font-extrabold text-sm"><span>TOTAL PAYABLE (With Previous):</span><span>₹<span id="liveNetDue">0.00</span></span></div>
@@ -341,13 +311,13 @@
 
       <div class="mt-5 pt-4 border-t flex flex-wrap justify-end gap-3">
         <button id="cancelEditBtn" onclick="cancelEdit()" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-4 py-3 rounded-xl">Cancel Edit</button>
-        <button onclick="saveAndPrintInvoice(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl shadow-md">📲 Save & Direct Send to WhatsApp</button>
+        <button onclick="saveAndPrintInvoice(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl shadow-md">📲 Save & Share Pic + Link on WhatsApp</button>
         <button onclick="saveAndPrintInvoice(false)" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl shadow-md">💾 Save & Preview A5 Landscape</button>
       </div>
     </div>
   </section>
 
-  <!-- TAB 2: SALE INVOICES & PROFORMA LIST (WITH EDIT, CANCEL/DELETE & RESET TO 1013) -->
+  <!-- TAB 2: SALE & PROFORMA LIST -->
   <section id="historyTab" class="tab-content hidden space-y-4">
     <div class="bg-white p-4 rounded-xl shadow-sm border flex flex-wrap justify-between items-center gap-4">
       <div>
@@ -404,14 +374,12 @@
           </div>
           <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-1 rounded-full">Direct WhatsApp</span>
         </div>
-
         <div class="flex flex-wrap gap-2 mb-3">
           <button onclick="fillWaTemplate('LATEST_BILL')" class="bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 px-3 py-1.5 rounded-lg text-xs font-bold">🧾 Latest Transaction</button>
           <button onclick="fillWaTemplate('STATEMENT')" class="bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 px-3 py-1.5 rounded-lg text-xs font-bold">📑 Party Statement Balance</button>
           <button onclick="fillWaTemplate('BANK')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-lg text-xs font-bold">🏦 Share Bank / UPI Details</button>
           <button onclick="fillWaTemplate('REMINDER')" class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-3 py-1.5 rounded-lg text-xs font-bold">⏰ Payment Reminder</button>
         </div>
-
         <textarea id="waMessageBox" rows="11" class="w-full border rounded-xl p-3 text-sm bg-emerald-50/40 font-medium" placeholder="Select a party and click any template button above..."></textarea>
       </div>
       <div class="mt-3 flex justify-end">
@@ -420,15 +388,12 @@
     </div>
   </section>
 
-  <!-- TAB 4: PARTIES & SHORT MONTHLY STATEMENT PDF -->
+  <!-- TAB 4: PARTIES & STATEMENT -->
   <section id="partiesTab" class="tab-content hidden space-y-4">
     <div class="bg-white p-5 rounded-xl shadow-sm border border-blue-200">
       <h3 class="font-bold text-base text-blue-900 mb-1">🖨️ Monthly Customer Statement (Short Hard-Copy A4 Print)</h3>
-      <p class="text-xs text-slate-500 mb-3">Select customer & month to generate a clean 1-page statement with Sl No (1, 2, 3...), Bills & Pay-In entries.</p>
-      <div class="grid md:grid-cols-4 gap-3">
-        <select id="stmtPartySelect" class="border rounded-lg px-3 py-2 text-sm font-semibold">
-          <option value="">-- Select Customer / Party --</option>
-        </select>
+      <div class="grid md:grid-cols-4 gap-3 mt-2">
+        <select id="stmtPartySelect" class="border rounded-lg px-3 py-2 text-sm font-semibold"><option value="">-- Select Customer / Party --</option></select>
         <input type="month" id="stmtMonth" class="border rounded-lg px-3 py-2 text-sm" />
         <select id="stmtRangeMode" class="border rounded-lg px-3 py-2 text-sm">
           <option value="MONTH">Selected Month Only</option>
@@ -437,7 +402,6 @@
         <button onclick="openCustomerStatementPdf()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2 rounded-lg text-sm">📄 Generate Statement A4 / PDF</button>
       </div>
     </div>
-
     <div class="grid md:grid-cols-3 gap-4">
       <div class="bg-white p-5 rounded-xl shadow-sm border h-fit">
         <h3 class="font-bold text-base mb-3">+ Add B2B / Credit Party</h3>
@@ -462,16 +426,7 @@
         <h3 class="font-bold text-base mb-3">All Parties & Credit Balance</h3>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-sm">
-            <thead>
-              <tr class="bg-slate-100 text-xs">
-                <th class="p-2.5">Party Name</th>
-                <th class="p-2.5">Phone</th>
-                <th class="p-2.5 text-right">Total Billed</th>
-                <th class="p-2.5 text-right">Total Paid</th>
-                <th class="p-2.5 text-right">Balance Due</th>
-                <th class="p-2.5">Action</th>
-              </tr>
-            </thead>
+            <thead><tr class="bg-slate-100 text-xs"><th class="p-2.5">Party Name</th><th class="p-2.5">Phone</th><th class="p-2.5 text-right">Total Billed</th><th class="p-2.5 text-right">Total Paid</th><th class="p-2.5 text-right">Balance Due</th><th class="p-2.5">Action</th></tr></thead>
             <tbody id="partiesTableBody"></tbody>
           </table>
         </div>
@@ -489,9 +444,7 @@
           <option value="PAY_OUT">⬆️ PAY-OUT (Expense / Supplier Payment)</option>
         </select>
         <input type="date" id="txDate" class="w-full border rounded-lg px-3 py-2" />
-        <select id="txParty" class="w-full border rounded-lg px-3 py-2">
-          <option value="">-- Select Party (For Statement & WhatsApp Receipt) --</option>
-        </select>
+        <select id="txParty" class="w-full border rounded-lg px-3 py-2"><option value="">-- Select Party --</option></select>
         <input type="number" id="txAmount" placeholder="Amount (₹) *" class="w-full border rounded-lg px-3 py-2 font-bold" />
         <select id="txMode" class="w-full border rounded-lg px-3 py-2">
           <option value="UPI / Mswipe QR">UPI / Mswipe QR</option>
@@ -528,7 +481,7 @@
         <input type="text" id="itemName" placeholder="Item Name (e.g. BB Kerala Express Courier)" class="w-full border rounded-lg px-3 py-2" />
         <div class="grid grid-cols-2 gap-2">
           <input type="text" id="itemHsn" placeholder="HSN (Blank if None)" class="w-full border rounded-lg px-3 py-2" />
-          <input type="text" id="itemUnit" placeholder="Unit (Pcs / Sqft / Kg)" value="Pcs" class="w-full border rounded-lg px-3 py-2" />
+          <input type="text" id="itemUnit" placeholder="Unit (Pcs / Sqft / Kg / Trip)" value="Pcs" class="w-full border rounded-lg px-3 py-2" />
         </div>
         <div class="grid grid-cols-2 gap-2">
           <input type="number" id="itemRate" placeholder="Sale Price (₹)" class="w-full border rounded-lg px-3 py-2" />
@@ -564,38 +517,20 @@
   <!-- TAB 7: BANK & UPI QR SETTINGS -->
   <section id="bankTab" class="tab-content hidden max-w-2xl mx-auto bg-white p-6 rounded-xl shadow-sm border">
     <h2 class="text-lg font-bold text-slate-900 mb-1">🏦 Bank Account & Scan QR Setup</h2>
-    <p class="text-xs text-slate-500 mb-4">Enter your exact bank UPI ID OR upload your Mswipe / GPay QR image directly so customers never see "Invalid UPI ID".</p>
+    <p class="text-xs text-slate-500 mb-4">Enter your exact bank UPI ID OR upload your Mswipe / GPay QR image directly.</p>
     <div class="grid md:grid-cols-2 gap-3 text-sm">
-      <div>
-        <label class="block text-xs font-bold text-slate-600 mb-1">Bank Name</label>
-        <input type="text" id="bankName" class="w-full border rounded-lg px-3 py-2 font-semibold" />
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-600 mb-1">Account Number</label>
-        <input type="text" id="bankAccNo" class="w-full border rounded-lg px-3 py-2 font-semibold" />
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-600 mb-1">IFSC Code</label>
-        <input type="text" id="bankIfsc" class="w-full border rounded-lg px-3 py-2 font-semibold uppercase" />
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-600 mb-1">Account Holder Name</label>
-        <input type="text" id="bankHolder" class="w-full border rounded-lg px-3 py-2 font-semibold uppercase" />
-      </div>
-      <div class="md:col-span-2">
-        <label class="block text-xs font-bold text-emerald-800 mb-1">Valid UPI ID</label>
-        <input type="text" id="bankUpiId" placeholder="e.g. 8891888040@okbizaxis" class="w-full border-2 border-emerald-500 rounded-lg px-3 py-2 font-bold text-emerald-900" />
-      </div>
+      <div><label class="block text-xs font-bold text-slate-600 mb-1">Bank Name</label><input type="text" id="bankName" class="w-full border rounded-lg px-3 py-2 font-semibold" /></div>
+      <div><label class="block text-xs font-bold text-slate-600 mb-1">Account Number</label><input type="text" id="bankAccNo" class="w-full border rounded-lg px-3 py-2 font-semibold" /></div>
+      <div><label class="block text-xs font-bold text-slate-600 mb-1">IFSC Code</label><input type="text" id="bankIfsc" class="w-full border rounded-lg px-3 py-2 font-semibold uppercase" /></div>
+      <div><label class="block text-xs font-bold text-slate-600 mb-1">Account Holder Name</label><input type="text" id="bankHolder" class="w-full border rounded-lg px-3 py-2 font-semibold uppercase" /></div>
+      <div class="md:col-span-2"><label class="block text-xs font-bold text-emerald-800 mb-1">Valid UPI ID</label><input type="text" id="bankUpiId" placeholder="e.g. 8891888040@okbizaxis" class="w-full border-2 border-emerald-500 rounded-lg px-3 py-2 font-bold text-emerald-900" /></div>
       <div class="md:col-span-2 bg-slate-50 p-3 rounded-lg border flex flex-wrap items-center justify-between gap-3">
         <div>
           <div class="text-xs font-bold text-slate-800">OR Upload Your Mswipe / GPay QR Image Directly</div>
           <div class="text-[11px] text-slate-500">Prints your exact shop QR code on every A5 Landscape bill</div>
         </div>
         <div class="flex items-center gap-2">
-          <label class="cursor-pointer bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-lg">
-            📷 Upload QR Photo
-            <input type="file" accept="image/*" onchange="uploadCustomQr(event)" class="hidden" />
-          </label>
+          <label class="cursor-pointer bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-lg">📷 Upload QR Photo <input type="file" accept="image/*" onchange="uploadCustomQr(event)" class="hidden" /></label>
           <button type="button" onclick="clearCustomQr()" class="text-xs text-red-600 font-semibold">Reset</button>
         </div>
       </div>
@@ -603,12 +538,12 @@
     <button onclick="saveBankDetails()" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2.5 rounded-xl shadow">💾 Save Bank & UPI Details</button>
   </section>
 
-  <!-- TAB 8: REPORTS & MONTHLY GSTR-1 -->
+  <!-- TAB 8: GSTR-1 REPORT -->
   <section id="gstTab" class="tab-content hidden bg-white p-5 rounded-xl shadow-sm border">
     <div class="flex flex-wrap justify-between items-center gap-3 mb-4 border-b pb-3">
       <div>
         <h2 class="text-lg font-bold">Monthly GST Filing Report (GSTR-1 & GSTR-3B)</h2>
-        <p class="text-xs text-slate-500">GSTIN: 32BEVPMN4252C1ZK (Includes GST Invoices; Excludes Proforma Invoices & 0% Non-GST Bills)</p>
+        <p class="text-xs text-slate-500">GSTIN: 32BEVPMN4252C1ZK</p>
       </div>
       <div class="flex gap-2">
         <input type="month" id="gstMonth" onchange="renderGstReport()" class="border rounded-lg px-3 py-2 text-sm" />
@@ -624,36 +559,29 @@
     </div>
     <div class="overflow-x-auto">
       <table class="w-full text-left text-xs border-collapse" id="gstReportTable">
-        <thead>
-          <tr class="bg-slate-800 text-white">
-            <th class="p-2.5">Date</th><th class="p-2.5">Invoice No</th><th class="p-2.5">Division</th><th class="p-2.5">B2B/B2C</th><th class="p-2.5">Party Name</th><th class="p-2.5">GSTIN</th><th class="p-2.5 text-right">Taxable</th><th class="p-2.5 text-right">CGST</th><th class="p-2.5 text-right">SGST</th><th class="p-2.5 text-right">IGST</th><th class="p-2.5 text-right">Total</th>
-          </tr>
-        </thead>
+        <thead><tr class="bg-slate-800 text-white"><th class="p-2.5">Date</th><th class="p-2.5">Invoice No</th><th class="p-2.5">Division</th><th class="p-2.5">B2B/B2C</th><th class="p-2.5">Party Name</th><th class="p-2.5">GSTIN</th><th class="p-2.5 text-right">Taxable</th><th class="p-2.5 text-right">CGST</th><th class="p-2.5 text-right">SGST</th><th class="p-2.5 text-right">IGST</th><th class="p-2.5 text-right">Total</th></tr></thead>
         <tbody id="gstTableBody"></tbody>
       </table>
     </div>
   </section>
-
 </main>
 
-<!-- A5 LANDSCAPE INVOICE / A4 STATEMENT PREVIEW & DIRECT WHATSAPP MODAL -->
+<!-- A5 LANDSCAPE PREVIEW & WHATSAPP MODAL -->
 <div id="printModal" class="fixed inset-0 bg-slate-900/85 z-50 hidden overflow-y-auto p-3">
   <div class="max-w-4xl mx-auto mb-3 flex flex-wrap justify-between items-center gap-2 bg-white p-2.5 rounded-xl shadow">
     <span class="font-bold text-xs" id="modalPreviewTitle">A5 Landscape Preview</span>
     <div class="flex flex-wrap gap-1.5">
-      <button id="directWaChatBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg">📲 Direct Customer WhatsApp (Link + Details)</button>
-      <button id="copyImgBtn" class="bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-bold px-3 py-2 rounded-lg">🖼️ Copy / Save A5 Bill Image</button>
+      <button id="directWaChatBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg">📲 Share A5 Pic + Link on WhatsApp</button>
+      <button id="copyImgBtn" class="bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-bold px-3 py-2 rounded-lg">🖼️ Copy / Save A5 Image</button>
       <button id="pdfShareBtn" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-lg">📄 Download PDF</button>
       <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-2 rounded-lg">🖨️ Print</button>
       <button onclick="closePrintModal()" class="bg-slate-200 text-slate-800 text-xs font-bold px-2.5 py-2 rounded-lg">Close</button>
     </div>
   </div>
 
-  <!-- A5 LANDSCAPE SHEET (210mm x 148mm) -->
   <div id="printArea" class="a5-landscape text-slate-900 flex flex-col justify-between border border-slate-400">
     <div>
       <div class="text-center font-extrabold text-xs uppercase tracking-wider border-b border-slate-400 pb-1 mb-1.5 bg-slate-100" id="pDocTitle">Tax Invoice</div>
-
       <div class="flex justify-between items-start border-b border-slate-400 pb-2">
         <div class="flex items-center gap-2.5">
           <img id="pInvoiceLogo" src="" alt="BB" class="h-12 w-auto object-contain hidden" />
@@ -722,12 +650,10 @@
             </thead>
             <tbody id="pTaxBreakupBody"></tbody>
           </table>
-
           <div id="pPrintingNoticeBox" class="hidden mt-1 bg-amber-50 border border-amber-300 rounded p-1 text-[7.5px] text-slate-800 leading-tight">
             <strong>Notice:</strong> Sublimation/jersey print shades may vary from screen due to heat-press evaporation (no claim). <strong>50% advance</strong> required for order confirmation; post-confirmation changes incur extra charges. <strong>No refund</strong> upon cancellation.
           </div>
         </div>
-
         <div class="col-span-5 border border-slate-400 rounded p-1.5 flex items-center gap-2 bg-white">
           <img id="pPaymentQr" src="" alt="Scan & Pay QR" class="w-16 h-16 border border-slate-300 p-0.5 object-contain flex-shrink-0" />
           <div class="text-[8.5px] leading-snug text-slate-800">
@@ -740,11 +666,8 @@
         </div>
       </div>
     </div>
-
     <div class="border-t border-slate-400 pt-1 mt-1.5 flex justify-between items-end text-[8.5px]">
-      <div class="text-slate-600">
-        <strong>Terms &amp; Conditions:</strong> Thank you for doing business with us.
-      </div>
+      <div class="text-slate-600"><strong>Terms &amp; Conditions:</strong> Thank you for doing business with us.</div>
       <div class="text-right">
         <div class="font-bold text-slate-900 mb-3">For: BLUEIN BLACK™</div>
         <div class="border-t border-slate-400 pt-0.5 text-slate-600">Authorized Signatory</div>
@@ -777,7 +700,8 @@
     { id: 201, division: "LOGISTICS", name: "BB Kerala Express Courier", hsn: "", unit: "Kg", dType: "DOX", rate: 50, gst: 18, taxMode: "WITHOUT" },
     { id: 202, division: "LOGISTICS", name: "BB National Express Courier", hsn: "", unit: "Kg", dType: "NON-DOX", rate: 120, gst: 18, taxMode: "WITHOUT" },
     { id: 203, division: "LOGISTICS", name: "BB Surface Cargo Service", hsn: "", unit: "Kg", dType: "NON-DOX", rate: 80, gst: 18, taxMode: "WITHOUT" },
-    { id: 204, division: "LOGISTICS", name: "BB International Air Cargo", hsn: "", unit: "Kg", dType: "NON-DOX", rate: 850, gst: 0, taxMode: "WITHOUT" }
+    { id: 204, division: "LOGISTICS", name: "BB International Air Cargo", hsn: "", unit: "Kg", dType: "NON-DOX", rate: 850, gst: 0, taxMode: "WITHOUT" },
+    { id: 205, division: "LOGISTICS", name: "BB Minimum Pickup Charge", hsn: "", unit: "Trip", dType: "NON-DOX", rate: 50, gst: 18, taxMode: "WITHOUT" }
   ];
 
   let currentDivision = "PRINTING";
@@ -831,18 +755,12 @@
 
   function getNextInvoiceNumber(docType) {
     if (docType === "PROFORMA") {
-      const usedNums = db.invoices
-        .filter(i => i.docType === "PROFORMA")
-        .map(i => parseInt(String(i.invNo).replace(PRO_PREFIX, ""), 10))
-        .filter(n => !isNaN(n));
+      const usedNums = db.invoices.filter(i => i.docType === "PROFORMA").map(i => parseInt(String(i.invNo).replace(PRO_PREFIX, ""), 10)).filter(n => !isNaN(n));
       let next = 1;
       while (usedNums.includes(next)) next++;
       return PRO_PREFIX + String(next).padStart(3, "0");
     } else {
-      const usedNums = db.invoices
-        .filter(i => i.docType !== "PROFORMA")
-        .map(i => parseInt(String(i.invNo).replace(INV_PREFIX, ""), 10))
-        .filter(n => !isNaN(n));
+      const usedNums = db.invoices.filter(i => i.docType !== "PROFORMA").map(i => parseInt(String(i.invNo).replace(INV_PREFIX, ""), 10)).filter(n => !isNaN(n));
       let next = START_INV_NUMBER;
       while (usedNums.includes(next)) next++;
       return INV_PREFIX + next;
@@ -866,7 +784,7 @@
       if (!db.bank) db.bank = { ...DEFAULT_BANK };
       db.bank.customQrImg = evt.target.result;
       saveDB();
-      alert("Custom Shop QR Image saved! It will now print on every invoice.");
+      alert("Custom Shop QR Image saved!");
     };
     reader.readAsDataURL(file);
   }
@@ -919,9 +837,7 @@
     const sel = document.getElementById(selectId);
     if (!sel || clean.length < 2) return;
     const code = clean.slice(0, 2);
-    if (/^\d{2}$/.test(code)) {
-      sel.value = code === "32" ? "KERALA" : "IGST";
-    }
+    if (/^\d{2}$/.test(code)) sel.value = code === "32" ? "KERALA" : "IGST";
     if (b2SelectId && clean.length >= 10) {
       const b2El = document.getElementById(b2SelectId);
       if (b2El) b2El.value = "B2B";
@@ -941,9 +857,7 @@
       } else if (clean.length >= 2) {
         const code = clean.slice(0, 2);
         const addrEl = document.getElementById("invPartyAddr");
-        if (!addrEl.value.trim()) {
-          addrEl.value = code === "32" ? "Kerala (32)" : `State Code ${code}`;
-        }
+        if (!addrEl.value.trim()) addrEl.value = code === "32" ? "Kerala (32)" : `State Code ${code}`;
       }
     }
     recalcTotals();
@@ -952,11 +866,8 @@
   function handleB2TypeChange() {
     const b2 = document.getElementById("invB2Type").value;
     const gstInput = document.getElementById("invPartyGst");
-    if (b2 === "B2B") {
-      gstInput.classList.add("border-2", "border-purple-600", "bg-purple-50/40");
-    } else {
-      gstInput.classList.remove("border-2", "border-purple-600", "bg-purple-50/40");
-    }
+    if (b2 === "B2B") gstInput.classList.add("border-2", "border-purple-600", "bg-purple-50/40");
+    else gstInput.classList.remove("border-2", "border-purple-600", "bg-purple-50/40");
     recalcTotals();
   }
 
@@ -984,7 +895,6 @@
     refreshDropdowns();
     renderParties();
     renderWaParties();
-
     document.getElementById("invPartySelect").value = newP.id;
     fillPartyDetails();
     document.getElementById("quickPartyModal").classList.add("hidden");
@@ -1003,14 +913,10 @@
 
   function getPartyPreviousBalance(partyName, excludeInvId = null) {
     if (!partyName || partyName.toLowerCase() === "walk-in customer") return 0;
-    const pastInvoices = db.invoices.filter(
-      inv => inv.docType !== "PROFORMA" && inv.id !== excludeInvId && inv.partyName.toLowerCase() === partyName.toLowerCase()
-    );
+    const pastInvoices = db.invoices.filter(inv => inv.docType !== "PROFORMA" && inv.id !== excludeInvId && inv.partyName.toLowerCase() === partyName.toLowerCase());
     const billed = pastInvoices.reduce((s, x) => s + x.grandTotal, 0);
     const invPaid = pastInvoices.reduce((s, x) => s + x.received, 0);
-    const extraPayIn = db.transactions
-      .filter(t => t.type === "PAY_IN" && (t.party || "").toLowerCase() === partyName.toLowerCase())
-      .reduce((s, x) => s + x.amount, 0);
+    const extraPayIn = db.transactions.filter(t => t.type === "PAY_IN" && (t.party || "").toLowerCase() === partyName.toLowerCase()).reduce((s, x) => s + x.amount, 0);
     return Math.max(0, billed - (invPaid + extraPayIn));
   }
 
@@ -1058,25 +964,35 @@
     return lines.join("\n");
   }
 
-  function directSendCustomerWhatsApp(inv) {
+  // SHARES A5 BILL IMAGE + TEXT TOGETHER ON MOBILE (iPHONE/ANDROID), OR COPIES IMAGE & OPENS WHATSAPP ON PC
+  async function directSendCustomerWhatsApp(inv) {
     const textMsg = buildVyaparStyleMessage(inv);
     const waNum = formatWaPhone(inv.partyPhone);
-    const url = waNum
-      ? `https://wa.me/${waNum}?text=${encodeURIComponent(textMsg)}`
-      : `https://wa.me/?text=${encodeURIComponent(textMsg)}`;
+    const element = document.getElementById("printArea");
 
-    window.open(url, "_blank");
+    try {
+      if (element) {
+        const canvas = await html2canvas(element, { scale: 2.5, useCORS: true });
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        const file = new File([blob], `${inv.invNo}.png`, { type: "image/png" });
 
-    setTimeout(async () => {
-      try {
-        const element = document.getElementById("printArea");
-        if (element && navigator.clipboard && window.ClipboardItem) {
-          const canvas = await html2canvas(element, { scale: 2, useCORS: true });
-          const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: `BLUEIN BLACK™ ${inv.invNo}`,
+            text: textMsg
+          });
+          return;
+        }
+
+        if (navigator.clipboard && window.ClipboardItem) {
           await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
         }
-      } catch (e) {}
-    }, 200);
+      }
+    } catch (e) {}
+
+    const url = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(textMsg)}` : `https://wa.me/?text=${encodeURIComponent(textMsg)}`;
+    window.open(url, "_blank");
   }
 
   async function copyOrSaveA5Image(inv) {
@@ -1121,36 +1037,9 @@
   function renderItemsTableHeader() {
     const thead = document.getElementById("invItemsThead");
     if (currentDivision === "LOGISTICS") {
-      thead.innerHTML = `
-        <tr class="bg-slate-800 text-white text-xs">
-          <th class="p-2 w-7">#</th>
-          <th class="p-2">Courier / Service</th>
-          <th class="p-2 w-18">HSN</th>
-          <th class="p-2 w-24">DOX/NON</th>
-          <th class="p-2 w-18">Weight</th>
-          <th class="p-2 w-20">Unit</th>
-          <th class="p-2 w-22">Rate (₹)</th>
-          <th class="p-2 w-28">Tax Type</th>
-          <th class="p-2 w-20">GST %</th>
-          <th class="p-2 w-24 text-right">Amount</th>
-          <th class="p-2 w-7"></th>
-        </tr>
-      `;
+      thead.innerHTML = `<tr class="bg-slate-800 text-white text-xs"><th class="p-2 w-7">#</th><th class="p-2">Courier / Service</th><th class="p-2 w-18">HSN</th><th class="p-2 w-24">DOX/NON</th><th class="p-2 w-18">Weight</th><th class="p-2 w-20">Unit</th><th class="p-2 w-22">Rate (₹)</th><th class="p-2 w-28">Tax Type</th><th class="p-2 w-20">GST %</th><th class="p-2 w-24 text-right">Amount</th><th class="p-2 w-7"></th></tr>`;
     } else {
-      thead.innerHTML = `
-        <tr class="bg-slate-800 text-white text-xs">
-          <th class="p-2 w-7">#</th>
-          <th class="p-2">Item / Printing Description</th>
-          <th class="p-2 w-18">HSN</th>
-          <th class="p-2 w-18">Qty</th>
-          <th class="p-2 w-20">Unit</th>
-          <th class="p-2 w-24">Rate (₹)</th>
-          <th class="p-2 w-28">Tax Type</th>
-          <th class="p-2 w-20">GST %</th>
-          <th class="p-2 w-24 text-right">Amount</th>
-          <th class="p-2 w-7"></th>
-        </tr>
-      `;
+      thead.innerHTML = `<tr class="bg-slate-800 text-white text-xs"><th class="p-2 w-7">#</th><th class="p-2">Item / Printing Description</th><th class="p-2 w-18">HSN</th><th class="p-2 w-18">Qty</th><th class="p-2 w-20">Unit</th><th class="p-2 w-24">Rate (₹)</th><th class="p-2 w-28">Tax Type</th><th class="p-2 w-20">GST %</th><th class="p-2 w-24 text-right">Amount</th><th class="p-2 w-7"></th></tr>`;
     }
   }
 
@@ -1161,11 +1050,8 @@
     document.getElementById("activeDivBadge").innerText = div === "PRINTING" ? "BLUEIN BLACK PRINTING" : "BLUEIN BLACK LOGISTICS";
     document.querySelectorAll(".divText").forEach(el => el.innerText = div);
 
-    if (div === "LOGISTICS") {
-      document.getElementById("logisticsFieldsBox").classList.remove("hidden");
-    } else {
-      document.getElementById("logisticsFieldsBox").classList.add("hidden");
-    }
+    if (div === "LOGISTICS") document.getElementById("logisticsFieldsBox").classList.remove("hidden");
+    else document.getElementById("logisticsFieldsBox").classList.add("hidden");
 
     renderItemsTableHeader();
     if (!editingInvoiceId) {
@@ -1232,14 +1118,7 @@
       type: "line",
       data: {
         labels: labels.length ? labels : [today],
-        datasets: [{
-          label: "Daily Sales (₹)",
-          data: values.length ? values : [0],
-          borderColor: "#2563eb",
-          backgroundColor: "rgba(37, 99, 235, 0.12)",
-          fill: true,
-          tension: 0.35
-        }]
+        datasets: [{ label: "Daily Sales (₹)", data: values.length ? values : [0], borderColor: "#2563eb", backgroundColor: "rgba(37, 99, 235, 0.12)", fill: true, tension: 0.35 }]
       },
       options: { responsive: true, maintainAspectRatio: false }
     });
@@ -1357,9 +1236,7 @@
           <td class="p-2.5 text-right">₹${billed.toFixed(2)}</td>
           <td class="p-2.5 text-right text-emerald-600">₹${totalPaid.toFixed(2)}</td>
           <td class="p-2.5 text-right font-bold ${bal > 0 ? 'text-red-600' : 'text-slate-600'}">₹${bal.toFixed(2)}</td>
-          <td class="p-2.5 space-x-1">
-            <button onclick="quickPrintPartyStmt('${p.name}')" class="bg-slate-800 text-white px-2 py-1 rounded text-xs">PDF Stmt</button>
-          </td>
+          <td class="p-2.5 space-x-1"><button onclick="quickPrintPartyStmt('${p.name}')" class="bg-slate-800 text-white px-2 py-1 rounded text-xs">PDF Stmt</button></td>
         </tr>
       `;
     }).join("");
@@ -1391,9 +1268,7 @@
     document.getElementById("invPartyPhone").value = p.phone;
     document.getElementById("invPartyGst").value = p.gst;
     document.getElementById("invPartyAddr").value = p.addr;
-    if (p.state === "KERALA" || p.state === "IGST") {
-      document.getElementById("invGstMode").value = p.state;
-    }
+    if (p.state === "KERALA" || p.state === "IGST") document.getElementById("invGstMode").value = p.state;
     recalcTotals();
     updateLivePrevBalance();
   }
@@ -1419,26 +1294,14 @@
     db.invoices.filter(i => i.docType !== "PROFORMA" && i.partyName.toLowerCase() === partyName.toLowerCase()).forEach(inv => {
       if (rangeMode === "ALL" || inv.date.startsWith(monthFilter)) {
         const itemSummary = inv.items.map(it => it.name).join(", ");
-        ledgerEntries.push({
-          date: inv.date,
-          particulars: `${inv.invNo} (${itemSummary})`,
-          billed: inv.grandTotal,
-          paid: inv.received
-        });
+        ledgerEntries.push({ date: inv.date, particulars: `${inv.invNo} (${itemSummary})`, billed: inv.grandTotal, paid: inv.received });
       }
     });
-
     db.transactions.filter(t => t.type === "PAY_IN" && (t.party || "").toLowerCase() === partyName.toLowerCase()).forEach(tx => {
       if (rangeMode === "ALL" || tx.date.startsWith(monthFilter)) {
-        ledgerEntries.push({
-          date: tx.date,
-          particulars: `Payment Received (${tx.mode}${tx.note ? ' - ' + tx.note : ''})`,
-          billed: 0,
-          paid: tx.amount
-        });
+        ledgerEntries.push({ date: tx.date, particulars: `Payment Received (${tx.mode}${tx.note ? ' - ' + tx.note : ''})`, billed: 0, paid: tx.amount });
       }
     });
-
     ledgerEntries.sort((a, b) => a.date.localeCompare(b.date));
 
     applyLogo();
@@ -1460,33 +1323,15 @@
     document.getElementById("pPrevBalWrap").classList.add("hidden");
     document.getElementById("pCurrDueWrap").classList.add("hidden");
 
-    document.getElementById("pTableHead").innerHTML = `
-      <tr class="bg-slate-900 text-white">
-        <th class="border border-slate-400 p-2 w-10 text-center">Sl No</th>
-        <th class="border border-slate-400 p-2 w-24 text-left">Date</th>
-        <th class="border border-slate-400 p-2 text-left">Particulars / Bill Details</th>
-        <th class="border border-slate-400 p-2 w-24 text-right">Billed (₹)</th>
-        <th class="border border-slate-400 p-2 w-24 text-right">Paid (₹)</th>
-        <th class="border border-slate-400 p-2 w-24 text-right">Balance (₹)</th>
-      </tr>
-    `;
+    document.getElementById("pTableHead").innerHTML = `<tr class="bg-slate-900 text-white"><th class="border border-slate-400 p-2 w-10 text-center">Sl No</th><th class="border border-slate-400 p-2 w-24 text-left">Date</th><th class="border border-slate-400 p-2 text-left">Particulars / Bill Details</th><th class="border border-slate-400 p-2 w-24 text-right">Billed (₹)</th><th class="border border-slate-400 p-2 w-24 text-right">Paid (₹)</th><th class="border border-slate-400 p-2 w-24 text-right">Balance (₹)</th></tr>`;
 
     let runningBal = 0, sumBilled = 0, sumPaid = 0;
     document.getElementById("pItemsBody").innerHTML = ledgerEntries.map((row, idx) => {
       runningBal += (row.billed - row.paid);
       sumBilled += row.billed;
       sumPaid += row.paid;
-      return `
-        <tr>
-          <td class="border border-slate-400 p-2 text-center font-bold">${idx + 1}</td>
-          <td class="border border-slate-400 p-2">${row.date}</td>
-          <td class="border border-slate-400 p-2 font-medium">${row.particulars}</td>
-          <td class="border border-slate-400 p-2 text-right">${row.billed > 0 ? row.billed.toFixed(2) : '-'}</td>
-          <td class="border border-slate-400 p-2 text-right text-emerald-700 font-semibold">${row.paid > 0 ? row.paid.toFixed(2) : '-'}</td>
-          <td class="border border-slate-400 p-2 text-right font-bold">${runningBal.toFixed(2)}</td>
-        </tr>
-      `;
-    }).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-500">No transactions found for selected period.</td></tr>`;
+      return `<tr><td class="border border-slate-400 p-2 text-center font-bold">${idx + 1}</td><td class="border border-slate-400 p-2">${row.date}</td><td class="border border-slate-400 p-2 font-medium">${row.particulars}</td><td class="border border-slate-400 p-2 text-right">${row.billed > 0 ? row.billed.toFixed(2) : '-'}</td><td class="border border-slate-400 p-2 text-right text-emerald-700 font-semibold">${row.paid > 0 ? row.paid.toFixed(2) : '-'}</td><td class="border border-slate-400 p-2 text-right font-bold">${runningBal.toFixed(2)}</td></tr>`;
+    }).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-500">No transactions found.</td></tr>`;
 
     document.getElementById("pSub").innerText = sumBilled.toFixed(2);
     document.getElementById("pGrand").innerText = sumBilled.toFixed(2);
@@ -1509,17 +1354,7 @@
     const list = db.parties.filter(p => p.name.toLowerCase().includes(q) || (p.phone || "").includes(q));
     document.getElementById("waPartyList").innerHTML = list.map(p => {
       const { bal } = getPartyFinancials(p.name);
-      return `
-        <div onclick='selectWaParty(${JSON.stringify(p)})' class="p-3 hover:bg-blue-50 cursor-pointer flex justify-between items-center">
-          <div>
-            <div class="font-bold text-sm text-slate-900">${p.name}</div>
-            <div class="text-xs text-slate-500">${p.phone || "No Phone"}</div>
-          </div>
-          <div class="text-right">
-            <span class="text-xs font-bold ${bal > 0 ? 'text-rose-600' : 'text-emerald-600'}">₹${bal.toFixed(0)}</span>
-          </div>
-        </div>
-      `;
+      return `<div onclick='selectWaParty(${JSON.stringify(p)})' class="p-3 hover:bg-blue-50 cursor-pointer flex justify-between items-center"><div><div class="font-bold text-sm text-slate-900">${p.name}</div><div class="text-xs text-slate-500">${p.phone || "No Phone"}</div></div><div class="text-right"><span class="text-xs font-bold ${bal > 0 ? 'text-rose-600' : 'text-emerald-600'}">₹${bal.toFixed(0)}</span></div></div>`;
     }).join("") || `<div class="p-3 text-xs text-slate-400">No parties added yet.</div>`;
   }
 
@@ -1538,10 +1373,7 @@
 
     if (type === "LATEST_BILL") {
       const last = pInvoices[0];
-      if (!last) {
-        box.value = `Greetings from BLUEIN BLACK™\nWe are pleased to have you as a valuable customer.\n\nThanks for doing business with us.\nRegards,\nBLUEIN BLACK™ Acc Dept.`;
-        return;
-      }
+      if (!last) { box.value = `Greetings from BLUEIN BLACK™\nWe are pleased to have you as a valuable customer.\n\nThanks for doing business with us.\nRegards,\nBLUEIN BLACK™ Acc Dept.`; return; }
       box.value = buildVyaparStyleMessage(last);
     } else if (type === "STATEMENT") {
       box.value = `Greetings from BLUEIN BLACK™\nWe are pleased to have you as a valuable customer. Please find the details of your transaction.\n\nParty Statement: ${selectedWaParty.name}\nTotal Billed: ₹${billed.toFixed(2)}\nTotal Paid: ₹${totalPaid.toFixed(2)}\nTotal Payable Balance: ₹${bal.toFixed(2)}\n\nThanks for doing business with us.\nRegards,\nBLUEIN BLACK™ Acc Dept.`;
@@ -1573,70 +1405,13 @@
     const dType = item.dType || "DOX";
     const unit = item.unit || (currentDivision === "LOGISTICS" ? "Kg" : "Pcs");
 
-    const taxSelectHtml = `
-      <select class="w-full border rounded px-1 py-1 i-taxmode text-xs font-semibold" onchange="recalcTotals()">
-        <option value="WITHOUT" ${taxMode==='WITHOUT'?'selected':''}>Without GST</option>
-        <option value="EXCLUDED" ${taxMode==='EXCLUDED'?'selected':''}>With GST (Excl)</option>
-        <option value="INCLUDED" ${taxMode==='INCLUDED'?'selected':''}>With GST (Incl)</option>
-      </select>
-    `;
-
-    const gstSelectHtml = `
-      <select class="w-full border rounded px-1 py-1 i-gst font-bold" onchange="recalcTotals()">
-        <option value="0" ${gst==0?'selected':''}>0%</option>
-        <option value="5" ${gst==5?'selected':''}>5%</option>
-        <option value="12" ${gst==12?'selected':''}>12%</option>
-        <option value="18" ${gst==18?'selected':''}>18%</option>
-      </select>
-    `;
+    const taxSelectHtml = `<select class="w-full border rounded px-1 py-1 i-taxmode text-xs font-semibold" onchange="recalcTotals()"><option value="WITHOUT" ${taxMode==='WITHOUT'?'selected':''}>Without GST</option><option value="EXCLUDED" ${taxMode==='EXCLUDED'?'selected':''}>With GST (Excl)</option><option value="INCLUDED" ${taxMode==='INCLUDED'?'selected':''}>With GST (Incl)</option></select>`;
+    const gstSelectHtml = `<select class="w-full border rounded px-1 py-1 i-gst font-bold" onchange="recalcTotals()"><option value="0" ${gst==0?'selected':''}>0%</option><option value="5" ${gst==5?'selected':''}>5%</option><option value="12" ${gst==12?'selected':''}>12%</option><option value="18" ${gst==18?'selected':''}>18%</option></select>`;
 
     if (currentDivision === "LOGISTICS") {
-      tr.innerHTML = `
-        <td class="p-1.5 text-center row-idx"></td>
-        <td class="p-1.5"><input type="text" list="itemSuggestionsList" oninput="autoFillItemFromInput(this)" class="w-full border rounded px-2 py-1 i-name" value="${name}" placeholder="Type BB..." /></td>
-        <td class="p-1.5"><input type="text" class="w-full border rounded px-1.5 py-1 i-hsn" value="${hsn}" /></td>
-        <td class="p-1.5">
-          <select class="w-full border rounded px-1 py-1 i-dtype font-semibold">
-            <option value="DOX" ${dType==='DOX'?'selected':''}>DOX</option>
-            <option value="NON-DOX" ${dType==='NON-DOX'?'selected':''}>NON-DOX</option>
-          </select>
-        </td>
-        <td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-qty" value="${qty}" oninput="recalcTotals()" /></td>
-        <td class="p-1.5">
-          <select class="w-full border rounded px-1 py-1 i-unit">
-            <option value="Kg" ${unit==='Kg'?'selected':''}>Kg</option>
-            <option value="Grm" ${unit==='Grm'?'selected':''}>Grm</option>
-            <option value="Box" ${unit==='Box'?'selected':''}>Box</option>
-            <option value="Km" ${unit==='Km'?'selected':''}>Km</option>
-          </select>
-        </td>
-        <td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-rate" value="${rate}" oninput="recalcTotals()" /></td>
-        <td class="p-1.5">${taxSelectHtml}</td>
-        <td class="p-1.5">${gstSelectHtml}</td>
-        <td class="p-1.5 text-right font-bold i-total">0.00</td>
-        <td class="p-1.5 text-center"><button onclick="this.closest('tr').remove(); recalcTotals();" class="text-red-500 font-bold">×</button></td>
-      `;
+      tr.innerHTML = `<td class="p-1.5 text-center row-idx"></td><td class="p-1.5"><input type="text" list="itemSuggestionsList" oninput="autoFillItemFromInput(this)" class="w-full border rounded px-2 py-1 i-name" value="${name}" placeholder="Type BB..." /></td><td class="p-1.5"><input type="text" class="w-full border rounded px-1.5 py-1 i-hsn" value="${hsn}" /></td><td class="p-1.5"><select class="w-full border rounded px-1 py-1 i-dtype font-semibold"><option value="DOX" ${dType==='DOX'?'selected':''}>DOX</option><option value="NON-DOX" ${dType==='NON-DOX'?'selected':''}>NON-DOX</option></select></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-qty" value="${qty}" oninput="recalcTotals()" /></td><td class="p-1.5"><select class="w-full border rounded px-1 py-1 i-unit"><option value="Kg" ${unit==='Kg'?'selected':''}>Kg</option><option value="Grm" ${unit==='Grm'?'selected':''}>Grm</option><option value="Box" ${unit==='Box'?'selected':''}>Box</option><option value="Km" ${unit==='Km'?'selected':''}>Km</option><option value="Trip" ${unit==='Trip'?'selected':''}>Trip</option></select></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-rate" value="${rate}" oninput="recalcTotals()" /></td><td class="p-1.5">${taxSelectHtml}</td><td class="p-1.5">${gstSelectHtml}</td><td class="p-1.5 text-right font-bold i-total">0.00</td><td class="p-1.5 text-center"><button onclick="this.closest('tr').remove(); recalcTotals();" class="text-red-500 font-bold">×</button></td>`;
     } else {
-      tr.innerHTML = `
-        <td class="p-1.5 text-center row-idx"></td>
-        <td class="p-1.5"><input type="text" list="itemSuggestionsList" oninput="autoFillItemFromInput(this)" class="w-full border rounded px-2 py-1 i-name" value="${name}" placeholder="Type BB..." /></td>
-        <td class="p-1.5"><input type="text" class="w-full border rounded px-1.5 py-1 i-hsn" value="${hsn}" /></td>
-        <td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-qty" value="${qty}" oninput="recalcTotals()" /></td>
-        <td class="p-1.5">
-          <select class="w-full border rounded px-1 py-1 i-unit">
-            <option value="Pcs" ${unit==='Pcs'?'selected':''}>Pcs</option>
-            <option value="Sqft" ${unit==='Sqft'?'selected':''}>Sqft</option>
-            <option value="Box" ${unit==='Box'?'selected':''}>Box</option>
-            <option value="Set" ${unit==='Set'?'selected':''}>Set</option>
-            <option value="Sheet" ${unit==='Sheet'?'selected':''}>Sheet</option>
-          </select>
-        </td>
-        <td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-rate" value="${rate}" oninput="recalcTotals()" /></td>
-        <td class="p-1.5">${taxSelectHtml}</td>
-        <td class="p-1.5">${gstSelectHtml}</td>
-        <td class="p-1.5 text-right font-bold i-total">0.00</td>
-        <td class="p-1.5 text-center"><button onclick="this.closest('tr').remove(); recalcTotals();" class="text-red-500 font-bold">×</button></td>
-      `;
+      tr.innerHTML = `<td class="p-1.5 text-center row-idx"></td><td class="p-1.5"><input type="text" list="itemSuggestionsList" oninput="autoFillItemFromInput(this)" class="w-full border rounded px-2 py-1 i-name" value="${name}" placeholder="Type BB..." /></td><td class="p-1.5"><input type="text" class="w-full border rounded px-1.5 py-1 i-hsn" value="${hsn}" /></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-qty" value="${qty}" oninput="recalcTotals()" /></td><td class="p-1.5"><select class="w-full border rounded px-1 py-1 i-unit"><option value="Pcs" ${unit==='Pcs'?'selected':''}>Pcs</option><option value="Sqft" ${unit==='Sqft'?'selected':''}>Sqft</option><option value="Box" ${unit==='Box'?'selected':''}>Box</option><option value="Set" ${unit==='Set'?'selected':''}>Set</option><option value="Sheet" ${unit==='Sheet'?'selected':''}>Sheet</option></select></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-rate" value="${rate}" oninput="recalcTotals()" /></td><td class="p-1.5">${taxSelectHtml}</td><td class="p-1.5">${gstSelectHtml}</td><td class="p-1.5 text-right font-bold i-total">0.00</td><td class="p-1.5 text-center"><button onclick="this.closest('tr').remove(); recalcTotals();" class="text-red-500 font-bold">×</button></td>`;
     }
 
     tbody.appendChild(tr);
@@ -1676,17 +1451,11 @@
 
       let taxable = 0, tax = 0, rowTotal = 0;
       if (gst === 0) {
-        taxable = grossLine;
-        tax = 0;
-        rowTotal = grossLine;
+        taxable = grossLine; tax = 0; rowTotal = grossLine;
       } else if (taxMode === "INCLUDED") {
-        taxable = grossLine / (1 + gst / 100);
-        tax = grossLine - taxable;
-        rowTotal = grossLine;
+        taxable = grossLine / (1 + gst / 100); tax = grossLine - taxable; rowTotal = grossLine;
       } else {
-        taxable = grossLine;
-        tax = taxable * (gst / 100);
-        rowTotal = taxable + tax;
+        taxable = grossLine; tax = taxable * (gst / 100); rowTotal = taxable + tax;
       }
 
       subTaxable += taxable;
@@ -1696,7 +1465,6 @@
 
     const disc = parseFloat(document.getElementById("invDiscount").value) || 0;
     const rawTotal = Math.max(0, subTaxable + totalTax - disc);
-
     const roundedTotal = Math.round(rawTotal);
     const roundDiff = roundedTotal - rawTotal;
 
@@ -1722,19 +1490,14 @@
 
     document.getElementById("grandTotalInput").value = roundedTotal.toFixed(2);
 
-    if (document.getElementById("invPaidCheck").checked) {
-      document.getElementById("invReceived").value = roundedTotal.toFixed(2);
-    } else if (!editingInvoiceId) {
-      document.getElementById("invReceived").value = "0.00";
-    }
+    if (document.getElementById("invPaidCheck").checked) document.getElementById("invReceived").value = roundedTotal.toFixed(2);
+    else if (!editingInvoiceId) document.getElementById("invReceived").value = "0.00";
     updateLivePrevBalance();
   }
 
   function onManualGrandTotalChange() {
     const manualGrand = parseFloat(document.getElementById("grandTotalInput").value) || 0;
-    if (document.getElementById("invPaidCheck").checked) {
-      document.getElementById("invReceived").value = manualGrand.toFixed(2);
-    }
+    if (document.getElementById("invPaidCheck").checked) document.getElementById("invReceived").value = manualGrand.toFixed(2);
     updateLivePrevBalance();
   }
 
@@ -1755,26 +1518,13 @@
 
         let taxable = grossLine, taxAmt = 0;
         if (gst > 0) {
-          if (taxMode === "INCLUDED") {
-            taxable = grossLine / (1 + gst / 100);
-            taxAmt = grossLine - taxable;
-          } else {
-            taxable = grossLine;
-            taxAmt = taxable * (gst / 100);
-          }
+          if (taxMode === "INCLUDED") { taxable = grossLine / (1 + gst / 100); taxAmt = grossLine - taxable; }
+          else { taxable = grossLine; taxAmt = taxable * (gst / 100); }
         }
 
         items.push({
-          name,
-          hsn: tr.querySelector(".i-hsn").value.trim(),
-          dType: tr.querySelector(".i-dtype") ? tr.querySelector(".i-dtype").value : "",
-          qty,
-          unit: tr.querySelector(".i-unit") ? tr.querySelector(".i-unit").value : "Pcs",
-          rate,
-          taxMode,
-          gst,
-          taxable,
-          taxAmt,
+          name, hsn: tr.querySelector(".i-hsn").value.trim(), dType: tr.querySelector(".i-dtype") ? tr.querySelector(".i-dtype").value : "",
+          qty, unit: tr.querySelector(".i-unit") ? tr.querySelector(".i-unit").value : "Pcs", rate, taxMode, gst, taxable, taxAmt,
           total: parseFloat(tr.querySelector(".i-total").innerText) || 0
         });
       }
@@ -1796,24 +1546,12 @@
     const prevBalance = docType === "PROFORMA" ? 0 : getPartyPreviousBalance(partyName, editingInvoiceId);
 
     const inv = {
-      id: editingInvoiceId || Date.now(),
-      docType,
-      division: currentDivision,
-      b2Type: partyGst ? "B2B" : b2Type,
-      custType,
-      gstMode: hasTax ? stateMode : "NONE",
-      invNo: document.getElementById("invNo").value.trim(),
-      date: document.getElementById("invDate").value,
-      partyName,
-      partyPhone: document.getElementById("invPartyPhone").value.trim(),
-      partyGst,
-      partyAddr: document.getElementById("invPartyAddr").value.trim(),
-      payMode: isPaidChecked ? document.getElementById("invPayMode").value : "UNPAID / CREDIT",
-      isPaidChecked,
-      awbNo: document.getElementById("invAwbNo").value.trim().toUpperCase(),
-      dest: document.getElementById("invDest").value.trim(),
-      transportMode: document.getElementById("invTransportMode").value,
-      pieces: document.getElementById("invPieces").value,
+      id: editingInvoiceId || Date.now(), docType, division: currentDivision, b2Type: partyGst ? "B2B" : b2Type, custType,
+      gstMode: hasTax ? stateMode : "NONE", invNo: document.getElementById("invNo").value.trim(), date: document.getElementById("invDate").value,
+      partyName, partyPhone: document.getElementById("invPartyPhone").value.trim(), partyGst, partyAddr: document.getElementById("invPartyAddr").value.trim(),
+      payMode: isPaidChecked ? document.getElementById("invPayMode").value : "UNPAID / CREDIT", isPaidChecked,
+      awbNo: document.getElementById("invAwbNo").value.trim().toUpperCase(), dest: document.getElementById("invDest").value.trim(),
+      transportMode: document.getElementById("invTransportMode").value, pieces: document.getElementById("invPieces").value,
       carrierWeight: document.getElementById("invCarrierWeight").value.trim(),
       items, subTotal, cgst, sgst, igst, discount, grandTotal, received, prevBalance
     };
@@ -1830,9 +1568,7 @@
 
     saveDB();
     openPrintPreview(inv);
-    if (directWhatsApp) {
-      directSendCustomerWhatsApp(inv);
-    }
+    if (directWhatsApp) directSendCustomerWhatsApp(inv);
     resetInvoiceForm();
     renderDashboard();
   }
@@ -1840,7 +1576,7 @@
   function deleteInvoice(id) {
     const inv = db.invoices.find(x => x.id === id);
     if (!inv) return;
-    if (!confirm(`Cancel & Delete ${inv.invNo} (${inv.partyName})? Its number ${inv.invNo} will be available for the next bill.`)) return;
+    if (!confirm(`Cancel & Delete ${inv.invNo} (${inv.partyName})? Its number ${inv.invNo} will be reused for the next bill.`)) return;
     db.invoices = db.invoices.filter(x => x.id !== id);
     saveDB();
     renderInvoices();
@@ -1857,14 +1593,13 @@
     renderParties();
     renderDashboard();
     handleDocTypeChange();
-    alert("All old bills deleted! Next invoice number is now set to BBINV26-1013.");
+    alert("All old bills deleted! Next invoice number is now BBINV26-1013.");
   }
 
   function convertProformaToInvoice(id) {
     const pro = db.invoices.find(x => x.id === id);
     if (!pro) return;
     if (!confirm(`Convert Proforma Invoice ${pro.invNo} into a Tax Invoice?`)) return;
-
     pro.docType = "INVOICE";
     pro.invNo = getNextInvoiceNumber("INVOICE");
     pro.date = today;
@@ -1902,12 +1637,10 @@
     editingInvoiceId = inv.id;
     setDivision(inv.division);
     showTab("invoiceTab", document.getElementById("tabBtnNew"));
-
     document.getElementById("editModeBadge").classList.remove("hidden");
     document.getElementById("cancelEditBtn").classList.remove("hidden");
     document.getElementById("invDocType").value = inv.docType || "INVOICE";
     document.getElementById("formHeading").innerText = "Edit: " + inv.invNo;
-
     document.getElementById("invNo").value = inv.invNo;
     document.getElementById("invDate").value = inv.date;
     document.getElementById("invB2Type").value = inv.b2Type || (inv.partyGst ? "B2B" : "B2C");
@@ -1922,11 +1655,9 @@
     document.getElementById("invPieces").value = inv.pieces || "1";
     document.getElementById("invCarrierWeight").value = inv.carrierWeight || "";
     document.getElementById("invDiscount").value = inv.discount || 0;
-
     document.getElementById("invoiceRows").innerHTML = "";
     inv.items.forEach(it => addInvoiceRow(it));
     recalcTotals();
-
     document.getElementById("grandTotalInput").value = inv.grandTotal.toFixed(2);
     document.getElementById("invPaidCheck").checked = (inv.received >= inv.grandTotal && inv.grandTotal > 0);
     document.getElementById("invReceived").value = (inv.received || 0).toFixed(2);
@@ -1946,11 +1677,9 @@
     document.getElementById("pBankAcc").innerText = b.accNo;
     document.getElementById("pBankIfsc").innerText = b.ifsc;
     document.getElementById("pBankHolder").innerText = b.holder;
-
     const qrImg = document.getElementById("pPaymentQr");
-    if (b.customQrImg) {
-      qrImg.src = b.customQrImg;
-    } else {
+    if (b.customQrImg) qrImg.src = b.customQrImg;
+    else {
       const upiUri = `upi://pay?pa=${encodeURIComponent(b.upiId)}&pn=${encodeURIComponent("BLUEIN BLACK")}&cu=INR`;
       qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiUri)}`;
     }
@@ -1961,13 +1690,10 @@
     const sheet = document.getElementById("printArea");
     sheet.classList.remove("a4-portrait");
     sheet.classList.add("a5-landscape");
-
     const hasTax = inv.items.some(it => (it.gst || 0) > 0);
 
     document.getElementById("modalPreviewTitle").innerText = `A5 Landscape Preview - ${inv.invNo}`;
-    document.getElementById("pContactLine").innerText = inv.division === "PRINTING"
-      ? "Phone: 8891888040 | Email: info@blueinblack.in | https://blueinblack.in"
-      : "Phone: 7592888789 | Email: info@blueinblack.in | https://blueinblack.in/track.html";
+    document.getElementById("pContactLine").innerText = inv.division === "PRINTING" ? "Phone: 8891888040 | Email: info@blueinblack.in | https://blueinblack.in" : "Phone: 7592888789 | Email: info@blueinblack.in | https://blueinblack.in/track.html";
 
     if (inv.docType === "PROFORMA") {
       document.getElementById("pDocTitle").innerText = "Proforma Invoice";
@@ -1996,14 +1722,10 @@
     document.getElementById("pCustGst").innerText = inv.partyGst ? "GSTIN: " + inv.partyGst : "";
 
     const isPaid = inv.received >= inv.grandTotal && inv.grandTotal > 0;
-    document.getElementById("pPayModeLabel").innerText = inv.docType === "PROFORMA"
-      ? "Proforma"
-      : (isPaid ? inv.payMode.replace("PAID_", "") : (inv.custType === "CREDIT" ? "Credit" : "Unpaid"));
+    document.getElementById("pPayModeLabel").innerText = inv.docType === "PROFORMA" ? "Proforma" : (isPaid ? inv.payMode.replace("PAID_", "") : (inv.custType === "CREDIT" ? "Credit" : "Unpaid"));
 
     const trackUrl = inv.division === "LOGISTICS" ? buildTrackUrl(inv.awbNo) : "https://blueinblack.in";
-    document.getElementById("pTrackUrlBanner").innerText = inv.division === "LOGISTICS"
-      ? `Track: ${trackUrl}`
-      : "https://blueinblack.in";
+    document.getElementById("pTrackUrlBanner").innerText = inv.division === "LOGISTICS" ? `Track: ${trackUrl}` : "https://blueinblack.in";
 
     if (inv.division === "LOGISTICS") {
       document.getElementById("pLogisticsStrip").classList.remove("hidden");
@@ -2020,53 +1742,11 @@
     const hasAnyHsn = inv.items.some(it => (it.hsn || "").trim() !== "");
 
     if (inv.division === "LOGISTICS") {
-      document.getElementById("pTableHead").innerHTML = `
-        <tr class="bg-slate-100 text-slate-900 font-bold">
-          <th class="border border-slate-400 p-1 w-6 text-center">#</th>
-          <th class="border border-slate-400 p-1 text-left">Item Name</th>
-          ${hasAnyHsn ? `<th class="border border-slate-400 p-1 w-14 text-center">HSN</th>` : ""}
-          <th class="border border-slate-400 p-1 w-16 text-center">Type</th>
-          <th class="border border-slate-400 p-1 w-16 text-center">Weight</th>
-          <th class="border border-slate-400 p-1 w-16 text-right">Price/Unit</th>
-          ${hasTax ? `<th class="border border-slate-400 p-1 w-16 text-right">GST(₹)</th>` : ""}
-          <th class="border border-slate-400 p-1 w-18 text-right">Amount(₹)</th>
-        </tr>
-      `;
-      document.getElementById("pItemsBody").innerHTML = inv.items.map((it, idx) => `
-        <tr>
-          <td class="border border-slate-400 p-1 text-center">${idx + 1}</td>
-          <td class="border border-slate-400 p-1 font-semibold">${it.name}</td>
-          ${hasAnyHsn ? `<td class="border border-slate-400 p-1 text-center">${it.hsn || ""}</td>` : ""}
-          <td class="border border-slate-400 p-1 text-center font-bold">${it.dType || "DOX"}</td>
-          <td class="border border-slate-400 p-1 text-center">${it.qty} ${it.unit || "Kg"}</td>
-          <td class="border border-slate-400 p-1 text-right">₹${it.rate.toFixed(2)}</td>
-          ${hasTax ? `<td class="border border-slate-400 p-1 text-right">₹${(it.taxAmt || 0).toFixed(1)} (${it.gst}%)</td>` : ""}
-          <td class="border border-slate-400 p-1 text-right font-bold">₹${it.total.toFixed(2)}</td>
-        </tr>
-      `).join("");
+      document.getElementById("pTableHead").innerHTML = `<tr class="bg-slate-100 text-slate-900 font-bold"><th class="border border-slate-400 p-1 w-6 text-center">#</th><th class="border border-slate-400 p-1 text-left">Item Name</th>${hasAnyHsn ? `<th class="border border-slate-400 p-1 w-14 text-center">HSN</th>` : ""}<th class="border border-slate-400 p-1 w-16 text-center">Type</th><th class="border border-slate-400 p-1 w-16 text-center">Weight</th><th class="border border-slate-400 p-1 w-16 text-right">Price/Unit</th>${hasTax ? `<th class="border border-slate-400 p-1 w-16 text-right">GST(₹)</th>` : ""}<th class="border border-slate-400 p-1 w-18 text-right">Amount(₹)</th></tr>`;
+      document.getElementById("pItemsBody").innerHTML = inv.items.map((it, idx) => `<tr><td class="border border-slate-400 p-1 text-center">${idx + 1}</td><td class="border border-slate-400 p-1 font-semibold">${it.name}</td>${hasAnyHsn ? `<td class="border border-slate-400 p-1 text-center">${it.hsn || ""}</td>` : ""}<td class="border border-slate-400 p-1 text-center font-bold">${it.dType || "DOX"}</td><td class="border border-slate-400 p-1 text-center">${it.qty} ${it.unit || "Kg"}</td><td class="border border-slate-400 p-1 text-right">₹${it.rate.toFixed(2)}</td>${hasTax ? `<td class="border border-slate-400 p-1 text-right">₹${(it.taxAmt || 0).toFixed(1)} (${it.gst}%)</td>` : ""}<td class="border border-slate-400 p-1 text-right font-bold">₹${it.total.toFixed(2)}</td></tr>`).join("");
     } else {
-      document.getElementById("pTableHead").innerHTML = `
-        <tr class="bg-slate-100 text-slate-900 font-bold">
-          <th class="border border-slate-400 p-1 w-6 text-center">#</th>
-          <th class="border border-slate-400 p-1 text-left">Item Name</th>
-          ${hasAnyHsn ? `<th class="border border-slate-400 p-1 w-14 text-center">HSN</th>` : ""}
-          <th class="border border-slate-400 p-1 w-16 text-center">Quantity</th>
-          <th class="border border-slate-400 p-1 w-16 text-right">Price/Unit</th>
-          ${hasTax ? `<th class="border border-slate-400 p-1 w-16 text-right">GST(₹)</th>` : ""}
-          <th class="border border-slate-400 p-1 w-18 text-right">Amount(₹)</th>
-        </tr>
-      `;
-      document.getElementById("pItemsBody").innerHTML = inv.items.map((it, idx) => `
-        <tr>
-          <td class="border border-slate-400 p-1 text-center">${idx + 1}</td>
-          <td class="border border-slate-400 p-1 font-semibold">${it.name}</td>
-          ${hasAnyHsn ? `<td class="border border-slate-400 p-1 text-center">${it.hsn || ""}</td>` : ""}
-          <td class="border border-slate-400 p-1 text-center">${it.qty} ${it.unit || "Pcs"}</td>
-          <td class="border border-slate-400 p-1 text-right">₹${it.rate.toFixed(2)}</td>
-          ${hasTax ? `<td class="border border-slate-400 p-1 text-right">₹${(it.taxAmt || 0).toFixed(1)} (${it.gst}%)</td>` : ""}
-          <td class="border border-slate-400 p-1 text-right font-bold">₹${it.total.toFixed(2)}</td>
-        </tr>
-      `).join("");
+      document.getElementById("pTableHead").innerHTML = `<tr class="bg-slate-100 text-slate-900 font-bold"><th class="border border-slate-400 p-1 w-6 text-center">#</th><th class="border border-slate-400 p-1 text-left">Item Name</th>${hasAnyHsn ? `<th class="border border-slate-400 p-1 w-14 text-center">HSN</th>` : ""}<th class="border border-slate-400 p-1 w-16 text-center">Quantity</th><th class="border border-slate-400 p-1 w-16 text-right">Price/Unit</th>${hasTax ? `<th class="border border-slate-400 p-1 w-16 text-right">GST(₹)</th>` : ""}<th class="border border-slate-400 p-1 w-18 text-right">Amount(₹)</th></tr>`;
+      document.getElementById("pItemsBody").innerHTML = inv.items.map((it, idx) => `<tr><td class="border border-slate-400 p-1 text-center">${idx + 1}</td><td class="border border-slate-400 p-1 font-semibold">${it.name}</td>${hasAnyHsn ? `<td class="border border-slate-400 p-1 text-center">${it.hsn || ""}</td>` : ""}<td class="border border-slate-400 p-1 text-center">${it.qty} ${it.unit || "Pcs"}</td><td class="border border-slate-400 p-1 text-right">₹${it.rate.toFixed(2)}</td>${hasTax ? `<td class="border border-slate-400 p-1 text-right">₹${(it.taxAmt || 0).toFixed(1)} (${it.gst}%)</td>` : ""}<td class="border border-slate-400 p-1 text-right font-bold">₹${it.total.toFixed(2)}</td></tr>`).join("");
     }
 
     const thisBal = Math.max(0, inv.grandTotal - inv.received);
@@ -2078,12 +1758,8 @@
     document.getElementById("pRec").innerText = inv.received.toFixed(2);
     document.getElementById("pBal").innerText = thisBal.toFixed(2);
 
-    if (inv.discount > 0) {
-      document.getElementById("pDiscBadge").classList.remove("hidden");
-      document.getElementById("pDisc").innerText = inv.discount.toFixed(2);
-    } else {
-      document.getElementById("pDiscBadge").classList.add("hidden");
-    }
+    if (inv.discount > 0) { document.getElementById("pDiscBadge").classList.remove("hidden"); document.getElementById("pDisc").innerText = inv.discount.toFixed(2); }
+    else document.getElementById("pDiscBadge").classList.add("hidden");
 
     if (inv.docType !== "PROFORMA" && (inv.custType === "CREDIT" || prevBal > 0)) {
       document.getElementById("pPrevBalWrap").classList.remove("hidden");
@@ -2112,37 +1788,15 @@
         const tAmt = it.taxAmt !== undefined ? it.taxAmt : (tVal * (it.gst / 100));
         const halfRate = isKerala ? (it.gst / 2) : it.gst;
         const halfAmt = isKerala ? (tAmt / 2) : tAmt;
-        totTaxable += tVal;
-        totHalf1 += halfAmt;
-        totHalf2 += isKerala ? halfAmt : 0;
-        totAllTax += tAmt;
-        return `
-          <tr>
-            <td class="border border-slate-400 p-1 text-left">${it.hsn || "-"}</td>
-            <td class="border border-slate-400 p-1">${tVal.toFixed(2)}</td>
-            <td class="border border-slate-400 p-1">${halfRate.toFixed(1)}%</td>
-            <td class="border border-slate-400 p-1">${halfAmt.toFixed(2)}</td>
-            ${isKerala ? `<td class="border border-slate-400 p-1">${halfRate.toFixed(1)}%</td><td class="border border-slate-400 p-1">${halfAmt.toFixed(2)}</td>` : ""}
-            <td class="border border-slate-400 p-1 font-bold">${tAmt.toFixed(2)}</td>
-          </tr>
-        `;
+        totTaxable += tVal; totHalf1 += halfAmt; totHalf2 += isKerala ? halfAmt : 0; totAllTax += tAmt;
+        return `<tr><td class="border border-slate-400 p-1 text-left">${it.hsn || "-"}</td><td class="border border-slate-400 p-1">${tVal.toFixed(2)}</td><td class="border border-slate-400 p-1">${halfRate.toFixed(1)}%</td><td class="border border-slate-400 p-1">${halfAmt.toFixed(2)}</td>${isKerala ? `<td class="border border-slate-400 p-1">${halfRate.toFixed(1)}%</td><td class="border border-slate-400 p-1">${halfAmt.toFixed(2)}</td>` : ""}<td class="border border-slate-400 p-1 font-bold">${tAmt.toFixed(2)}</td></tr>`;
       }).join("");
 
-      const totalRow = `
-        <tr class="font-bold bg-slate-100">
-          <td class="border border-slate-400 p-1 text-left">TOTAL</td>
-          <td class="border border-slate-400 p-1">${totTaxable.toFixed(2)}</td>
-          <td class="border border-slate-400 p-1"></td>
-          <td class="border border-slate-400 p-1">${totHalf1.toFixed(2)}</td>
-          ${isKerala ? `<td class="border border-slate-400 p-1"></td><td class="border border-slate-400 p-1">${totHalf2.toFixed(2)}</td>` : ""}
-          <td class="border border-slate-400 p-1">${totAllTax.toFixed(2)}</td>
-        </tr>
-      `;
+      const totalRow = `<tr class="font-bold bg-slate-100"><td class="border border-slate-400 p-1 text-left">TOTAL</td><td class="border border-slate-400 p-1">${totTaxable.toFixed(2)}</td><td class="border border-slate-400 p-1"></td><td class="border border-slate-400 p-1">${totHalf1.toFixed(2)}</td>${isKerala ? `<td class="border border-slate-400 p-1"></td><td class="border border-slate-400 p-1">${totHalf2.toFixed(2)}</td>` : ""}<td class="border border-slate-400 p-1">${totAllTax.toFixed(2)}</td></tr>`;
       document.getElementById("pTaxBreakupBody").innerHTML = rowsHtml + totalRow;
     }
 
     populateBankOnPrint();
-
     document.getElementById("directWaChatBtn").onclick = () => directSendCustomerWhatsApp(inv);
     document.getElementById("copyImgBtn").onclick = () => copyOrSaveA5Image(inv);
     document.getElementById("pdfShareBtn").onclick = () => downloadPdfOnly(inv, "a5", "landscape");
@@ -2152,18 +1806,10 @@
   function downloadPdfOnly(inv, paperFormat = "a5", orient = "landscape") {
     const element = document.getElementById("printArea");
     const fileName = `${inv.invNo}_${inv.partyName.replace(/\s+/g, "_")}.pdf`;
-    html2pdf().set({
-      margin: 0,
-      filename: fileName,
-      image: { type: "jpeg", quality: 0.98 },
-      html2canvas: { scale: 2, useCORS: true },
-      jsPDF: { unit: "mm", format: paperFormat, orientation: orient }
-    }).from(element).save();
+    html2pdf().set({ margin: 0, filename: fileName, image: { type: "jpeg", quality: 0.98 }, html2canvas: { scale: 2, useCORS: true }, jsPDF: { unit: "mm", format: paperFormat, orientation: orient } }).from(element).save();
   }
 
-  function closePrintModal() {
-    document.getElementById("printModal").classList.add("hidden");
-  }
+  function closePrintModal() { document.getElementById("printModal").classList.add("hidden"); }
 
   function setHistFilter(f) {
     histFilter = f;
@@ -2190,47 +1836,22 @@
       else if (histFilter === "PROFORMA") matchFilter = i.docType === "PROFORMA";
       else if (histFilter === "CREDIT") matchFilter = i.docType !== "PROFORMA" && i.custType === "CREDIT";
       else if (histFilter === "WALKIN") matchFilter = i.docType !== "PROFORMA" && (i.custType || "WALKIN") === "WALKIN";
-
-      const matchSearch = i.invNo.toLowerCase().includes(q) || i.partyName.toLowerCase().includes(q) || (i.awbNo || "").toLowerCase().includes(q);
-      return matchFilter && matchSearch;
+      return matchFilter && (i.invNo.toLowerCase().includes(q) || i.partyName.toLowerCase().includes(q) || (i.awbNo || "").toLowerCase().includes(q));
     });
 
     document.getElementById("invoiceListBody").innerHTML = list.map(i => {
       const bal = Math.max(0, i.grandTotal - i.received);
       const isPro = i.docType === "PROFORMA";
       const b2Tag = (i.b2Type === "B2B" || i.partyGst) ? `<span class="bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded text-[10px] font-bold">B2B</span>` : `<span class="bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded text-[10px]">B2C</span>`;
-      const statusBadge = isPro
-        ? `<span class="bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full text-xs font-bold">Proforma</span>`
-        : (bal === 0 ? `<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-xs font-bold">Paid</span>`
-        : `<span class="bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full text-xs font-bold">Unpaid</span>`);
-
-      return `
-        <tr class="border-b hover:bg-slate-50">
-          <td class="p-3">${i.date}</td>
-          <td class="p-3 font-bold text-blue-700">${i.invNo} ${b2Tag}</td>
-          <td class="p-3 font-semibold">${i.partyName}${i.awbNo ? `<div class="text-[11px] text-amber-800">AWB: ${i.awbNo} (${i.pieces || 1} Pcs)</div>` : ''}</td>
-          <td class="p-3 text-xs">${isPro ? 'Proforma' : i.division}</td>
-          <td class="p-3 text-right font-bold">₹${i.grandTotal.toFixed(2)}</td>
-          <td class="p-3 text-right ${bal>0 && !isPro ?'text-rose-600 font-bold':''}">₹${isPro ? '0.00' : bal.toFixed(2)}</td>
-          <td class="p-3">${statusBadge}</td>
-          <td class="p-3 text-center space-x-1 whitespace-nowrap">
-            <button onclick='directSendCustomerWhatsApp(${JSON.stringify(i)})' class="bg-emerald-600 text-white px-2 py-1 rounded text-xs font-bold">📲 WA</button>
-            <button onclick='openPrintPreview(${JSON.stringify(i)})' class="bg-slate-800 text-white px-2 py-1 rounded text-xs">A5</button>
-            <button onclick='editInvoice(${i.id})' class="bg-amber-500 text-white px-2 py-1 rounded text-xs" title="Edit">✏️</button>
-            <button onclick='deleteInvoice(${i.id})' class="bg-rose-600 text-white px-2 py-1 rounded text-xs" title="Cancel / Delete">🗑️</button>
-            ${isPro ? `<button onclick="convertProformaToInvoice(${i.id})" class="bg-blue-600 text-white px-2 py-1 rounded text-xs font-bold">Convert</button>` : ''}
-          </td>
-        </tr>
-      `;
+      const statusBadge = isPro ? `<span class="bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full text-xs font-bold">Proforma</span>` : (bal === 0 ? `<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-xs font-bold">Paid</span>` : `<span class="bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full text-xs font-bold">Unpaid</span>`);
+      return `<tr class="border-b hover:bg-slate-50"><td class="p-3">${i.date}</td><td class="p-3 font-bold text-blue-700">${i.invNo} ${b2Tag}</td><td class="p-3 font-semibold">${i.partyName}${i.awbNo ? `<div class="text-[11px] text-amber-800">AWB: ${i.awbNo} (${i.pieces || 1} Pcs)</div>` : ''}</td><td class="p-3 text-xs">${isPro ? 'Proforma' : i.division}</td><td class="p-3 text-right font-bold">₹${i.grandTotal.toFixed(2)}</td><td class="p-3 text-right ${bal>0 && !isPro ?'text-rose-600 font-bold':''}">₹${isPro ? '0.00' : bal.toFixed(2)}</td><td class="p-3">${statusBadge}</td><td class="p-3 text-center space-x-1 whitespace-nowrap"><button onclick='openPrintPreview(${JSON.stringify(i)}); directSendCustomerWhatsApp(${JSON.stringify(i)});' class="bg-emerald-600 text-white px-2 py-1 rounded text-xs font-bold">📲 WA</button><button onclick='openPrintPreview(${JSON.stringify(i)})' class="bg-slate-800 text-white px-2 py-1 rounded text-xs">A5</button><button onclick='editInvoice(${i.id})' class="bg-amber-500 text-white px-2 py-1 rounded text-xs">✏️</button><button onclick='deleteInvoice(${i.id})' class="bg-rose-600 text-white px-2 py-1 rounded text-xs">🗑️</button>${isPro ? `<button onclick="convertProformaToInvoice(${i.id})" class="bg-blue-600 text-white px-2 py-1 rounded text-xs font-bold">Convert</button>` : ''}</td></tr>`;
     }).join("");
   }
 
   function sendPayInWhatsApp(tx) {
     const partyObj = db.parties.find(p => p.name.toLowerCase() === (tx.party || "").toLowerCase());
     const { bal } = tx.party ? getPartyFinancials(tx.party) : { bal: 0 };
-    const msg = encodeURIComponent(
-      `Greetings from BLUEIN BLACK™\nWe are pleased to have you as a valuable customer. Please find the details of your transaction.\n\nPayment-In: ₹${tx.amount.toFixed(2)}\nDate: ${tx.date}\nMode: ${tx.mode}${tx.party ? `\nCustomer: ${tx.party}\nCurrent Balance: ₹${Math.max(0, bal).toFixed(2)}` : ""}\n\nThanks for doing business with us.\nRegards,\nBLUEIN BLACK™ Acc Dept.`
-    );
+    const msg = encodeURIComponent(`Greetings from BLUEIN BLACK™\nWe are pleased to have you as a valuable customer. Please find the details of your transaction.\n\nPayment-In: ₹${tx.amount.toFixed(2)}\nDate: ${tx.date}\nMode: ${tx.mode}${tx.party ? `\nCustomer: ${tx.party}\nCurrent Balance: ₹${Math.max(0, bal).toFixed(2)}` : ""}\n\nThanks for doing business with us.\nRegards,\nBLUEIN BLACK™ Acc Dept.`);
     const waNum = partyObj ? formatWaPhone(partyObj.phone) : "";
     window.open(waNum ? `https://wa.me/${waNum}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank");
   }
@@ -2252,10 +1873,7 @@
     renderTransactions();
     renderParties();
     renderDashboard();
-
-    if (sendWa && type === "PAY_IN") {
-      sendPayInWhatsApp(tx);
-    }
+    if (sendWa && type === "PAY_IN") sendPayInWhatsApp(tx);
   }
 
   function renderTransactions() {
@@ -2263,16 +1881,7 @@
     let totalIn = 0, totalOut = 0;
     document.getElementById("txTableBody").innerHTML = list.map(t => {
       if (t.type === "PAY_IN") totalIn += t.amount; else totalOut += t.amount;
-      return `
-        <tr class="border-b">
-          <td class="p-2.5">${t.date}</td>
-          <td class="p-2.5"><span class="px-2 py-0.5 rounded text-xs font-bold ${t.type==='PAY_IN'?'bg-emerald-100 text-emerald-800':'bg-red-100 text-red-800'}">${t.type}</span></td>
-          <td class="p-2.5 font-semibold">${t.party || ""} <span class="text-slate-500 font-normal">${t.note}</span></td>
-          <td class="p-2.5 text-xs">${t.mode}</td>
-          <td class="p-2.5 text-right font-bold">₹${t.amount.toFixed(2)}</td>
-          <td class="p-2.5 text-center">${t.type === 'PAY_IN' ? `<button onclick='sendPayInWhatsApp(${JSON.stringify(t)})' class="bg-emerald-600 text-white px-2 py-0.5 rounded text-xs">📲 WA</button>` : '-'}</td>
-        </tr>
-      `;
+      return `<tr class="border-b"><td class="p-2.5">${t.date}</td><td class="p-2.5"><span class="px-2 py-0.5 rounded text-xs font-bold ${t.type==='PAY_IN'?'bg-emerald-100 text-emerald-800':'bg-red-100 text-red-800'}">${t.type}</span></td><td class="p-2.5 font-semibold">${t.party || ""} <span class="text-slate-500 font-normal">${t.note}</span></td><td class="p-2.5 text-xs">${t.mode}</td><td class="p-2.5 text-right font-bold">₹${t.amount.toFixed(2)}</td><td class="p-2.5 text-center">${t.type === 'PAY_IN' ? `<button onclick='sendPayInWhatsApp(${JSON.stringify(t)})' class="bg-emerald-600 text-white px-2 py-0.5 rounded text-xs">📲 WA</button>` : '-'}</td></tr>`;
     }).join("");
     document.getElementById("sumIn").innerText = totalIn.toFixed(2);
     document.getElementById("sumOut").innerText = totalOut.toFixed(2);
@@ -2282,26 +1891,10 @@
     const m = document.getElementById("gstMonth").value;
     const list = db.invoices.filter(i => i.docType !== "PROFORMA" && i.date.startsWith(m) && (i.cgst > 0 || i.sgst > 0 || i.igst > 0));
     let taxVal = 0, cgst = 0, sgst = 0, igst = 0, grand = 0;
-
     document.getElementById("gstTableBody").innerHTML = list.map(i => {
       taxVal += i.subTotal; cgst += i.cgst; sgst += i.sgst; igst += i.igst; grand += i.grandTotal;
-      return `
-        <tr class="border-b">
-          <td class="p-2">${i.date}</td>
-          <td class="p-2 font-bold">${i.invNo}</td>
-          <td class="p-2">${i.division}</td>
-          <td class="p-2">${i.partyGst ? 'B2B' : (i.b2Type || 'B2C')}</td>
-          <td class="p-2">${i.partyName}</td>
-          <td class="p-2">${i.partyGst || '-'}</td>
-          <td class="p-2 text-right">${i.subTotal.toFixed(2)}</td>
-          <td class="p-2 text-right">${i.cgst.toFixed(2)}</td>
-          <td class="p-2 text-right">${i.sgst.toFixed(2)}</td>
-          <td class="p-2 text-right">${i.igst.toFixed(2)}</td>
-          <td class="p-2 text-right font-bold">${i.grandTotal.toFixed(2)}</td>
-        </tr>
-      `;
+      return `<tr class="border-b"><td class="p-2">${i.date}</td><td class="p-2 font-bold">${i.invNo}</td><td class="p-2">${i.division}</td><td class="p-2">${i.partyGst ? 'B2B' : (i.b2Type || 'B2C')}</td><td class="p-2">${i.partyName}</td><td class="p-2">${i.partyGst || '-'}</td><td class="p-2 text-right">${i.subTotal.toFixed(2)}</td><td class="p-2 text-right">${i.cgst.toFixed(2)}</td><td class="p-2 text-right">${i.sgst.toFixed(2)}</td><td class="p-2 text-right">${i.igst.toFixed(2)}</td><td class="p-2 text-right font-bold">${i.grandTotal.toFixed(2)}</td></tr>`;
     }).join("");
-
     document.getElementById("gstTaxable").innerText = taxVal.toFixed(2);
     document.getElementById("gstCgst").innerText = cgst.toFixed(2);
     document.getElementById("gstSgst").innerText = sgst.toFixed(2);

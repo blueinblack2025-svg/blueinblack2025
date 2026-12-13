@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BLUEIN BLACK™ | Vyapar-Style GST Billing & ERP</title>
+  <title>BLUEIN BLACK™ | GST Billing, Proforma & Accounts</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -35,7 +36,7 @@
     <div class="w-14 h-14 bg-slate-900 text-white rounded-xl flex items-center justify-center mx-auto mb-3 font-extrabold text-xl">BB</div>
     <h2 class="text-xl font-bold text-slate-900">BLUEIN BLACK<sup class="text-[10px] font-bold ml-0.5">TM</sup></h2>
     <p class="text-xs text-slate-500 mb-5">GST Billing, Proforma & Accounts Portal</p>
-    <input type="password" id="pinInput" placeholder="Enter PIN (2026)" class="w-full border border-slate-300 rounded-lg px-4 py-3 text-center text-lg tracking-widest mb-4 focus:outline-none focus:border-blue-600" />
+    <input type="password" id="pinInput" placeholder="Enter PIN" onkeydown="if(event.key==='Enter') login()" class="w-full border border-slate-300 rounded-lg px-4 py-3 text-center text-lg tracking-widest mb-4 focus:outline-none focus:border-blue-600" />
     <button onclick="login()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition">Unlock Portal</button>
     <p id="loginErr" class="text-red-500 text-xs mt-2 hidden">Incorrect PIN</p>
   </div>
@@ -64,7 +65,7 @@
 
     <div class="flex items-center gap-2">
       <button onclick="openNewBill('INVOICE')" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">+ Add Sale</button>
-      <button onclick="openNewBill('PROFORMA')" class="bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-full shadow">+ Proforma / Quote</button>
+      <button onclick="openNewBill('PROFORMA')" class="bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-full shadow">+ Proforma Invoice</button>
       <label class="cursor-pointer bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs px-2.5 py-1.5 rounded-lg font-semibold" title="Upload Logo">
         🖼️ Logo
         <input type="file" accept="image/*" onchange="uploadLogo(event)" class="hidden" />
@@ -73,11 +74,11 @@
     </div>
   </div>
 
-  <!-- NAVIGATION TABS (MATCHING VYAPAR SIDEBAR) -->
+  <!-- NAVIGATION TABS -->
   <nav class="bg-slate-800 border-t border-slate-700 overflow-x-auto">
     <div class="max-w-7xl mx-auto px-4 flex gap-1 text-xs font-semibold">
       <button onclick="showTab('dashTab', this)" id="tabBtnDash" class="nav-btn px-3.5 py-2.5 border-b-2 border-blue-500 text-white whitespace-nowrap">🏠 Dashboard</button>
-      <button onclick="showTab('invoiceTab', this)" id="tabBtnNew" class="nav-btn px-3.5 py-2.5 border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap">+ Create Bill / Quote</button>
+      <button onclick="showTab('invoiceTab', this)" id="tabBtnNew" class="nav-btn px-3.5 py-2.5 border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap">+ Create Bill / Proforma</button>
       <button onclick="showTab('historyTab', this)" id="tabBtnHist" class="nav-btn px-3.5 py-2.5 border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap">🧾 Sale & Proforma List</button>
       <button onclick="showTab('waTab', this)" id="tabBtnWa" class="nav-btn px-3.5 py-2.5 border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap">💬 WhatsApp Connect</button>
       <button onclick="showTab('partiesTab', this)" id="tabBtnParties" class="nav-btn px-3.5 py-2.5 border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap">👥 Parties & Statement PDF</button>
@@ -90,20 +91,18 @@
 
 <main class="max-w-7xl mx-auto p-4">
 
-  <!-- TAB 0: VYAPAR-STYLE HOME DASHBOARD -->
+  <!-- TAB 0: HOME DASHBOARD -->
   <section id="dashTab" class="tab-content space-y-4">
     <div class="grid md:grid-cols-3 gap-4">
-      <!-- Total Receivable -->
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex justify-between items-center">
         <div>
-          <div class="text-xs font-semibold text-slate-500">Total Receivable (Kittanullathu)</div>
+          <div class="text-xs font-semibold text-slate-500">Total Receivable</div>
           <div class="text-2xl font-extrabold text-slate-900 mt-1">₹<span id="dashReceivable">0</span></div>
           <div class="text-xs text-slate-500 mt-1">From <span id="dashRecParties" class="font-bold text-slate-700">0</span> Parties</div>
         </div>
         <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-lg">↓</div>
       </div>
 
-      <!-- Total Payable / Expenses -->
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex justify-between items-center">
         <div>
           <div class="text-xs font-semibold text-slate-500">Total Pay-Out / Expenses</div>
@@ -113,7 +112,6 @@
         <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center font-bold text-lg">↑</div>
       </div>
 
-      <!-- Total Sale -->
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
         <div class="flex justify-between items-center">
           <div class="text-xs font-semibold text-slate-500">Total Sale</div>
@@ -127,20 +125,18 @@
       </div>
     </div>
 
-    <!-- SALES GRAPH -->
     <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
       <div class="flex justify-between items-center mb-3">
         <h3 class="font-bold text-sm text-slate-800">Daily Sale Trend (BLUEIN BLACK™)</h3>
-        <span class="text-xs text-slate-400">Excludes Proforma Quotations</span>
+        <span class="text-xs text-slate-400">Excludes Proforma Invoices</span>
       </div>
       <div class="h-60">
         <canvas id="salesChart"></canvas>
       </div>
     </div>
 
-    <!-- MOST USED REPORTS (VYAPAR BOTTOM BAR) -->
     <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-      <div class="text-xs font-bold text-slate-500 uppercase mb-3">Most Used Reports & Shortcuts</div>
+      <div class="text-xs font-bold text-slate-500 uppercase mb-3">Quick Reports & Shortcuts</div>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
         <button onclick="showTab('historyTab', document.getElementById('tabBtnHist'))" class="p-3 border rounded-xl hover:bg-blue-50 flex justify-between items-center text-sm font-bold text-slate-800">
           <span>Sale Report</span><span class="text-blue-600">›</span>
@@ -158,21 +154,21 @@
     </div>
   </section>
 
-  <!-- TAB 1: NEW / EDIT INVOICE OR PROFORMA QUOTE -->
+  <!-- TAB 1: NEW / EDIT INVOICE OR PROFORMA INVOICE -->
   <section id="invoiceTab" class="tab-content hidden space-y-4">
     <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
       <div class="flex flex-wrap justify-between items-center border-b pb-3 mb-4 gap-2">
         <div>
           <span id="activeDivBadge" class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full">BLUEIN BLACK PRINTING</span>
           <span id="editModeBadge" class="hidden bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full ml-2">✏️ EDITING</span>
-          <h2 class="text-lg font-bold mt-1" id="formHeading">Create GST Tax Invoice</h2>
+          <h2 class="text-lg font-bold mt-1" id="formHeading">Create Tax Invoice</h2>
         </div>
         <div class="flex flex-wrap gap-3 text-xs">
           <div>
             <label class="block text-slate-500 font-bold">Document Type</label>
             <select id="invDocType" onchange="handleDocTypeChange()" class="border border-blue-500 rounded px-2.5 py-1.5 font-bold bg-blue-50 text-blue-900">
-              <option value="INVOICE">🧾 Tax Invoice (GST Bill)</option>
-              <option value="PROFORMA">📋 Proforma Invoice / Quote</option>
+              <option value="INVOICE">🧾 Tax Invoice</option>
+              <option value="PROFORMA">📋 Proforma Invoice</option>
             </select>
           </div>
           <div>
@@ -200,7 +196,7 @@
           <select id="invGstMode" onchange="recalcTotals()" class="w-full border border-emerald-500 rounded-lg px-3 py-2 text-sm font-bold bg-white text-emerald-900">
             <option value="KERALA">Kerala (32) - CGST + SGST</option>
             <option value="IGST">Outside Kerala - IGST</option>
-            <option value="NONE">None (No GST / Non-Tax)</option>
+            <option value="NONE">None (No GST)</option>
           </select>
         </div>
         <div>
@@ -223,8 +219,8 @@
           <input type="text" id="invPartyName" placeholder="Walk-in or Party Name" class="w-full border rounded-lg px-3 py-2 text-sm" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Phone / WhatsApp *</label>
-          <input type="tel" id="invPartyPhone" placeholder="10-digit mobile" class="w-full border rounded-lg px-3 py-2 text-sm" />
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Customer WhatsApp Number *</label>
+          <input type="tel" id="invPartyPhone" placeholder="e.g. 9847012345 or +4479..." class="w-full border border-emerald-500 rounded-lg px-3 py-2 text-sm font-semibold" />
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">Customer GSTIN (B2B)</label>
@@ -239,7 +235,7 @@
       <!-- LOGISTICS AWB / DESTINATION / MODE OF TRANSPORT -->
       <div id="logisticsFieldsBox" class="hidden grid md:grid-cols-4 gap-3 mb-4 bg-amber-50 p-3.5 rounded-lg border border-amber-300">
         <div>
-          <label class="block text-xs font-bold text-amber-900 mb-1">AWB / Docket Number *</label>
+          <label class="block text-xs font-bold text-amber-900 mb-1">AWB / Docket Number (Auto Tracking Link) *</label>
           <input type="text" id="invAwbNo" placeholder="e.g. SM123456789" class="w-full border border-amber-400 rounded-lg px-3 py-2 text-sm font-bold uppercase bg-white" />
         </div>
         <div>
@@ -309,14 +305,14 @@
 
       <div class="mt-5 pt-4 border-t flex flex-wrap justify-end gap-3">
         <button id="cancelEditBtn" onclick="cancelEdit()" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-4 py-3 rounded-xl">Cancel Edit</button>
-        <button onclick="saveAndPrintInvoice()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl shadow-md">💾 Save & Open A4 / PDF Share</button>
+        <button onclick="saveAndPrintInvoice(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl shadow-md">📲 Save & Direct Send to WhatsApp</button>
+        <button onclick="saveAndPrintInvoice(false)" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl shadow-md">💾 Save & Preview A4</button>
       </div>
     </div>
   </section>
 
-  <!-- TAB 2: VYAPAR-STYLE SALE INVOICES & PROFORMA LIST -->
+  <!-- TAB 2: SALE INVOICES & PROFORMA LIST -->
   <section id="historyTab" class="tab-content hidden space-y-4">
-    <!-- Top Summary Banner matching Vyapar Screenshot -->
     <div class="bg-white p-4 rounded-xl shadow-sm border flex flex-wrap justify-between items-center gap-4">
       <div>
         <div class="text-xs text-slate-500 font-semibold">Total Sales Amount (Tax Invoices)</div>
@@ -328,7 +324,7 @@
       </div>
       <div class="flex flex-wrap gap-2 items-center">
         <button onclick="setHistFilter('ALL')" id="fltAll" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">All Bills</button>
-        <button onclick="setHistFilter('PROFORMA')" id="fltProforma" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-100 text-purple-900">📋 Proforma Quotes</button>
+        <button onclick="setHistFilter('PROFORMA')" id="fltProforma" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-100 text-purple-900">📋 Proforma Invoices</button>
         <button onclick="setHistFilter('CREDIT')" id="fltCredit" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900">📒 Credit Customers</button>
         <button onclick="setHistFilter('WALKIN')" id="fltWalkin" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-900">🚶 Walk-in / Cash</button>
         <input type="text" id="searchInv" onkeyup="renderInvoices()" placeholder="Search invoice, AWB or party..." class="border rounded-lg px-3 py-1.5 text-sm w-56" />
@@ -340,9 +336,9 @@
         <thead>
           <tr class="bg-slate-100 border-b text-xs uppercase text-slate-600">
             <th class="p-3">Date</th>
-            <th class="p-3">Invoice / Quote No</th>
+            <th class="p-3">Number</th>
             <th class="p-3">Party Name</th>
-            <th class="p-3">Transaction</th>
+            <th class="p-3">Type</th>
             <th class="p-3 text-right">Amount</th>
             <th class="p-3 text-right">Balance</th>
             <th class="p-3">Status</th>
@@ -354,7 +350,7 @@
     </div>
   </section>
 
-  <!-- TAB 3: WHATSAPP CONNECT (VYAPAR-STYLE CHAT & QUICK SEND) -->
+  <!-- TAB 3: WHATSAPP CONNECT -->
   <section id="waTab" class="tab-content hidden grid md:grid-cols-3 gap-4">
     <div class="bg-white p-4 rounded-xl shadow-sm border">
       <h3 class="font-bold text-base mb-2">💬 WhatsApp Connect</h3>
@@ -366,30 +362,28 @@
         <div class="border-b pb-3 mb-3 flex justify-between items-center">
           <div>
             <h3 class="font-bold text-base text-slate-900" id="waSelectedName">Select a Party on the Left</h3>
-            <p class="text-xs text-slate-500" id="waSelectedPhone">Instant Invoice, Ledger & Bank Details Sender</p>
+            <p class="text-xs text-slate-500" id="waSelectedPhone">Direct Customer WhatsApp Sender (No need to save contact)</p>
           </div>
-          <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-1 rounded-full">WhatsApp Direct</span>
+          <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-1 rounded-full">Direct WhatsApp</span>
         </div>
 
-        <!-- Quick Action Chips matching Vyapar Screenshot -->
         <div class="flex flex-wrap gap-2 mb-3">
-          <button onclick="fillWaTemplate('LATEST_BILL')" class="bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 px-3 py-1.5 rounded-lg text-xs font-bold">🧾 Latest Invoice Summary</button>
+          <button onclick="fillWaTemplate('LATEST_BILL')" class="bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 px-3 py-1.5 rounded-lg text-xs font-bold">🧾 Latest Transaction</button>
           <button onclick="fillWaTemplate('STATEMENT')" class="bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 px-3 py-1.5 rounded-lg text-xs font-bold">📑 Party Statement Balance</button>
           <button onclick="fillWaTemplate('BANK')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-lg text-xs font-bold">🏦 Share Bank / UPI Details</button>
           <button onclick="fillWaTemplate('REMINDER')" class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-3 py-1.5 rounded-lg text-xs font-bold">⏰ Payment Reminder</button>
         </div>
 
-        <textarea id="waMessageBox" rows="10" class="w-full border rounded-xl p-3 text-sm bg-emerald-50/40 font-medium" placeholder="Select a party and click any template button above, or type custom message..."></textarea>
+        <textarea id="waMessageBox" rows="11" class="w-full border rounded-xl p-3 text-sm bg-emerald-50/40 font-medium" placeholder="Select a party and click any template button above..."></textarea>
       </div>
       <div class="mt-3 flex justify-end">
-        <button onclick="sendCustomWaMessage()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl shadow">📲 Send via WhatsApp</button>
+        <button onclick="sendCustomWaMessage()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl shadow">📲 Direct Send to Customer WhatsApp</button>
       </div>
     </div>
   </section>
 
   <!-- TAB 4: PARTIES & SHORT MONTHLY STATEMENT PDF -->
   <section id="partiesTab" class="tab-content hidden space-y-4">
-    <!-- SHORT CUSTOMER STATEMENT GENERATOR (FOR HARD COPY PRINT) -->
     <div class="bg-white p-5 rounded-xl shadow-sm border border-blue-200">
       <h3 class="font-bold text-base text-blue-900 mb-1">🖨️ Monthly Customer Statement (Short Hard-Copy A4 Print)</h3>
       <p class="text-xs text-slate-500 mb-3">Select customer & month to generate a clean 1-page statement with Sl No (1, 2, 3...), Bills & Pay-In entries.</p>
@@ -454,7 +448,7 @@
         </select>
         <input type="date" id="txDate" class="w-full border rounded-lg px-3 py-2" />
         <select id="txParty" class="w-full border rounded-lg px-3 py-2">
-          <option value="">-- Select Party (For Statement Update) --</option>
+          <option value="">-- Select Party (For Statement & WhatsApp Receipt) --</option>
         </select>
         <input type="number" id="txAmount" placeholder="Amount (₹) *" class="w-full border rounded-lg px-3 py-2 font-bold" />
         <select id="txMode" class="w-full border rounded-lg px-3 py-2">
@@ -462,8 +456,9 @@
           <option value="Cash">Cash</option>
           <option value="Bank Transfer">Bank Transfer</option>
         </select>
-        <input type="text" id="txNote" placeholder="Notes (e.g. Bill Balance Received, DTF Ink)" class="w-full border rounded-lg px-3 py-2" />
-        <button onclick="addTransaction()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-lg">Save Entry</button>
+        <input type="text" id="txNote" placeholder="Notes (e.g. Bill Balance Received)" class="w-full border rounded-lg px-3 py-2" />
+        <button onclick="addTransaction(true)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-lg">📲 Save & Send Receipt on WhatsApp</button>
+        <button onclick="addTransaction(false)" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-semibold py-2 rounded-lg text-xs">Save Entry Only</button>
       </div>
     </div>
     <div class="md:col-span-2 bg-white p-5 rounded-xl shadow-sm border">
@@ -476,7 +471,7 @@
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-sm">
-          <thead><tr class="bg-slate-100 text-xs"><th class="p-2.5">Date</th><th class="p-2.5">Type</th><th class="p-2.5">Party / Note</th><th class="p-2.5">Mode</th><th class="p-2.5 text-right">Amount</th></tr></thead>
+          <thead><tr class="bg-slate-100 text-xs"><th class="p-2.5">Date</th><th class="p-2.5">Type</th><th class="p-2.5">Party / Note</th><th class="p-2.5">Mode</th><th class="p-2.5 text-right">Amount</th><th class="p-2.5 text-center">WhatsApp</th></tr></thead>
           <tbody id="txTableBody"></tbody>
         </table>
       </div>
@@ -521,7 +516,7 @@
     <div class="flex flex-wrap justify-between items-center gap-3 mb-4 border-b pb-3">
       <div>
         <h2 class="text-lg font-bold">Monthly GST Filing Report (GSTR-1 & GSTR-3B)</h2>
-        <p class="text-xs text-slate-500">GSTIN: 32BEVPMN4252C1ZK (Includes GST Invoices; Excludes Proforma Quotes & Non-GST Bills)</p>
+        <p class="text-xs text-slate-500">GSTIN: 32BEVPMN4252C1ZK (Includes GST Invoices; Excludes Proforma Invoices & Non-GST Bills)</p>
       </div>
       <div class="flex gap-2">
         <input type="month" id="gstMonth" onchange="renderGstReport()" class="border rounded-lg px-3 py-2 text-sm" />
@@ -549,18 +544,20 @@
 
 </main>
 
-<!-- A4 INVOICE & STATEMENT PRINT / PDF MODAL -->
+<!-- A4 INVOICE & STATEMENT PRINT / DIRECT WHATSAPP MODAL -->
 <div id="printModal" class="fixed inset-0 bg-slate-900/80 z-50 hidden overflow-y-auto p-4">
   <div class="max-w-4xl mx-auto mb-4 flex flex-wrap justify-between items-center gap-2 bg-white p-3 rounded-xl shadow">
     <span class="font-bold text-sm" id="modalPreviewTitle">A4 Document Preview</span>
     <div class="flex flex-wrap gap-2">
-      <button id="pdfShareBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg">📄 Share / Download A4 PDF</button>
-      <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-lg">🖨️ Print A4 Hard Copy</button>
+      <button id="directWaBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg">📲 Direct Send to Customer WhatsApp</button>
+      <button id="copyImgBtn" class="bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-bold px-3 py-2 rounded-lg">🖼️ Copy Bill Image (Paste in WA)</button>
+      <button id="pdfShareBtn" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-lg">📄 Download PDF</button>
+      <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-2 rounded-lg">🖨️ Print A4</button>
       <button onclick="closePrintModal()" class="bg-slate-200 text-slate-800 text-xs font-bold px-3 py-2 rounded-lg">Close</button>
     </div>
   </div>
 
-  <!-- PROFESSIONAL A4 SHEET (HANDLES BOTH INVOICE/PROFORMA & SHORT STATEMENT) -->
+  <!-- PROFESSIONAL A4 SHEET -->
   <div id="printArea" class="a4-preview text-slate-900 flex flex-col justify-between">
     <div>
       <!-- TOP HEADER WITH LOGO & BLUEIN BLACK TM -->
@@ -599,7 +596,7 @@
             <div class="text-[10px] font-bold uppercase text-slate-400">Status / Mode</div>
             <div class="font-bold text-slate-800" id="pPayStatus"></div>
           </div>
-          <div class="text-[11px] text-blue-700 font-semibold">Online Booking & Tracking: https://blueinblack.in</div>
+          <div class="text-[11px] text-blue-700 font-semibold" id="pTrackUrlBanner">Online Booking & Tracking: https://blueinblack.in</div>
         </div>
       </div>
 
@@ -611,7 +608,7 @@
         <div><span class="text-[10px] text-amber-800 block uppercase font-bold">Carrier / Weight</span><span class="font-semibold text-slate-900" id="pWeight"></span></div>
       </div>
 
-      <!-- DYNAMIC TABLE (INVOICE ITEMS OR SHORT CUSTOMER STATEMENT) -->
+      <!-- DYNAMIC TABLE -->
       <table class="w-full border-collapse border border-slate-300 text-xs">
         <thead id="pTableHead"></thead>
         <tbody id="pItemsBody"></tbody>
@@ -623,7 +620,7 @@
           <img id="pBookingQr" src="" alt="Booking QR" class="w-20 h-20 border bg-white p-1" />
           <div class="text-[11px] space-y-1">
             <div class="font-bold text-slate-900 uppercase">Book & Track Online 24/7</div>
-            <p class="text-slate-600">Scan QR or visit <strong>https://blueinblack.in</strong> for instant courier booking, live AWB tracking, and custom printing orders.</p>
+            <p class="text-slate-600" id="pQrDesc">Scan QR or visit <strong>https://blueinblack.in</strong> for instant courier booking, live AWB tracking, and custom printing orders.</p>
             <p class="text-slate-500 text-[10px]">Custom DTF & Sublimation Printing | Domestic & International Cargo</p>
           </div>
         </div>
@@ -637,8 +634,8 @@
           <div class="flex justify-between text-sm font-extrabold bg-slate-900 text-white px-2 py-1.5 rounded">
             <span id="pGrandLabel">Grand Total:</span><span>₹<span id="pGrand">0.00</span></span>
           </div>
-          <div class="flex justify-between text-[11px] pt-1"><span>Total Paid / Received:</span><span class="font-bold text-emerald-700">₹<span id="pRec">0.00</span></span></div>
-          <div class="flex justify-between text-[11px]"><span>Net Balance Due:</span><span class="font-bold text-red-600">₹<span id="pBal">0.00</span></span></div>
+          <div class="flex justify-between text-[11px] pt-1"><span>Received:</span><span class="font-bold text-emerald-700">₹<span id="pRec">0.00</span></span></div>
+          <div class="flex justify-between text-[11px]"><span>Balance:</span><span class="font-bold text-red-600">₹<span id="pBal">0.00</span></span></div>
         </div>
       </div>
     </div>
@@ -647,7 +644,7 @@
     <div class="border-t border-slate-300 pt-3 mt-8 flex justify-between items-end text-[11px]">
       <div class="text-slate-500 space-y-0.5">
         <div class="font-bold text-slate-700">Terms & Conditions:</div>
-        <div>1. Goods once sold / custom printed items will not be taken back.</div>
+        <div>1. Thank you for doing business with BLUEIN BLACK™.</div>
         <div>2. Subject to Pathanamthitta Jurisdiction. Computer generated document.</div>
       </div>
       <div class="text-right">
@@ -756,6 +753,67 @@
     }
   }
 
+  function formatWaPhone(raw) {
+    const digits = (raw || "").replace(/\D/g, "");
+    if (!digits) return "";
+    return digits.length === 10 ? "91" + digits : digits;
+  }
+
+  function buildTrackUrl(awb) {
+    const clean = encodeURIComponent(String(awb || "").trim());
+    return clean ? `https://blueinblack.in/track.html?awb=${clean}&partner=auto` : "https://blueinblack.in/track.html";
+  }
+
+  // VYAPAR-STYLE DIRECT WHATSAPP MESSAGE BUILDER
+  function buildVyaparStyleMessage(inv) {
+    const isPro = inv.docType === "PROFORMA";
+    const docLabel = isPro ? "Proforma Invoice" : (inv.gstMode === "NONE" ? "Invoice" : "Tax Invoice");
+    const bal = Math.max(0, inv.grandTotal - inv.received);
+
+    let lines = [
+      "Greetings from BLUEIN BLACK™",
+      "We are pleased to have you as a valuable customer. Please find the details of your transaction.",
+      "",
+      `${docLabel}: ${inv.invNo}`,
+      `Date: ${inv.date}`,
+      `Customer: ${inv.partyName}`,
+      `Invoice Amount: ₹${inv.grandTotal.toFixed(2)}`
+    ];
+
+    if (!isPro) {
+      lines.push(`Received: ₹${inv.received.toFixed(2)}`);
+      lines.push(`Balance: ₹${bal.toFixed(2)}`);
+    }
+
+    if (inv.division === "LOGISTICS") {
+      if (inv.awbNo) {
+        lines.push("");
+        lines.push(`AWB No: ${inv.awbNo} (${inv.transportMode || "Surface"})`);
+        lines.push(`Track Shipment: ${buildTrackUrl(inv.awbNo)}`);
+      } else {
+        lines.push("");
+        lines.push(`Track Shipment: https://blueinblack.in/track.html`);
+      }
+    } else {
+      lines.push("");
+      lines.push(`Website: https://blueinblack.in`);
+    }
+
+    lines.push("");
+    lines.push("Thanks for doing business with us.");
+    lines.push("Regards,");
+    lines.push("BLUEIN BLACK™ Acc Dept.");
+
+    return lines.join("\n");
+  }
+
+  function sendDirectWhatsApp(inv) {
+    const msg = encodeURIComponent(buildVyaparStyleMessage(inv));
+    const waNum = formatWaPhone(inv.partyPhone);
+    const url = waNum ? `https://wa.me/${waNum}?text=${msg}` : `https://wa.me/?text=${msg}`;
+    window.open(url, "_blank");
+  }
+
   function openNewBill(docType) {
     cancelEdit();
     document.getElementById("invDocType").value = docType;
@@ -766,13 +824,13 @@
   function handleDocTypeChange() {
     const docType = document.getElementById("invDocType").value;
     if (docType === "PROFORMA") {
-      document.getElementById("formHeading").innerText = "Create Proforma Invoice / Quotation";
+      document.getElementById("formHeading").innerText = "Create Proforma Invoice";
       if (!editingInvoiceId) {
         const proCount = db.invoices.filter(i => i.docType === "PROFORMA").length + 1;
         document.getElementById("invNo").value = PRO_PREFIX + String(proCount).padStart(3, "0");
       }
     } else {
-      document.getElementById("formHeading").innerText = "Create GST Tax Invoice";
+      document.getElementById("formHeading").innerText = "Create Tax Invoice";
       if (!editingInvoiceId) {
         const taxCount = db.invoices.filter(i => i.docType !== "PROFORMA").length;
         document.getElementById("invNo").value = INV_PREFIX + (START_INV_NUMBER + taxCount);
@@ -818,13 +876,11 @@
     if (tabId === "dashTab") renderDashboard();
   }
 
-  // DASHBOARD RENDER (MATCHING VYAPAR HOME SCREENSHOT)
   function renderDashboard() {
     const period = document.getElementById("dashPeriod").value;
     const curMonth = today.slice(0, 7);
     const taxInvoices = db.invoices.filter(i => i.docType !== "PROFORMA");
 
-    // Calculate Receivable across all credit parties & bills
     const totalBilledAll = taxInvoices.reduce((s, x) => s + x.grandTotal, 0);
     const totalInvPaidAll = taxInvoices.reduce((s, x) => s + x.received, 0);
     const totalPayInAll = db.transactions.filter(t => t.type === "PAY_IN").reduce((s, x) => s + x.amount, 0);
@@ -844,7 +900,6 @@
     document.getElementById("dashReceived").innerText = recSum.toLocaleString("en-IN");
     document.getElementById("dashDue").innerText = Math.max(0, saleSum - recSum).toLocaleString("en-IN");
 
-    // Chart
     const grouped = {};
     filteredSales.forEach(i => { grouped[i.date] = (grouped[i.date] || 0) + i.grandTotal; });
     const labels = Object.keys(grouped).sort();
@@ -982,7 +1037,7 @@
     recalcTotals();
   }
 
-  // SHORT CUSTOMER STATEMENT A4 PDF (1, 2, 3 SL NO, CLEAN COLUMNS, INCLUDES PAY-IN)
+  // SHORT CUSTOMER STATEMENT A4 PDF
   function quickPrintPartyStmt(partyName) {
     document.getElementById("stmtPartySelect").value = partyName;
     document.getElementById("stmtRangeMode").value = "ALL";
@@ -996,7 +1051,6 @@
     const rangeMode = document.getElementById("stmtRangeMode").value;
     const partyObj = db.parties.find(p => p.name === partyName) || { name: partyName, phone: "", addr: "", gst: "" };
 
-    // Combine Invoices (excluding Proforma) and Pay-In entries
     let ledgerEntries = [];
     db.invoices.filter(i => i.docType !== "PROFORMA" && i.partyName.toLowerCase() === partyName.toLowerCase()).forEach(inv => {
       if (rangeMode === "ALL" || inv.date.startsWith(monthFilter)) {
@@ -1038,7 +1092,6 @@
     document.getElementById("pPayStatus").innerText = "Ledger Summary";
     document.getElementById("pLogisticsStrip").classList.add("hidden");
 
-    // Clean 6-Column Header with 1, 2, 3 Sl No
     document.getElementById("pTableHead").innerHTML = `
       <tr class="bg-slate-900 text-white">
         <th class="border border-slate-300 p-2 w-10 text-center">Sl No</th>
@@ -1079,7 +1132,13 @@
     document.getElementById("pBal").innerText = runningBal.toFixed(2);
 
     document.getElementById("pBookingQr").src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent("https://blueinblack.in")}`;
-    document.getElementById("pdfShareBtn").onclick = () => shareOrDownloadPdf({ invNo: "STMT", partyName });
+    document.getElementById("directWaBtn").onclick = () => {
+      const msg = encodeURIComponent(`Greetings from BLUEIN BLACK™\nWe are pleased to have you as a valuable customer. Please find the details of your statement.\n\nCustomer: ${partyName}\nTotal Billed: ₹${sumBilled.toFixed(2)}\nTotal Paid: ₹${sumPaid.toFixed(2)}\nNet Balance Due: ₹${runningBal.toFixed(2)}\n\nThanks for doing business with us.\nRegards,\nBLUEIN BLACK™ Acc Dept.`);
+      const waNum = formatWaPhone(partyObj.phone);
+      window.open(waNum ? `https://wa.me/${waNum}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank");
+    };
+    document.getElementById("copyImgBtn").onclick = copyBillImageToClipboard;
+    document.getElementById("pdfShareBtn").onclick = () => downloadPdfOnly({ invNo: "STMT", partyName });
     document.getElementById("printModal").classList.remove("hidden");
   }
 
@@ -1107,7 +1166,7 @@
     selectedWaParty = p;
     document.getElementById("waSelectedName").innerText = p.name;
     document.getElementById("waSelectedPhone").innerText = "WhatsApp: " + (p.phone || "Not Saved");
-    fillWaTemplate("STATEMENT");
+    fillWaTemplate("LATEST_BILL");
   }
 
   function fillWaTemplate(type) {
@@ -1117,23 +1176,24 @@
 
     if (type === "LATEST_BILL") {
       const last = pInvoices[0];
-      if (!last) { box.value = `Hello ${selectedWaParty.name}, thank you for choosing BLUEIN BLACK™!`; return; }
-      const itemsTxt = last.items.map((it, i) => `${i+1}. ${it.name} (${it.qty} x ₹${it.rate}) = ₹${it.total.toFixed(2)}`).join("\n");
-      box.value = `*BLUEIN BLACK™ (${last.division})*\nGSTIN: 32BEVPMN4252C1ZK\n*Invoice: ${last.invNo}*\nDate: ${last.date}\nCustomer: *${last.partyName}*\n\n*Items:*\n${itemsTxt}\n\n*Grand Total: ₹${last.grandTotal.toFixed(2)}*\nPaid: ₹${last.received.toFixed(2)}\nBalance: ₹${Math.max(0, last.grandTotal - last.received).toFixed(2)}\n\nBook & Track Online: https://blueinblack.in`;
+      if (!last) {
+        box.value = `Greetings from BLUEIN BLACK™\nWe are pleased to have you as a valuable customer.\n\nThanks for doing business with us.\nRegards,\nBLUEIN BLACK™ Acc Dept.`;
+        return;
+      }
+      box.value = buildVyaparStyleMessage(last);
     } else if (type === "STATEMENT") {
-      box.value = `*BLUEIN BLACK™ - Party Statement*\nCustomer: *${selectedWaParty.name}*\nTotal Billed: ₹${billed.toFixed(2)}\nTotal Paid: ₹${totalPaid.toFixed(2)}\n*Net Balance Due: ₹${bal.toFixed(2)}*\n\nFor online booking & tracking: https://blueinblack.in`;
+      box.value = `Greetings from BLUEIN BLACK™\nWe are pleased to have you as a valuable customer. Please find the details of your transaction.\n\nParty Statement: ${selectedWaParty.name}\nTotal Billed: ₹${billed.toFixed(2)}\nTotal Paid: ₹${totalPaid.toFixed(2)}\nBalance Due: ₹${bal.toFixed(2)}\n\nThanks for doing business with us.\nRegards,\nBLUEIN BLACK™ Acc Dept.`;
     } else if (type === "BANK") {
-      box.value = `*BLUEIN BLACK™ (BB HOLDING) - Payment Details*\nUPI / GPay / PhonePe: *8891888040* / *7592888789*\nPlease share payment screenshot after transfer. Thank you!`;
+      box.value = `Greetings from BLUEIN BLACK™\nPlease find our Bank / UPI Payment Details:\n\nUPI / GPay / PhonePe: 8891888040 / 7592888789\nAccount Name: BLUEIN BLACK (BB HOLDING)\n\nThanks for doing business with us.\nRegards,\nBLUEIN BLACK™ Acc Dept.`;
     } else if (type === "REMINDER") {
-      box.value = `Dear *${selectedWaParty.name}*,\nGentle reminder from *BLUEIN BLACK™* regarding your pending account balance of *₹${bal.toFixed(2)}*. Kindly arrange payment at your earliest convenience. Thank you!`;
+      box.value = `Greetings from BLUEIN BLACK™\nGentle reminder regarding your pending balance of ₹${bal.toFixed(2)}. Kindly arrange payment at your earliest convenience.\n\nThanks for doing business with us.\nRegards,\nBLUEIN BLACK™ Acc Dept.`;
     }
   }
 
   function sendCustomWaMessage() {
     if (!selectedWaParty) return alert("Select a party first");
     const msg = encodeURIComponent(document.getElementById("waMessageBox").value);
-    const digits = (selectedWaParty.phone || "").replace(/\D/g, "");
-    const waNum = digits.length === 10 ? "91" + digits : digits;
+    const waNum = formatWaPhone(selectedWaParty.phone);
     window.open(waNum ? `https://wa.me/${waNum}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank");
   }
 
@@ -1224,7 +1284,7 @@
     }
   }
 
-  function saveAndPrintInvoice() {
+  function saveAndPrintInvoice(directWhatsApp = false) {
     const docType = document.getElementById("invDocType").value;
     const gstMode = document.getElementById("invGstMode").value;
     const items = [];
@@ -1283,6 +1343,9 @@
 
     saveDB();
     openPrintPreview(inv);
+    if (directWhatsApp) {
+      sendDirectWhatsApp(inv);
+    }
     resetInvoiceForm();
     renderDashboard();
   }
@@ -1290,7 +1353,7 @@
   function convertProformaToInvoice(id) {
     const pro = db.invoices.find(x => x.id === id);
     if (!pro) return;
-    if (!confirm(`Convert Proforma ${pro.invNo} into a GST Tax Invoice?`)) return;
+    if (!confirm(`Convert Proforma Invoice ${pro.invNo} into a Tax Invoice?`)) return;
 
     const taxCount = db.invoices.filter(i => i.docType !== "PROFORMA").length;
     pro.docType = "INVOICE";
@@ -1365,13 +1428,14 @@
       ? "Ph / WhatsApp: +91 8891 888 040 | Web: https://blueinblack.in"
       : "Ph / WhatsApp: +91 7592 888 789 | Tracking: https://blueinblack.in/track.html";
 
+    // STRICT SEPARATE TITLES: PROFORMA INVOICE vs TAX INVOICE vs INVOICE
     if (inv.docType === "PROFORMA") {
       document.getElementById("pDocTitle").innerText = "Proforma Invoice";
-      document.getElementById("pNoLabel").innerText = "Quote No:";
+      document.getElementById("pNoLabel").innerText = "Proforma No:";
       document.getElementById("pCompanyGstBadge").classList.remove("hidden");
-      document.getElementById("pSupply").innerText = inv.gstMode === "KERALA" ? "Kerala (32)" : (inv.gstMode === "IGST" ? "IGST" : "Estimate");
+      document.getElementById("pSupply").innerText = inv.gstMode === "KERALA" ? "Kerala (32)" : (inv.gstMode === "IGST" ? "IGST" : "Non-GST");
     } else if (inv.gstMode === "NONE") {
-      document.getElementById("pDocTitle").innerText = "Invoice / Estimate";
+      document.getElementById("pDocTitle").innerText = "Invoice";
       document.getElementById("pNoLabel").innerText = "Invoice No:";
       document.getElementById("pCompanyGstBadge").classList.add("hidden");
       document.getElementById("pSupply").innerText = "Non-GST Supply";
@@ -1389,7 +1453,15 @@
     document.getElementById("pCustAddr").innerText = inv.partyAddr;
     document.getElementById("pCustPhone").innerText = inv.partyPhone ? "Ph: " + inv.partyPhone : "";
     document.getElementById("pCustGst").innerText = inv.partyGst ? "GSTIN: " + inv.partyGst : "";
-    document.getElementById("pPayStatus").innerText = inv.docType === "PROFORMA" ? "Quotation / Proforma" : inv.payMode.replace("_", " ");
+    document.getElementById("pPayStatus").innerText = inv.docType === "PROFORMA" ? "Proforma Invoice" : inv.payMode.replace("_", " ");
+
+    const trackUrl = inv.division === "LOGISTICS" ? buildTrackUrl(inv.awbNo) : "https://blueinblack.in";
+    document.getElementById("pTrackUrlBanner").innerText = inv.division === "LOGISTICS"
+      ? `Track Shipment: ${trackUrl}`
+      : "Online Orders & Support: https://blueinblack.in";
+    document.getElementById("pQrDesc").innerHTML = inv.division === "LOGISTICS"
+      ? `Scan QR or visit <strong>${trackUrl}</strong> for live AWB shipment tracking.`
+      : `Scan QR or visit <strong>https://blueinblack.in</strong> for custom printing & courier booking.`;
 
     if (inv.division === "LOGISTICS" && (inv.awbNo || inv.dest)) {
       document.getElementById("pLogisticsStrip").classList.remove("hidden");
@@ -1441,41 +1513,45 @@
     document.getElementById("pIgstLine").style.display = inv.gstMode === "IGST" ? "flex" : "none";
     document.getElementById("pDiscLine").style.display = inv.discount > 0 ? "flex" : "none";
 
-    const bookingUrl = inv.division === "LOGISTICS" ? "https://blueinblack.in/track.html" : "https://blueinblack.in";
-    document.getElementById("pBookingQr").src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(bookingUrl)}`;
+    document.getElementById("pBookingQr").src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(trackUrl)}`;
 
-    document.getElementById("pdfShareBtn").onclick = () => shareOrDownloadPdf(inv);
+    document.getElementById("directWaBtn").onclick = () => sendDirectWhatsApp(inv);
+    document.getElementById("copyImgBtn").onclick = copyBillImageToClipboard;
+    document.getElementById("pdfShareBtn").onclick = () => downloadPdfOnly(inv);
     document.getElementById("printModal").classList.remove("hidden");
   }
 
-  async function shareOrDownloadPdf(inv) {
+  // COPY BILL IMAGE TO CLIPBOARD SO USER CAN PASTE DIRECTLY INTO WHATSAPP CHAT (LIKE VYAPAR)
+  async function copyBillImageToClipboard() {
+    const element = document.getElementById("printArea");
+    try {
+      const canvas = await html2canvas(element, { scale: 2, useCORS: true });
+      canvas.toBlob(async (blob) => {
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          alert("Bill Image Copied! Now just press Ctrl + V (Paste) inside the customer's WhatsApp chat.");
+        } catch (err) {
+          const link = document.createElement("a");
+          link.download = "BLUEIN_BLACK_BILL.png";
+          link.href = canvas.toDataURL();
+          link.click();
+        }
+      });
+    } catch (e) {
+      alert("Use Download PDF or Print A4.");
+    }
+  }
+
+  function downloadPdfOnly(inv) {
     const element = document.getElementById("printArea");
     const fileName = `${inv.invNo}_${inv.partyName.replace(/\s+/g, "_")}.pdf`;
-    const opt = {
+    html2pdf().set({
       margin: 0,
       filename: fileName,
       image: { type: "jpeg", quality: 0.98 },
       html2canvas: { scale: 2, useCORS: true },
       jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
-    };
-
-    try {
-      const pdfBlob = await html2pdf().set(opt).from(element).outputPdf("blob");
-      const file = new File([pdfBlob], fileName, { type: "application/pdf" });
-
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          title: `BLUEIN BLACK™ ${inv.invNo}`,
-          text: `Document ${inv.invNo} from BLUEIN BLACK™. Book & Track Online: https://blueinblack.in`
-        });
-      } else {
-        html2pdf().set(opt).from(element).save();
-        alert("A4 PDF Downloaded! You can now attach and send this PDF file in WhatsApp.");
-      }
-    } catch (err) {
-      html2pdf().set(opt).from(element).save();
-    }
+    }).from(element).save();
   }
 
   function closePrintModal() {
@@ -1514,7 +1590,7 @@
       const bal = Math.max(0, i.grandTotal - i.received);
       const isPro = i.docType === "PROFORMA";
       const statusBadge = isPro
-        ? `<span class="bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full text-xs font-bold">Quote</span>`
+        ? `<span class="bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full text-xs font-bold">Proforma</span>`
         : (bal === 0 ? `<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-xs font-bold">Paid</span>`
         : `<span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full text-xs font-bold">Overdue</span>`);
 
@@ -1523,22 +1599,33 @@
           <td class="p-3">${i.date}</td>
           <td class="p-3 font-bold text-blue-700">${i.invNo}</td>
           <td class="p-3 font-semibold">${i.partyName}${i.awbNo ? `<div class="text-[11px] text-amber-800">AWB: ${i.awbNo}</div>` : ''}</td>
-          <td class="p-3 text-xs">${isPro ? 'Proforma' : 'Sale'} (${i.division})</td>
+          <td class="p-3 text-xs">${isPro ? 'Proforma Invoice' : 'Tax Invoice'} (${i.division})</td>
           <td class="p-3 text-right font-bold">₹${i.grandTotal.toFixed(2)}</td>
           <td class="p-3 text-right ${bal>0 && !isPro ?'text-rose-600 font-bold':''}">₹${isPro ? '0.00' : bal.toFixed(2)}</td>
           <td class="p-3">${statusBadge}</td>
           <td class="p-3 text-center space-x-1 whitespace-nowrap">
-            <button onclick='openPrintPreview(${JSON.stringify(i)})' class="bg-slate-800 text-white px-2.5 py-1 rounded text-xs">A4 / PDF</button>
+            <button onclick='sendDirectWhatsApp(${JSON.stringify(i)})' class="bg-emerald-600 text-white px-2.5 py-1 rounded text-xs font-bold">📲 WA</button>
+            <button onclick='openPrintPreview(${JSON.stringify(i)})' class="bg-slate-800 text-white px-2.5 py-1 rounded text-xs">A4</button>
             <button onclick='editInvoice(${i.id})' class="bg-amber-500 text-white px-2 py-1 rounded text-xs">✏️</button>
-            ${isPro ? `<button onclick="convertProformaToInvoice(${i.id})" class="bg-emerald-600 text-white px-2 py-1 rounded text-xs font-bold">Convert to Bill</button>` : ''}
+            ${isPro ? `<button onclick="convertProformaToInvoice(${i.id})" class="bg-blue-600 text-white px-2 py-1 rounded text-xs font-bold">Convert</button>` : ''}
           </td>
         </tr>
       `;
     }).join("");
   }
 
-  // PAY-IN / PAY-OUT
-  function addTransaction() {
+  // PAY-IN / PAY-OUT WITH VYAPAR-STYLE WHATSAPP RECEIPT
+  function sendPayInWhatsApp(tx) {
+    const partyObj = db.parties.find(p => p.name.toLowerCase() === (tx.party || "").toLowerCase());
+    const { bal } = tx.party ? getPartyFinancials(tx.party) : { bal: 0 };
+    const msg = encodeURIComponent(
+      `Greetings from BLUEIN BLACK™\nWe are pleased to have you as a valuable customer. Please find the details of your transaction.\n\nPayment-In: ₹${tx.amount.toFixed(2)}\nDate: ${tx.date}\nMode: ${tx.mode}${tx.party ? `\nCustomer: ${tx.party}\nCurrent Balance: ₹${Math.max(0, bal).toFixed(2)}` : ""}\n\nThanks for doing business with us.\nRegards,\nBLUEIN BLACK™ Acc Dept.`
+    );
+    const waNum = partyObj ? formatWaPhone(partyObj.phone) : "";
+    window.open(waNum ? `https://wa.me/${waNum}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank");
+  }
+
+  function addTransaction(sendWa = false) {
     const type = document.getElementById("txType").value;
     const date = document.getElementById("txDate").value;
     const party = document.getElementById("txParty").value;
@@ -1547,13 +1634,18 @@
     const note = document.getElementById("txNote").value.trim();
     if (!amount) return alert("Enter Amount");
 
-    db.transactions.unshift({ id: Date.now(), division: currentDivision, type, date, party, amount, mode, note });
+    const tx = { id: Date.now(), division: currentDivision, type, date, party, amount, mode, note };
+    db.transactions.unshift(tx);
     saveDB();
     document.getElementById("txAmount").value = "";
     document.getElementById("txNote").value = "";
     renderTransactions();
     renderParties();
     renderDashboard();
+
+    if (sendWa && type === "PAY_IN") {
+      sendPayInWhatsApp(tx);
+    }
   }
 
   function renderTransactions() {
@@ -1568,6 +1660,7 @@
           <td class="p-2.5 font-semibold">${t.party || ""} <span class="text-slate-500 font-normal">${t.note}</span></td>
           <td class="p-2.5 text-xs">${t.mode}</td>
           <td class="p-2.5 text-right font-bold">₹${t.amount.toFixed(2)}</td>
+          <td class="p-2.5 text-center">${t.type === 'PAY_IN' ? `<button onclick='sendPayInWhatsApp(${JSON.stringify(t)})' class="bg-emerald-600 text-white px-2 py-0.5 rounded text-xs">📲 WA</button>` : '-'}</td>
         </tr>
       `;
     }).join("");
@@ -1575,7 +1668,6 @@
     document.getElementById("sumOut").innerText = totalOut.toFixed(2);
   }
 
-  // GST MONTHLY REPORT (ONLY TAX INVOICES WITH GST)
   function renderGstReport() {
     const m = document.getElementById("gstMonth").value;
     const list = db.invoices.filter(i => i.docType !== "PROFORMA" && i.date.startsWith(m) && i.gstMode !== "NONE");

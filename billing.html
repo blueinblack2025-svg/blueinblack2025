@@ -1684,11 +1684,22 @@
         </div>
       </div>
 
-      <!-- LOGISTICS AWB / DESTINATION / MODE / PIECES / WEIGHT -->
-      <div id="logisticsFieldsBox" class="hidden grid md:grid-cols-5 gap-3 mb-4 bg-amber-50 p-3.5 rounded-lg border border-amber-300">
+      <!-- LOGISTICS PROVIDER (BB OPS INTERNAL ONLY — HIDDEN ON CUSTOMER INVOICE) + AWB / DESTINATION / MODE / PIECES / WEIGHT -->
+      <div id="logisticsFieldsBox" class="hidden grid md:grid-cols-6 gap-3 mb-4 bg-amber-50 p-3.5 rounded-lg border border-amber-300">
+        <div>
+          <label class="block text-xs font-bold text-amber-900 mb-1">Provider (BB OPS Internal)</label>
+          <select id="invProviderSelect" onchange="onProviderChange()" class="w-full border border-amber-400 rounded-lg px-3 py-2 text-sm font-bold bg-white">
+            <option value="">-- Select Provider --</option>
+            <option value="SHREE MARUTI">SHREE MARUTI</option>
+            <option value="SPEED AND SAFE">SPEED AND SAFE</option>
+            <option value="INDIA POST">INDIA POST</option>
+            <option value="DELHIVERY">DELHIVERY</option>
+            <option value="BB LOGISTIC">BB LOGISTIC</option>
+          </select>
+        </div>
         <div>
           <label class="block text-xs font-bold text-amber-900 mb-1">AWB / Docket Number *</label>
-          <input type="text" id="invAwbNo" placeholder="e.g. SM123456789" class="w-full border border-amber-400 rounded-lg px-3 py-2 text-sm font-bold uppercase bg-white" />
+          <input type="text" id="invAwbNo" oninput="lookupBbOpsBookingForProvider()" placeholder="e.g. SM123456789" class="w-full border border-amber-400 rounded-lg px-3 py-2 text-sm font-bold uppercase bg-white" />
         </div>
         <div>
           <label class="block text-xs font-bold text-amber-900 mb-1">Destination *</label>
@@ -2221,6 +2232,8 @@
   const BACKUP_LAST_TS_KEY = "bib_billing_last_backup_ts";
   const BACKUP_SNOOZE_KEY = "bib_billing_backup_snooze";
   const BACKUP_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000;
+  const BB_OPS_ONLINE_AWB_KEY = "bib_bb_ops_online_awb_v1";
+  const BB_OPS_STOCK_KEY = "bib_awb_stock_v2";
 
   const DEFAULT_BANK = {
     bankName: "KERALA GRAMIN BANK, PATHANAMTHITTA",
@@ -2256,6 +2269,59 @@
   document.getElementById("txDate").value = today;
   document.getElementById("gstMonth").value = today.slice(0, 7);
   document.getElementById("stmtMonth").value = today.slice(0, 7);
+
+  // NEW UPDATION: BB OPS Provider Lookup (Internal only; never printed on customer invoice)
+  function getBbOpsBookingRecords() {
+    try {
+      const online = JSON.parse(localStorage.getItem(BB_OPS_ONLINE_AWB_KEY) || "[]");
+      return Array.isArray(online) ? online : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function applyBbOpsRecordToForm(rec) {
+    if (!rec) return;
+    const awbInput = document.getElementById("invAwbNo");
+    const destInput = document.getElementById("invDest");
+    const partyInput = document.getElementById("invPartyName");
+    const phoneInput = document.getElementById("invPartyPhone");
+    const piecesSelect = document.getElementById("invPieces");
+
+    if (awbInput && rec.awb) awbInput.value = String(rec.awb).toUpperCase();
+    if (destInput && rec.to && !destInput.value.trim()) destInput.value = rec.to;
+    if (partyInput && rec.receiver && rec.receiver !== "Receiver" && !partyInput.value.trim()) partyInput.value = rec.receiver;
+    if (phoneInput && rec.contact && rec.contact !== "-" && !phoneInput.value.trim()) phoneInput.value = rec.contact;
+    if (piecesSelect && rec.qty) {
+      const qNum = String(parseInt(rec.qty, 10) || 1);
+      if ([...piecesSelect.options].some(o => o.value === qNum)) piecesSelect.value = qNum;
+    }
+    updateLivePrevBalance();
+  }
+
+  function onProviderChange() {
+    const prov = (document.getElementById("invProviderSelect")?.value || "").trim().toUpperCase();
+    if (!prov) return;
+    const records = getBbOpsBookingRecords();
+    const matched = records.find(r => {
+      const s = `${r.partner || ""} ${r.serviceLabel || ""}`.toUpperCase();
+      if (prov === "SHREE MARUTI") return s.includes("MARUTI");
+      if (prov === "SPEED AND SAFE") return s.includes("GOKULAM") || s.includes("SPEED");
+      if (prov === "INDIA POST") return s.includes("INDIA POST") || s.includes("IP");
+      if (prov === "DELHIVERY") return s.includes("DELHIVERY") || s.includes("DLV");
+      if (prov === "BB LOGISTIC") return s.includes("BB") || s.includes("LOGISTIC") || s.includes("AIR") || s.includes("DAAKIA");
+      return false;
+    });
+    if (matched) applyBbOpsRecordToForm(matched);
+  }
+
+  function lookupBbOpsBookingForProvider() {
+    const awbVal = (document.getElementById("invAwbNo")?.value || "").trim().toLowerCase();
+    if (!awbVal) return;
+    const records = getBbOpsBookingRecords();
+    const rec = records.find(r => String(r.awb || "").trim().toLowerCase() === awbVal);
+    if (rec) applyBbOpsRecordToForm(rec);
+  }
 
   function checkBackupReminder() {
     const banner = document.getElementById("bibBackupBanner");
@@ -3327,6 +3393,7 @@
       gstMode: hasTax ? stateMode : "NONE", invNo: document.getElementById("invNo").value.trim(), date: document.getElementById("invDate").value,
       partyName, partyPhone: document.getElementById("invPartyPhone").value.trim(), partyGst, partyAddr: document.getElementById("invPartyAddr").value.trim(),
       payMode: effectivePayMode, isPaidChecked: (received >= grandTotal && grandTotal > 0),
+      provider: document.getElementById("invProviderSelect")?.value || "",
       awbNo: document.getElementById("invAwbNo").value.trim().toUpperCase(), dest: document.getElementById("invDest").value.trim(),
       transportMode: document.getElementById("invTransportMode").value, pieces: document.getElementById("invPieces").value,
       carrierWeight: document.getElementById("invCarrierWeight").value.trim(),
@@ -3387,6 +3454,7 @@
     document.getElementById("invPartyPhone").value = "";
     document.getElementById("invPartyGst").value = "";
     document.getElementById("invPartyAddr").value = "";
+    if (document.getElementById("invProviderSelect")) document.getElementById("invProviderSelect").value = "";
     document.getElementById("invAwbNo").value = "";
     document.getElementById("invDest").value = "";
     document.getElementById("invPieces").value = "1";
@@ -3421,6 +3489,7 @@
     document.getElementById("invPartyPhone").value = inv.partyPhone;
     document.getElementById("invPartyGst").value = inv.partyGst;
     document.getElementById("invPartyAddr").value = inv.partyAddr;
+    if (document.getElementById("invProviderSelect")) document.getElementById("invProviderSelect").value = inv.provider || "";
     document.getElementById("invAwbNo").value = inv.awbNo || "";
     document.getElementById("invDest").value = inv.dest || "";
     document.getElementById("invPieces").value = inv.pieces || "1";

@@ -3286,7 +3286,7 @@
 
       function buildTrackingLink(awb) {
         const clean = encodeURIComponent(String(awb || "").trim());
-        return `track.html?awb=${clean}&partner=auto`;
+        return `track.html?awb=${clean}`;
       }
 
       // B&B HOLDING OPERATION FOLDER HANDLER
@@ -3422,7 +3422,7 @@
             `Enter your <strong>AWB / Consignment Number</strong> to open the tracking link (${escHtml(UNIFIED_LABEL)}):` +
             `<div class="zami-ticket-form" style="margin-top:8px;">` +
               `<input type="text" id="zamiAwbInput" placeholder="Enter Consignment / AWB Number *" onkeydown="if(event.key==='Enter') submitZamiCourierTrack()" />` +
-              `<button type="button" class="zami-pill-btn gold" style="justify-content:center;" onclick="submitZamiCourierTrack()">Open Tracking Link &rarr;</button>` +
+              `<button type="button" class="zami-pill-btn gold" style="justify-content:center;" onclick="submitZamiCourierTrack()">Track Shipment &rarr;</button>` +
             `</div>`
           );
         } else if (type === "rates") {
@@ -3467,24 +3467,32 @@
         }
       };
 
-      window.submitZamiCourierTrack = function () {
-        const awb = (document.getElementById("zamiAwbInput")?.value || "").trim();
-        if (!awb) { alert("Please enter a valid Consignment / AWB Number."); return; }
-        addZamiUserBubble(`AWB: ${awb}`);
-        const href = buildTrackingLink(awb);
-        zamiBotReplyWithTyping(
-          `Tracking link ready for AWB <strong>${escHtml(awb)}</strong> (${escHtml(UNIFIED_LABEL)}):` +
-          `<div class="zami-action-row"><a href="${escHtml(href)}" class="zami-pill-btn gold">Open Tracking Page &rarr;</a></div>`
-        );
+      function zamiTrack(awb) {
+        if (!/^[a-z0-9-]{6,30}$/i.test(awb) || !/\d/.test(awb)) { addZamiBotHtml("Please enter a valid AWB / Consignment number."); return; }
         zamiState = "idle";
+        window.location.assign(buildTrackingLink(awb));
+      }
+      window.submitZamiCourierTrack = function () {
+        const fields = document.querySelectorAll('#zamiAwbInput');
+        zamiTrack((fields[fields.length-1]?.value || '').trim());
       };
-
-      window.handleRateZoneChoice = function (zone) {
-        zamiRateZone = zone;
-        zamiState = "awaiting_rate_specs";
-        addZamiUserBubble(zone);
-        zamiBotReplyWithTyping(`Please share pickup/destination details and approximate weight for <strong>${escHtml(zone)}</strong>.`);
+      function zamiContact(print, message) {
+        const wa = print ? '918891888040' : '917592888789';
+        return `<div class="zami-action-row"><a class="zami-pill-btn wa" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(message)}">WhatsApp Team</a><a class="zami-pill-btn gold" href="mailto:info@blueinblack.in?subject=${encodeURIComponent(print?'Printing enquiry':'Shipping enquiry')}&amp;body=${encodeURIComponent(message)}">Email Team</a></div>`;
+      }
+      function zamiRates(zone, lang) {
+        zamiRateZone = zone; zamiState = 'idle';
+        const ml = lang === 'ml', mg = lang === 'mg';
+        if(zone === 'Inside Kerala') {
+          zamiBotReplyWithTyping((ml ? 'കേരളത്തിനുള്ളിലെ നിരക്കുകൾ: ഡോക്യുമെന്റ് ₹50/kg, നോൺ ഡോക്യുമെന്റ് ₹60/kg. ബൾക്ക് പാർസലുകൾക്ക് പ്രത്യേക ഡിസ്കൗണ്ട് ലഭ്യമാണ്.' : mg ? 'Kerala yil DOX ₹50/kg, NON-DOX ₹60/kg. Bulk parcelinu special discount undu.' : 'Inside Kerala: <strong>DOX ₹50/kg • NON-DOX ₹60/kg</strong>. Special discounts for bulk parcels.') + zamiContact(false,'Inside Kerala shipping enquiry')); return;
+        }
+        zamiBotReplyWithTyping((ml ? 'നിരക്ക് actual weight, volumetric weight, PIN/postal code, ദൂരം എന്നിവ അനുസരിച്ചാണ്. കൃത്യമായ നിരക്കിന് വിവരങ്ങൾ നൽകുക.' : mg ? 'Rate actual weight, volumetric weight, PIN code, distance anusarichaanu. Details nalkuka.' : 'Rates depend on actual weight, volumetric weight, destination PIN/postal code and distance. Please provide details for a quotation.') + `<form class="zami-ticket-form" onsubmit="event.preventDefault(); zamiQuote(this)"><input name="zone" type="hidden" value="${escHtml(zone)}"><input name="pickup" required placeholder="Pickup PIN / location"><input name="destination" required placeholder="Destination country / PIN / postal code"><input name="weight" required type="number" min="0.01" step="any" placeholder="Actual weight (kg)"><input name="dimensions" placeholder="L × W × H (cm)"><input name="contents" required placeholder="Parcel contents / DOX or NON-DOX"><input name="contact" required placeholder="Contact number"><button class="zami-pill-btn gold" type="submit">Prepare quotation enquiry</button></form>`);
+      }
+      window.zamiQuote = function(form) {
+        const msg = Array.from(new FormData(form)).map(([k,v])=>k+': '+v).join('\n');
+        addZamiBotHtml('Your enquiry is ready. Choose how to send it to our team.'+zamiContact(false,msg));
       };
+      window.handleRateZoneChoice = function(zone) { addZamiUserBubble(zone); zamiRates(zone,'en'); };
 
       window.submitZamiComplaintTicket = async function () {
         const name = (document.getElementById("zamiTktName")?.value || "").trim();
@@ -3521,21 +3529,22 @@
         input.value = "";
         const lower = text.toLowerCase();
 
-        if (zamiState === "awaiting_awb" || (/^[a-z0-9]{6,22}$/i.test(text) && /\d/.test(text))) {
-          const href = buildTrackingLink(text);
-          zamiBotReplyWithTyping(
-            `Tracking link ready for AWB <strong>${escHtml(text)}</strong>:` +
-            `<div class="zami-action-row"><a href="${escHtml(href)}" class="zami-pill-btn gold">Open Tracking Page &rarr;</a></div>`
-          );
-          zamiState = "idle";
-          return;
+        const lang = /[\u0D00-\u0D7F]/.test(text) ? 'ml' : /ethra|aanu|undo|venam|ayakkan|cheyy|engane|evide|lekku|kittumo|nalla/i.test(text) ? 'mg' : 'en';
+        const say = (en,ml,mg) => lang==='ml'?ml:lang==='mg'?mg:en;
+        if (/complaint|ticket|issue|പരാതി|complaint/i.test(text)) { zamiSelectOption('issue'); return; }
+        if ((zamiState === 'awaiting_awb' && /^[a-z0-9-]+$/i.test(text)) || (/^[a-z0-9-]{6,30}$/i.test(text) && /\d/.test(text))) { zamiTrack(text); return; }
+        const awb = text.match(/(?:awb|tracking|consignment|track)\s*(?:number|no)?\s*[:#-]?\s*([a-z0-9-]{6,30})/i);
+        if(awb && /\d/.test(awb[1])) { zamiTrack(awb[1]); return; }
+        if (/track|awb|consignment|ട്രാക്ക്/i.test(text)) { zamiSelectOption('track'); return; }
+        if (/branch|address|location|സ്ഥലം|evide/i.test(text)) { zamiSelectOption('branch'); return; }
+        if (/print|dtf|sublimation|uniform|jersey|mug|gift|card|t.?shirt|പ്രിന്റ|ജേഴ്സി|യൂണിഫോം/i.test(text) || zamiState==='awaiting_print_details') {
+          zamiState='idle'; zamiBotReplyWithTyping(say('We offer DTF, sublimation, jerseys, uniforms, mugs, ID cards and custom gifts. Price depends on product, size and quantity. Please share your requirements with our printing team.','DTF, സബ്ലിമേഷൻ, ജേഴ്സി, യൂണിഫോം, മഗ്, ID കാർഡ്, കസ്റ്റം ഗിഫ്റ്റുകൾ ലഭ്യമാണ്. വില ഉൽപ്പന്നം, സൈസ്, എണ്ണം എന്നിവ അനുസരിച്ചാണ്.','DTF, sublimation, jersey, uniform, mug, ID card, gifts available aanu. Rate size, quantity anusarichaanu.')+zamiContact(true,text)); return;
         }
-        if (lower.includes("rate") || lower.includes("price")) { zamiSelectOption("rates"); return; }
-        if (lower.includes("print") || lower.includes("dtf") || lower.includes("uniform")) { zamiSelectOption("printing"); return; }
-        if (lower.includes("ticket") || lower.includes("issue") || lower.includes("complaint")) { zamiSelectOption("issue"); return; }
-        if (lower.includes("branch") || lower.includes("address") || lower.includes("location")) { zamiSelectOption("branch"); return; }
-
-        zamiBotReplyWithTyping(`Ask me for a <strong>tracking link</strong>, <strong>shipping rates</strong>, <strong>printing quote</strong>, or <strong>support ticket</strong>.`);
+        if (/international|abroad|uae|dubai|uk\b|usa|qatar|saudi|വിദേശ|ഗൾഫ്/i.test(text)) { zamiRates('International',lang); return; }
+        if (/outside kerala|rest of india|delhi|mumbai|bangalore|bengaluru|chennai|കേരളത്തിന് പുറത്ത്|keralathinu purath/i.test(text)) { zamiRates('Rest of India',lang); return; }
+        if (/kerala|കേരള/i.test(text)) { zamiRates('Inside Kerala',lang); return; }
+        if (/rate|price|courier|shipping|parcel|logistic|വില|നിരക്ക്|കൊറിയർ|പാർസൽ|ethra/i.test(text)) { zamiSelectOption('rates'); return; }
+        zamiBotReplyWithTyping(say('I can help with printing, courier rates, tracking and complaints. For other questions, please contact our team.','പ്രിന്റിംഗ്, കൊറിയർ നിരക്ക്, ട്രാക്കിംഗ്, പരാതി എന്നിവയിൽ സഹായിക്കാം. മറ്റു ചോദ്യങ്ങൾക്ക് ടീമുമായി ബന്ധപ്പെടുക.','Printing, courier rate, tracking, complaint ennivayil help cheyyam.')+zamiContact(false,text));
       };
 
       /* Lightbox & Quotes */

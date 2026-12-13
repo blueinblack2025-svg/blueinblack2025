@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BLUEIN BLACK | GST Billing & Accounts</title>
+  <title>BLUEIN BLACK™ | GST Billing & Accounts</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -32,7 +32,7 @@
 <div id="loginModal" class="fixed inset-0 bg-slate-900/90 z-50 flex items-center justify-center p-4">
   <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center">
     <div class="w-14 h-14 bg-slate-900 text-white rounded-xl flex items-center justify-center mx-auto mb-3 font-extrabold text-xl">BB</div>
-    <h2 class="text-xl font-bold text-slate-900">BLUEIN BLACK</h2>
+    <h2 class="text-xl font-bold text-slate-900">BLUEIN BLACK<sup class="text-[10px] font-bold ml-0.5">TM</sup></h2>
     <p class="text-xs text-slate-500 mb-5">GST Billing & Accounting Portal</p>
     <input type="password" id="pinInput" placeholder="Enter PIN (2026)" class="w-full border border-slate-300 rounded-lg px-4 py-3 text-center text-lg tracking-widest mb-4 focus:outline-none focus:border-blue-600" />
     <button onclick="login()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition">Unlock Portal</button>
@@ -50,7 +50,7 @@
       <img id="navLogoImg" src="" alt="" class="h-10 w-auto rounded bg-white p-0.5 hidden" />
       <div id="navLogoBadge" class="bg-blue-600 px-3 py-1.5 rounded-lg font-extrabold tracking-wide text-sm">BB HOLDING</div>
       <div>
-        <h1 class="font-bold text-base leading-tight">BLUEIN BLACK</h1>
+        <h1 class="font-bold text-base leading-tight">BLUEIN BLACK<sup class="text-[10px] font-bold ml-0.5">TM</sup></h1>
         <p class="text-[11px] text-slate-400">GSTIN: 32BEVPMN4252C1ZK | Pathanamthitta</p>
       </div>
     </div>
@@ -234,7 +234,7 @@
     </div>
   </section>
 
-  <!-- TAB 2: INVOICES LIST (WITH WALK-IN vs CREDIT FILTER & EDIT) -->
+  <!-- TAB 2: INVOICES LIST -->
   <section id="historyTab" class="tab-content hidden bg-white p-5 rounded-xl shadow-sm border">
     <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
       <div>
@@ -422,13 +422,13 @@
   <!-- PROFESSIONAL A4 SHEET -->
   <div id="printArea" class="a4-preview text-slate-900 flex flex-col justify-between">
     <div>
-      <!-- TOP HEADER WITH LOGO -->
+      <!-- TOP HEADER WITH LOGO & BLUEIN BLACK TM -->
       <div class="flex justify-between items-start border-b-2 border-slate-900 pb-4">
         <div class="flex items-start gap-3">
           <img id="pInvoiceLogo" src="" alt="BLUEIN BLACK" class="h-16 w-auto object-contain hidden" />
           <div>
             <div class="text-[11px] font-bold tracking-widest text-blue-700 uppercase">BB HOLDING</div>
-            <h1 class="text-2xl font-extrabold tracking-tight text-slate-900" id="pDivTitle">BLUEIN BLACK</h1>
+            <h1 class="text-2xl font-extrabold tracking-tight text-slate-900" id="pDivTitle">BLUEIN BLACK<sup class="text-xs font-extrabold ml-0.5">TM</sup></h1>
             <p class="text-xs text-slate-600 mt-0.5">Kairali Building, Ring Road (Sreevalsam Road), Pathanamthitta, Kerala - 689645</p>
             <p class="text-xs font-semibold text-slate-800 mt-1" id="pContactLine">Ph / WhatsApp: +91 8891 888 040 | Web: https://blueinblack.in</p>
             <p id="pCompanyGstBadge" class="text-xs font-extrabold text-slate-900 mt-1 bg-slate-100 inline-block px-2 py-0.5 rounded">GSTIN: 32BEVPMN4252C1ZK</p>
@@ -520,7 +520,7 @@
         <div>2. Subject to Pathanamthitta Jurisdiction. Computer generated invoice.</div>
       </div>
       <div class="text-right">
-        <div class="font-bold text-slate-900 mb-8">For BLUEIN BLACK (BB Holding)</div>
+        <div class="font-bold text-slate-900 mb-8">For BLUEIN BLACK™ (BB Holding)</div>
         <div class="border-t border-slate-400 pt-1 text-slate-600">Authorized Signatory</div>
       </div>
     </div>
@@ -627,7 +627,6 @@
     document.getElementById("activeDivBadge").innerText = div === "PRINTING" ? "BLUEIN BLACK PRINTING" : "BLUEIN BLACK LOGISTICS";
     document.querySelectorAll(".divText").forEach(el => el.innerText = div);
 
-    // Show/Hide Logistics AWB Box
     if (div === "LOGISTICS") {
       document.getElementById("logisticsFieldsBox").classList.remove("hidden");
     } else {
@@ -670,7 +669,6 @@
     recalcTotals();
   }
 
-  // ITEMS
   function addItem() {
     const name = document.getElementById("itemName").value.trim();
     const hsn = document.getElementById("itemHsn").value.trim();
@@ -704,7 +702,6 @@
     saveDB(); renderItems(); refreshDropdowns();
   }
 
-  // PARTIES
   function addParty() {
     const name = document.getElementById("pName").value.trim();
     const phone = document.getElementById("pPhone").value.trim();
@@ -744,7 +741,7 @@
   }
 
   function sharePartySummary(name, phone, billed, paid, bal) {
-    const msg = `*BLUEIN BLACK - Credit Ledger Summary*%0AParty: *${name}*%0ATotal Billed: ₹${billed.toFixed(2)}%0ATotal Paid: ₹${paid.toFixed(2)}%0A*Balance Due: ₹${bal.toFixed(2)}*%0A%0ABook & Track Online: https://blueinblack.in`;
+    const msg = `*BLUEIN BLACK™ - Credit Ledger Summary*%0AParty: *${name}*%0ATotal Billed: ₹${billed.toFixed(2)}%0ATotal Paid: ₹${paid.toFixed(2)}%0A*Balance Due: ₹${bal.toFixed(2)}*%0A%0ABook & Track Online: https://blueinblack.in`;
     const digits = (phone || "").replace(/\D/g, "");
     const waNum = digits.length === 10 ? "91" + digits : digits;
     window.open(waNum ? `https://wa.me/${waNum}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank");
@@ -758,7 +755,6 @@
     const divItems = db.items.filter(i => i.division === currentDivision);
     document.getElementById("quickItemPicker").innerHTML = `<option value="">⚡ Quick Pick Saved Item...</option>` + divItems.map(i => `<option value="${i.id}">${i.name} - ₹${i.rate} (${i.gst}% GST)</option>`).join("");
     
-    // Update Datalist for "BB" Auto-Suggest
     document.getElementById("itemSuggestionsList").innerHTML = divItems.map(i => `<option value="${i.name}">₹${i.rate} | GST ${i.gst}%</option>`).join("");
   }
 
@@ -775,7 +771,6 @@
     recalcTotals();
   }
 
-  // INVOICE ROWS
   function addInvoiceRow(item = { name: "", hsn: "", qty: 1, rate: 0, gst: 18 }) {
     const tbody = document.getElementById("invoiceRows");
     const tr = document.createElement("tr");
@@ -819,7 +814,7 @@
   }
 
   function recalcTotals() {
-    const gstMode = document.getElementById("invGstMode").value; // KERALA, IGST, NONE
+    const gstMode = document.getElementById("invGstMode").value;
     let sub = 0, totalTax = 0;
 
     document.querySelectorAll("#invoiceRows tr").forEach((tr, idx) => {
@@ -980,12 +975,12 @@
 
   function openPrintPreview(inv) {
     applyLogo();
-    document.getElementById("pDivTitle").innerText = inv.division === "PRINTING" ? "BLUEIN BLACK PRINTING" : "BLUEIN BLACK LOGISTICS";
+    // ALWAYS BLUEIN BLACK TM FOR BOTH PRINTING & LOGISTICS
+    document.getElementById("pDivTitle").innerHTML = 'BLUEIN BLACK<sup class="text-xs font-extrabold ml-0.5">TM</sup>';
     document.getElementById("pContactLine").innerText = inv.division === "PRINTING"
       ? "Ph / WhatsApp: +91 8891 888 040 | Web: https://blueinblack.in"
       : "Ph / WhatsApp: +91 7592 888 789 | Tracking: https://blueinblack.in/track.html";
 
-    // Handle GST vs Non-GST Title
     if (inv.gstMode === "NONE") {
       document.getElementById("pDocTitle").innerText = "Invoice / Estimate";
       document.getElementById("pCompanyGstBadge").classList.add("hidden");
@@ -1005,7 +1000,6 @@
     document.getElementById("pCustGst").innerText = inv.partyGst ? "GSTIN: " + inv.partyGst : "";
     document.getElementById("pPayStatus").innerText = inv.payMode.replace("_", " ");
 
-    // Logistics AWB Strip
     if (inv.division === "LOGISTICS" && (inv.awbNo || inv.dest)) {
       document.getElementById("pLogisticsStrip").classList.remove("hidden");
       document.getElementById("pAwb").innerText = inv.awbNo || "-";
@@ -1125,7 +1119,6 @@
     }).join("");
   }
 
-  // PAY-IN / PAY-OUT
   function addTransaction() {
     const type = document.getElementById("txType").value;
     const date = document.getElementById("txDate").value;
@@ -1162,7 +1155,6 @@
     document.getElementById("sumOut").innerText = totalOut.toFixed(2);
   }
 
-  // GST MONTHLY REPORT (ONLY GST BILLS)
   function renderGstReport() {
     const m = document.getElementById("gstMonth").value;
     const list = db.invoices.filter(i => i.date.startsWith(m) && i.gstMode !== "NONE");

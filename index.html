@@ -2024,7 +2024,7 @@
 
     .bb-ops-kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 8px;
       margin-bottom: 12px;
     }
@@ -3143,6 +3143,21 @@
             <div class="bb-ops-kpi-sub">Alert below 10</div>
           </div>
           <div class="bb-ops-kpi">
+            <div class="bb-ops-kpi-lbl">INDIA POST</div>
+            <div id="bbOpsCntIndiaPost" class="bb-ops-kpi-val">0</div>
+            <div class="bb-ops-kpi-sub">Available stock</div>
+          </div>
+          <div class="bb-ops-kpi">
+            <div class="bb-ops-kpi-lbl">DELHIVERY</div>
+            <div id="bbOpsCntDelhivery" class="bb-ops-kpi-val">0</div>
+            <div class="bb-ops-kpi-sub">Available stock</div>
+          </div>
+          <div class="bb-ops-kpi">
+            <div class="bb-ops-kpi-lbl">BB LOGISTIC</div>
+            <div id="bbOpsCntBbLogistic" class="bb-ops-kpi-val">0</div>
+            <div class="bb-ops-kpi-sub">Available stock</div>
+          </div>
+          <div class="bb-ops-kpi">
             <div class="bb-ops-kpi-lbl">Premium Sticker</div>
             <div id="bbOpsCntPremium" class="bb-ops-kpi-val">0</div>
             <div id="bbOpsPremiumBreakdown" class="bb-ops-kpi-sub">119 (PTA): 0 · 738 (APA): 0</div>
@@ -3156,7 +3171,7 @@
 
         <div class="bb-ops-form-grid">
           <div>
-            <label>Category</label>
+            <label>Category / Provider</label>
             <select id="bbOpsCarrierSel" onchange="bbOpsToggleFranchisee()">
               <option value="Sree Gokulam Speed & Safe">Sree Gokulam Speed &amp; Safe</option>
               <option value="Shree Maruti">Shree Maruti</option>
@@ -3164,6 +3179,9 @@
               <option value="COMPANY (F119)">COMPANY (F119)</option>
               <option value="COMPANY (F738)">COMPANY (F738)</option>
               <option value="COMPANY (LG)">COMPANY (LG)</option>
+              <option value="INDIA POST">INDIA POST</option>
+              <option value="DELHIVERY">DELHIVERY</option>
+              <option value="BB LOGISTIC">BB LOGISTIC</option>
               <option value="Premium Sticker">Premium Sticker</option>
               <option value="Atlantics">Atlantics</option>
             </select>
@@ -3210,6 +3228,9 @@
                 <option value="COMPANY (F119)">COMPANY (F119)</option>
                 <option value="COMPANY (F738)">COMPANY (F738)</option>
                 <option value="COMPANY (LG)">COMPANY (LG)</option>
+                <option value="INDIA POST">INDIA POST</option>
+                <option value="DELHIVERY">DELHIVERY</option>
+                <option value="BB LOGISTIC">BB LOGISTIC</option>
                 <option value="Premium Sticker">Premium Sticker</option>
                 <option value="Atlantics">Atlantics</option>
               </select>
@@ -3466,6 +3487,9 @@
         const f119Left = availCount("COMPANY (F119)");
         const f738Left = availCount("COMPANY (F738)");
         const lgLeft = availCount("COMPANY (LG)");
+        const indiaPostLeft = availCount("INDIA POST");
+        const delhiveryLeft = availCount("DELHIVERY");
+        const bbLogisticLeft = availCount("BB LOGISTIC");
 
         const prem119Left = opsStock.filter(x => x.carrier === "Premium Sticker" && x.franchisee === "119 (PTA)" && x.status === "AVAILABLE").length;
         const prem738Left = opsStock.filter(x => x.carrier === "Premium Sticker" && x.franchisee === "738 (APA)" && x.status === "AVAILABLE").length;
@@ -3476,6 +3500,9 @@
         document.getElementById("bbOpsCntF119").innerText = f119Left;
         document.getElementById("bbOpsCntF738").innerText = f738Left;
         document.getElementById("bbOpsCntLg").innerText = lgLeft;
+        document.getElementById("bbOpsCntIndiaPost").innerText = indiaPostLeft;
+        document.getElementById("bbOpsCntDelhivery").innerText = delhiveryLeft;
+        document.getElementById("bbOpsCntBbLogistic").innerText = bbLogisticLeft;
         document.getElementById("bbOpsCntPremium").innerText = prem119Left + prem738Left;
         document.getElementById("bbOpsPremiumBreakdown").innerText = `119 (PTA): ${prem119Left} · 738 (APA): ${prem738Left}`;
         document.getElementById("bbOpsCntUsed").innerText = opsStock.filter(x => x.status === "USED").length;

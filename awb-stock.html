@@ -6,7 +6,7 @@
   <title>BLUEIN BLACK Logistics | AWB & Docket Stock Manager</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; padding: 16px; }
-    .wrap { max-width: 1120px; margin: auto; }
+    .wrap { max-width: 1200px; margin: auto; }
     .top { background: #0f172a; color: #fff; padding: 16px 20px; border-radius: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
     .sticky-critical-alert {
       display: none;
@@ -32,7 +32,7 @@
       margin-top: 10px;
       font-weight: 700;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 14px; }
     .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; }
     .stat-num { font-size: 24px; font-weight: 800; margin-top: 4px; }
     .sub-tag { font-size: 11px; font-weight: 700; color: #475569; margin-top: 4px; }
@@ -68,7 +68,7 @@
   <!-- Sree Gokulam Speed & Safe (< 25) Persistent Screen Alert until stock updated -->
   <div id="gokulamPersistentAlert" class="sticky-critical-alert"></div>
 
-  <!-- Shree Maruti (< 10) & Shree Maruti Fast Track (< 4) Alerts -->
+  <!-- Other Threshold Alerts (< 60 F119/F738, < 10 Maruti/LG, < 4 Fast Track) -->
   <div id="otherAlertsBox" class="other-alert"></div>
 
   <div class="grid">
@@ -88,6 +88,21 @@
       <div class="sub-tag">Alert shown when available stock is below 4</div>
     </div>
     <div class="card">
+      <div style="font-size:12px;color:#64748b;">COMPANY (F119) (Alert &lt; 60)</div>
+      <div id="cntCompF119" class="stat-num">0</div>
+      <div class="sub-tag">Alert shown when available stock is below 60</div>
+    </div>
+    <div class="card">
+      <div style="font-size:12px;color:#64748b;">COMPANY (F738) (Alert &lt; 60)</div>
+      <div id="cntCompF738" class="stat-num">0</div>
+      <div class="sub-tag">Alert shown when available stock is below 60</div>
+    </div>
+    <div class="card">
+      <div style="font-size:12px;color:#64748b;">COMPANY (LG) (Alert &lt; 10)</div>
+      <div id="cntCompLg" class="stat-num">0</div>
+      <div class="sub-tag">Alert shown when available stock is below 10</div>
+    </div>
+    <div class="card">
       <div style="font-size:12px;color:#64748b;">Premium Sticker (119 PTA / 738 APA)</div>
       <div id="cntPremium" class="stat-num">0</div>
       <div id="premiumBreakdown" class="sub-tag">119 (PTA): 0 · 738 (APA): 0</div>
@@ -103,11 +118,14 @@
     <div style="font-weight:800;font-size:15px;margin-bottom:10px;">+ Add AWB / Docket / Sticker Series</div>
     <div class="grid">
       <div>
-        <label>Courier / Sticker Category</label>
+        <label>Courier / Company / Sticker Category</label>
         <select id="carrierSel" onchange="toggleFranchiseeField()">
           <option value="Sree Gokulam Speed & Safe">Sree Gokulam Speed &amp; Safe</option>
           <option value="Shree Maruti">Shree Maruti</option>
           <option value="Shree Maruti Fast Track">Shree Maruti Fast Track</option>
+          <option value="COMPANY (F119)">COMPANY (F119)</option>
+          <option value="COMPANY (F738)">COMPANY (F738)</option>
+          <option value="COMPANY (LG)">COMPANY (LG)</option>
           <option value="Premium Sticker">Premium Sticker</option>
           <option value="Atlantics">Atlantics</option>
         </select>
@@ -121,7 +139,7 @@
       </div>
       <div>
         <label>Prefix (Optional)</label>
-        <input id="prefixInput" type="text" placeholder="e.g. SM / SG / FT / PS" />
+        <input id="prefixInput" type="text" placeholder="e.g. SM / SG / F119 / LG" />
       </div>
       <div>
         <label>Start Number (Series)</label>
@@ -152,6 +170,9 @@
           <option value="Sree Gokulam Speed & Safe">Sree Gokulam Speed &amp; Safe</option>
           <option value="Shree Maruti">Shree Maruti</option>
           <option value="Shree Maruti Fast Track">Shree Maruti Fast Track</option>
+          <option value="COMPANY (F119)">COMPANY (F119)</option>
+          <option value="COMPANY (F738)">COMPANY (F738)</option>
+          <option value="COMPANY (LG)">COMPANY (LG)</option>
           <option value="Premium Sticker">Premium Sticker</option>
           <option value="Atlantics">Atlantics</option>
         </select>
@@ -303,6 +324,9 @@
     const gokulamLeft = availByCarrier("Sree Gokulam Speed & Safe");
     const marutiLeft = availByCarrier("Shree Maruti");
     const fastTrackLeft = availByCarrier("Shree Maruti Fast Track");
+    const compF119Left = availByCarrier("COMPANY (F119)");
+    const compF738Left = availByCarrier("COMPANY (F738)");
+    const compLgLeft = availByCarrier("COMPANY (LG)");
 
     const prem119Left = stock.filter(x => x.carrier === "Premium Sticker" && x.franchisee === "119 (PTA)" && x.status === "AVAILABLE").length;
     const prem738Left = stock.filter(x => x.carrier === "Premium Sticker" && x.franchisee === "738 (APA)" && x.status === "AVAILABLE").length;
@@ -310,6 +334,9 @@
     document.getElementById("cntGokulam").innerText = gokulamLeft;
     document.getElementById("cntMaruti").innerText = marutiLeft;
     document.getElementById("cntFastTrack").innerText = fastTrackLeft;
+    document.getElementById("cntCompF119").innerText = compF119Left;
+    document.getElementById("cntCompF738").innerText = compF738Left;
+    document.getElementById("cntCompLg").innerText = compLgLeft;
     document.getElementById("cntPremium").innerText = prem119Left + prem738Left;
     document.getElementById("premiumBreakdown").innerText = `119 (PTA): ${prem119Left} · 738 (APA): ${prem738Left}`;
     document.getElementById("cntUsed").innerText = stock.filter(x => x.status === "USED").length;
@@ -323,8 +350,11 @@
       gokulamAlert.style.display = "none";
     }
 
-    // 2. Shree Maruti (< 10) & Shree Maruti Fast Track (< 4)
+    // 2. Other category alerts
     const msgs = [];
+    if (compF119Left < 60) msgs.push(`Low Stock Alert: COMPANY (F119) has ${compF119Left} left (minimum 60 required).`);
+    if (compF738Left < 60) msgs.push(`Low Stock Alert: COMPANY (F738) has ${compF738Left} left (minimum 60 required).`);
+    if (compLgLeft < 10) msgs.push(`Low Stock Alert: COMPANY (LG) has ${compLgLeft} left (below 10).`);
     if (marutiLeft < 10) msgs.push(`Low Stock Reminder: Shree Maruti has ${marutiLeft} left (below 10).`);
     if (fastTrackLeft < 4) msgs.push(`Low Stock Reminder: Shree Maruti Fast Track has ${fastTrackLeft} left (below 4).`);
 

@@ -1690,8 +1690,6 @@
           <label class="block text-xs font-bold text-amber-900 mb-1">Provider (BB OPS Internal)</label>
           <select id="invProviderSelect" onchange="onProviderChange()" class="w-full border border-amber-400 rounded-lg px-3 py-2 text-sm font-bold bg-white">
             <option value="">-- Select Provider --</option>
-            <option value="SHREE MARUTI">SHREE MARUTI</option>
-            <option value="SPEED AND SAFE">SPEED AND SAFE</option>
             <option value="INDIA POST">INDIA POST</option>
             <option value="DELHIVERY">DELHIVERY</option>
             <option value="BB LOGISTIC">BB LOGISTIC</option>
@@ -2300,8 +2298,6 @@
     const records = getBbOpsBookingRecords();
     const matched = records.find(r => {
       const s = `${r.partner || ""} ${r.serviceLabel || ""}`.toUpperCase();
-      if (prov === "SHREE MARUTI") return s.includes("MARUTI");
-      if (prov === "SPEED AND SAFE") return s.includes("GOKULAM") || s.includes("SPEED");
       if (prov === "INDIA POST") return s.includes("INDIA POST") || s.includes("IP");
       if (prov === "DELHIVERY") return s.includes("DELHIVERY") || s.includes("DLV");
       if (prov === "BB LOGISTIC") return s.includes("BB") || s.includes("LOGISTIC") || s.includes("AIR") || s.includes("DAAKIA");

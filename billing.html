@@ -20,11 +20,17 @@
     }
     .a5-landscape { width: 210mm; min-height: 148mm; background: white; padding: 6mm 8mm; margin: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.22); }
     .a4-portrait { width: 210mm; min-height: 297mm; background: white; padding: 12mm; margin: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.22); }
+    #printArea table { table-layout: fixed; width: 100%; line-height: 1.3; }
+    #printArea th, #printArea td { vertical-align: middle; }
+    #printArea .num { font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body class="text-slate-800">
 
 <datalist id="itemSuggestionsList"></datalist>
+
+<!-- TOAST -->
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden bg-slate-900 text-white text-sm font-semibold px-5 py-3 rounded-xl shadow-2xl max-w-md text-center"></div>
 
 <!-- QUICK ADD PARTY MODAL -->
 <div id="quickPartyModal" class="fixed inset-0 bg-slate-900/80 z-50 hidden flex items-center justify-center p-4">
@@ -273,7 +279,7 @@
             <input type="number" id="invDiscount" value="0" oninput="recalcTotals()" class="border border-amber-300 rounded px-2 py-1 w-24 text-right text-xs font-bold" />
           </div>
           <div class="flex justify-between text-xs text-slate-500">
-            <span>Auto Round-Off (&lt;0.50 drop / ≥0.50 +1):</span>
+            <span>Round-Off / Adjustment:</span>
             <span id="roundOffDisplay">0.00</span>
           </div>
           <div class="flex justify-between items-center text-base font-extrabold text-slate-900 pt-2 border-t">
@@ -283,6 +289,7 @@
               <input type="number" step="0.01" id="grandTotalInput" oninput="onManualGrandTotalChange()" class="border-2 border-blue-600 rounded px-2 py-1 w-32 text-right font-extrabold text-blue-900 bg-white" value="0.00" />
             </div>
           </div>
+          <div class="text-[10px] text-slate-500 text-right -mt-1">✏️ Total type cheythu maattaam — difference "Adjustment" aayi bill-il varum. Item maattiyaal auto total thirichu varum.</div>
 
           <div class="bg-emerald-50 border border-emerald-300 rounded-lg p-2.5 mt-2 space-y-2">
             <div class="flex items-center justify-between">
@@ -291,7 +298,7 @@
                 <span>✅ Payment Received</span>
               </label>
               <select id="invPayMode" class="border rounded px-2 py-1 text-xs bg-white font-semibold">
-                <option value="PAID_UPI">Mswipe QR / UPI</option>
+                <option value="PAID_UPI">Bank / UPI / Mswipe QR</option>
                 <option value="PAID_CASH">Cash</option>
                 <option value="CREDIT">Credit</option>
               </select>
@@ -335,7 +342,6 @@
         <button onclick="setHistFilter('CREDIT')" id="fltCredit" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900">📒 Credit</button>
         <button onclick="setHistFilter('WALKIN')" id="fltWalkin" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-900">🚶 Walk-in</button>
         <input type="text" id="searchInv" onkeyup="renderInvoices()" placeholder="Search bill, AWB or party..." class="border rounded-lg px-3 py-1.5 text-sm w-48" />
-        <button onclick="clearAllBillsReset1013()" class="bg-rose-100 hover:bg-rose-600 text-rose-800 hover:text-white border border-rose-300 px-3 py-1.5 rounded-lg text-xs font-bold transition">🗑️ Reset to 1013</button>
       </div>
     </div>
 
@@ -447,7 +453,7 @@
         <select id="txParty" class="w-full border rounded-lg px-3 py-2"><option value="">-- Select Party --</option></select>
         <input type="number" id="txAmount" placeholder="Amount (₹) *" class="w-full border rounded-lg px-3 py-2 font-bold" />
         <select id="txMode" class="w-full border rounded-lg px-3 py-2">
-          <option value="UPI / Mswipe QR">UPI / Mswipe QR</option>
+          <option value="UPI / Mswipe QR">Bank / UPI / Mswipe QR</option>
           <option value="Cash">Cash</option>
           <option value="Bank Transfer">Bank Transfer</option>
         </select>
@@ -464,9 +470,26 @@
           <span class="text-red-600">Total Out: ₹<span id="sumOut">0</span></span>
         </div>
       </div>
+
+      <!-- CASH vs BANK/UPI TOTALS -->
+      <div class="grid grid-cols-2 gap-3 mb-4">
+        <div class="border-2 border-amber-300 bg-amber-50 rounded-xl p-3">
+          <div class="text-xs font-extrabold text-amber-900 mb-1">💵 CASH TRANSACTIONS</div>
+          <div class="flex justify-between text-xs"><span class="text-slate-600">In</span><span class="font-bold text-emerald-700">₹<span id="cashIn">0.00</span></span></div>
+          <div class="flex justify-between text-xs"><span class="text-slate-600">Out</span><span class="font-bold text-red-600">₹<span id="cashOut">0.00</span></span></div>
+          <div class="flex justify-between text-sm font-extrabold border-t border-amber-300 mt-1 pt-1"><span>Net Cash</span><span>₹<span id="cashNet">0.00</span></span></div>
+        </div>
+        <div class="border-2 border-blue-300 bg-blue-50 rounded-xl p-3">
+          <div class="text-xs font-extrabold text-blue-900 mb-1">🏦 BANK / UPI TRANSACTIONS</div>
+          <div class="flex justify-between text-xs"><span class="text-slate-600">In</span><span class="font-bold text-emerald-700">₹<span id="bankIn">0.00</span></span></div>
+          <div class="flex justify-between text-xs"><span class="text-slate-600">Out</span><span class="font-bold text-red-600">₹<span id="bankOut">0.00</span></span></div>
+          <div class="flex justify-between text-sm font-extrabold border-t border-blue-300 mt-1 pt-1"><span>Net Bank / UPI</span><span>₹<span id="bankNet">0.00</span></span></div>
+        </div>
+      </div>
+
       <div class="overflow-x-auto">
         <table class="w-full text-left text-sm">
-          <thead><tr class="bg-slate-100 text-xs"><th class="p-2.5">Date</th><th class="p-2.5">Type</th><th class="p-2.5">Party / Note</th><th class="p-2.5">Mode</th><th class="p-2.5 text-right">Amount</th><th class="p-2.5 text-center">WhatsApp</th></tr></thead>
+          <thead><tr class="bg-slate-100 text-xs"><th class="p-2.5">Date</th><th class="p-2.5">Type</th><th class="p-2.5">Party / Note</th><th class="p-2.5 text-right bg-amber-100">Cash (₹)</th><th class="p-2.5 text-right bg-blue-100">Bank / UPI (₹)</th><th class="p-2.5 text-center">WhatsApp</th></tr></thead>
           <tbody id="txTableBody"></tbody>
         </table>
       </div>
@@ -481,7 +504,7 @@
         <input type="text" id="itemName" placeholder="Item Name (e.g. BB Kerala Express Courier)" class="w-full border rounded-lg px-3 py-2" />
         <div class="grid grid-cols-2 gap-2">
           <input type="text" id="itemHsn" placeholder="HSN (Blank if None)" class="w-full border rounded-lg px-3 py-2" />
-          <input type="text" id="itemUnit" placeholder="Unit (Pcs / Sqft / Kg / Trip)" value="Pcs" class="w-full border rounded-lg px-3 py-2" />
+          <select id="itemUnit" class="w-full border rounded-lg px-3 py-2 font-semibold"></select>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <input type="number" id="itemRate" placeholder="Sale Price (₹)" class="w-full border rounded-lg px-3 py-2" />
@@ -571,7 +594,7 @@
   <div class="max-w-4xl mx-auto mb-3 flex flex-wrap justify-between items-center gap-2 bg-white p-2.5 rounded-xl shadow">
     <span class="font-bold text-xs" id="modalPreviewTitle">A5 Landscape Preview</span>
     <div class="flex flex-wrap gap-1.5">
-      <button id="directWaChatBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg">📲 Direct Customer WhatsApp (Link + Copy Pic)</button>
+      <button id="directWaChatBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg">📲 WhatsApp (Bill Pic + Message)</button>
       <button id="copyImgBtn" class="bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-bold px-3 py-2 rounded-lg">🖼️ Copy / Save A5 Image</button>
       <button id="pdfShareBtn" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-lg">📄 Download PDF</button>
       <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-2 rounded-lg">🖨️ Print</button>
@@ -592,11 +615,11 @@
             <p id="pCompanyGstBadge" class="text-[9px] font-extrabold text-slate-900">GSTIN: 32BEVPMN4252C1ZK &nbsp;|&nbsp; State: 32-Kerala</p>
           </div>
         </div>
-        <div class="text-right text-[9.5px] leading-snug">
-          <div><span class="text-slate-500" id="pNoLabel">Invoice No.:</span> <strong id="pInvNo"></strong></div>
-          <div><span class="text-slate-500">Date:</span> <strong id="pInvDate"></strong></div>
-          <div><span class="text-slate-500">Supply:</span> <strong id="pSupply">32-Kerala</strong></div>
-          <div><span class="text-slate-500">Category:</span> <strong id="pB2Badge">B2C</strong></div>
+        <div class="text-[9.5px] leading-snug" style="min-width:150px">
+          <div class="flex justify-between gap-3"><span class="text-slate-500" id="pNoLabel">Invoice No.:</span> <strong id="pInvNo"></strong></div>
+          <div class="flex justify-between gap-3"><span class="text-slate-500">Date:</span> <strong id="pInvDate"></strong></div>
+          <div class="flex justify-between gap-3"><span class="text-slate-500">Supply:</span> <strong id="pSupply">32-Kerala</strong></div>
+          <div class="flex justify-between gap-3"><span class="text-slate-500">Category:</span> <strong id="pB2Badge">B2C</strong></div>
         </div>
       </div>
 
@@ -619,33 +642,36 @@
         </div>
       </div>
 
-      <table class="w-full border-collapse border border-slate-400 text-[9.5px] mt-1.5">
+      <table class="border-collapse border border-slate-400 text-[9.5px] mt-1.5">
         <thead id="pTableHead"></thead>
         <tbody id="pItemsBody"></tbody>
       </table>
 
-      <div id="pSummaryStrip" class="border-x border-b border-slate-400 bg-slate-50 px-2 py-1 text-[9.5px] flex flex-wrap justify-between items-center gap-2 font-bold">
-        <div>Taxable: ₹<span id="pSub">0.00</span></div>
-        <div id="pDiscBadge" class="hidden text-amber-800">Discount: -₹<span id="pDisc">0.00</span></div>
-        <div class="text-xs font-extrabold text-slate-900 bg-amber-200/70 px-2 py-0.5 rounded">Total: ₹<span id="pGrand">0.00</span></div>
-        <div class="text-emerald-800">Received: ₹<span id="pRec">0.00</span></div>
-        <div>Balance: ₹<span id="pBal">0.00</span></div>
-        <div id="pPrevBalWrap" class="hidden text-slate-600">Previous Bal: ₹<span id="pPrevBal">0.00</span></div>
-        <div id="pCurrDueWrap" class="hidden text-rose-700 font-extrabold">Current Balance: ₹<span id="pNetTotalDue">0.00</span></div>
+      <!-- SUMMARY STRIP (aligned grid cells) -->
+      <div id="pSummaryStrip" class="grid grid-flow-col auto-cols-fr gap-px bg-slate-400 border-x border-b border-slate-400 text-center">
+        <div id="cSub" class="bg-slate-50 px-1 py-1"><div id="pSubLbl" class="text-[7.5px] uppercase text-slate-500 font-semibold leading-tight">Taxable</div><div class="text-[10px] font-bold leading-tight num">₹<span id="pSub">0.00</span></div></div>
+        <div id="cTax" class="hidden bg-slate-50 px-1 py-1"><div class="text-[7.5px] uppercase text-slate-500 font-semibold leading-tight">GST</div><div class="text-[10px] font-bold leading-tight num">₹<span id="pTaxSum">0.00</span></div></div>
+        <div id="cDisc" class="hidden bg-slate-50 px-1 py-1"><div class="text-[7.5px] uppercase text-amber-700 font-semibold leading-tight">Discount</div><div class="text-[10px] font-bold leading-tight text-amber-800 num">-₹<span id="pDisc">0.00</span></div></div>
+        <div id="cAdj" class="hidden bg-slate-50 px-1 py-1"><div class="text-[7.5px] uppercase text-slate-500 font-semibold leading-tight">Round Off / Adj</div><div class="text-[10px] font-bold leading-tight num"><span id="pAdj">0.00</span></div></div>
+        <div id="cTotal" class="bg-amber-100 px-1 py-1"><div class="text-[7.5px] uppercase text-slate-700 font-bold leading-tight">Total</div><div class="text-[11px] font-extrabold leading-tight text-slate-900 num">₹<span id="pGrand">0.00</span></div></div>
+        <div id="cRec" class="bg-slate-50 px-1 py-1"><div id="pRecLbl" class="text-[7.5px] uppercase text-emerald-700 font-semibold leading-tight">Received</div><div class="text-[10px] font-bold leading-tight text-emerald-800 num">₹<span id="pRec">0.00</span></div></div>
+        <div id="cBal" class="bg-slate-50 px-1 py-1"><div class="text-[7.5px] uppercase text-slate-500 font-semibold leading-tight">Balance</div><div class="text-[10px] font-bold leading-tight num">₹<span id="pBal">0.00</span></div></div>
+        <div id="cPrev" class="hidden bg-slate-50 px-1 py-1"><div class="text-[7.5px] uppercase text-slate-500 font-semibold leading-tight">Previous Bal</div><div class="text-[10px] font-bold leading-tight num">₹<span id="pPrevBal">0.00</span></div></div>
+        <div id="cCurr" class="hidden bg-rose-50 px-1 py-1"><div class="text-[7.5px] uppercase text-rose-700 font-bold leading-tight">Current Balance</div><div class="text-[11px] font-extrabold leading-tight text-rose-700 num">₹<span id="pNetTotalDue">0.00</span></div></div>
       </div>
 
       <div id="pBottomGrid" class="grid grid-cols-12 gap-2 mt-1.5 items-stretch">
         <div class="col-span-7">
-          <table id="pTaxBreakupTable" class="w-full border-collapse border border-slate-400 text-[8.5px] text-right">
+          <table id="pTaxBreakupTable" class="border-collapse border border-slate-400 text-[8.5px] text-right">
             <thead>
               <tr class="bg-slate-100 font-bold text-slate-800">
                 <th class="border border-slate-400 p-1 text-left">HSN/SAC</th>
-                <th class="border border-slate-400 p-1">Taxable(₹)</th>
-                <th class="border border-slate-400 p-1" id="tbTax1Head">CGST %</th>
-                <th class="border border-slate-400 p-1" id="tbTax1AmtHead">CGST(₹)</th>
-                <th class="border border-slate-400 p-1" id="tbTax2Head">SGST %</th>
-                <th class="border border-slate-400 p-1" id="tbTax2AmtHead">SGST(₹)</th>
-                <th class="border border-slate-400 p-1">Total Tax</th>
+                <th class="border border-slate-400 p-1 text-right">Taxable(₹)</th>
+                <th class="border border-slate-400 p-1 text-right" id="tbTax1Head">CGST %</th>
+                <th class="border border-slate-400 p-1 text-right" id="tbTax1AmtHead">CGST(₹)</th>
+                <th class="border border-slate-400 p-1 text-right" id="tbTax2Head">SGST %</th>
+                <th class="border border-slate-400 p-1 text-right" id="tbTax2AmtHead">SGST(₹)</th>
+                <th class="border border-slate-400 p-1 text-right">Total Tax</th>
               </tr>
             </thead>
             <tbody id="pTaxBreakupBody"></tbody>
@@ -655,7 +681,7 @@
           </div>
         </div>
         <div class="col-span-5 border border-slate-400 rounded p-1.5 flex items-center gap-2 bg-white">
-          <img id="pPaymentQr" src="" alt="Scan & Pay QR" class="w-16 h-16 border border-slate-300 p-0.5 object-contain flex-shrink-0" />
+          <img id="pPaymentQr" src="" crossorigin="anonymous" alt="Scan & Pay QR" class="w-16 h-16 border border-slate-300 p-0.5 object-contain flex-shrink-0" />
           <div class="text-[8.5px] leading-snug text-slate-800">
             <div class="font-extrabold text-slate-900 border-b border-slate-200 pb-0.5 mb-0.5">Payment Mode: <span id="pPayModeLabel">BLUEIN BLACK</span></div>
             <div><strong>Bank:</strong> <span id="pBankName">KERALA GRAMIN BANK, PATHANAMTHITTA</span></div>
@@ -683,6 +709,9 @@
   const INV_PREFIX = "BBINV26-";
   const PRO_PREFIX = "BBPRO26-";
 
+  // Same unit list for BOTH Printing & Logistics
+  const UNIT_OPTIONS = ["Pcs", "Kg", "Grm", "Km", "Box", "Sqft", "Set", "Sheet", "Trip", "Ltr", "Mtr"];
+
   const DEFAULT_BANK = {
     bankName: "KERALA GRAMIN BANK, PATHANAMTHITTA",
     accNo: "40307131016105",
@@ -709,6 +738,7 @@
   let editingInvoiceId = null;
   let selectedWaParty = null;
   let salesChartInstance = null;
+  let manualTotal = false;   // true when user typed the TOTAL AMOUNT manually
   let db = { items: [], parties: [], invoices: [], transactions: [], logo: "", bank: { ...DEFAULT_BANK } };
 
   const today = new Date().toISOString().split("T")[0];
@@ -716,6 +746,33 @@
   document.getElementById("txDate").value = today;
   document.getElementById("gstMonth").value = today.slice(0, 7);
   document.getElementById("stmtMonth").value = today.slice(0, 7);
+
+  // ---------- helpers ----------
+  function showToast(msg, ms = 6000) {
+    const t = document.getElementById("toast");
+    t.innerText = msg;
+    t.classList.remove("hidden");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => t.classList.add("hidden"), ms);
+  }
+
+  function unitSelectHtml(unit, cls) {
+    const list = UNIT_OPTIONS.includes(unit) || !unit ? UNIT_OPTIONS : [...UNIT_OPTIONS, unit];
+    return `<select class="${cls}">` + list.map(u => `<option value="${u}" ${u === unit ? "selected" : ""}>${u}</option>`).join("") + `</select>`;
+  }
+
+  function fillItemUnitSelect() {
+    const sel = document.getElementById("itemUnit");
+    const cur = sel.value;
+    sel.innerHTML = UNIT_OPTIONS.map(u => `<option value="${u}">${u}</option>`).join("");
+    sel.value = cur && UNIT_OPTIONS.includes(cur) ? cur : (currentDivision === "LOGISTICS" ? "Kg" : "Pcs");
+  }
+
+  function setCell(id, show) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (show) el.classList.remove("hidden"); else el.classList.add("hidden");
+  }
 
   async function bootApp() {
     try {
@@ -731,6 +788,7 @@
       if (!db.bank) db.bank = { ...DEFAULT_BANK };
       document.getElementById("syncStatus").innerText = "● Local Mode";
     }
+    fillItemUnitSelect();
     loadBankInputs();
     applyLogo();
     setDivision("PRINTING");
@@ -964,48 +1022,85 @@
     return lines.join("\n");
   }
 
-  // SAME DIRECT WHATSAPP SETUP AS ARRIVAL & BOOKING (NO CONTACT SAVING NEEDED + TRACKING LINK + COPIES A5 IMAGE)
-  async function directSendCustomerWhatsApp(inv) {
-    const textMsg = buildVyaparStyleMessage(inv);
-    const waNum = formatWaPhone(inv.partyPhone);
+  // ---------- WHATSAPP WITH BILL PICTURE ----------
+  async function renderA5Blob() {
+    const element = document.getElementById("printArea");
+    const canvas = await html2canvas(element, { scale: 2.5, useCORS: true, backgroundColor: "#ffffff", scrollX: 0, scrollY: -window.scrollY });
+    return await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+  }
 
-    // 1. Copy A5 Bill Image to Clipboard (so user can Paste / Ctrl+V inside the opened chat)
-    try {
-      const element = document.getElementById("printArea");
-      if (element && navigator.clipboard && window.ClipboardItem) {
-        const canvas = await html2canvas(element, { scale: 2.5, useCORS: true });
-        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
-        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-      }
-    } catch (e) {}
+  function downloadBlob(blob, fileName) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = fileName;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }
 
-    // 2. Open Direct WhatsApp Chat to Customer Number (works without saving contact, includes tracking link)
+  // MOBILE  -> native share sheet with the bill PICTURE + message attached (choose customer / WhatsApp)
+  // DESKTOP -> opens customer's WhatsApp chat with message AND copies the bill picture (just press Ctrl+V)
+  async function shareBillOnWhatsApp(textMsg, phone, fileName) {
+    const waNum = formatWaPhone(phone);
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     const encoded = encodeURIComponent(textMsg);
-    const waUrl = isMobile
-      ? (waNum ? `whatsapp://send?phone=${waNum}&text=${encoded}` : `whatsapp://send?text=${encoded}`)
-      : (waNum ? `https://api.whatsapp.com/send?phone=${waNum}&text=${encoded}` : `https://api.whatsapp.com/send?text=${encoded}`);
+    const waUrl = waNum
+      ? `https://api.whatsapp.com/send?phone=${waNum}&text=${encoded}`
+      : `https://api.whatsapp.com/send?text=${encoded}`;
 
-    window.location.href = waUrl;
+    showToast("⏳ Bill picture ready aakunnu...", 3000);
+    const blobPromise = renderA5Blob();
+
+    if (isMobile) {
+      try {
+        const blob = await blobPromise;
+        const file = new File([blob], fileName, { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], text: textMsg });
+          return;
+        }
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+      }
+      // fallback on mobile: save picture + open chat with text
+      try { downloadBlob(await blobPromise, fileName); } catch (e) {}
+      showToast("Picture gallery/downloads-il save cheythu. Chat-il 📎 vazhi attach cheyyuka.", 7000);
+      window.location.href = waNum ? `whatsapp://send?phone=${waNum}&text=${encoded}` : `whatsapp://send?text=${encoded}`;
+      return;
+    }
+
+    // DESKTOP
+    const win = window.open(waUrl, "_blank");
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": blobPromise })]);
+      showToast("✅ Bill picture COPY aayi! WhatsApp chat-il Ctrl+V amarthi Send cheyyuka.", 9000);
+    } catch (e) {
+      try {
+        downloadBlob(await blobPromise, fileName);
+        showToast("Picture download aayi. WhatsApp chat-il 📎 vazhi attach cheyyuka.", 9000);
+      } catch (e2) {
+        showToast("Picture edukkan pattiyilla. Download PDF upayogikkuka.", 6000);
+      }
+    }
+    if (!win) window.location.href = waUrl;
+  }
+
+  async function directSendCustomerWhatsApp(inv) {
+    const fileName = `${inv.invNo}_${(inv.partyName || "bill").replace(/\s+/g, "_")}.png`;
+    await shareBillOnWhatsApp(buildVyaparStyleMessage(inv), inv.partyPhone, fileName);
   }
 
   async function copyOrSaveA5Image(inv) {
-    const element = document.getElementById("printArea");
     try {
-      const canvas = await html2canvas(element, { scale: 2.5, useCORS: true });
-      canvas.toBlob(async (blob) => {
-        try {
-          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-          alert("A5 Bill Image copied! Paste (Ctrl+V) in customer's WhatsApp chat.");
-        } catch (err) {
-          const link = document.createElement("a");
-          link.download = `${inv.invNo}_A5.png`;
-          link.href = canvas.toDataURL();
-          link.click();
-        }
-      });
-    } catch (e) {
-      alert("Use Download PDF or Print.");
+      const blobPromise = renderA5Blob();
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": blobPromise })]);
+      showToast("✅ Bill image copied! WhatsApp-il Ctrl+V cheyyuka.", 6000);
+    } catch (err) {
+      try {
+        downloadBlob(await renderA5Blob(), `${inv.invNo}_A5.png`);
+        showToast("Image download aayi.", 4000);
+      } catch (e) {
+        alert("Use Download PDF or Print.");
+      }
     }
   }
 
@@ -1046,6 +1141,8 @@
 
     if (div === "LOGISTICS") document.getElementById("logisticsFieldsBox").classList.remove("hidden");
     else document.getElementById("logisticsFieldsBox").classList.add("hidden");
+
+    document.getElementById("itemUnit").value = div === "LOGISTICS" ? "Kg" : "Pcs";
 
     renderItemsTableHeader();
     if (!editingInvoiceId) {
@@ -1134,6 +1231,7 @@
     const isPaid = document.getElementById("invPaidCheck").checked;
     const grand = parseFloat(document.getElementById("grandTotalInput").value) || 0;
     document.getElementById("invReceived").value = isPaid ? grand.toFixed(2) : "0.00";
+    if (isPaid && document.getElementById("invPayMode").value === "CREDIT") document.getElementById("invPayMode").value = "PAID_CASH";
     updateLivePrevBalance();
   }
 
@@ -1159,7 +1257,7 @@
   function addItem() {
     const name = document.getElementById("itemName").value.trim();
     const hsn = document.getElementById("itemHsn").value.trim();
-    const unit = document.getElementById("itemUnit").value.trim() || (currentDivision === "LOGISTICS" ? "Kg" : "Pcs");
+    const unit = document.getElementById("itemUnit").value || (currentDivision === "LOGISTICS" ? "Kg" : "Pcs");
     const rate = parseFloat(document.getElementById("itemRate").value) || 0;
     const gst = parseFloat(document.getElementById("itemGst").value) || 0;
     const taxMode = document.getElementById("itemTaxMode").value;
@@ -1239,7 +1337,7 @@
   function refreshDropdowns() {
     const partyOpts = `<option value="">-- Choose Saved Party --</option>` + db.parties.map(p => `<option value="${p.id}">${p.name} ${p.gst ? '(B2B)' : ''}</option>`).join("");
     document.getElementById("invPartySelect").innerHTML = partyOpts;
-    
+
     const nameOpts = `<option value="">-- Select Party --</option>` + db.parties.map(p => `<option value="${p.name}">${p.name}</option>`).join("");
     document.getElementById("txParty").innerHTML = nameOpts;
     document.getElementById("stmtPartySelect").innerHTML = nameOpts;
@@ -1314,8 +1412,6 @@
     document.getElementById("pLogisticsStrip").classList.add("hidden");
     document.getElementById("pPrintingNoticeBox").classList.add("hidden");
     document.getElementById("pTaxBreakupTable").classList.add("hidden");
-    document.getElementById("pPrevBalWrap").classList.add("hidden");
-    document.getElementById("pCurrDueWrap").classList.add("hidden");
 
     document.getElementById("pTableHead").innerHTML = `<tr class="bg-slate-900 text-white"><th class="border border-slate-400 p-2 w-10 text-center">Sl No</th><th class="border border-slate-400 p-2 w-24 text-left">Date</th><th class="border border-slate-400 p-2 text-left">Particulars / Bill Details</th><th class="border border-slate-400 p-2 w-24 text-right">Billed (₹)</th><th class="border border-slate-400 p-2 w-24 text-right">Paid (₹)</th><th class="border border-slate-400 p-2 w-24 text-right">Balance (₹)</th></tr>`;
 
@@ -1324,22 +1420,22 @@
       runningBal += (row.billed - row.paid);
       sumBilled += row.billed;
       sumPaid += row.paid;
-      return `<tr><td class="border border-slate-400 p-2 text-center font-bold">${idx + 1}</td><td class="border border-slate-400 p-2">${row.date}</td><td class="border border-slate-400 p-2 font-medium">${row.particulars}</td><td class="border border-slate-400 p-2 text-right">${row.billed > 0 ? row.billed.toFixed(2) : '-'}</td><td class="border border-slate-400 p-2 text-right text-emerald-700 font-semibold">${row.paid > 0 ? row.paid.toFixed(2) : '-'}</td><td class="border border-slate-400 p-2 text-right font-bold">${runningBal.toFixed(2)}</td></tr>`;
+      return `<tr><td class="border border-slate-400 p-2 text-center font-bold">${idx + 1}</td><td class="border border-slate-400 p-2">${row.date}</td><td class="border border-slate-400 p-2 font-medium">${row.particulars}</td><td class="border border-slate-400 p-2 text-right num">${row.billed > 0 ? row.billed.toFixed(2) : '-'}</td><td class="border border-slate-400 p-2 text-right text-emerald-700 font-semibold num">${row.paid > 0 ? row.paid.toFixed(2) : '-'}</td><td class="border border-slate-400 p-2 text-right font-bold num">${runningBal.toFixed(2)}</td></tr>`;
     }).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-500">No transactions found.</td></tr>`;
 
+    // summary strip for statement
+    document.getElementById("pSubLbl").innerText = "Total Billed";
+    document.getElementById("pRecLbl").innerText = "Total Paid";
     document.getElementById("pSub").innerText = sumBilled.toFixed(2);
-    document.getElementById("pGrand").innerText = sumBilled.toFixed(2);
     document.getElementById("pRec").innerText = sumPaid.toFixed(2);
     document.getElementById("pBal").innerText = runningBal.toFixed(2);
+    ["cTax", "cDisc", "cAdj", "cTotal", "cPrev", "cCurr"].forEach(id => setCell(id, false));
+    setCell("cSub", true); setCell("cRec", true); setCell("cBal", true);
 
     populateBankOnPrint();
     document.getElementById("directWaChatBtn").onclick = () => {
-      const msg = encodeURIComponent(`Greetings from BLUEIN BLACK™\nWe are pleased to have you as a valuable customer. Please find the details of your statement.\n\nCustomer: ${partyName}\nTotal Billed: ₹${sumBilled.toFixed(2)}\nTotal Paid: ₹${sumPaid.toFixed(2)}\nNet Balance Due: ₹${runningBal.toFixed(2)}\n\nThanks for doing business with us.\nRegards,\nBLUEIN BLACK™ Acc Dept.`);
-      const waNum = formatWaPhone(partyObj.phone);
-      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-      window.location.href = isMobile
-        ? (waNum ? `whatsapp://send?phone=${waNum}&text=${msg}` : `whatsapp://send?text=${msg}`)
-        : (waNum ? `https://api.whatsapp.com/send?phone=${waNum}&text=${msg}` : `https://api.whatsapp.com/send?text=${msg}`);
+      const msg = `Greetings from BLUEIN BLACK™\nWe are pleased to have you as a valuable customer. Please find the details of your statement.\n\nCustomer: ${partyName}\nTotal Billed: ₹${sumBilled.toFixed(2)}\nTotal Paid: ₹${sumPaid.toFixed(2)}\nNet Balance Due: ₹${runningBal.toFixed(2)}\n\nThanks for doing business with us.\nRegards,\nBLUEIN BLACK™ Acc Dept.`;
+      shareBillOnWhatsApp(msg, partyObj.phone, `Statement_${partyName.replace(/\s+/g, "_")}.png`);
     };
     document.getElementById("copyImgBtn").onclick = () => copyOrSaveA5Image({ invNo: "STMT" });
     document.getElementById("pdfShareBtn").onclick = () => downloadPdfOnly({ invNo: "STMT", partyName }, "a4", "portrait");
@@ -1407,11 +1503,12 @@
 
     const taxSelectHtml = `<select class="w-full border rounded px-1 py-1 i-taxmode text-xs font-semibold" onchange="recalcTotals()"><option value="WITHOUT" ${taxMode==='WITHOUT'?'selected':''}>Without GST</option><option value="EXCLUDED" ${taxMode==='EXCLUDED'?'selected':''}>With GST (Excl)</option><option value="INCLUDED" ${taxMode==='INCLUDED'?'selected':''}>With GST (Incl)</option></select>`;
     const gstSelectHtml = `<select class="w-full border rounded px-1 py-1 i-gst font-bold" onchange="recalcTotals()"><option value="0" ${gst==0?'selected':''}>0%</option><option value="5" ${gst==5?'selected':''}>5%</option><option value="12" ${gst==12?'selected':''}>12%</option><option value="18" ${gst==18?'selected':''}>18%</option></select>`;
+    const unitHtml = unitSelectHtml(unit, "w-full border rounded px-1 py-1 i-unit");
 
     if (currentDivision === "LOGISTICS") {
-      tr.innerHTML = `<td class="p-1.5 text-center row-idx"></td><td class="p-1.5"><input type="text" list="itemSuggestionsList" oninput="autoFillItemFromInput(this)" class="w-full border rounded px-2 py-1 i-name" value="${name}" placeholder="Type BB..." /></td><td class="p-1.5"><input type="text" class="w-full border rounded px-1.5 py-1 i-hsn" value="${hsn}" /></td><td class="p-1.5"><select class="w-full border rounded px-1 py-1 i-dtype font-semibold"><option value="DOX" ${dType==='DOX'?'selected':''}>DOX</option><option value="NON-DOX" ${dType==='NON-DOX'?'selected':''}>NON-DOX</option></select></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-qty" value="${qty}" oninput="recalcTotals()" /></td><td class="p-1.5"><select class="w-full border rounded px-1 py-1 i-unit"><option value="Kg" ${unit==='Kg'?'selected':''}>Kg</option><option value="Grm" ${unit==='Grm'?'selected':''}>Grm</option><option value="Box" ${unit==='Box'?'selected':''}>Box</option><option value="Km" ${unit==='Km'?'selected':''}>Km</option><option value="Trip" ${unit==='Trip'?'selected':''}>Trip</option></select></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-rate" value="${rate}" oninput="recalcTotals()" /></td><td class="p-1.5">${taxSelectHtml}</td><td class="p-1.5">${gstSelectHtml}</td><td class="p-1.5 text-right font-bold i-total">0.00</td><td class="p-1.5 text-center"><button onclick="this.closest('tr').remove(); recalcTotals();" class="text-red-500 font-bold">×</button></td>`;
+      tr.innerHTML = `<td class="p-1.5 text-center row-idx"></td><td class="p-1.5"><input type="text" list="itemSuggestionsList" oninput="autoFillItemFromInput(this)" class="w-full border rounded px-2 py-1 i-name" value="${name}" placeholder="Type BB..." /></td><td class="p-1.5"><input type="text" class="w-full border rounded px-1.5 py-1 i-hsn" value="${hsn}" /></td><td class="p-1.5"><select class="w-full border rounded px-1 py-1 i-dtype font-semibold"><option value="DOX" ${dType==='DOX'?'selected':''}>DOX</option><option value="NON-DOX" ${dType==='NON-DOX'?'selected':''}>NON-DOX</option></select></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-qty" value="${qty}" oninput="recalcTotals()" /></td><td class="p-1.5">${unitHtml}</td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-rate" value="${rate}" oninput="recalcTotals()" /></td><td class="p-1.5">${taxSelectHtml}</td><td class="p-1.5">${gstSelectHtml}</td><td class="p-1.5 text-right font-bold i-total">0.00</td><td class="p-1.5 text-center"><button onclick="this.closest('tr').remove(); recalcTotals();" class="text-red-500 font-bold">×</button></td>`;
     } else {
-      tr.innerHTML = `<td class="p-1.5 text-center row-idx"></td><td class="p-1.5"><input type="text" list="itemSuggestionsList" oninput="autoFillItemFromInput(this)" class="w-full border rounded px-2 py-1 i-name" value="${name}" placeholder="Type BB..." /></td><td class="p-1.5"><input type="text" class="w-full border rounded px-1.5 py-1 i-hsn" value="${hsn}" /></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-qty" value="${qty}" oninput="recalcTotals()" /></td><td class="p-1.5"><select class="w-full border rounded px-1 py-1 i-unit"><option value="Pcs" ${unit==='Pcs'?'selected':''}>Pcs</option><option value="Sqft" ${unit==='Sqft'?'selected':''}>Sqft</option><option value="Box" ${unit==='Box'?'selected':''}>Box</option><option value="Set" ${unit==='Set'?'selected':''}>Set</option><option value="Sheet" ${unit==='Sheet'?'selected':''}>Sheet</option></select></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-rate" value="${rate}" oninput="recalcTotals()" /></td><td class="p-1.5">${taxSelectHtml}</td><td class="p-1.5">${gstSelectHtml}</td><td class="p-1.5 text-right font-bold i-total">0.00</td><td class="p-1.5 text-center"><button onclick="this.closest('tr').remove(); recalcTotals();" class="text-red-500 font-bold">×</button></td>`;
+      tr.innerHTML = `<td class="p-1.5 text-center row-idx"></td><td class="p-1.5"><input type="text" list="itemSuggestionsList" oninput="autoFillItemFromInput(this)" class="w-full border rounded px-2 py-1 i-name" value="${name}" placeholder="Type BB..." /></td><td class="p-1.5"><input type="text" class="w-full border rounded px-1.5 py-1 i-hsn" value="${hsn}" /></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-qty" value="${qty}" oninput="recalcTotals()" /></td><td class="p-1.5">${unitHtml}</td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-rate" value="${rate}" oninput="recalcTotals()" /></td><td class="p-1.5">${taxSelectHtml}</td><td class="p-1.5">${gstSelectHtml}</td><td class="p-1.5 text-right font-bold i-total">0.00</td><td class="p-1.5 text-center"><button onclick="this.closest('tr').remove(); recalcTotals();" class="text-red-500 font-bold">×</button></td>`;
     }
 
     tbody.appendChild(tr);
@@ -1437,7 +1534,9 @@
     sel.value = "";
   }
 
-  function recalcTotals() {
+  // keepManual = true only when called from the manual TOTAL AMOUNT box
+  function recalcTotals(keepManual) {
+    if (keepManual !== true) manualTotal = false;
     const stateMode = document.getElementById("invGstMode").value;
     let subTaxable = 0, totalTax = 0;
 
@@ -1466,10 +1565,13 @@
     const disc = parseFloat(document.getElementById("invDiscount").value) || 0;
     const rawTotal = Math.max(0, subTaxable + totalTax - disc);
     const roundedTotal = Math.round(rawTotal);
-    const roundDiff = roundedTotal - rawTotal;
+
+    let grand = roundedTotal;
+    if (manualTotal) grand = parseFloat(document.getElementById("grandTotalInput").value) || 0;
+    const adj = grand - rawTotal;
 
     document.getElementById("subTotal").innerText = subTaxable.toFixed(2);
-    document.getElementById("roundOffDisplay").innerText = (roundDiff >= 0 ? "+" : "") + roundDiff.toFixed(2);
+    document.getElementById("roundOffDisplay").innerText = (adj >= 0 ? "+" : "") + adj.toFixed(2) + (manualTotal ? " (manual)" : "");
 
     if (totalTax === 0) {
       document.getElementById("cgstRow").classList.add("hidden");
@@ -1488,17 +1590,16 @@
       document.getElementById("igstTotal").innerText = totalTax.toFixed(2);
     }
 
-    document.getElementById("grandTotalInput").value = roundedTotal.toFixed(2);
+    if (!manualTotal) document.getElementById("grandTotalInput").value = roundedTotal.toFixed(2);
 
-    if (document.getElementById("invPaidCheck").checked) document.getElementById("invReceived").value = roundedTotal.toFixed(2);
+    if (document.getElementById("invPaidCheck").checked) document.getElementById("invReceived").value = grand.toFixed(2);
     else if (!editingInvoiceId) document.getElementById("invReceived").value = "0.00";
     updateLivePrevBalance();
   }
 
   function onManualGrandTotalChange() {
-    const manualGrand = parseFloat(document.getElementById("grandTotalInput").value) || 0;
-    if (document.getElementById("invPaidCheck").checked) document.getElementById("invReceived").value = manualGrand.toFixed(2);
-    updateLivePrevBalance();
+    manualTotal = true;
+    recalcTotals(true);
   }
 
   function saveAndPrintInvoice(directWhatsApp = false) {
@@ -1541,19 +1642,26 @@
     const igst = (hasTax && stateMode === "IGST") ? parseFloat(document.getElementById("igstTotal").innerText) : 0;
     const discount = parseFloat(document.getElementById("invDiscount").value) || 0;
     const grandTotal = parseFloat(document.getElementById("grandTotalInput").value) || 0;
+    const adjust = parseFloat((grandTotal - (subTotal + cgst + sgst + igst - discount)).toFixed(2));
     const isPaidChecked = document.getElementById("invPaidCheck").checked;
     const received = docType === "PROFORMA" ? 0 : (parseFloat(document.getElementById("invReceived").value) || 0);
     const prevBalance = docType === "PROFORMA" ? 0 : getPartyPreviousBalance(partyName, editingInvoiceId);
+
+    let payMode = "UNPAID / CREDIT";
+    if (received > 0) {
+      const sel = document.getElementById("invPayMode").value;
+      payMode = sel === "CREDIT" ? "PAID_CASH" : sel;
+    }
 
     const inv = {
       id: editingInvoiceId || Date.now(), docType, division: currentDivision, b2Type: partyGst ? "B2B" : b2Type, custType,
       gstMode: hasTax ? stateMode : "NONE", invNo: document.getElementById("invNo").value.trim(), date: document.getElementById("invDate").value,
       partyName, partyPhone: document.getElementById("invPartyPhone").value.trim(), partyGst, partyAddr: document.getElementById("invPartyAddr").value.trim(),
-      payMode: isPaidChecked ? document.getElementById("invPayMode").value : "UNPAID / CREDIT", isPaidChecked,
+      payMode, isPaidChecked,
       awbNo: document.getElementById("invAwbNo").value.trim().toUpperCase(), dest: document.getElementById("invDest").value.trim(),
       transportMode: document.getElementById("invTransportMode").value, pieces: document.getElementById("invPieces").value,
       carrierWeight: document.getElementById("invCarrierWeight").value.trim(),
-      items, subTotal, cgst, sgst, igst, discount, grandTotal, received, prevBalance
+      items, subTotal, cgst, sgst, igst, discount, adjust, grandTotal, received, prevBalance
     };
 
     if (editingInvoiceId) {
@@ -1570,6 +1678,7 @@
     openPrintPreview(inv);
     resetInvoiceForm();
     renderDashboard();
+    renderTransactions();
 
     if (directWhatsApp) {
       directSendCustomerWhatsApp(inv);
@@ -1585,18 +1694,8 @@
     renderInvoices();
     renderParties();
     renderDashboard();
+    renderTransactions();
     if (!editingInvoiceId) handleDocTypeChange();
-  }
-
-  function clearAllBillsReset1013() {
-    if (!confirm("Delete ALL saved bills and reset the next Invoice Number to BBINV26-1013?")) return;
-    db.invoices = [];
-    saveDB();
-    renderInvoices();
-    renderParties();
-    renderDashboard();
-    handleDocTypeChange();
-    alert("All old bills deleted! Next invoice number is now BBINV26-1013.");
   }
 
   function convertProformaToInvoice(id) {
@@ -1614,6 +1713,7 @@
   }
 
   function resetInvoiceForm() {
+    manualTotal = false;
     document.getElementById("invoiceRows").innerHTML = "";
     document.getElementById("invPartySelect").value = "";
     document.getElementById("invPartyName").value = "";
@@ -1661,9 +1761,15 @@
     document.getElementById("invoiceRows").innerHTML = "";
     inv.items.forEach(it => addInvoiceRow(it));
     recalcTotals();
-    document.getElementById("grandTotalInput").value = inv.grandTotal.toFixed(2);
+    const autoGrand = parseFloat(document.getElementById("grandTotalInput").value) || 0;
+    if (Math.abs(autoGrand - inv.grandTotal) > 0.004) {
+      manualTotal = true;
+      document.getElementById("grandTotalInput").value = inv.grandTotal.toFixed(2);
+      recalcTotals(true);
+    }
     document.getElementById("invPaidCheck").checked = (inv.received >= inv.grandTotal && inv.grandTotal > 0);
     document.getElementById("invReceived").value = (inv.received || 0).toFixed(2);
+    if (inv.payMode === "PAID_CASH" || inv.payMode === "PAID_UPI") document.getElementById("invPayMode").value = inv.payMode;
     updateLivePrevBalance();
   }
 
@@ -1725,7 +1831,8 @@
     document.getElementById("pCustGst").innerText = inv.partyGst ? "GSTIN: " + inv.partyGst : "";
 
     const isPaid = inv.received >= inv.grandTotal && inv.grandTotal > 0;
-    document.getElementById("pPayModeLabel").innerText = inv.docType === "PROFORMA" ? "Proforma" : (isPaid ? inv.payMode.replace("PAID_", "") : (inv.custType === "CREDIT" ? "Credit" : "Unpaid"));
+    const payLabelMap = { PAID_UPI: "Bank / UPI", PAID_CASH: "Cash" };
+    document.getElementById("pPayModeLabel").innerText = inv.docType === "PROFORMA" ? "Proforma" : (inv.received > 0 ? (payLabelMap[inv.payMode] || "Paid") + (isPaid ? "" : " (Part)") : (inv.custType === "CREDIT" ? "Credit" : "Unpaid"));
 
     const trackUrl = inv.division === "LOGISTICS" ? buildTrackUrl(inv.awbNo) : "https://blueinblack.in";
     document.getElementById("pTrackUrlBanner").innerText = inv.division === "LOGISTICS" ? `Track: ${trackUrl}` : "https://blueinblack.in";
@@ -1743,37 +1850,49 @@
     }
 
     const hasAnyHsn = inv.items.some(it => (it.hsn || "").trim() !== "");
+    const TH = "border border-slate-400 px-1 py-1 align-middle";
+    const TD = "border border-slate-400 px-1 py-1 align-middle";
 
     if (inv.division === "LOGISTICS") {
-      document.getElementById("pTableHead").innerHTML = `<tr class="bg-slate-100 text-slate-900 font-bold"><th class="border border-slate-400 p-1 w-6 text-center">#</th><th class="border border-slate-400 p-1 text-left">Item Name</th>${hasAnyHsn ? `<th class="border border-slate-400 p-1 w-14 text-center">HSN</th>` : ""}<th class="border border-slate-400 p-1 w-16 text-center">Type</th><th class="border border-slate-400 p-1 w-16 text-center">Weight</th><th class="border border-slate-400 p-1 w-16 text-right">Price/Unit</th>${hasTax ? `<th class="border border-slate-400 p-1 w-16 text-right">GST(₹)</th>` : ""}<th class="border border-slate-400 p-1 w-18 text-right">Amount(₹)</th></tr>`;
-      document.getElementById("pItemsBody").innerHTML = inv.items.map((it, idx) => `<tr><td class="border border-slate-400 p-1 text-center">${idx + 1}</td><td class="border border-slate-400 p-1 font-semibold">${it.name}</td>${hasAnyHsn ? `<td class="border border-slate-400 p-1 text-center">${it.hsn || ""}</td>` : ""}<td class="border border-slate-400 p-1 text-center font-bold">${it.dType || "DOX"}</td><td class="border border-slate-400 p-1 text-center">${it.qty} ${it.unit || "Kg"}</td><td class="border border-slate-400 p-1 text-right">₹${it.rate.toFixed(2)}</td>${hasTax ? `<td class="border border-slate-400 p-1 text-right">₹${(it.taxAmt || 0).toFixed(1)} (${it.gst}%)</td>` : ""}<td class="border border-slate-400 p-1 text-right font-bold">₹${it.total.toFixed(2)}</td></tr>`).join("");
+      document.getElementById("pTableHead").innerHTML = `<tr class="bg-slate-100 text-slate-900 font-bold"><th class="${TH} w-7 text-center">#</th><th class="${TH} text-left">Item Name</th>${hasAnyHsn ? `<th class="${TH} w-14 text-center">HSN</th>` : ""}<th class="${TH} w-16 text-center">Type</th><th class="${TH} w-16 text-center">Weight</th><th class="${TH} w-20 text-right">Price/Unit</th>${hasTax ? `<th class="${TH} w-24 text-right">GST(₹)</th>` : ""}<th class="${TH} w-24 text-right">Amount(₹)</th></tr>`;
+      document.getElementById("pItemsBody").innerHTML = inv.items.map((it, idx) => `<tr><td class="${TD} text-center">${idx + 1}</td><td class="${TD} text-left font-semibold">${it.name}</td>${hasAnyHsn ? `<td class="${TD} text-center">${it.hsn || ""}</td>` : ""}<td class="${TD} text-center font-bold">${it.dType || "DOX"}</td><td class="${TD} text-center">${it.qty} ${it.unit || "Kg"}</td><td class="${TD} text-right num">₹${it.rate.toFixed(2)}</td>${hasTax ? `<td class="${TD} text-right num">₹${(it.taxAmt || 0).toFixed(2)} (${it.gst}%)</td>` : ""}<td class="${TD} text-right font-bold num">₹${it.total.toFixed(2)}</td></tr>`).join("");
     } else {
-      document.getElementById("pTableHead").innerHTML = `<tr class="bg-slate-100 text-slate-900 font-bold"><th class="border border-slate-400 p-1 w-6 text-center">#</th><th class="border border-slate-400 p-1 text-left">Item Name</th>${hasAnyHsn ? `<th class="border border-slate-400 p-1 w-14 text-center">HSN</th>` : ""}<th class="border border-slate-400 p-1 w-16 text-center">Quantity</th><th class="border border-slate-400 p-1 w-16 text-right">Price/Unit</th>${hasTax ? `<th class="border border-slate-400 p-1 w-16 text-right">GST(₹)</th>` : ""}<th class="border border-slate-400 p-1 w-18 text-right">Amount(₹)</th></tr>`;
-      document.getElementById("pItemsBody").innerHTML = inv.items.map((it, idx) => `<tr><td class="border border-slate-400 p-1 text-center">${idx + 1}</td><td class="border border-slate-400 p-1 font-semibold">${it.name}</td>${hasAnyHsn ? `<td class="border border-slate-400 p-1 text-center">${it.hsn || ""}</td>` : ""}<td class="border border-slate-400 p-1 text-center">${it.qty} ${it.unit || "Pcs"}</td><td class="border border-slate-400 p-1 text-right">₹${it.rate.toFixed(2)}</td>${hasTax ? `<td class="border border-slate-400 p-1 text-right">₹${(it.taxAmt || 0).toFixed(1)} (${it.gst}%)</td>` : ""}<td class="border border-slate-400 p-1 text-right font-bold">₹${it.total.toFixed(2)}</td></tr>`).join("");
+      document.getElementById("pTableHead").innerHTML = `<tr class="bg-slate-100 text-slate-900 font-bold"><th class="${TH} w-7 text-center">#</th><th class="${TH} text-left">Item Name</th>${hasAnyHsn ? `<th class="${TH} w-14 text-center">HSN</th>` : ""}<th class="${TH} w-20 text-center">Quantity</th><th class="${TH} w-20 text-right">Price/Unit</th>${hasTax ? `<th class="${TH} w-24 text-right">GST(₹)</th>` : ""}<th class="${TH} w-24 text-right">Amount(₹)</th></tr>`;
+      document.getElementById("pItemsBody").innerHTML = inv.items.map((it, idx) => `<tr><td class="${TD} text-center">${idx + 1}</td><td class="${TD} text-left font-semibold">${it.name}</td>${hasAnyHsn ? `<td class="${TD} text-center">${it.hsn || ""}</td>` : ""}<td class="${TD} text-center">${it.qty} ${it.unit || "Pcs"}</td><td class="${TD} text-right num">₹${it.rate.toFixed(2)}</td>${hasTax ? `<td class="${TD} text-right num">₹${(it.taxAmt || 0).toFixed(2)} (${it.gst}%)</td>` : ""}<td class="${TD} text-right font-bold num">₹${it.total.toFixed(2)}</td></tr>`).join("");
     }
 
+    // ---- summary strip ----
     const thisBal = Math.max(0, inv.grandTotal - inv.received);
     const prevBal = inv.prevBalance || 0;
     const netTotalDue = prevBal + thisBal;
+    const taxSum = (inv.cgst || 0) + (inv.sgst || 0) + (inv.igst || 0);
+    const adj = inv.adjust !== undefined ? inv.adjust : (inv.grandTotal - (inv.subTotal + taxSum - (inv.discount || 0)));
 
+    document.getElementById("pSubLbl").innerText = "Taxable";
+    document.getElementById("pRecLbl").innerText = "Received";
     document.getElementById("pSub").innerText = inv.subTotal.toFixed(2);
+    document.getElementById("pTaxSum").innerText = taxSum.toFixed(2);
     document.getElementById("pGrand").innerText = inv.grandTotal.toFixed(2);
     document.getElementById("pRec").innerText = inv.received.toFixed(2);
     document.getElementById("pBal").innerText = thisBal.toFixed(2);
+    document.getElementById("pDisc").innerText = (inv.discount || 0).toFixed(2);
+    document.getElementById("pAdj").innerText = (adj >= 0 ? "+" : "-") + "₹" + Math.abs(adj).toFixed(2);
 
-    if (inv.discount > 0) { document.getElementById("pDiscBadge").classList.remove("hidden"); document.getElementById("pDisc").innerText = inv.discount.toFixed(2); }
-    else document.getElementById("pDiscBadge").classList.add("hidden");
+    setCell("cSub", true);
+    setCell("cTax", taxSum > 0);
+    setCell("cDisc", (inv.discount || 0) > 0);
+    setCell("cAdj", Math.abs(adj) >= 0.005);
+    setCell("cTotal", true);
+    setCell("cRec", true);
+    setCell("cBal", true);
 
-    if (inv.docType !== "PROFORMA" && (inv.custType === "CREDIT" || prevBal > 0)) {
-      document.getElementById("pPrevBalWrap").classList.remove("hidden");
-      document.getElementById("pCurrDueWrap").classList.remove("hidden");
-      document.getElementById("pPrevBal").innerText = prevBal.toFixed(2);
-      document.getElementById("pNetTotalDue").innerText = netTotalDue.toFixed(2);
-    } else {
-      document.getElementById("pPrevBalWrap").classList.add("hidden");
-      document.getElementById("pCurrDueWrap").classList.add("hidden");
-    }
+    const showPrev = inv.docType !== "PROFORMA" && (inv.custType === "CREDIT" || prevBal > 0);
+    document.getElementById("pPrevBal").innerText = prevBal.toFixed(2);
+    document.getElementById("pNetTotalDue").innerText = netTotalDue.toFixed(2);
+    setCell("cPrev", showPrev);
+    setCell("cCurr", showPrev);
 
+    // ---- tax breakup ----
     const taxTbl = document.getElementById("pTaxBreakupTable");
     if (!hasTax) {
       taxTbl.classList.add("hidden");
@@ -1785,6 +1904,7 @@
       document.getElementById("tbTax2Head").style.display = isKerala ? "table-cell" : "none";
       document.getElementById("tbTax2AmtHead").style.display = isKerala ? "table-cell" : "none";
 
+      const BC = "border border-slate-400 px-1 py-0.5 text-right align-middle num";
       let totTaxable = 0, totHalf1 = 0, totHalf2 = 0, totAllTax = 0;
       const rowsHtml = inv.items.filter(it => (it.gst || 0) > 0).map(it => {
         const tVal = it.taxable !== undefined ? it.taxable : (it.qty * it.rate);
@@ -1792,10 +1912,10 @@
         const halfRate = isKerala ? (it.gst / 2) : it.gst;
         const halfAmt = isKerala ? (tAmt / 2) : tAmt;
         totTaxable += tVal; totHalf1 += halfAmt; totHalf2 += isKerala ? halfAmt : 0; totAllTax += tAmt;
-        return `<tr><td class="border border-slate-400 p-1 text-left">${it.hsn || "-"}</td><td class="border border-slate-400 p-1">${tVal.toFixed(2)}</td><td class="border border-slate-400 p-1">${halfRate.toFixed(1)}%</td><td class="border border-slate-400 p-1">${halfAmt.toFixed(2)}</td>${isKerala ? `<td class="border border-slate-400 p-1">${halfRate.toFixed(1)}%</td><td class="border border-slate-400 p-1">${halfAmt.toFixed(2)}</td>` : ""}<td class="border border-slate-400 p-1 font-bold">${tAmt.toFixed(2)}</td></tr>`;
+        return `<tr><td class="border border-slate-400 px-1 py-0.5 text-left align-middle">${it.hsn || "-"}</td><td class="${BC}">${tVal.toFixed(2)}</td><td class="${BC}">${halfRate.toFixed(1)}%</td><td class="${BC}">${halfAmt.toFixed(2)}</td>${isKerala ? `<td class="${BC}">${halfRate.toFixed(1)}%</td><td class="${BC}">${halfAmt.toFixed(2)}</td>` : ""}<td class="${BC} font-bold">${tAmt.toFixed(2)}</td></tr>`;
       }).join("");
 
-      const totalRow = `<tr class="font-bold bg-slate-100"><td class="border border-slate-400 p-1 text-left">TOTAL</td><td class="border border-slate-400 p-1">${totTaxable.toFixed(2)}</td><td class="border border-slate-400 p-1"></td><td class="border border-slate-400 p-1">${totHalf1.toFixed(2)}</td>${isKerala ? `<td class="border border-slate-400 p-1"></td><td class="border border-slate-400 p-1">${totHalf2.toFixed(2)}</td>` : ""}<td class="border border-slate-400 p-1">${totAllTax.toFixed(2)}</td></tr>`;
+      const totalRow = `<tr class="font-bold bg-slate-100"><td class="border border-slate-400 px-1 py-0.5 text-left align-middle">TOTAL</td><td class="${BC}">${totTaxable.toFixed(2)}</td><td class="${BC}"></td><td class="${BC}">${totHalf1.toFixed(2)}</td>${isKerala ? `<td class="${BC}"></td><td class="${BC}">${totHalf2.toFixed(2)}</td>` : ""}<td class="${BC}">${totAllTax.toFixed(2)}</td></tr>`;
       document.getElementById("pTaxBreakupBody").innerHTML = rowsHtml + totalRow;
     }
 
@@ -1882,15 +2002,42 @@
     if (sendWa && type === "PAY_IN") sendPayInWhatsApp(tx);
   }
 
+  // Cash vs Bank/UPI bucket
+  function modeBucket(mode) {
+    return /cash/i.test(mode || "") ? "CASH" : "BANK";
+  }
+
   function renderTransactions() {
-    const list = db.transactions.filter(t => t.division === currentDivision);
-    let totalIn = 0, totalOut = 0;
-    document.getElementById("txTableBody").innerHTML = list.map(t => {
-      if (t.type === "PAY_IN") totalIn += t.amount; else totalOut += t.amount;
-      return `<tr class="border-b"><td class="p-2.5">${t.date}</td><td class="p-2.5"><span class="px-2 py-0.5 rounded text-xs font-bold ${t.type==='PAY_IN'?'bg-emerald-100 text-emerald-800':'bg-red-100 text-red-800'}">${t.type}</span></td><td class="p-2.5 font-semibold">${t.party || ""} <span class="text-slate-500 font-normal">${t.note}</span></td><td class="p-2.5 text-xs">${t.mode}</td><td class="p-2.5 text-right font-bold">₹${t.amount.toFixed(2)}</td><td class="p-2.5 text-center">${t.type === 'PAY_IN' ? `<button onclick='sendPayInWhatsApp(${JSON.stringify(t)})' class="bg-emerald-600 text-white px-2 py-0.5 rounded text-xs">📲 WA</button>` : '-'}</td></tr>`;
+    const rows = [];
+    db.transactions.filter(t => t.division === currentDivision).forEach(t => {
+      rows.push({ date: t.date, kind: t.type, party: t.party || "", note: t.note || "", bucket: modeBucket(t.mode), amount: t.amount, tx: t });
+    });
+    // sale receipts (money received on bills) also count in cash / bank totals
+    db.invoices.filter(i => i.docType !== "PROFORMA" && i.division === currentDivision && (i.received || 0) > 0).forEach(i => {
+      rows.push({ date: i.date, kind: "SALE", party: i.partyName, note: `Bill ${i.invNo}`, bucket: i.payMode === "PAID_CASH" ? "CASH" : "BANK", amount: i.received, tx: null });
+    });
+    rows.sort((a, b) => b.date.localeCompare(a.date));
+
+    let cashIn = 0, cashOut = 0, bankIn = 0, bankOut = 0;
+    document.getElementById("txTableBody").innerHTML = rows.map(r => {
+      const isOut = r.kind === "PAY_OUT";
+      if (r.bucket === "CASH") { if (isOut) cashOut += r.amount; else cashIn += r.amount; }
+      else { if (isOut) bankOut += r.amount; else bankIn += r.amount; }
+      const badgeCls = r.kind === "PAY_IN" ? "bg-emerald-100 text-emerald-800" : (isOut ? "bg-red-100 text-red-800" : "bg-blue-100 text-blue-800");
+      const badgeTxt = r.kind === "SALE" ? "SALE RECEIPT" : r.kind;
+      const amtTxt = `${isOut ? "-" : ""}₹${r.amount.toFixed(2)}`;
+      const amtCls = isOut ? "text-red-600" : "text-emerald-700";
+      return `<tr class="border-b"><td class="p-2.5">${r.date}</td><td class="p-2.5"><span class="px-2 py-0.5 rounded text-xs font-bold ${badgeCls}">${badgeTxt}</span></td><td class="p-2.5 font-semibold">${r.party} <span class="text-slate-500 font-normal">${r.note}</span></td><td class="p-2.5 text-right font-bold ${amtCls} bg-amber-50/50">${r.bucket === "CASH" ? amtTxt : "-"}</td><td class="p-2.5 text-right font-bold ${amtCls} bg-blue-50/50">${r.bucket === "BANK" ? amtTxt : "-"}</td><td class="p-2.5 text-center">${r.kind === 'PAY_IN' ? `<button onclick='sendPayInWhatsApp(${JSON.stringify(r.tx)})' class="bg-emerald-600 text-white px-2 py-0.5 rounded text-xs">📲 WA</button>` : '-'}</td></tr>`;
     }).join("");
-    document.getElementById("sumIn").innerText = totalIn.toFixed(2);
-    document.getElementById("sumOut").innerText = totalOut.toFixed(2);
+
+    document.getElementById("cashIn").innerText = cashIn.toFixed(2);
+    document.getElementById("cashOut").innerText = cashOut.toFixed(2);
+    document.getElementById("cashNet").innerText = (cashIn - cashOut).toFixed(2);
+    document.getElementById("bankIn").innerText = bankIn.toFixed(2);
+    document.getElementById("bankOut").innerText = bankOut.toFixed(2);
+    document.getElementById("bankNet").innerText = (bankIn - bankOut).toFixed(2);
+    document.getElementById("sumIn").innerText = (cashIn + bankIn).toFixed(2);
+    document.getElementById("sumOut").innerText = (cashOut + bankOut).toFixed(2);
   }
 
   function renderGstReport() {

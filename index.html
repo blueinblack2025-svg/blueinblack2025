@@ -56,7 +56,7 @@
       margin: 0 auto;
     }
 
-    /* Top Strip — Phone Numbers Only on Right */
+    /* Top Strip */
     .top-strip {
       background: #05070a;
       color: #e2e8f0;
@@ -204,36 +204,6 @@
       background: #eab308;
     }
 
-    /* Quick Hub Strip */
-    .hub-quick-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .hub-quick-link {
-      background: linear-gradient(135deg, #0b1f44 0%, #143269 100%);
-      border: 1.5px solid var(--gold-bright);
-      color: #fbbf24;
-      padding: 8px 16px;
-      border-radius: 7px;
-      font-size: 12.5px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: 0.15s;
-      cursor: pointer;
-      letter-spacing: 0.4px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-    }
-
-    .hub-quick-link:hover {
-      background: var(--gold-bright);
-      color: #07090d;
-    }
-
     /* Hero Section */
     .hero-section {
       background: radial-gradient(circle at top left, #171c28 0%, #07090d 65%, #040508 100%);
@@ -294,8 +264,33 @@
     .bb-full-meta {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       align-items: flex-end;
+    }
+
+    .iso-badge-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 7px;
+      padding: 4px 9px;
+    }
+
+    .iso-badge-img {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .iso-badge-txt {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #fbbf24;
+      line-height: 1.15;
+      letter-spacing: 0.4px;
     }
 
     .bb-full-subline {
@@ -367,6 +362,260 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    /* ABOUT US (Sample 1 Style Adapted) */
+    .about-sample-card {
+      background: linear-gradient(145deg, #0d1320 0%, #121b2e 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.42);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 22px;
+      align-items: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .about-collage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .about-collage-box {
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1.5px solid rgba(245, 158, 11, 0.35);
+      background: #07090d;
+      position: relative;
+      height: 138px;
+    }
+
+    .about-collage-box.wide-span {
+      grid-column: span 2;
+      height: 145px;
+    }
+
+    .about-collage-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-collage-tag {
+      position: absolute;
+      bottom: 6px;
+      left: 8px;
+      background: rgba(7, 9, 13, 0.85);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.4px;
+    }
+
+    .about-content h2 {
+      font-size: clamp(22px, 2.6vw, 30px);
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .about-subhead {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fbbf24;
+      margin-bottom: 10px;
+    }
+
+    .about-content p {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+      line-height: 1.55;
+    }
+
+    .about-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .about-hl-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .about-hl-ico {
+      color: #fbbf24;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* WHY CHOOSE US (Sample 2 Style Adapted) */
+    .why-choose-banner {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      background: linear-gradient(120deg, #0b1f44 0%, #0d1320 55%, #131c31 100%);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .why-left-visual {
+      min-height: 240px;
+      background: linear-gradient(135deg, rgba(11, 31, 68, 0.72), rgba(7, 9, 13, 0.85)),
+                  url("logistic2.jpg") center/cover no-repeat;
+      display: flex;
+      align-items: flex-end;
+      padding: 18px;
+      border-right: 1px solid rgba(245, 158, 11, 0.25);
+    }
+
+    .why-visual-pill {
+      background: rgba(7, 9, 13, 0.88);
+      border: 1px solid var(--gold-bright);
+      color: #f8fafc;
+      padding: 8px 12px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .why-visual-pill strong {
+      color: #fbbf24;
+    }
+
+    .why-right-overlay {
+      background: linear-gradient(135deg, rgba(11, 31, 68, 0.94) 0%, rgba(13, 19, 32, 0.98) 100%);
+      padding: 24px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .why-right-overlay h2 {
+      font-size: clamp(24px, 2.8vw, 32px);
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .why-sub {
+      color: #fbbf24;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .why-right-overlay p {
+      font-size: 13px;
+      color: #e2e8f0;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .why-checklist {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 14px;
+    }
+
+    .why-checklist li {
+      font-size: 12.5px;
+      color: #f8fafc;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .why-checklist li::before {
+      content: "✔";
+      color: #fbbf24;
+      font-weight: 900;
+    }
+
+    /* OUR SERVICES (Sample 3 Style Adapted) */
+    .our-services-panel {
+      background: linear-gradient(145deg, #0d1320 0%, #11192b 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.42);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .our-services-panel h2 {
+      text-align: center;
+      font-size: clamp(22px, 2.6vw, 30px);
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .our-services-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    .service-tile {
+      background: #131c31;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold-bright);
+    }
+
+    .service-tile-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #07090d;
+      overflow: hidden;
+    }
+
+    .service-tile-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .service-tile-label {
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #fbbf24;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
     }
 
     .hero-bottom-grid {
@@ -591,7 +840,7 @@
       font-style: italic;
     }
 
-    /* Sliding Courier Partner Logo Bar */
+    /* Sliding Courier Partner Logo Bar — Faster Speed (12s) */
     .courier-slider {
       background: #10141d;
       border-bottom: 1px solid #1e293b;
@@ -603,19 +852,20 @@
     .slider-track {
       display: inline-flex;
       align-items: center;
-      animation: slideCouriers 28s linear infinite;
+      animation: slideCouriers 12s linear infinite;
     }
 
     .partner-logo-box {
-      width: 88px;
-      height: 60px;
+      width: 104px;
+      height: 62px;
       margin: 0 8px;
-      padding: 6px;
+      padding: 5px 7px;
       border-radius: 7px;
       background: #ffffff;
       border: 1px solid #cbd5e1;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
@@ -624,9 +874,19 @@
 
     .partner-logo-box img {
       max-width: 100%;
-      max-height: 100%;
+      max-height: 36px;
       object-fit: contain;
       display: block;
+    }
+
+    .partner-logo-label {
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #0b1f44;
+      margin-top: 2px;
+      text-align: center;
+      line-height: 1.05;
+      white-space: normal;
     }
 
     @keyframes slideCouriers {
@@ -662,135 +922,18 @@
       color: #ffffff;
     }
 
-    .quote-panel-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 14px 18px;
-      margin-top: 14px;
-      margin-bottom: 22px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-    }
-
-    .quote-panel-card.log-panel {
-      border-top: 3px solid #22c55e;
-    }
-
-    .quote-panel-card.prt-panel {
-      border-top: 3px solid var(--gold-bright);
-    }
-
-    .quote-panel-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      padding-bottom: 7px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .quote-panel-head h3 {
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--navy);
-    }
-
-    .quote-panel-badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
-
-    .quote-panel-badge.log-b {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .quote-panel-badge.prt-b {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .q-row-log {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr)) auto;
-      gap: 8px;
-      align-items: end;
-    }
-
-    .q-row-prt {
-      display: grid;
-      grid-template-columns: repeat(8, minmax(0, 1fr)) auto;
-      gap: 8px;
-      align-items: end;
-    }
-
-    .q-field label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      color: #334155;
-      margin-bottom: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .q-field input,
-    .q-field select {
-      width: 100%;
-      padding: 7px 8px;
-      border: 1px solid #cbd5e1;
-      border-radius: 5px;
-      font-size: 12.5px;
-      color: #0f172a;
-      background: #ffffff;
-      outline: none;
-      height: 35px;
-    }
-
-    .q-field input:focus,
-    .q-field select:focus {
-      border-color: var(--navy);
-    }
-
-    .btn-wa-inline {
-      height: 35px;
-      padding: 0 14px;
-      border: none;
-      border-radius: 6px;
-      background: var(--wa-green);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: 0.15s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      white-space: nowrap;
-    }
-
-    .btn-wa-inline:hover {
-      background: var(--wa-hover);
-    }
-
     .showcase-grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 20px;
     }
 
     .log-showcase-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .showcase-card {
@@ -876,7 +1019,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
 
     .corp-card {
@@ -894,33 +1037,11 @@
       border-left-color: var(--gold-bright);
     }
 
-    .corp-card.coming-soon-edge {
-      border-left-color: #94a3b8;
-      background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
-    }
-
     .corp-card h3 {
       font-size: 16px;
       font-weight: 800;
       color: var(--navy);
       margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .coming-soon-pill {
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      color: #92400e;
-      font-size: 10.5px;
-      font-weight: 900;
-      padding: 2px 8px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
     }
 
     .corp-card p {
@@ -996,41 +1117,11 @@
       background: var(--wa-hover);
     }
 
-    .mens-gallery-strip {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 7px;
-      margin-bottom: 12px;
-    }
-
-    .mens-photo-slot {
-      aspect-ratio: 1 / 1;
-      border-radius: 6px;
-      overflow: hidden;
-      background: #0b1f44;
-      border: 1.5px solid #cbd5e1;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.15s, border-color 0.15s;
-    }
-
-    .mens-photo-slot:hover {
-      transform: scale(1.03);
-      border-color: var(--gold-bright);
-    }
-
-    .mens-photo-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
     .net-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 20px;
     }
 
     .net-box {
@@ -1144,7 +1235,63 @@
       color: var(--text-muted);
     }
 
-    /* Google Reviews Section */
+    /* Reduced-Height Season Video Showcase Section */
+    .season-video-section {
+      background: linear-gradient(145deg, #0d1320 0%, #131c31 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .season-video-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .season-video-head h3 {
+      font-size: 17px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.4px;
+    }
+
+    .season-video-pill {
+      background: var(--gold-bright);
+      color: #07090d;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .season-video-frame-16x9 {
+      width: 100%;
+      max-height: 250px;
+      aspect-ratio: 16 / 9;
+      background: #040508;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .season-video-frame-16x9 video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Google Reviews Section (Same Sliding & Speed) */
     .reviews-panel {
       background: var(--bg-white);
       border: 1px solid var(--border);
@@ -1312,61 +1459,6 @@
       font-size: 11px;
       color: #64748b;
       font-weight: 600;
-    }
-
-    /* 16:9 Season Video Showcase Section */
-    .season-video-section {
-      background: linear-gradient(145deg, #0d1320 0%, #131c31 100%);
-      border: 1.5px solid rgba(245, 158, 11, 0.45);
-      border-radius: 10px;
-      padding: 16px 18px;
-      margin-bottom: 22px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-    }
-
-    .season-video-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .season-video-head h3 {
-      font-size: 17px;
-      font-weight: 900;
-      color: #ffffff;
-      letter-spacing: 0.4px;
-    }
-
-    .season-video-pill {
-      background: var(--gold-bright);
-      color: #07090d;
-      font-size: 10.5px;
-      font-weight: 900;
-      padding: 3px 9px;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-
-    .season-video-frame-16x9 {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #040508;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 8px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .season-video-frame-16x9 video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
     }
 
     .digital-stats-banner {
@@ -1875,13 +1967,6 @@
       gap: 7px;
     }
 
-    .zami-ticket-form label {
-      font-size: 11px;
-      font-weight: 700;
-      color: #fbbf24;
-      margin-bottom: -3px;
-    }
-
     .zami-ticket-form input,
     .zami-ticket-form select,
     .zami-ticket-form textarea {
@@ -1943,7 +2028,6 @@
     }
 
     .zami-pill-btn.gold { background: var(--gold-bright); color: #07090d; }
-    .zami-pill-btn.navy { background: #1e3a8a; color: #ffffff; }
     .zami-pill-btn.wa { background: #16a34a; color: #ffffff; }
 
     .zami-footer-input {
@@ -1991,7 +2075,7 @@
       color: #07090d;
     }
 
-    /* Dark-themed Lightbox & B&B HOLDING OPERATION Modal */
+    /* Dark-themed Lightbox & BB OPS Modal */
     .lightbox-modal, .passcode-modal {
       display: none;
       position: fixed;
@@ -2057,13 +2141,8 @@
       color: #07090d;
     }
 
-    .lb-prev {
-      left: 12px;
-    }
-
-    .lb-next {
-      right: 12px;
-    }
+    .lb-prev { left: 12px; }
+    .lb-next { right: 12px; }
 
     .lightbox-bar {
       padding: 11px 16px;
@@ -2107,7 +2186,7 @@
       cursor: pointer;
     }
 
-    /* B&B HOLDING OPERATION FOLDER MODAL */
+    /* BB OPS FOLDER MODAL */
     .passcode-card {
       background: #0d111a;
       border: 2px solid var(--gold-bright);
@@ -2187,7 +2266,6 @@
       justify-content: flex-end;
     }
 
-    /* 4-Item Operation Folder Grid */
     .op-folder-grid {
       display: none;
       grid-template-columns: 1fr 1fr;
@@ -2254,15 +2332,10 @@
     }
 
     @media (max-width: 1200px) {
-      .q-row-log {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-      .q-row-prt {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
       .showcase-grid-4,
-      .log-showcase-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .log-showcase-grid,
+      .our-services-grid {
+        grid-template-columns: repeat(3, 1fr);
       }
       .net-grid,
       .clients-wall {
@@ -2274,7 +2347,9 @@
       .hero-bottom-grid,
       .office-map-card,
       .div-grid,
-      .digital-stats-grid {
+      .digital-stats-grid,
+      .about-sample-card,
+      .why-choose-banner {
         grid-template-columns: 1fr;
       }
       .bb-full-meta {
@@ -2290,14 +2365,11 @@
       .offers-pair,
       .showcase-grid-4,
       .log-showcase-grid,
+      .our-services-grid,
+      .why-checklist,
       .net-grid,
-      .clients-wall,
-      .q-row-log,
-      .q-row-prt {
+      .clients-wall {
         grid-template-columns: 1fr;
-      }
-      .mens-gallery-strip {
-        grid-template-columns: repeat(3, 1fr);
       }
       .video-frame-wide {
         height: 220px;
@@ -2313,14 +2385,14 @@
 </head>
 <body>
 
-  <!-- Top Strip — Phone Numbers Only on Right -->
+  <!-- Top Strip -->
   <div class="top-strip">
     <div class="container-wide top-strip-inner">
       <div>Printing: <a href="tel:+918891888040"><strong>+91 8891 888 040</strong></a> &nbsp;|&nbsp; Logistics: <a href="tel:+917592888789"><strong>+91 7592 888 789</strong></a></div>
     </div>
   </div>
 
-  <!-- Compact Header -->
+  <!-- Sticky Navbar (Single BB OPS Button) -->
   <header>
     <div class="container-wide header-inner">
       <a href="#" class="brand-box">
@@ -2332,14 +2404,14 @@
       </a>
 
       <nav class="nav-links">
-        <button type="button" onclick="openOperationFolder()" class="nav-op-pill">&#128193; B&amp;B HOLDING OPERATION</button>
-        <a href="#printing-services">Print Work &amp; Quote</a>
+        <button type="button" onclick="openOperationFolder()" class="nav-op-pill">&#128274; BB OPS</button>
+        <a href="#about-us">About Us</a>
+        <a href="#our-services">Services</a>
+        <a href="#printing-services">Print Work</a>
         <a href="#logistics-gallery">Logistics Work</a>
-        <a href="#courier-network">Services</a>
-        <a href="#divisions">Divisions</a>
         <a href="#happy-clients">Happy Clients</a>
         <a href="#google-reviews">Reviews</a>
-        <a href="#office">Location &amp; Map</a>
+        <a href="#office">Contact Us</a>
       </nav>
 
       <div class="nav-actions">
@@ -2363,12 +2435,17 @@
         </div>
 
         <div class="bb-full-meta">
+          <div class="iso-badge-wrap" title="ISO 9001:2015 Certified">
+            <img src="iso-9001-2015.png" alt="ISO 9001:2015 Certified" class="iso-badge-img" onerror="this.style.display='none'" />
+            <div class="iso-badge-txt">ISO 9001:2015<br/>CERTIFIED</div>
+          </div>
           <div class="bb-full-subline">
             Kairali Building, Ring Road, Pathanamthitta &bull; Printing: <strong>+91 8891 888 040</strong> &bull; Logistics: <strong>+91 7592 888 789</strong>
           </div>
         </div>
       </div>
 
+      <!-- Top Two Videos -->
       <div class="full-videos-row">
         <div class="video-showcase-card">
           <div class="video-title-strip">
@@ -2391,14 +2468,114 @@
         </div>
       </div>
 
-      <div class="hero-bottom-grid">
+      <!-- ABOUT US (Below Top Two Videos — Sample 1 Layout) -->
+      <div class="about-sample-card" id="about-us">
+        <div class="about-collage">
+          <div class="about-collage-box">
+            <img src="logistic1.jpg" alt="BLUEIN BLACK Logistics Hub" />
+            <span class="about-collage-tag">LOGISTICS HUB</span>
+          </div>
+          <div class="about-collage-box">
+            <img src="https://raw.githubusercontent.com/blueinblack2025-svg/blueinblack2025/main/dtf-work-1.jpg" alt="BLUEIN BLACK Printing Studio" />
+            <span class="about-collage-tag">DTF &amp; UNIFORMS</span>
+          </div>
+          <div class="about-collage-box wide-span">
+            <img src="logistic2.jpg" alt="BLUEIN BLACK Integrated Operations" />
+            <span class="about-collage-tag">PRINTING &amp; LOGISTICS &bull; PATHANAMTHITTA</span>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <span class="about-subhead">&rarr; Crafting Quality Prints &amp; Reliable Deliveries</span>
+          <h2>About Us</h2>
+          <p>At <strong>BLUEIN BLACK</strong> (under <strong>BB HOLDING</strong>), our journey in Pathanamthitta is built around two high-demand pillars: commercial custom printing and dependable domestic &amp; international logistics.</p>
+          <p>From vibrant DTF transfers, corporate uniforms, sublimation gifts, and PVC ID cards to multi-brand courier booking and global air dispatch, we serve businesses, institutions, and everyday customers with speed and care.</p>
+
+          <div class="about-highlights">
+            <div class="about-hl-item"><span class="about-hl-ico">&#9635;</span> Commercial DTF, Sublimation, ID Cards &amp; Team Uniforms</div>
+            <div class="about-hl-item"><span class="about-hl-ico">&#9635;</span> 19,000+ Indian Pin Codes &amp; 220+ Global Destinations</div>
+            <div class="about-hl-item"><span class="about-hl-ico">&#9635;</span> Ring Road, Pathanamthitta Hub with Direct Support</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WHY CHOOSE US (Sample 2 Layout) -->
+      <div class="why-choose-banner" id="why-choose-us">
+        <div class="why-left-visual">
+          <div class="why-visual-pill">
+            <strong>BLUEIN BLACK &bull; BB HOLDING</strong> &mdash; Precision Printing &amp; Express Logistics
+          </div>
+        </div>
+
+        <div class="why-right-overlay">
+          <span class="why-sub">&rarr; Why BLUEIN BLACK Is Your Trusted Partner</span>
+          <h2>Why Choose Us</h2>
+          <p>Choosing the right printing and shipping partner saves time, cost, and stress. <strong>BLUEIN BLACK</strong> combines local Pathanamthitta support with dependable multi-carrier logistics and studio-grade printing.</p>
+
+          <ul class="why-checklist">
+            <li>Crisp DTF &amp; Sublimation Print Quality</li>
+            <li>Corporate Uniforms &amp; Bulk Orders</li>
+            <li>Multi-Brand Domestic Courier Hub</li>
+            <li>International Air Shipping (220+ Countries)</li>
+            <li>Fast Dispatch &amp; Tracking Support</li>
+            <li>Transparent Pricing &amp; Direct Assistance</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- OUR SERVICES (Sample 3 Layout) -->
+      <div class="our-services-panel" id="our-services">
+        <h2>Our Services</h2>
+        <div class="our-services-grid">
+          <div class="service-tile" onclick="openGalleryLightbox('dtf', 0)">
+            <div class="service-tile-img">
+              <img src="https://raw.githubusercontent.com/blueinblack2025-svg/blueinblack2025/main/dtf-work-1.jpg" alt="DTF & Uniforms" />
+            </div>
+            <div class="service-tile-label">DTF &amp; UNIFORMS</div>
+          </div>
+
+          <div class="service-tile" onclick="openGalleryLightbox('sublimation', 0)">
+            <div class="service-tile-img">
+              <img src="work-sublimation1.jpg" alt="Sublimation & Mugs" />
+            </div>
+            <div class="service-tile-label">SUBLIMATION &amp; MUGS</div>
+          </div>
+
+          <div class="service-tile" onclick="openGalleryLightbox('idcard', 0)">
+            <div class="service-tile-img">
+              <img src="work-idcard1.jpg" alt="ID Cards & Lanyards" />
+            </div>
+            <div class="service-tile-label">ID CARDS &amp; LANYARDS</div>
+          </div>
+
+          <div class="service-tile" onclick="openGalleryLightbox('jersey', 0)">
+            <div class="service-tile-img">
+              <img src="work-jersey.1.jpg.jpeg" alt="Team Jerseys" />
+            </div>
+            <div class="service-tile-label">TEAM JERSEYS</div>
+          </div>
+
+          <div class="service-tile" onclick="openGalleryLightbox('logistics', 0)">
+            <div class="service-tile-img">
+              <img src="logistic1.jpg" alt="Domestic Courier" />
+            </div>
+            <div class="service-tile-label">DOMESTIC COURIER</div>
+          </div>
+
+          <div class="service-tile" onclick="openGalleryLightbox('logistics', 2)">
+            <div class="service-tile-img">
+              <img src="logistic3.jpeg" alt="International Shipping" />
+            </div>
+            <div class="service-tile-label">INTERNATIONAL AIR</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bottom-grid" style="margin-top: 14px;">
         <div class="hero-info-panel">
           <div>
             <h1>Commercial <span>DTF Printing</span> &amp; <span>BB Domestic &amp; International</span> Hub</h1>
             <p style="margin-top: 6px;">Authorized pickup center for domestic &amp; international courier networks alongside commercial DTF, sublimation &amp; mug printing, ID card printing, and corporate uniforms — operated by <strong>BLUEIN BLACK PRINTING &amp; LOGISTICS</strong>.</p>
-            <div class="hub-quick-bar">
-              <button type="button" onclick="openOperationFolder()" class="hub-quick-link">&#128193; B&amp;B HOLDING OPERATION</button>
-            </div>
           </div>
 
           <div class="mini-divisions">
@@ -2468,22 +2645,26 @@
     </div>
   </section>
 
-  <!-- Sliding Courier Partner Logo Bar -->
+  <!-- Sliding Courier Partner Logo Bar (Faster + Atlantic & Bluein Black International) -->
   <div class="courier-slider" aria-label="Domestic and International Courier Partners">
     <div class="slider-track">
-      <div class="partner-logo-box"><img src="maruti.png.png" alt="Shree Maruti Courier" /></div>
-      <div class="partner-logo-box"><img src="gokulam.png.png" alt="Sree Gokulam Speed and Safe" /></div>
-      <div class="partner-logo-box"><img src="delhivery.png.png" alt="Delhivery" /></div>
-      <div class="partner-logo-box"><img src="indiapost.png.png" alt="India Post" /></div>
-      <div class="partner-logo-box"><img src="dhl.png" alt="BLUEIN BLACK INTERNATIONAL" /></div>
-      <div class="partner-logo-box"><img src="fedex.png" alt="BLUEIN BLACK INTERNATIONAL" /></div>
+      <div class="partner-logo-box"><img src="maruti.png.png" alt="Shree Maruti Courier" /><span class="partner-logo-label">Shree Maruti</span></div>
+      <div class="partner-logo-box"><img src="gokulam.png.png" alt="Sree Gokulam Speed and Safe" /><span class="partner-logo-label">Speed &amp; Safe</span></div>
+      <div class="partner-logo-box"><img src="delhivery.png.png" alt="Delhivery" /><span class="partner-logo-label">Delhivery</span></div>
+      <div class="partner-logo-box"><img src="indiapost.png.png" alt="India Post" /><span class="partner-logo-label">India Post</span></div>
+      <div class="partner-logo-box"><img src="atlantic.png" alt="Atlantic" onerror="this.src='dhl.png'" /><span class="partner-logo-label">ATLANTIC</span></div>
+      <div class="partner-logo-box"><img src="bluein-black-international.png" alt="Bluein Black International" onerror="this.src='fedex.png'" /><span class="partner-logo-label">BLUEIN BLACK INTL</span></div>
+      <div class="partner-logo-box"><img src="dhl.png" alt="DHL" /><span class="partner-logo-label">DHL</span></div>
+      <div class="partner-logo-box"><img src="fedex.png" alt="FedEx" /><span class="partner-logo-label">FedEx</span></div>
 
-      <div class="partner-logo-box"><img src="maruti.png.png" alt="Shree Maruti Courier" /></div>
-      <div class="partner-logo-box"><img src="gokulam.png.png" alt="Sree Gokulam Speed and Safe" /></div>
-      <div class="partner-logo-box"><img src="delhivery.png.png" alt="Delhivery" /></div>
-      <div class="partner-logo-box"><img src="indiapost.png.png" alt="India Post" /></div>
-      <div class="partner-logo-box"><img src="dhl.png" alt="BLUEIN BLACK INTERNATIONAL" /></div>
-      <div class="partner-logo-box"><img src="fedex.png" alt="BLUEIN BLACK INTERNATIONAL" /></div>
+      <div class="partner-logo-box"><img src="maruti.png.png" alt="Shree Maruti Courier" /><span class="partner-logo-label">Shree Maruti</span></div>
+      <div class="partner-logo-box"><img src="gokulam.png.png" alt="Sree Gokulam Speed and Safe" /><span class="partner-logo-label">Speed &amp; Safe</span></div>
+      <div class="partner-logo-box"><img src="delhivery.png.png" alt="Delhivery" /><span class="partner-logo-label">Delhivery</span></div>
+      <div class="partner-logo-box"><img src="indiapost.png.png" alt="India Post" /><span class="partner-logo-label">India Post</span></div>
+      <div class="partner-logo-box"><img src="atlantic.png" alt="Atlantic" onerror="this.src='dhl.png'" /><span class="partner-logo-label">ATLANTIC</span></div>
+      <div class="partner-logo-box"><img src="bluein-black-international.png" alt="Bluein Black International" onerror="this.src='fedex.png'" /><span class="partner-logo-label">BLUEIN BLACK INTL</span></div>
+      <div class="partner-logo-box"><img src="dhl.png" alt="DHL" /><span class="partner-logo-label">DHL</span></div>
+      <div class="partner-logo-box"><img src="fedex.png" alt="FedEx" /><span class="partner-logo-label">FedEx</span></div>
     </div>
   </div>
 
@@ -2491,7 +2672,7 @@
   <div class="wrapper">
     <div class="container-wide">
 
-      <!-- 1. PRINTING SERVICES & CARDS + PRINTING QUOTE BELOW -->
+      <!-- 1. PRINTING SERVICES & CARDS -->
       <div id="printing-services">
         <div class="sec-title">
           <div>
@@ -2565,80 +2746,9 @@
             </div>
           </div>
         </div>
-
-        <div class="quote-panel-card prt-panel" id="printing-quote-box">
-          <div class="quote-panel-head">
-            <h3>BLUEIN BLACK PRINTING &mdash; Custom Print, Sublimation, Jersey &amp; Uniform Quote</h3>
-            <span class="quote-panel-badge prt-b">Printing Dept: +91 8891 888 040</span>
-          </div>
-
-          <div class="q-row-prt">
-            <div class="q-field">
-              <label for="prtCustomer">Customer / Company</label>
-              <input type="text" id="prtCustomer" placeholder="Name / Org" />
-            </div>
-            <div class="q-field">
-              <label for="prtProduct">Product Category</label>
-              <select id="prtProduct">
-                <option value="Special Offer: 25-50 Corporate Uniforms @ 450/- INR">Uniform Offer @ 450/-</option>
-                <option value="DTF &amp; Sublimation Print">DTF &amp; Sublimation</option>
-                <option value="Sublimation Gift Items &amp; Mugs">Sublimation Gifts &amp; Mugs</option>
-                <option value="Custom Sports Team Jerseys">Team Jersey</option>
-                <option value="Custom Polo T-Shirts &amp; Uniforms">Corporate Uniform</option>
-                <option value="ID Card Printing (School / Office / Event)">ID Card &amp; Lanyard</option>
-                <option value="Metal Photo Prints &amp; Custom Stickers">Metal / Stickers</option>
-              </select>
-            </div>
-            <div class="q-field">
-              <label for="prtQty">Quantity</label>
-              <input type="text" id="prtQty" placeholder="25 pcs / 5m" />
-            </div>
-            <div class="q-field">
-              <label for="prtColor">Color</label>
-              <input type="text" id="prtColor" placeholder="Black / Navy" />
-            </div>
-            <div class="q-field">
-              <label for="prtNeck">Neck Type</label>
-              <select id="prtNeck">
-                <option value="Polo Collar">Polo Collar</option>
-                <option value="Round Neck">Round Neck</option>
-                <option value="V-Neck">V-Neck</option>
-                <option value="Chinese / Mandarin Collar">Mandarin Collar</option>
-                <option value="N/A (DTF / ID Card / Mug)">N/A</option>
-              </select>
-            </div>
-            <div class="q-field">
-              <label for="prtSleeve">Sleeve</label>
-              <select id="prtSleeve">
-                <option value="Half Sleeve">Half Sleeve</option>
-                <option value="Full Sleeve">Full Sleeve</option>
-                <option value="Sleeveless">Sleeveless</option>
-                <option value="N/A (DTF / ID Card / Mug)">N/A</option>
-              </select>
-            </div>
-            <div class="q-field">
-              <label for="prtMaterial">Fabric / Type</label>
-              <select id="prtMaterial">
-                <option value="Matty Cotton (220-240 GSM)">Matty Cotton</option>
-                <option value="100% Super Combed Cotton">Combed Cotton</option>
-                <option value="Dot-Knit / Dry-Fit Polyester">Dry-Fit / Dot-Knit</option>
-                <option value="DTF Pet Film / Sublimation Paper">DTF / Sublimation</option>
-                <option value="PVC Card + Printed Lanyard">PVC + Lanyard</option>
-                <option value="Ceramic / Magic Mug">Mug</option>
-              </select>
-            </div>
-            <div class="q-field">
-              <label for="prtPlacement">Print &amp; Pocket</label>
-              <input type="text" id="prtPlacement" placeholder="Logo / Pocket" />
-            </div>
-            <div>
-              <button type="button" class="btn-wa-inline" onclick="sendPrintingQuote()">Send Print Quote &rarr;</button>
-            </div>
-          </div>
-        </div>
       </div>
 
-      <!-- 2. LOGISTICS OPERATIONS -> AUTHORIZED NETWORK -> PICKUP QUOTE -->
+      <!-- 2. LOGISTICS OPERATIONS -> AUTHORIZED NETWORK -->
       <div id="logistics-gallery">
         <div class="sec-title">
           <div>
@@ -2793,60 +2903,6 @@
             </div>
           </div>
         </div>
-
-        <div class="quote-panel-card log-panel" id="logistics-quote-box">
-          <div class="quote-panel-head">
-            <h3>BB DOMESTIC &amp; INTERNATIONAL &mdash; Pickup &amp; Shipping Quote</h3>
-            <span class="quote-panel-badge log-b">Logistics Dept: +91 7592 888 789</span>
-          </div>
-
-          <div class="q-row-log">
-            <div class="q-field">
-              <label for="logSender">Sender Name</label>
-              <input type="text" id="logSender" placeholder="Your Name" />
-            </div>
-            <div class="q-field">
-              <label for="logService">Shipment / Offer</label>
-              <select id="logService">
-                <option value="XMAS Offer: Free Pickup (Within 10 km Pathanamthitta Town)">XMAS Free Pickup (&le;10 km)</option>
-                <option value="Domestic Courier">Domestic Courier</option>
-                <option value="BLUEIN BLACK INTERNATIONAL">BLUEIN BLACK INTERNATIONAL</option>
-                <option value="Kerala &amp; South Express">Kerala &amp; South</option>
-                <option value="Surface Bulk Cargo">Surface Cargo</option>
-              </select>
-            </div>
-            <div class="q-field">
-              <label for="logPickup">Pickup Pin / Place</label>
-              <input type="text" id="logPickup" placeholder="Pathanamthitta" />
-            </div>
-            <div class="q-field">
-              <label for="logDest">Destination</label>
-              <input type="text" id="logDest" placeholder="City / Country" />
-            </div>
-            <div class="q-field">
-              <label for="logWeight">Weight (kg)</label>
-              <input type="text" id="logWeight" placeholder="e.g., 2.5 kg" />
-            </div>
-            <div class="q-field">
-              <label for="logCourier">Service Network</label>
-              <select id="logCourier">
-                <option value="BB DOMESTIC & INTERNATIONAL">BB DOMESTIC &amp; INTERNATIONAL</option>
-                <option value="Shree Maruti">Shree Maruti</option>
-                <option value="Sree Gokulam Speed &amp; Safe">Sree Gokulam Speed &amp; Safe</option>
-                <option value="Delhivery">Delhivery</option>
-                <option value="India Post">India Post</option>
-                <option value="BLUEIN BLACK INTERNATIONAL">BLUEIN BLACK INTERNATIONAL</option>
-              </select>
-            </div>
-            <div class="q-field">
-              <label for="logContents">Box &amp; Contents</label>
-              <input type="text" id="logContents" placeholder="Size / Items" />
-            </div>
-            <div>
-              <button type="button" class="btn-wa-inline" onclick="sendLogisticsQuote()">Send Pickup Quote &rarr;</button>
-            </div>
-          </div>
-        </div>
       </div>
 
       <!-- 3. BB HOLDING DIVISIONS -->
@@ -2854,7 +2910,7 @@
         <div class="sec-title">
           <div>
             <span>BB HOLDING DIVISIONS</span>
-            <h2>PRINTING, LOGISTICS &amp; APPAREL VENTURES</h2>
+            <h2>PRINTING &amp; LOGISTICS DIVISIONS</h2>
           </div>
         </div>
 
@@ -2871,7 +2927,6 @@
               </ul>
             </div>
             <div class="card-btns">
-              <a href="#printing-quote-box" class="btn-sm-outline">Configure Print Quote</a>
               <a href="https://wa.me/918891888040?text=Hello%20BLUEIN%20BLACK%20PRINTING,%20I%20want%20to%20place%20a%20printing%20order." target="_blank" rel="noopener" class="btn-sm-wa">Chat Printing Dept.</a>
             </div>
           </div>
@@ -2887,54 +2942,7 @@
               </ul>
             </div>
             <div class="card-btns">
-              <button type="button" onclick="openOperationFolder()" class="btn-sm-wa">&#128193; B&amp;B HOLDING OPERATION</button>
-            </div>
-          </div>
-
-          <!-- BB MENS WORLD -->
-          <div class="corp-card gold-edge" id="bb-mens-world">
-            <div>
-              <h3>BB MENS WORLD</h3>
-              <p>Curated men's fashion, casuals, formals, and custom-styled apparel under BB Holding in Pathanamthitta.</p>
-              <div class="mens-gallery-strip" aria-label="BB Mens World Gallery">
-                <div class="mens-photo-slot" onclick="openGalleryLightbox('mensworld', 0)" title="View Photo 1">
-                  <img src="mens-world-1.jpg" alt="BB Mens World Collection 1" />
-                </div>
-                <div class="mens-photo-slot" onclick="openGalleryLightbox('mensworld', 1)" title="View Photo 2">
-                  <img src="mens-world-2.jpg" alt="BB Mens World Collection 2" />
-                </div>
-                <div class="mens-photo-slot" onclick="openGalleryLightbox('mensworld', 2)" title="View Photo 3">
-                  <img src="mens-world-3.jpg" alt="BB Mens World Collection 3" />
-                </div>
-                <div class="mens-photo-slot" onclick="openGalleryLightbox('mensworld', 3)" title="View Photo 4">
-                  <img src="mens-world-4.jpg" alt="BB Mens World Collection 4" />
-                </div>
-                <div class="mens-photo-slot" onclick="openGalleryLightbox('mensworld', 4)" title="View Photo 5">
-                  <img src="mens-world-5.jpg" alt="BB Mens World Collection 5" />
-                </div>
-              </div>
-            </div>
-            <div class="card-btns">
-              <button type="button" onclick="openGalleryLightbox('mensworld', 0)" class="btn-sm-outline">View Collection (5 Photos)</button>
-              <a href="https://wa.me/918891888040?text=Hello%20BB%20MENS%20WORLD%20(BB%20HOLDING),%20I%20would%20like%20to%20enquire%20about%20men's%20apparel." target="_blank" rel="noopener" class="btn-sm-wa">Enquire on WhatsApp</a>
-            </div>
-          </div>
-
-          <!-- BB KIDS WORLD -->
-          <div class="corp-card coming-soon-edge" id="bb-kids-world">
-            <div>
-              <h3>
-                <span>BB KIDS WORLD</span>
-                <span class="coming-soon-pill">Coming Soon</span>
-              </h3>
-              <p>Exclusive kids' clothing, school essentials, and custom printed children's wear launching soon from BB Holding, Pathanamthitta.</p>
-              <ul class="corp-list">
-                <li>&bull; <strong>Status:</strong> Launching Soon at Pathanamthitta</li>
-                <li>&bull; <strong>Range:</strong> Kids' casual wear, festive outfits &amp; custom printed tees</li>
-              </ul>
-            </div>
-            <div class="card-btns">
-              <a href="https://wa.me/918891888040?text=Hello%20BB%20HOLDING,%20please%20notify%20me%20when%20BB%20KIDS%20WORLD%20launches." target="_blank" rel="noopener" class="btn-sm-outline">Notify Me on Launch &rarr;</a>
+              <a href="https://wa.me/917592888789?text=Hello%20BB%20DOMESTIC%20%26%20INTERNATIONAL,%20I%20need%20shipping%20assistance." target="_blank" rel="noopener" class="btn-sm-wa">Chat Logistics Dept.</a>
             </div>
           </div>
         </div>
@@ -2973,7 +2981,18 @@
         </div>
       </div>
 
-      <!-- Google Reviews Section -->
+      <!-- Season Video Showcase Section (Reduced Height) -->
+      <div class="season-video-section" id="season-video">
+        <div class="season-video-head">
+          <h3>Season Showcase &mdash; BB HOLDING</h3>
+          <span class="season-video-pill">16:9 HD Highlight</span>
+        </div>
+        <div class="season-video-frame-16x9">
+          <video src="season-video.mp4" controls autoplay loop muted playsinline preload="metadata"></video>
+        </div>
+      </div>
+
+      <!-- Google Reviews Section (Placed Below Video & Above Contact Us, Same Sliding & Speed) -->
       <div id="google-reviews">
         <div class="sec-title">
           <div>
@@ -3005,22 +3024,11 @@
         </div>
       </div>
 
-      <!-- 16:9 Season Video Showcase Section -->
-      <div class="season-video-section" id="season-video">
-        <div class="season-video-head">
-          <h3>Season Showcase &mdash; BB HOLDING</h3>
-          <span class="season-video-pill">16:9 HD Highlight</span>
-        </div>
-        <div class="season-video-frame-16x9">
-          <video src="season-video.mp4" controls autoplay loop muted playsinline preload="metadata"></video>
-        </div>
-      </div>
-
-      <!-- Office Location + Animated Digital Counters + Embedded Google Map -->
+      <!-- Office Location / Contact Us + Animated Digital Counters + Embedded Google Map -->
       <div id="office">
         <div class="sec-title">
           <div>
-            <span>HEADQUARTERS &amp; LOCATION MAP</span>
+            <span>HEADQUARTERS &amp; CONTACT US</span>
             <h2>Visit Us in Pathanamthitta</h2>
           </div>
         </div>
@@ -3215,16 +3223,15 @@
     </div>
   </div>
 
-  <!-- B&B HOLDING OPERATION FOLDER & PASSWORD MODAL (NO PASSWORD HINT) -->
+  <!-- BB OPS PASSWORD & FOLDER MODAL (PASSWORD REQUIRED ALL TIMES) -->
   <div class="passcode-modal" id="passcodeModal" onclick="closePasscodeModal()">
     <div class="passcode-card" onclick="event.stopPropagation()">
       <button type="button" class="op-modal-close" onclick="closePasscodeModal()">&times;</button>
-      <h3 id="passcodeTitle">&#128193; B&amp;B HOLDING OPERATION</h3>
-      <p id="passcodeDesc">Authorized Personnel Only</p>
+      <h3 id="passcodeTitle">&#128274; BB OPS</h3>
+      <p id="passcodeDesc">Password Required</p>
 
-      <!-- Step 1: Password Input (No Hint) -->
       <div id="opLockSection">
-        <input type="password" id="passcodeInput" placeholder="Enter Password" onkeydown="if(event.key==='Enter') verifyPasscodeModal()" />
+        <input type="password" id="passcodeInput" placeholder="Enter Password" autocomplete="off" onkeydown="if(event.key==='Enter') verifyPasscodeModal()" />
         <div class="passcode-err" id="passcodeErr"></div>
         <div class="passcode-actions">
           <button type="button" class="modal-btn" style="background:#334155; color:#fff;" onclick="closePasscodeModal()">Cancel</button>
@@ -3232,7 +3239,6 @@
         </div>
       </div>
 
-      <!-- Step 2: 4 Operation Folders (Booking, Arrival, Billing, Tracking) -->
       <div class="op-folder-grid" id="opFolderGrid">
         <a href="book.html" class="op-folder-item">
           <span class="op-f-icon">&#128230;</span>
@@ -3261,10 +3267,10 @@
     </div>
   </div>
 
-  <!-- Standard Footer -->
+  <!-- Copyright Footer -->
   <footer>
     <div class="container-wide">
-      &copy; 2026 All rights reserved by BLUEIN BLACK
+      Copyright &copy; 2026 BLUEIN BLACK All Rights Reserved
     </div>
   </footer>
 
@@ -3298,26 +3304,21 @@
         return `track.html?awb=${clean}&partner=auto`;
       }
 
-      // B&B HOLDING OPERATION FOLDER HANDLER
+      // BB OPS ALWAYS REQUIRES PASSWORD ON OPEN
       window.openOperationFolder = function () {
         document.getElementById("passcodeErr").textContent = "";
         const lockSec = document.getElementById("opLockSection");
         const folderGrid = document.getElementById("opFolderGrid");
         const desc = document.getElementById("passcodeDesc");
+        const input = document.getElementById("passcodeInput");
 
-        if (sessionStorage.getItem("bb_staff_auth") === "1") {
-          lockSec.style.display = "none";
-          folderGrid.style.display = "grid";
-          desc.textContent = "Select Operation Module";
-        } else {
-          lockSec.style.display = "block";
-          folderGrid.style.display = "none";
-          desc.textContent = "Authorized Personnel Only";
-          const input = document.getElementById("passcodeInput");
-          if (input) input.value = "";
-          setTimeout(() => input?.focus(), 80);
-        }
+        lockSec.style.display = "block";
+        folderGrid.style.display = "none";
+        desc.textContent = "Password Required";
+        if (input) input.value = "";
+
         document.getElementById("passcodeModal").classList.add("open");
+        setTimeout(() => input?.focus(), 80);
       };
 
       window.closePasscodeModal = function () {
@@ -3327,12 +3328,11 @@
       window.verifyPasscodeModal = function () {
         const val = (document.getElementById("passcodeInput")?.value || "").trim();
         if (val === STAFF_PASSCODE) {
-          sessionStorage.setItem("bb_staff_auth", "1");
           document.getElementById("opLockSection").style.display = "none";
           document.getElementById("opFolderGrid").style.display = "grid";
           document.getElementById("passcodeDesc").textContent = "Select Operation Module";
         } else {
-          document.getElementById("passcodeErr").textContent = "Access Denied";
+          document.getElementById("passcodeErr").textContent = "Invalid Password";
           document.getElementById("passcodeInput").value = "";
         }
       };
@@ -3547,7 +3547,7 @@
         zamiBotReplyWithTyping(`Ask me for a <strong>tracking link</strong>, <strong>shipping rates</strong>, <strong>printing quote</strong>, or <strong>support ticket</strong>.`);
       };
 
-      /* Lightbox & Quotes */
+      /* Lightbox */
       const GALLERY_SETS = {
         dtf: [
           { src: "https://raw.githubusercontent.com/blueinblack2025-svg/blueinblack2025/main/dtf-work-1.jpg", caption: "Corporate Premium Uniform — BLUEIN BLACK STUDIO" },
@@ -3575,13 +3575,6 @@
           { src: "logistic3.jpeg", caption: "BLUEIN BLACK INTERNATIONAL" },
           { src: "logistic4.jpg", caption: "Bulk & Surface Cargo — BB DOMESTIC & INTERNATIONAL" },
           { src: "lgistic5.jpg", caption: "Secure Packing & Support — BB DOMESTIC & INTERNATIONAL" },
-        ],
-        mensworld: [
-          { src: "mens-world-1.jpg", caption: "BB MENS WORLD — Collection 1" },
-          { src: "mens-world-2.jpg", caption: "BB MENS WORLD — Collection 2" },
-          { src: "mens-world-3.jpg", caption: "BB MENS WORLD — Collection 3" },
-          { src: "mens-world-4.jpg", caption: "BB MENS WORLD — Collection 4" },
-          { src: "mens-world-5.jpg", caption: "BB MENS WORLD — Collection 5" },
         ],
       };
 
@@ -3613,31 +3606,6 @@
       };
 
       window.closeLightbox = function () { document.getElementById("lightboxModal").classList.remove("open"); };
-
-      window.sendPrintingQuote = function () {
-        const customer = document.getElementById("prtCustomer").value.trim() || "Customer";
-        const product = document.getElementById("prtProduct").value;
-        const qty = document.getElementById("prtQty").value.trim() || "Not specified";
-        const color = document.getElementById("prtColor").value.trim() || "Not specified";
-        const neck = document.getElementById("prtNeck").value;
-        const sleeve = document.getElementById("prtSleeve").value;
-        const material = document.getElementById("prtMaterial").value;
-        const placement = document.getElementById("prtPlacement").value.trim() || "Standard";
-        const msg = `*BLUEIN BLACK PRINTING (BB HOLDING)*\nCustomer: ${customer}\nProduct: ${product}\nQuantity: ${qty}\nColor: ${color}\nNeck Type: ${neck}\nSleeve: ${sleeve}\nMaterial / Type: ${material}\nPrint / Pocket: ${placement}`;
-        window.open(`https://wa.me/918891888040?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-      };
-
-      window.sendLogisticsQuote = function () {
-        const sender = document.getElementById("logSender").value.trim() || "Customer";
-        const service = document.getElementById("logService").value;
-        const pickup = document.getElementById("logPickup").value.trim() || "Not specified";
-        const dest = document.getElementById("logDest").value.trim() || "Not specified";
-        const weight = document.getElementById("logWeight").value.trim() || "Not specified";
-        const courier = document.getElementById("logCourier").value;
-        const contents = document.getElementById("logContents").value.trim() || "Standard Parcel";
-        const msg = `*${UNIFIED_LABEL} (BB HOLDING)*\nSender: ${sender}\nService / Offer: ${service}\nPickup: ${pickup}\nDestination: ${dest}\nWeight: ${weight}\nService Network: ${courier}\nBox & Contents: ${contents}`;
-        window.open(`https://wa.me/917592888789?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-      };
 
       const statsBox = document.getElementById("digitalStatsBox");
       if (statsBox) {

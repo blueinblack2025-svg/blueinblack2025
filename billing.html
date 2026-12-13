@@ -153,7 +153,7 @@
     </div>
   </section>
 
-  <!-- TAB 1: NEW / EDIT INVOICE (ACTIVE BY DEFAULT) -->
+  <!-- TAB 1: NEW / EDIT INVOICE -->
   <section id="invoiceTab" class="tab-content space-y-4">
     <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
       <div class="flex flex-wrap justify-between items-center border-b pb-3 mb-4 gap-2">
@@ -181,7 +181,7 @@
         </div>
       </div>
 
-      <!-- CUSTOMER & GST BAR WITH QUICK ADD PARTY & GSTIN AUTO-DETECT -->
+      <!-- CUSTOMER & GST BAR -->
       <div class="grid md:grid-cols-4 gap-3 mb-4 bg-slate-50 p-3.5 rounded-lg border">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">1. Sale / Customer Type *</label>
@@ -251,7 +251,7 @@
           </select>
         </div>
         <div>
-          <label class="block text-xs font-bold text-amber-900 mb-1">Pieces (Boxes / Pkts) *</label>
+          <label class="block text-xs font-bold text-amber-900 mb-1">Pieces (1 - 5+) *</label>
           <select id="invPieces" class="w-full border border-amber-400 rounded-lg px-3 py-2 text-sm font-bold bg-white">
             <option value="1">1 Piece</option>
             <option value="2">2 Pieces</option>
@@ -271,7 +271,7 @@
         </div>
       </div>
 
-      <!-- LINE ITEMS TABLE (DYNAMIC FOR PRINTING vs LOGISTICS) -->
+      <!-- LINE ITEMS TABLE -->
       <div class="overflow-x-auto mb-4">
         <div class="text-[11px] text-blue-700 font-semibold mb-1.5" id="tableHelperTip">💡 Printing Mode: Select Unit (Pcs / Sqft / Box). HSN is blank by default—type only if needed.</div>
         <table class="w-full text-left border-collapse text-sm">
@@ -334,7 +334,7 @@
 
       <div class="mt-5 pt-4 border-t flex flex-wrap justify-end gap-3">
         <button id="cancelEditBtn" onclick="cancelEdit()" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-4 py-3 rounded-xl">Cancel Edit</button>
-        <button onclick="saveAndPrintInvoice(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl shadow-md">📲 Save & Share A5 Bill on WhatsApp</button>
+        <button onclick="saveAndPrintInvoice(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl shadow-md">📲 Save & Direct Send to WhatsApp</button>
         <button onclick="saveAndPrintInvoice(false)" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl shadow-md">💾 Save & Preview A5 Landscape</button>
       </div>
     </div>
@@ -540,10 +540,10 @@
     </div>
   </section>
 
-  <!-- TAB 7: BANK & UPI QR SETTINGS (LIKE VYAPAR ACCOUNTS) -->
+  <!-- TAB 7: BANK & UPI QR SETTINGS (SUPPORTS VALID UPI ID OR UPLOADED QR IMAGE) -->
   <section id="bankTab" class="tab-content hidden max-w-2xl mx-auto bg-white p-6 rounded-xl shadow-sm border">
-    <h2 class="text-lg font-bold text-slate-900 mb-1">🏦 Bank Account & Dynamic UPI Scan QR Setup</h2>
-    <p class="text-xs text-slate-500 mb-4">These bank details & auto-calculated UPI Scan & Pay QR code will print directly on every A5 Landscape Invoice.</p>
+    <h2 class="text-lg font-bold text-slate-900 mb-1">🏦 Bank Account & Scan QR Setup</h2>
+    <p class="text-xs text-slate-500 mb-4">Enter your exact bank UPI ID (e.g. <code>8891888040@okbizaxis</code>) OR upload your Mswipe / GPay QR image directly so customers never see "Invalid UPI ID".</p>
     <div class="grid md:grid-cols-2 gap-3 text-sm">
       <div>
         <label class="block text-xs font-bold text-slate-600 mb-1">Bank Name</label>
@@ -562,8 +562,21 @@
         <input type="text" id="bankHolder" class="w-full border rounded-lg px-3 py-2 font-semibold uppercase" />
       </div>
       <div class="md:col-span-2">
-        <label class="block text-xs font-bold text-emerald-800 mb-1">UPI ID (For Scan & Pay QR Code on Invoice)</label>
-        <input type="text" id="bankUpiId" placeholder="e.g. 8891888040@okbizaxis or shameer@okicici" class="w-full border-2 border-emerald-500 rounded-lg px-3 py-2 font-bold text-emerald-900" />
+        <label class="block text-xs font-bold text-emerald-800 mb-1">Valid UPI ID (Must be active GPay / PhonePe / Bank UPI handle)</label>
+        <input type="text" id="bankUpiId" placeholder="e.g. 8891888040@okbizaxis or shameermuhammed@okicici" class="w-full border-2 border-emerald-500 rounded-lg px-3 py-2 font-bold text-emerald-900" />
+      </div>
+      <div class="md:col-span-2 bg-slate-50 p-3 rounded-lg border flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-bold text-slate-800">OR Upload Your Mswipe / GPay QR Image Directly</div>
+          <div class="text-[11px] text-slate-500">Recommended if you want your exact shop QR code printed on every bill</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="cursor-pointer bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-lg">
+            📷 Upload QR Photo
+            <input type="file" accept="image/*" onchange="uploadCustomQr(event)" class="hidden" />
+          </label>
+          <button type="button" onclick="clearCustomQr()" class="text-xs text-red-600 font-semibold">Reset</button>
+        </div>
       </div>
     </div>
     <button onclick="saveBankDetails()" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2.5 rounded-xl shadow">💾 Save Bank & UPI Details</button>
@@ -602,25 +615,26 @@
 
 </main>
 
-<!-- A5 LANDSCAPE INVOICE / A4 STATEMENT PREVIEW & WHATSAPP SHARE MODAL -->
+<!-- A5 LANDSCAPE INVOICE / A4 STATEMENT PREVIEW & DIRECT WHATSAPP MODAL -->
 <div id="printModal" class="fixed inset-0 bg-slate-900/85 z-50 hidden overflow-y-auto p-3">
   <div class="max-w-4xl mx-auto mb-3 flex flex-wrap justify-between items-center gap-2 bg-white p-2.5 rounded-xl shadow">
     <span class="font-bold text-xs" id="modalPreviewTitle">A5 Landscape Preview</span>
     <div class="flex flex-wrap gap-1.5">
-      <button id="shareImgWaBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg">📲 Share Bill Image + Details on WhatsApp</button>
+      <button id="directWaChatBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg">📲 Direct Customer WhatsApp (Text + Link)</button>
+      <button id="copyImgBtn" class="bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-bold px-3 py-2 rounded-lg">🖼️ Copy / Save A5 Bill Image</button>
       <button id="pdfShareBtn" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-lg">📄 Download PDF</button>
       <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-2 rounded-lg">🖨️ Print</button>
       <button onclick="closePrintModal()" class="bg-slate-200 text-slate-800 text-xs font-bold px-2.5 py-2 rounded-lg">Close</button>
     </div>
   </div>
 
-  <!-- VYAPAR-STYLE A5 LANDSCAPE SHEET (210mm x 148mm) -->
+  <!-- A5 LANDSCAPE SHEET (210mm x 148mm) -->
   <div id="printArea" class="a5-landscape text-slate-900 flex flex-col justify-between border border-slate-400">
     <div>
       <!-- TOP TITLE BAR -->
       <div class="text-center font-extrabold text-xs uppercase tracking-wider border-b border-slate-400 pb-1 mb-1.5 bg-slate-100" id="pDocTitle">Tax Invoice</div>
 
-      <!-- HEADER ROW: LOGO + COMPANY INFO + INVOICE META -->
+      <!-- HEADER ROW -->
       <div class="flex justify-between items-start border-b border-slate-400 pb-2">
         <div class="flex items-center gap-2.5">
           <img id="pInvoiceLogo" src="" alt="BB" class="h-12 w-auto object-contain hidden" />
@@ -664,7 +678,7 @@
         <tbody id="pItemsBody"></tbody>
       </table>
 
-      <!-- SUMMARY ROW: SUB TOTAL | RECEIVED | BALANCE | PREVIOUS | CURRENT DUE -->
+      <!-- SUMMARY ROW -->
       <div id="pSummaryStrip" class="border-x border-b border-slate-400 bg-slate-50 px-2 py-1 text-[9.5px] flex flex-wrap justify-between items-center gap-2 font-bold">
         <div>Sub Total: ₹<span id="pSub">0.00</span></div>
         <div id="pDiscBadge" class="hidden text-amber-800">Discount: -₹<span id="pDisc">0.00</span></div>
@@ -675,9 +689,8 @@
         <div id="pCurrDueWrap" class="hidden text-rose-700 font-extrabold">Current Balance: ₹<span id="pNetTotalDue">0.00</span></div>
       </div>
 
-      <!-- BOTTOM SPLIT: LEFT = CGST/SGST BREAKUP TABLE | RIGHT = BANK DETAILS + UPI SCAN QR -->
+      <!-- BOTTOM SPLIT: LEFT = CGST/SGST BREAKUP | RIGHT = BANK DETAILS + SCAN QR -->
       <div id="pBottomGrid" class="grid grid-cols-12 gap-2 mt-1.5 items-stretch">
-        <!-- CGST / SGST TAX BREAKUP TABLE (LIKE VYAPAR SCREENSHOT) -->
         <div class="col-span-7">
           <table id="pTaxBreakupTable" class="w-full border-collapse border border-slate-400 text-[8.5px] text-right">
             <thead>
@@ -700,9 +713,9 @@
           </div>
         </div>
 
-        <!-- BANK ACCOUNT DETAILS + DYNAMIC UPI QR CODE -->
+        <!-- BANK ACCOUNT DETAILS + SCAN QR CODE -->
         <div class="col-span-5 border border-slate-400 rounded p-1.5 flex items-center gap-2 bg-white">
-          <img id="pPaymentQr" src="" alt="Scan & Pay QR" class="w-16 h-16 border border-slate-300 p-0.5 flex-shrink-0" />
+          <img id="pPaymentQr" src="" alt="Scan & Pay QR" class="w-16 h-16 border border-slate-300 p-0.5 object-contain flex-shrink-0" />
           <div class="text-[8.5px] leading-snug text-slate-800">
             <div class="font-extrabold text-slate-900 border-b border-slate-200 pb-0.5 mb-0.5">Payment Mode: <span id="pPayModeLabel">BLUEIN BLACK</span></div>
             <div><strong>Bank:</strong> <span id="pBankName">KERALA GRAMIN BANK, PATHANAMTHITTA</span></div>
@@ -739,7 +752,8 @@
     accNo: "40307131016105",
     ifsc: "KLGB0040307",
     holder: "SHAMEER MUHAMMED",
-    upiId: "8891888040@upi"
+    upiId: "8891888040@okbizaxis",
+    customQrImg: ""
   };
 
   const DEFAULT_ITEMS = [
@@ -766,7 +780,6 @@
   document.getElementById("gstMonth").value = today.slice(0, 7);
   document.getElementById("stmtMonth").value = today.slice(0, 7);
 
-  // AUTO-BOOT WITHOUT PASSWORD PROMPT
   async function bootApp() {
     try {
       const res = await fetch(WORKER_URL, { headers: { "X-Auth-Pin": WORKER_PIN } });
@@ -813,16 +826,37 @@
     document.getElementById("bankUpiId").value = b.upiId || DEFAULT_BANK.upiId;
   }
 
+  function uploadCustomQr(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      if (!db.bank) db.bank = { ...DEFAULT_BANK };
+      db.bank.customQrImg = evt.target.result;
+      saveDB();
+      alert("Custom Shop QR Image saved! It will now print on every invoice.");
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function clearCustomQr() {
+    if (db.bank) db.bank.customQrImg = "";
+    saveDB();
+    alert("Reset to UPI ID QR generator.");
+  }
+
   function saveBankDetails() {
+    const existingQr = (db.bank && db.bank.customQrImg) ? db.bank.customQrImg : "";
     db.bank = {
       bankName: document.getElementById("bankName").value.trim(),
       accNo: document.getElementById("bankAccNo").value.trim(),
       ifsc: document.getElementById("bankIfsc").value.trim().toUpperCase(),
       holder: document.getElementById("bankHolder").value.trim().toUpperCase(),
-      upiId: document.getElementById("bankUpiId").value.trim()
+      upiId: document.getElementById("bankUpiId").value.trim(),
+      customQrImg: existingQr
     };
     saveDB();
-    alert("Bank & UPI Scan QR details saved!");
+    alert("Bank & UPI Details Saved!");
   }
 
   function uploadLogo(e) {
@@ -848,7 +882,6 @@
     }
   }
 
-  // AUTO DETECT STATE FROM CUSTOMER GSTIN
   function autoDetectGstState(gstin, selectId) {
     const clean = (gstin || "").trim().toUpperCase();
     const sel = document.getElementById(selectId);
@@ -872,7 +905,6 @@
     recalcTotals();
   }
 
-  // QUICK ADD PARTY MODAL
   function openQuickPartyModal() {
     document.getElementById("qpName").value = document.getElementById("invPartyName").value;
     document.getElementById("qpPhone").value = document.getElementById("invPartyPhone").value;
@@ -968,38 +1000,46 @@
     return lines.join("\n");
   }
 
-  // SHARE A5 LANDSCAPE IMAGE + TEXT DIRECTLY TO CUSTOMER WHATSAPP
-  async function shareA5ImageAndTextWhatsApp(inv) {
+  // DIRECT WHATSAPP CHAT LIKE ARRIVAL / BOOKING + COPIES A5 IMAGE TO CLIPBOARD
+  async function directSendCustomerWhatsApp(inv) {
     const textMsg = buildVyaparStyleMessage(inv);
     const waNum = formatWaPhone(inv.partyPhone);
-    const element = document.getElementById("printArea");
 
+    // Copy A5 Bill Image to clipboard silently so user can Ctrl+V / Paste inside chat
+    try {
+      const element = document.getElementById("printArea");
+      if (element && navigator.clipboard && window.ClipboardItem) {
+        const canvas = await html2canvas(element, { scale: 2, useCORS: true });
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+      }
+    } catch (e) {}
+
+    // Open direct customer WhatsApp chat with full text + tracking link (same as arrival.html / book.html)
+    const url = waNum
+      ? `https://wa.me/${waNum}?text=${encodeURIComponent(textMsg)}`
+      : `https://wa.me/?text=${encodeURIComponent(textMsg)}`;
+    window.open(url, "_blank");
+  }
+
+  async function copyOrSaveA5Image(inv) {
+    const element = document.getElementById("printArea");
     try {
       const canvas = await html2canvas(element, { scale: 2.5, useCORS: true });
-      const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
-      const file = new File([blob], `${inv.invNo}.png`, { type: "image/png" });
-
-      // Mobile / Supported Browsers: Share Image File + Text together
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          title: `BLUEIN BLACK™ ${inv.invNo}`,
-          text: textMsg
-        });
-        return;
-      }
-
-      // Desktop Windows PC: Copy Image to Clipboard + Open Customer WhatsApp Chat with Text
-      if (navigator.clipboard && window.ClipboardItem) {
-        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-        alert("A5 Bill Image copied! Customer WhatsApp chat is opening—press Ctrl + V to attach the bill image.");
-      }
-    } catch (err) {
-      // Fallback to direct WhatsApp link
+      canvas.toBlob(async (blob) => {
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          alert("A5 Bill Image copied! Paste (Ctrl+V) in customer's WhatsApp chat.");
+        } catch (err) {
+          const link = document.createElement("a");
+          link.download = `${inv.invNo}_A5.png`;
+          link.href = canvas.toDataURL();
+          link.click();
+        }
+      });
+    } catch (e) {
+      alert("Use Download PDF or Print.");
     }
-
-    const url = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(textMsg)}` : `https://wa.me/?text=${encodeURIComponent(textMsg)}`;
-    window.open(url, "_blank");
   }
 
   function openNewBill(docType) {
@@ -1192,7 +1232,6 @@
     }
   }
 
-  // ITEMS
   function addItem() {
     const name = document.getElementById("itemName").value.trim();
     const hsn = document.getElementById("itemHsn").value.trim();
@@ -1226,7 +1265,6 @@
     saveDB(); renderItems(); refreshDropdowns();
   }
 
-  // PARTIES
   function addParty() {
     const name = document.getElementById("pName").value.trim();
     const phone = document.getElementById("pPhone").value.trim();
@@ -1303,7 +1341,6 @@
     updateLivePrevBalance();
   }
 
-  // SHORT CUSTOMER STATEMENT A4 PDF
   function quickPrintPartyStmt(partyName) {
     document.getElementById("stmtPartySelect").value = partyName;
     document.getElementById("stmtRangeMode").value = "ALL";
@@ -1399,14 +1436,16 @@
     document.getElementById("pBal").innerText = runningBal.toFixed(2);
 
     populateBankOnPrint(runningBal);
-    document.getElementById("shareImgWaBtn").onclick = () => shareA5ImageAndTextWhatsApp({
-      docType: "STATEMENT", invNo: "STMT", date: today, partyName, partyPhone: partyObj.phone, grandTotal: sumBilled, received: sumPaid, division: "PRINTING"
-    });
+    document.getElementById("directWaChatBtn").onclick = () => {
+      const msg = encodeURIComponent(`Greetings from BLUEIN BLACK™\nWe are pleased to have you as a valuable customer. Please find the details of your statement.\n\nCustomer: ${partyName}\nTotal Billed: ₹${sumBilled.toFixed(2)}\nTotal Paid: ₹${sumPaid.toFixed(2)}\nNet Balance Due: ₹${runningBal.toFixed(2)}\n\nThanks for doing business with us.\nRegards,\nBLUEIN BLACK™ Acc Dept.`);
+      const waNum = formatWaPhone(partyObj.phone);
+      window.open(waNum ? `https://wa.me/${waNum}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank");
+    };
+    document.getElementById("copyImgBtn").onclick = () => copyOrSaveA5Image({ invNo: "STMT" });
     document.getElementById("pdfShareBtn").onclick = () => downloadPdfOnly({ invNo: "STMT", partyName }, "a4", "portrait");
     document.getElementById("printModal").classList.remove("hidden");
   }
 
-  // WHATSAPP CONNECT TAB FUNCTIONS
   function renderWaParties() {
     const q = (document.getElementById("waPartySearch").value || "").toLowerCase();
     const list = db.parties.filter(p => p.name.toLowerCase().includes(q) || (p.phone || "").includes(q));
@@ -1462,14 +1501,13 @@
     window.open(waNum ? `https://wa.me/${waNum}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank");
   }
 
-  // DYNAMIC INVOICE ROWS (PRINTING vs LOGISTICS)
   function addInvoiceRow(item = {}) {
     const tbody = document.getElementById("invoiceRows");
     const tr = document.createElement("tr");
     tr.className = "border-b";
 
     const name = item.name || "";
-    const hsn = item.hsn || ""; // ALWAYS BLANK BY DEFAULT
+    const hsn = item.hsn || "";
     const qty = item.qty || 1;
     const rate = item.rate || 0;
     const gst = item.gst !== undefined ? item.gst : 18;
@@ -1579,7 +1617,6 @@
     const disc = parseFloat(document.getElementById("invDiscount").value) || 0;
     const rawTotal = Math.max(0, sub + totalTax - disc);
 
-    // 50 PAISE ROUNDING RULE
     const roundedTotal = Math.round(rawTotal);
     const roundDiff = roundedTotal - rawTotal;
 
@@ -1696,7 +1733,7 @@
     saveDB();
     openPrintPreview(inv);
     if (directWhatsApp) {
-      setTimeout(() => shareA5ImageAndTextWhatsApp(inv), 300);
+      directSendCustomerWhatsApp(inv);
     }
     resetInvoiceForm();
     renderDashboard();
@@ -1788,10 +1825,13 @@
     document.getElementById("pBankIfsc").innerText = b.ifsc;
     document.getElementById("pBankHolder").innerText = b.holder;
 
-    const upiUri = payableAmt > 0
-      ? `upi://pay?pa=${encodeURIComponent(b.upiId)}&pn=${encodeURIComponent("BLUEIN BLACK")}&am=${payableAmt.toFixed(2)}&cu=INR`
-      : `upi://pay?pa=${encodeURIComponent(b.upiId)}&pn=${encodeURIComponent("BLUEIN BLACK")}&cu=INR`;
-    document.getElementById("pPaymentQr").src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiUri)}`;
+    const qrImg = document.getElementById("pPaymentQr");
+    if (b.customQrImg) {
+      qrImg.src = b.customQrImg;
+    } else {
+      const upiUri = `upi://pay?pa=${encodeURIComponent(b.upiId)}&pn=${encodeURIComponent("BLUEIN BLACK")}&cu=INR`;
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiUri)}`;
+    }
   }
 
   function openPrintPreview(inv) {
@@ -1930,7 +1970,6 @@
       document.getElementById("pCurrDueWrap").classList.add("hidden");
     }
 
-    // POPULATE CGST / SGST / IGST TAX BREAKUP TABLE (LIKE SCREENSHOT 2)
     const taxTbl = document.getElementById("pTaxBreakupTable");
     if (inv.gstMode === "NONE") {
       taxTbl.classList.add("hidden");
@@ -1979,7 +2018,8 @@
 
     populateBankOnPrint(netTotalDue > 0 ? netTotalDue : inv.grandTotal);
 
-    document.getElementById("shareImgWaBtn").onclick = () => shareA5ImageAndTextWhatsApp(inv);
+    document.getElementById("directWaChatBtn").onclick = () => directSendCustomerWhatsApp(inv);
+    document.getElementById("copyImgBtn").onclick = () => copyOrSaveA5Image(inv);
     document.getElementById("pdfShareBtn").onclick = () => downloadPdfOnly(inv, "a5", "landscape");
     document.getElementById("printModal").classList.remove("hidden");
   }
@@ -2046,7 +2086,8 @@
           <td class="p-3 text-right ${bal>0 && !isPro ?'text-rose-600 font-bold':''}">₹${isPro ? '0.00' : bal.toFixed(2)}</td>
           <td class="p-3">${statusBadge}</td>
           <td class="p-3 text-center space-x-1 whitespace-nowrap">
-            <button onclick='openPrintPreview(${JSON.stringify(i)})' class="bg-emerald-600 text-white px-2.5 py-1 rounded text-xs font-bold">A5 / WA</button>
+            <button onclick='directSendCustomerWhatsApp(${JSON.stringify(i)})' class="bg-emerald-600 text-white px-2.5 py-1 rounded text-xs font-bold">📲 WA</button>
+            <button onclick='openPrintPreview(${JSON.stringify(i)})' class="bg-slate-800 text-white px-2.5 py-1 rounded text-xs">A5</button>
             <button onclick='editInvoice(${i.id})' class="bg-amber-500 text-white px-2 py-1 rounded text-xs">✏️</button>
             ${isPro ? `<button onclick="convertProformaToInvoice(${i.id})" class="bg-blue-600 text-white px-2 py-1 rounded text-xs font-bold">Convert</button>` : ''}
           </td>
@@ -2055,7 +2096,6 @@
     }).join("");
   }
 
-  // PAY-IN / PAY-OUT
   function sendPayInWhatsApp(tx) {
     const partyObj = db.parties.find(p => p.name.toLowerCase() === (tx.party || "").toLowerCase());
     const { bal } = tx.party ? getPartyFinancials(tx.party) : { bal: 0 };

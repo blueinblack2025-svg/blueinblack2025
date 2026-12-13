@@ -2370,6 +2370,17 @@
     .season-video-frame-16x9{width:86%;aspect-ratio:16 / 10;max-height:560px}
     @media(max-width:850px){header{position:relative}header .header-inner{grid-template-columns:1fr}header .bb-full-banner{padding:10px;gap:8px}header .bb-full-logo{height:46px;max-width:90px}header .bb-full-subline{display:none}header .iso-badge{width:58px}header .hero-brand-main{font-size:clamp(17px,4vw,30px)}header .hero-brand-sub{font-size:10px;letter-spacing:1px}header .nav-actions{justify-content:flex-start}.season-video-frame-16x9{width:100%;aspect-ratio:4 / 3;max-height:none}}
 
+
+    header .bb-full-logo { width:195px; max-width:195px; height:70px; object-fit:contain; background:#000; flex-shrink:0; }
+    .office-logo { background:#000; position:relative; }
+    .office-logo img { background:#000; }
+    .office-logo img[hidden] { display:none; }
+    .office-logo img.logo-enter { animation:officeLogoEnter .45s ease-out; }
+    @keyframes officeLogoEnter { from { transform:translateX(100%); opacity:0; } to { transform:translateX(0); opacity:1; } }
+    @media(max-width:850px) { header .bb-full-logo { width:117px; max-width:117px; height:46px; } }
+    @media(max-width:480px) { header .bb-full-banner { flex-wrap:wrap; } header .bb-full-left { flex-wrap:wrap; } }
+    @media(prefers-reduced-motion:reduce) { .office-logo img.logo-enter { animation:none; } }
+
 </style>
 </head>
 <body>
@@ -3028,8 +3039,9 @@
 
         <div class="office-map-card">
           <div class="office-left">
-            <div class="office-logo">
-              <img src="bnb-logo.png" alt="BB HOLDING" onerror="this.style.display='none'" />
+            <div class="office-logo" id="officeLogoSlider">
+              <img src="bnb-logo.png" alt="BLUEIN BLACK" />
+              <img src="bnb-logo-2.png" alt="BLUEIN BLACK alternate logo" hidden />
             </div>
             <div class="office-text">
               <h3>BLUEIN BLACK &mdash; PRINTING &amp; LOGISTICS</h3>
@@ -3671,5 +3683,25 @@
       });
 </script>
 
+<script>
+(function(){
+  const box=document.getElementById('officeLogoSlider');
+  const imgs=box.querySelectorAll('img');
+  let current=0, started=false;
+  function start(){
+    if(started || !imgs[1].complete || !imgs[1].naturalWidth) return;
+    started=true;
+    setInterval(function(){
+      imgs[current].hidden=true;
+      imgs[current].classList.remove('logo-enter');
+      current=1-current;
+      imgs[current].hidden=false;
+      imgs[current].classList.add('logo-enter');
+    },3000);
+  }
+  imgs[1].addEventListener('load',start);
+  start();
+})();
+</script>
 </body>
 </html>

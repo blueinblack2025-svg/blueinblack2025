@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLUEIN BLACK Logistics | AWB & Docket Stock Manager</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; padding: 16px; }
+    .wrap { max-width: 1120px; margin: auto; }
+    .top { background: #0f172a; color: #fff; padding: 16px 20px; border-radius: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .sticky-critical-alert {
+      display: none;
+      position: sticky;
+      top: 8px;
+      z-index: 40;
+      background: #dc2626;
+      color: #fff;
+      border: 2px solid #7f1d1d;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin-top: 12px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(127, 29, 29, 0.28);
+    }
+    .other-alert {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      padding: 11px 16px;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-weight: 700;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 14px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; }
+    .stat-num { font-size: 24px; font-weight: 800; margin-top: 4px; }
+    .sub-tag { font-size: 11px; font-weight: 700; color: #475569; margin-top: 4px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    input, select { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    button { padding: 8px 12px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-ok { background: #059669; color: #fff; }
+    .btn-warn { background: #d97706; color: #fff; }
+    .btn-del { background: #dc2626; color: #fff; }
+    .btn-ghost { background: #e2e8f0; color: #0f172a; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th { background: #f8fafc; font-size: 12px; text-transform: uppercase; color: #475569; }
+    .badge-avail { background: #dcfce7; color: #166534; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge-used { background: #e2e8f0; color: #334155; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge-fr { background: #eff6ff; color: #1d4ed8; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; border: 1px solid #bfdbfe; }
+    .row-flex { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div style="font-size:18px;font-weight:800;">BLUEIN BLACK Logistics — AWB &amp; Docket Stock</div>
+      <div style="font-size:12px;color:#94a3b8;">Kairali Building, Ring Road, Pathanamthitta</div>
+    </div>
+    <div class="row-flex">
+      <button class="btn-ghost" onclick="exportStockCsv()">Export CSV</button>
+    </div>
+  </div>
+
+  <!-- Sree Gokulam Speed & Safe (< 25) Persistent Screen Alert until stock updated -->
+  <div id="gokulamPersistentAlert" class="sticky-critical-alert"></div>
+
+  <!-- Shree Maruti (< 10) & Shree Maruti Fast Track (< 4) Alerts -->
+  <div id="otherAlertsBox" class="other-alert"></div>
+
+  <div class="grid">
+    <div class="card">
+      <div style="font-size:12px;color:#64748b;">Sree Gokulam Speed &amp; Safe (Alert &lt; 25)</div>
+      <div id="cntGokulam" class="stat-num">0</div>
+      <div class="sub-tag">Stays on screen below 25 until stock is updated</div>
+    </div>
+    <div class="card">
+      <div style="font-size:12px;color:#64748b;">Shree Maruti (Alert &lt; 10)</div>
+      <div id="cntMaruti" class="stat-num">0</div>
+      <div class="sub-tag">Alert shown when available stock is below 10</div>
+    </div>
+    <div class="card">
+      <div style="font-size:12px;color:#64748b;">Shree Maruti Fast Track (Alert &lt; 4)</div>
+      <div id="cntFastTrack" class="stat-num">0</div>
+      <div class="sub-tag">Alert shown when available stock is below 4</div>
+    </div>
+    <div class="card">
+      <div style="font-size:12px;color:#64748b;">Premium Sticker (119 PTA / 738 APA)</div>
+      <div id="cntPremium" class="stat-num">0</div>
+      <div id="premiumBreakdown" class="sub-tag">119 (PTA): 0 · 738 (APA): 0</div>
+    </div>
+    <div class="card">
+      <div style="font-size:12px;color:#64748b;">Total Used AWB / Stickers</div>
+      <div id="cntUsed" class="stat-num">0</div>
+      <div class="sub-tag">Marked as used across bookings</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px;">
+    <div style="font-weight:800;font-size:15px;margin-bottom:10px;">+ Add AWB / Docket / Sticker Series</div>
+    <div class="grid">
+      <div>
+        <label>Courier / Sticker Category</label>
+        <select id="carrierSel" onchange="toggleFranchiseeField()">
+          <option value="Sree Gokulam Speed & Safe">Sree Gokulam Speed &amp; Safe</option>
+          <option value="Shree Maruti">Shree Maruti</option>
+          <option value="Shree Maruti Fast Track">Shree Maruti Fast Track</option>
+          <option value="Premium Sticker">Premium Sticker</option>
+          <option value="Atlantics">Atlantics</option>
+        </select>
+      </div>
+      <div id="franchiseeWrap" style="display:none;">
+        <label>Franchisee Serial / Branch</label>
+        <select id="franchiseeSel">
+          <option value="119 (PTA)">Franchisee 119 (PTA)</option>
+          <option value="738 (APA)">Franchisee 738 (APA)</option>
+        </select>
+      </div>
+      <div>
+        <label>Prefix (Optional)</label>
+        <input id="prefixInput" type="text" placeholder="e.g. SM / SG / FT / PS" />
+      </div>
+      <div>
+        <label>Start Number (Series)</label>
+        <input id="startNum" type="number" placeholder="e.g. 1001" />
+      </div>
+      <div>
+        <label>End Number (Series)</label>
+        <input id="endNum" type="number" placeholder="e.g. 1050" />
+      </div>
+    </div>
+    <div style="margin-top:10px;">
+      <label>Or Enter Numbers Directly (Comma or New Line Separated)</label>
+      <input id="manualList" type="text" placeholder="e.g. 5001, 5002, 5003" />
+    </div>
+    <div style="margin-top:12px;" class="row-flex">
+      <button class="btn-primary" onclick="addAwbs()">Add / Update Stock</button>
+      <input id="quickUseInput" type="text" placeholder="Enter used AWB / Sticker number..." style="max-width:290px;" />
+      <button class="btn-warn" onclick="markQuickUsed()">Mark Used</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px;">
+    <div class="row-flex" style="justify-content:space-between;">
+      <div style="font-weight:800;font-size:15px;">AWB / Docket / Sticker List</div>
+      <div class="row-flex">
+        <select id="filterCarrier" style="width:auto;" onchange="renderAll()">
+          <option value="ALL">All Categories</option>
+          <option value="Sree Gokulam Speed & Safe">Sree Gokulam Speed &amp; Safe</option>
+          <option value="Shree Maruti">Shree Maruti</option>
+          <option value="Shree Maruti Fast Track">Shree Maruti Fast Track</option>
+          <option value="Premium Sticker">Premium Sticker</option>
+          <option value="Atlantics">Atlantics</option>
+        </select>
+        <select id="filterFranchisee" style="width:auto;" onchange="renderAll()">
+          <option value="ALL">All Franchisees</option>
+          <option value="119 (PTA)">Franchisee 119 (PTA)</option>
+          <option value="738 (APA)">Franchisee 738 (APA)</option>
+        </select>
+        <select id="filterStatus" style="width:auto;" onchange="renderAll()">
+          <option value="ALL">All Status</option>
+          <option value="AVAILABLE">Available</option>
+          <option value="USED">Used</option>
+        </select>
+        <input id="searchAwb" type="text" placeholder="Search Number..." style="width:170px;" oninput="renderAll()" />
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Number</th>
+          <th>Category</th>
+          <th>Franchisee</th>
+          <th>Status</th>
+          <th>Used Date / Ref</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="awbBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = "bib_awb_stock_v2";
+  let stock = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+  function toggleFranchiseeField() {
+    const c = document.getElementById("carrierSel").value;
+    document.getElementById("franchiseeWrap").style.display = c === "Premium Sticker" ? "block" : "none";
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(stock));
+    renderAll();
+  }
+
+  function addAwbs() {
+    const carrier = document.getElementById("carrierSel").value;
+    const franchisee = carrier === "Premium Sticker" ? document.getElementById("franchiseeSel").value : "";
+    const prefix = (document.getElementById("prefixInput").value || "").trim();
+    const start = Number(document.getElementById("startNum").value);
+    const end = Number(document.getElementById("endNum").value);
+    const manual = (document.getElementById("manualList").value || "").trim();
+
+    const newCodes = [];
+    if (start && end && end >= start && (end - start) <= 2000) {
+      const padLen = String(document.getElementById("startNum").value).length;
+      for (let n = start; n <= end; n++) {
+        newCodes.push(`${prefix}${String(n).padStart(padLen, "0")}`);
+      }
+    }
+    if (manual) {
+      manual.split(/[\n,]+/).map(s => s.trim()).filter(Boolean).forEach(code => newCodes.push(code));
+    }
+    if (!newCodes.length) {
+      alert("Please enter Start and End numbers or a list of numbers.");
+      return;
+    }
+
+    const existingSet = new Set(stock.map(x => `${x.carrier}::${x.franchisee || ""}::${x.code.toLowerCase()}`));
+    let added = 0;
+    for (const code of newCodes) {
+      const sig = `${carrier}::${franchisee}::${code.toLowerCase()}`;
+      if (!existingSet.has(sig)) {
+        stock.push({
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          carrier,
+          franchisee,
+          code,
+          status: "AVAILABLE",
+          usedAt: "",
+          refNote: ""
+        });
+        existingSet.add(sig);
+        added++;
+      }
+    }
+
+    document.getElementById("startNum").value = "";
+    document.getElementById("endNum").value = "";
+    document.getElementById("manualList").value = "";
+    saveState();
+    alert(`${added} new number(s) added.`);
+  }
+
+  function toggleStatus(id) {
+    const item = stock.find(x => x.id === id);
+    if (!item) return;
+    if (item.status === "AVAILABLE") {
+      const ref = prompt("Booking / Bill / Receiver Ref (Optional):", "") || "";
+      item.status = "USED";
+      item.usedAt = new Date().toISOString().slice(0, 10);
+      item.refNote = ref.trim();
+    } else {
+      item.status = "AVAILABLE";
+      item.usedAt = "";
+      item.refNote = "";
+    }
+    saveState();
+  }
+
+  function markQuickUsed() {
+    const code = (document.getElementById("quickUseInput").value || "").trim();
+    if (!code) return;
+    const item = stock.find(x => x.code.toLowerCase() === code.toLowerCase() && x.status === "AVAILABLE")
+      || stock.find(x => x.code.toLowerCase() === code.toLowerCase());
+    if (!item) {
+      alert("Number not found in stock.");
+      return;
+    }
+    item.status = "USED";
+    item.usedAt = new Date().toISOString().slice(0, 10);
+    document.getElementById("quickUseInput").value = "";
+    saveState();
+  }
+
+  function removeAwb(id) {
+    stock = stock.filter(x => x.id !== id);
+    saveState();
+  }
+
+  function exportStockCsv() {
+    const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const rows = [
+      ["Category", "Franchisee", "Number", "Status", "Used_Date", "Reference"],
+      ...stock.map(x => [x.carrier, x.franchisee || "", x.code, x.status, x.usedAt, x.refNote])
+    ];
+    const blob = new Blob(["\uFEFF" + rows.map(r => r.map(esc).join(",")).join("\n")], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `blueinblack-awb-stock-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  function renderAll() {
+    const availByCarrier = p => stock.filter(x => x.carrier === p && x.status === "AVAILABLE").length;
+    const gokulamLeft = availByCarrier("Sree Gokulam Speed & Safe");
+    const marutiLeft = availByCarrier("Shree Maruti");
+    const fastTrackLeft = availByCarrier("Shree Maruti Fast Track");
+
+    const prem119Left = stock.filter(x => x.carrier === "Premium Sticker" && x.franchisee === "119 (PTA)" && x.status === "AVAILABLE").length;
+    const prem738Left = stock.filter(x => x.carrier === "Premium Sticker" && x.franchisee === "738 (APA)" && x.status === "AVAILABLE").length;
+
+    document.getElementById("cntGokulam").innerText = gokulamLeft;
+    document.getElementById("cntMaruti").innerText = marutiLeft;
+    document.getElementById("cntFastTrack").innerText = fastTrackLeft;
+    document.getElementById("cntPremium").innerText = prem119Left + prem738Left;
+    document.getElementById("premiumBreakdown").innerText = `119 (PTA): ${prem119Left} · 738 (APA): ${prem738Left}`;
+    document.getElementById("cntUsed").innerText = stock.filter(x => x.status === "USED").length;
+
+    // 1. Sree Gokulam Speed & Safe (< 25): stays visible on screen until stock updated >= 25
+    const gokulamAlert = document.getElementById("gokulamPersistentAlert");
+    if (gokulamLeft < 25) {
+      gokulamAlert.style.display = "block";
+      gokulamAlert.innerText = `CRITICAL ALERT: Sree Gokulam Speed & Safe stock is ${gokulamLeft} (below 25). This reminder stays on screen until stock is updated.`;
+    } else {
+      gokulamAlert.style.display = "none";
+    }
+
+    // 2. Shree Maruti (< 10) & Shree Maruti Fast Track (< 4)
+    const msgs = [];
+    if (marutiLeft < 10) msgs.push(`Low Stock Reminder: Shree Maruti has ${marutiLeft} left (below 10).`);
+    if (fastTrackLeft < 4) msgs.push(`Low Stock Reminder: Shree Maruti Fast Track has ${fastTrackLeft} left (below 4).`);
+
+    const otherBox = document.getElementById("otherAlertsBox");
+    if (msgs.length) {
+      otherBox.style.display = "block";
+      otherBox.innerHTML = msgs.join("<br>");
+    } else {
+      otherBox.style.display = "none";
+    }
+
+    const fCarrier = document.getElementById("filterCarrier").value;
+    const fFranchisee = document.getElementById("filterFranchisee").value;
+    const fStatus = document.getElementById("filterStatus").value;
+    const q = (document.getElementById("searchAwb").value || "").trim().toLowerCase();
+
+    const filtered = stock.filter(x => {
+      if (fCarrier !== "ALL" && x.carrier !== fCarrier) return false;
+      if (fFranchisee !== "ALL" && x.franchisee !== fFranchisee) return false;
+      if (fStatus !== "ALL" && x.status !== fStatus) return false;
+      if (q && !x.code.toLowerCase().includes(q) && !(x.refNote || "").toLowerCase().includes(q) && !(x.franchisee || "").toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    document.getElementById("awbBody").innerHTML = filtered.map(x => `
+      <tr>
+        <td><strong>${x.code}</strong></td>
+        <td>${x.carrier}</td>
+        <td>${x.franchisee ? `<span class="badge-fr">Franchisee ${x.franchisee}</span>` : "-"}</td>
+        <td><span class="${x.status === "AVAILABLE" ? "badge-avail" : "badge-used"}">${x.status}</span></td>
+        <td>${x.usedAt ? `${x.usedAt}${x.refNote ? ` · ${x.refNote}` : ""}` : "-"}</td>
+        <td class="row-flex">
+          <button class="${x.status === "AVAILABLE" ? "btn-warn" : "btn-ok"}" onclick="toggleStatus('${x.id}')">${x.status === "AVAILABLE" ? "Mark Used" : "Mark Available"}</button>
+          <button class="btn-del" onclick="removeAwb('${x.id}')">Delete</button>
+        </td>
+      </tr>
+    `).join("") || `<tr><td colspan="6" style="text-align:center;color:#64748b;">No numbers added yet.</td></tr>`;
+  }
+
+  toggleFranchiseeField();
+  renderAll();
+</script>
+</body>
+</html>

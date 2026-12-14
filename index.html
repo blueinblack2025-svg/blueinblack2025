@@ -11,7 +11,7 @@
   <link rel="shortcut icon" href="favicon-b.png?v=22" />
   <link rel="apple-touch-icon" href="favicon-b.png?v=22" />
 
-  <!-- SheetJS for Excel (.xlsx) Export in Booking Details -->
+  <!-- SheetJS for Excel (.xlsx) Export in Booking Details & Sticker Stock -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
   <style>
@@ -1752,7 +1752,7 @@
       z-index: 2500;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 14px;
       overflow-y: auto;
     }
 
@@ -1860,14 +1860,14 @@
       cursor: pointer;
     }
 
-    /* B&B HOLDING OPERATION FOLDER MODAL */
+    /* B&B HOLDING OPERATION FOLDER MODAL — FULL SCREEN / WIDER */
     .passcode-card {
       background: #0d111a;
       border: 2px solid var(--gold-bright);
       border-radius: 14px;
-      max-width: 1120px;
-      width: 100%;
-      max-height: 92vh;
+      max-width: 96vw;
+      width: 96vw;
+      max-height: 94vh;
       overflow-y: auto;
       padding: 0 22px 22px;
       color: #ffffff;
@@ -2021,89 +2021,172 @@
       background: #f8fafc;
       color: #0f172a;
       border-radius: 10px;
-      padding: 14px;
+      padding: 16px;
       border: 1.5px solid var(--gold-bright);
     }
 
-    .bb-ops-ok-alert {
-      display: none;
-      background: #15803d;
-      color: #ffffff;
-      border: 2px solid #14532d;
-      padding: 9px 14px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      font-weight: 800;
-      font-size: 12px;
-    }
-
-    .bb-ops-sticky-alert {
+    /* Red Scrolling Low Stock Notification */
+    .bb-ops-scroll-alert {
       display: none;
       background: #dc2626;
-      color: #fff;
+      color: #ffffff;
       border: 2px solid #7f1d1d;
-      padding: 9px 14px;
       border-radius: 8px;
-      margin-bottom: 10px;
-      font-weight: 800;
-      font-size: 12px;
-    }
-
-    .bb-ops-other-alert {
-      display: none;
-      background: #fffbeb;
-      border: 1px solid #f59e0b;
-      color: #92400e;
-      padding: 9px 14px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      font-weight: 700;
-      font-size: 12px;
-    }
-
-    .bb-ops-kpis {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 8px;
+      overflow: hidden;
       margin-bottom: 12px;
-    }
-
-    .bb-ops-kpi {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 10px;
-    }
-
-    .bb-ops-kpi-lbl {
-      font-size: 11px;
-      font-weight: 700;
-      color: #475569;
-    }
-
-    .bb-ops-kpi-val {
-      font-size: 20px;
+      padding: 8px 0;
       font-weight: 900;
-      color: #0f172a;
-      margin-top: 2px;
+      font-size: 13px;
+      white-space: nowrap;
     }
 
-    .bb-ops-kpi-sub {
-      font-size: 10px;
-      font-weight: 700;
-      color: #64748b;
-      margin-top: 2px;
+    .bb-ops-scroll-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: bbStockAlertScroll 20s linear infinite;
     }
 
-    .bb-ops-form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 8px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 12px;
+    .bb-ops-scroll-alert:hover .bb-ops-scroll-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes bbStockAlertScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .bb-stock-provider-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 12px;
+    }
+
+    .bb-stock-prov-btn {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #0b1f44;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.15s;
+      text-align: center;
+    }
+
+    .bb-stock-prov-btn.active {
+      background: #0b1f44;
+      color: #fbbf24;
+      border-color: #f59e0b;
+      box-shadow: 0 4px 12px rgba(11, 31, 68, 0.25);
+    }
+
+    .bb-stock-branch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .bb-stock-branch-btn {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 2px solid #94a3b8;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .bb-stock-branch-btn.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1e3a8a;
+    }
+
+    .bb-stock-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .bb-stock-item-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .bb-stock-item-card.low-stock {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    .bb-stock-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    .bb-stock-card-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #0b1f44;
+    }
+
+    .bb-stock-avail-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .bb-stock-item-card.low-stock .bb-stock-avail-pill {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .bb-stock-range-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .bb-stock-meta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .bb-stock-meta-row strong {
+      display: block;
+      font-size: 13.5px;
+      color: #0f172a;
+      font-weight: 900;
     }
 
     .bb-ops-stock-panel label,
@@ -2124,13 +2207,13 @@
       border: 1px solid #cbd5e1;
       border-radius: 6px;
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: #0f172a;
       background: #ffffff;
     }
 
     .bb-ops-btn {
-      padding: 7px 11px;
+      padding: 8px 12px;
       border: none;
       border-radius: 6px;
       font-size: 12px;
@@ -2140,9 +2223,9 @@
 
     .bb-ops-table-wrap {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #cbd5e1;
       border-radius: 8px;
-      padding: 10px;
+      padding: 12px;
       overflow-x: auto;
     }
 
@@ -2150,14 +2233,14 @@
     .bb-ops-booking-panel table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      font-size: 13px;
     }
 
     .bb-ops-stock-panel th,
     .bb-ops-stock-panel td,
     .bb-ops-booking-panel th,
     .bb-ops-booking-panel td {
-      padding: 8px 9px;
+      padding: 9px 10px;
       border-bottom: 1px solid #e2e8f0;
       text-align: left;
       white-space: nowrap;
@@ -2167,42 +2250,15 @@
     .bb-ops-booking-panel th {
       background: #0b1f44;
       color: #ffffff;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.3px;
     }
 
-    /* Bold & Clear Styling for Booking Details Table */
+    #bbOpsStockPanel td,
     #bbOpsBookingPanel td {
       font-weight: 700;
       color: #0f172a;
-    }
-
-    .badge-avail {
-      background: #dcfce7;
-      color: #166534;
-      padding: 2px 7px;
-      border-radius: 4px;
-      font-weight: 800;
-      font-size: 10.5px;
-    }
-
-    .badge-used {
-      background: #fee2e2;
-      color: #991b1b;
-      padding: 2px 7px;
-      border-radius: 4px;
-      font-weight: 800;
-      font-size: 10.5px;
-    }
-
-    .badge-fr {
-      background: #eff6ff;
-      color: #1d4ed8;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 10.5px;
     }
 
     /* Booking Details Section inside BB OPS */
@@ -3266,165 +3322,52 @@
         </div>
       </div>
 
-      <!-- Embedded AWB / Docket & Sticker Stock Manager inside BB OPS -->
+      <!-- UPDATED AWB & STICKER STOCK MANAGER (SREE GOKULAM SPEED & SAFE + SHREE MARUTI ONLY) -->
       <div id="bbOpsStockPanel" class="bb-ops-stock-panel">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-          <div style="font-weight:900;font-size:14px;color:#0f172a;">AWB / Docket &amp; Sticker Stock Manager (BB OPS)</div>
-          <button type="button" class="bb-ops-btn" style="background:#0f172a;color:#fff;" onclick="bbOpsExportCsv()">Export CSV</button>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+          <div style="font-weight:900;font-size:16px;color:#0b1f44;">AWB &amp; STICKER STOCK MANAGER (BB OPS)</div>
+          <button type="button" class="bb-ops-btn" style="background:#15803d;color:#ffffff;" onclick="bbOpsExportStockExcel()">📊 Download Full Summary Excel (.xlsx)</button>
         </div>
 
-        <div id="bbOpsOkAlert" class="bb-ops-ok-alert"></div>
-        <div id="bbOpsGokulamAlert" class="bb-ops-sticky-alert"></div>
-        <div id="bbOpsOtherAlerts" class="bb-ops-other-alert"></div>
-
-        <div class="bb-ops-kpis">
-          <div class="bb-ops-kpi">
-            <div class="bb-ops-kpi-lbl">Sree Gokulam Speed &amp; Safe (&lt; 25)</div>
-            <div id="bbOpsCntGokulam" class="bb-ops-kpi-val">0</div>
-            <div class="bb-ops-kpi-sub">Stays until updated &ge; 25</div>
-          </div>
-          <div class="bb-ops-kpi">
-            <div class="bb-ops-kpi-lbl">Shree Maruti (&lt; 10)</div>
-            <div id="bbOpsCntMaruti" class="bb-ops-kpi-val">0</div>
-            <div class="bb-ops-kpi-sub">Alert below 10</div>
-          </div>
-          <div class="bb-ops-kpi">
-            <div class="bb-ops-kpi-lbl">Shree Maruti Fast Track (&lt; 4)</div>
-            <div id="bbOpsCntFastTrack" class="bb-ops-kpi-val">0</div>
-            <div class="bb-ops-kpi-sub">Alert below 4</div>
-          </div>
-          <div class="bb-ops-kpi">
-            <div class="bb-ops-kpi-lbl">COMPANY (F119) (&lt; 60)</div>
-            <div id="bbOpsCntF119" class="bb-ops-kpi-val">0</div>
-            <div class="bb-ops-kpi-sub">Minimum 60 required</div>
-          </div>
-          <div class="bb-ops-kpi">
-            <div class="bb-ops-kpi-lbl">COMPANY (F738) (&lt; 60)</div>
-            <div id="bbOpsCntF738" class="bb-ops-kpi-val">0</div>
-            <div class="bb-ops-kpi-sub">Minimum 60 required</div>
-          </div>
-          <div class="bb-ops-kpi">
-            <div class="bb-ops-kpi-lbl">COMPANY (LG) (&lt; 10)</div>
-            <div id="bbOpsCntLg" class="bb-ops-kpi-val">0</div>
-            <div class="bb-ops-kpi-sub">Alert below 10</div>
-          </div>
-          <div class="bb-ops-kpi">
-            <div class="bb-ops-kpi-lbl">India Post</div>
-            <div id="bbOpsCntIndiaPost" class="bb-ops-kpi-val">0</div>
-            <div class="bb-ops-kpi-sub">Available stock</div>
-          </div>
-          <div class="bb-ops-kpi">
-            <div class="bb-ops-kpi-lbl">Delhivery</div>
-            <div id="bbOpsCntDelhivery" class="bb-ops-kpi-val">0</div>
-            <div class="bb-ops-kpi-sub">Available stock</div>
-          </div>
-          <div class="bb-ops-kpi">
-            <div class="bb-ops-kpi-lbl">Blue in Black Logistic</div>
-            <div id="bbOpsCntBbLogistic" class="bb-ops-kpi-val">0</div>
-            <div class="bb-ops-kpi-sub">Available stock</div>
-          </div>
-          <div class="bb-ops-kpi">
-            <div class="bb-ops-kpi-lbl">Premium Sticker</div>
-            <div id="bbOpsCntPremium" class="bb-ops-kpi-val">0</div>
-            <div id="bbOpsPremiumBreakdown" class="bb-ops-kpi-sub">119 (PTA): 0 · 738 (APA): 0</div>
-          </div>
-          <div class="bb-ops-kpi">
-            <div class="bb-ops-kpi-lbl">Total Used</div>
-            <div id="bbOpsCntUsed" class="bb-ops-kpi-val">0</div>
-            <div class="bb-ops-kpi-sub">Marked used</div>
-          </div>
+        <!-- Red Scrolling Low Stock Alert -->
+        <div id="bbOpsScrollAlert" class="bb-ops-scroll-alert">
+          <div id="bbOpsScrollTrack" class="bb-ops-scroll-track"></div>
         </div>
 
-        <div class="bb-ops-form-grid">
-          <div>
-            <label>Category / Provider</label>
-            <select id="bbOpsCarrierSel" onchange="bbOpsToggleFranchisee()">
-              <option value="Sree Gokulam Speed & Safe">Sree Gokulam Speed &amp; Safe</option>
-              <option value="Shree Maruti">Shree Maruti</option>
-              <option value="Shree Maruti Fast Track">Shree Maruti Fast Track</option>
-              <option value="COMPANY (F119)">COMPANY (F119)</option>
-              <option value="COMPANY (F738)">COMPANY (F738)</option>
-              <option value="COMPANY (LG)">COMPANY (LG)</option>
-              <option value="India Post">India Post</option>
-              <option value="Delhivery">Delhivery</option>
-              <option value="Blue in Black Logistic">Blue in Black Logistic</option>
-              <option value="Premium Sticker">Premium Sticker</option>
-              <option value="Atlantics">Atlantics</option>
-            </select>
-          </div>
-          <div id="bbOpsFranchiseeWrap" style="display:none;">
-            <label>Franchisee</label>
-            <select id="bbOpsFranchiseeSel">
-              <option value="119 (PTA)">Franchisee 119 (PTA)</option>
-              <option value="738 (APA)">Franchisee 738 (APA)</option>
-            </select>
-          </div>
-          <div>
-            <label>Prefix (Optional)</label>
-            <input id="bbOpsPrefix" type="text" placeholder="e.g. SM / SG / F119 / LG" />
-          </div>
-          <div>
-            <label>Start Number</label>
-            <input id="bbOpsStartNum" type="number" placeholder="e.g. 1001" />
-          </div>
-          <div>
-            <label>End Number</label>
-            <input id="bbOpsEndNum" type="number" placeholder="e.g. 1050" />
-          </div>
-          <div style="grid-column: 1 / -1;">
-            <label>Or Direct Numbers (Comma / New Line)</label>
-            <input id="bbOpsManualList" type="text" placeholder="e.g. 5001, 5002, 5003" />
-          </div>
-          <div style="grid-column: 1 / -1; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <button type="button" class="bb-ops-btn" style="background:#2563eb;color:#fff;" onclick="bbOpsAddStock()">Add / Update Stock</button>
-            <input id="bbOpsQuickUse" type="text" placeholder="Used AWB / Sticker number..." style="max-width:240px;" />
-            <button type="button" class="bb-ops-btn" style="background:#d97706;color:#fff;" onclick="bbOpsMarkQuickUsed()">Mark Used</button>
-          </div>
+        <!-- Step 1: 2 Providers Only -->
+        <div class="bb-stock-provider-bar">
+          <button type="button" id="provBtnSgss" class="bb-stock-prov-btn active" onclick="selectStockProvider('SGSS')">1. SREE GOKULAM SPEED &amp; SAFE</button>
+          <button type="button" id="provBtnMaruti" class="bb-stock-prov-btn" onclick="selectStockProvider('MARUTI')">2. SHREE MARUTI</button>
         </div>
 
+        <!-- Step 2: SGSS Branch Selector (Shown only when SGSS is active) -->
+        <div id="sgssBranchBar" class="bb-stock-branch-bar">
+          <button type="button" id="branchBtnF738" class="bb-stock-branch-btn active" onclick="selectSgssBranch('F738')">SGSS - F738 (APRA)</button>
+          <button type="button" id="branchBtnF119" class="bb-stock-branch-btn" onclick="selectSgssBranch('F119')">SGSS - F119 (PTA)</button>
+        </div>
+
+        <!-- Step 3: All Items for Selected Provider/Branch on One Screen -->
+        <div id="bbStockCardsGrid" class="bb-stock-cards-grid"></div>
+
+        <!-- Step 4: Auto Summary Table (Category-wise Full Details) -->
         <div class="bb-ops-table-wrap">
-          <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <strong style="font-size:12.5px;color:#0f172a;">Stock Records</strong>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;">
-              <select id="bbOpsFilterCarrier" style="width:auto;" onchange="bbOpsRender()">
-                <option value="ALL">All Categories</option>
-                <option value="Sree Gokulam Speed & Safe">Sree Gokulam Speed &amp; Safe</option>
-                <option value="Shree Maruti">Shree Maruti</option>
-                <option value="Shree Maruti Fast Track">Shree Maruti Fast Track</option>
-                <option value="COMPANY (F119)">COMPANY (F119)</option>
-                <option value="COMPANY (F738)">COMPANY (F738)</option>
-                <option value="COMPANY (LG)">COMPANY (LG)</option>
-                <option value="India Post">India Post</option>
-                <option value="Delhivery">Delhivery</option>
-                <option value="Blue in Black Logistic">Blue in Black Logistic</option>
-                <option value="Premium Sticker">Premium Sticker</option>
-                <option value="Atlantics">Atlantics</option>
-              </select>
-              <select id="bbOpsFilterFranchisee" style="width:auto;" onchange="bbOpsRender()">
-                <option value="ALL">All Franchisees</option>
-                <option value="119 (PTA)">Franchisee 119 (PTA)</option>
-                <option value="738 (APA)">Franchisee 738 (APA)</option>
-              </select>
-              <select id="bbOpsFilterStatus" style="width:auto;" onchange="bbOpsRender()">
-                <option value="ALL">All Status</option>
-                <option value="AVAILABLE">Available</option>
-                <option value="USED">Used</option>
-              </select>
-              <input id="bbOpsSearch" type="text" placeholder="Search..." style="width:140px;" oninput="bbOpsRender()" />
-            </div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <strong style="font-size:13.5px;font-weight:900;color:#0b1f44;">AUTO SUMMARY — ALL STICKER CATEGORIES</strong>
+            <span style="font-size:11.5px;font-weight:700;color:#475569;">Auto-deducts from Billing AWB entries</span>
           </div>
           <table>
             <thead>
               <tr>
-                <th>Number</th>
                 <th>Category</th>
-                <th>Franchisee</th>
-                <th>Status</th>
-                <th>Used Date / Ref</th>
-                <th>Actions</th>
+                <th>Start Sticker</th>
+                <th>End Sticker</th>
+                <th>Current Running Sticker</th>
+                <th>Total Used Stickers</th>
+                <th>Available Stock</th>
+                <th>Min Alert</th>
               </tr>
             </thead>
-            <tbody id="bbOpsAwbBody"></tbody>
+            <tbody id="bbOpsSummaryBody"></tbody>
           </table>
         </div>
       </div>
@@ -3608,7 +3551,6 @@
           if (stockPanel) stockPanel.style.display = "block";
           if (stockBtn) stockBtn.classList.add("active-folder");
           if (bookingBtn) bookingBtn.classList.remove("active-folder");
-          window.bbOpsToggleFranchisee();
           window.bbOpsRender();
         }
       };
@@ -3629,7 +3571,6 @@
           document.getElementById("opStockTabBtn")?.classList.add("active-folder");
           document.getElementById("opBookingTabBtn")?.classList.remove("active-folder");
           desc.textContent = "Select Operation Module or Manage AWB / Sticker Stock";
-          window.bbOpsToggleFranchisee();
           window.bbOpsRender();
         } else {
           lockSec.style.display = "block";
@@ -3656,7 +3597,6 @@
           document.getElementById("opFolderGrid").style.display = "grid";
           document.getElementById("bbOpsStockPanel").style.display = "block";
           document.getElementById("passcodeDesc").textContent = "Select Operation Module or Manage AWB / Sticker Stock";
-          window.bbOpsToggleFranchisee();
           window.bbOpsRender();
         } else {
           document.getElementById("passcodeErr").textContent = "Access Denied";
@@ -3664,222 +3604,264 @@
         }
       };
 
-      // BB OPS AWB & STICKER STOCK LOGIC
-      const STOCK_STORAGE_KEY = "bib_awb_stock_v2";
-      let opsStock = JSON.parse(localStorage.getItem(STOCK_STORAGE_KEY) || "[]");
+      // ============================================================
+      // UPDATED AWB & STICKER STOCK MANAGER (SGSS F738/F119 + SHREE MARUTI)
+      // ============================================================
+      const STOCK_SERIES_KEY = "bib_sticker_series_v3";
+      const STOCK_STORAGE_KEY = "bib_awb_stock_v2"; // preserved key name for exclusion in booking scan
 
-      function persistOpsStock() {
-        localStorage.setItem(STOCK_STORAGE_KEY, JSON.stringify(opsStock));
-        window.bbOpsRender();
+      const STICKER_CATEGORIES = [
+        { key: "F738_WALKING", provider: "SGSS", branch: "F738", label: "F738 - WALKING", minAlert: 25 },
+        { key: "F738_PREMIUM", provider: "SGSS", branch: "F738", label: "F738 - PREMIUM", minAlert: 10 },
+        { key: "F738_COMPANY", provider: "SGSS", branch: "F738", label: "F738 - COMPANY", minAlert: 60 },
+        { key: "F119_WALKING", provider: "SGSS", branch: "F119", label: "F119 - WALKING", minAlert: 25 },
+        { key: "F119_PREMIUM", provider: "SGSS", branch: "F119", label: "F119 - PREMIUM", minAlert: 10 },
+        { key: "F119_COMPANY", provider: "SGSS", branch: "F119", label: "F119 - COMPANY", minAlert: 60 },
+        { key: "F119_LG",      provider: "SGSS", branch: "F119", label: "F119 - LG",      minAlert: 10 },
+        { key: "SMILE_WALKING",    provider: "MARUTI", branch: "MARUTI", label: "SMILE - WALKING",    minAlert: 10 },
+        { key: "SMILE_FAST_TRACK", provider: "MARUTI", branch: "MARUTI", label: "SMILE - FAST TRACK", minAlert: 4 }
+      ];
+
+      let activeStockProvider = "SGSS";
+      let activeSgssBranch = "F738";
+
+      function loadStickerSeries() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STOCK_SERIES_KEY) || "{}");
+          return (parsed && typeof parsed === "object") ? parsed : {};
+        } catch (_) {
+          return {};
+        }
       }
 
-      window.bbOpsToggleFranchisee = function () {
-        const c = document.getElementById("bbOpsCarrierSel")?.value;
-        const wrap = document.getElementById("bbOpsFranchiseeWrap");
-        if (wrap) wrap.style.display = c === "Premium Sticker" ? "block" : "none";
-      };
+      function saveStickerSeries(data) {
+        localStorage.setItem(STOCK_SERIES_KEY, JSON.stringify(data));
+      }
 
-      window.bbOpsAddStock = function () {
-        const carrier = document.getElementById("bbOpsCarrierSel").value;
-        const franchisee = carrier === "Premium Sticker" ? document.getElementById("bbOpsFranchiseeSel").value : "";
-        const prefix = (document.getElementById("bbOpsPrefix").value || "").trim();
-        const startRaw = document.getElementById("bbOpsStartNum").value;
-        const start = Number(startRaw);
-        const end = Number(document.getElementById("bbOpsEndNum").value);
-        const manual = (document.getElementById("bbOpsManualList").value || "").trim();
-
-        const newCodes = [];
-        if (start && end && end >= start && (end - start) <= 2000) {
-          const padLen = startRaw.length;
-          for (let n = start; n <= end; n++) {
-            newCodes.push(`${prefix}${String(n).padStart(padLen, "0")}`);
-          }
-        }
-        if (manual) {
-          manual.split(/[\n,]+/).map(s => s.trim()).filter(Boolean).forEach(code => newCodes.push(code));
-        }
-        if (!newCodes.length) {
-          alert("Please enter Start and End numbers or a list of numbers.");
-          return;
-        }
-
-        const existingSet = new Set(opsStock.map(x => `${x.carrier}::${x.franchisee || ""}::${x.code.toLowerCase()}`));
-        let added = 0;
-        for (const code of newCodes) {
-          const sig = `${carrier}::${franchisee}::${code.toLowerCase()}`;
-          if (!existingSet.has(sig)) {
-            opsStock.push({
-              id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-              carrier,
-              franchisee,
-              code,
-              status: "AVAILABLE",
-              usedAt: "",
-              refNote: ""
+      function collectBilledAwbNumbers() {
+        const usedSet = new Set();
+        try {
+          const bibDb = JSON.parse(localStorage.getItem("bib_local_db") || "null");
+          if (bibDb && Array.isArray(bibDb.invoices)) {
+            bibDb.invoices.forEach(inv => {
+              if (!inv || inv.cancelled || inv.docType === "PROFORMA") return;
+              if (inv.awbNo) {
+                String(inv.awbNo).split(/[,\s/]+/).forEach(a => {
+                  const clean = a.trim().toUpperCase();
+                  if (clean) usedSet.add(clean);
+                });
+              }
+              if (Array.isArray(inv.items)) {
+                inv.items.forEach(it => {
+                  const clean = String(it.awbNo || "").trim().toUpperCase();
+                  if (clean) usedSet.add(clean);
+                });
+              }
             });
-            existingSet.add(sig);
-            added++;
           }
+        } catch (_) {}
+        return usedSet;
+      }
+
+      function extractNumericPart(str) {
+        const m = String(str || "").trim().match(/(\d+)$/);
+        return m ? { prefix: str.slice(0, m.index).toUpperCase(), num: Number(m[1]), pad: m[1].length } : null;
+      }
+
+      function computeCategoryStats(cat, seriesMap, billedAwbs) {
+        const entry = seriesMap[cat.key] || { start: "", end: "", manualUsed: 0 };
+        const startStr = String(entry.start || "").trim().toUpperCase();
+        const endStr = String(entry.end || "").trim().toUpperCase();
+        const sPart = extractNumericPart(startStr);
+        const ePart = extractNumericPart(endStr);
+
+        if (!sPart || !ePart || ePart.num < sPart.num) {
+          return {
+            start: startStr || "-",
+            end: endStr || "-",
+            running: "-",
+            totalRange: 0,
+            used: 0,
+            available: 0
+          };
         }
 
-        document.getElementById("bbOpsStartNum").value = "";
-        document.getElementById("bbOpsEndNum").value = "";
-        document.getElementById("bbOpsManualList").value = "";
-        persistOpsStock();
-        alert(`${added} new number(s) added.`);
+        const totalRange = (ePart.num - sPart.num) + 1;
+        let billedUsedCount = 0;
+        let maxBilledNum = sPart.num - 1;
+
+        billedAwbs.forEach(code => {
+          const cPart = extractNumericPart(code);
+          if (!cPart) return;
+          if (cPart.prefix === sPart.prefix && cPart.num >= sPart.num && cPart.num <= ePart.num) {
+            billedUsedCount++;
+            if (cPart.num > maxBilledNum) maxBilledNum = cPart.num;
+          }
+        });
+
+        const used = Math.min(totalRange, billedUsedCount + (Number(entry.manualUsed || 0) || 0));
+        const available = Math.max(0, totalRange - used);
+        const nextNum = Math.max(sPart.num + used, maxBilledNum + 1);
+        const running = available > 0
+          ? `${sPart.prefix}${String(Math.min(nextNum, ePart.num)).padStart(sPart.pad, "0")}`
+          : "EXHAUSTED";
+
+        return {
+          start: startStr,
+          end: endStr,
+          running,
+          totalRange,
+          used,
+          available
+        };
+      }
+
+      window.selectStockProvider = function (prov) {
+        activeStockProvider = prov;
+        document.getElementById("provBtnSgss")?.classList.toggle("active", prov === "SGSS");
+        document.getElementById("provBtnMaruti")?.classList.toggle("active", prov === "MARUTI");
+        const branchBar = document.getElementById("sgssBranchBar");
+        if (branchBar) branchBar.style.display = prov === "SGSS" ? "flex" : "none";
+        window.bbOpsRender();
       };
 
-      window.bbOpsToggleStatus = function (id) {
-        const item = opsStock.find(x => x.id === id);
-        if (!item) return;
-        if (item.status === "AVAILABLE") {
-          const ref = prompt("Booking / Bill / Receiver Ref (Optional):", "") || "";
-          item.status = "USED";
-          item.usedAt = new Date().toISOString().slice(0, 10);
-          item.refNote = ref.trim();
-        } else {
-          item.status = "AVAILABLE";
-          item.usedAt = "";
-          item.refNote = "";
-        }
-        persistOpsStock();
+      window.selectSgssBranch = function (branch) {
+        activeSgssBranch = branch;
+        document.getElementById("branchBtnF738")?.classList.toggle("active", branch === "F738");
+        document.getElementById("branchBtnF119")?.classList.toggle("active", branch === "F119");
+        window.bbOpsRender();
       };
 
-      window.bbOpsMarkQuickUsed = function () {
-        const code = (document.getElementById("bbOpsQuickUse").value || "").trim();
-        if (!code) return;
-        const item = opsStock.find(x => x.code.toLowerCase() === code.toLowerCase() && x.status === "AVAILABLE")
-          || opsStock.find(x => x.code.toLowerCase() === code.toLowerCase());
-        if (!item) {
-          alert("Number not found in stock.");
+      window.saveStickerCategoryRange = function (catKey) {
+        const startVal = (document.getElementById(`stkStart_${catKey}`)?.value || "").trim().toUpperCase();
+        const endVal = (document.getElementById(`stkEnd_${catKey}`)?.value || "").trim().toUpperCase();
+        const sPart = extractNumericPart(startVal);
+        const ePart = extractNumericPart(endVal);
+        if (!sPart || !ePart || ePart.num < sPart.num) {
+          alert("Please enter valid Start Sticker and End Sticker numbers.");
           return;
         }
-        item.status = "USED";
-        item.usedAt = new Date().toISOString().slice(0, 10);
-        document.getElementById("bbOpsQuickUse").value = "";
-        persistOpsStock();
+        const seriesMap = loadStickerSeries();
+        const prev = seriesMap[catKey] || { manualUsed: 0 };
+        seriesMap[catKey] = { start: startVal, end: endVal, manualUsed: prev.manualUsed || 0 };
+        saveStickerSeries(seriesMap);
+        window.bbOpsRender();
       };
 
-      window.bbOpsRemoveItem = function (id) {
-        opsStock = opsStock.filter(x => x.id !== id);
-        persistOpsStock();
-      };
+      window.bbOpsExportStockExcel = function () {
+        const seriesMap = loadStickerSeries();
+        const billedAwbs = collectBilledAwbNumbers();
+        const rows = STICKER_CATEGORIES.map(cat => {
+          const st = computeCategoryStats(cat, seriesMap, billedAwbs);
+          return {
+            "Provider": cat.provider === "SGSS" ? "SREE GOKULAM SPEED & SAFE" : "SHREE MARUTI",
+            "Category": cat.label,
+            "Start Sticker": st.start,
+            "End Sticker": st.end,
+            "Current Running Sticker": st.running,
+            "Total Used Stickers": st.used,
+            "Available Stock": st.available,
+            "Min Alert Level": cat.minAlert
+          };
+        });
 
-      window.bbOpsExportCsv = function () {
-        const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-        const rows = [
-          ["Category", "Franchisee", "Number", "Status", "Used_Date", "Reference"],
-          ...opsStock.map(x => [x.carrier, x.franchisee || "", x.code, x.status, x.usedAt, x.refNote])
-        ];
-        const blob = new Blob(["\uFEFF" + rows.map(r => r.map(esc).join(",")).join("\n")], { type: "text/csv;charset=utf-8;" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = `bb-ops-awb-stock-${new Date().toISOString().slice(0, 10)}.csv`;
-        a.click();
-        URL.revokeObjectURL(a.href);
+        const dateStr = new Date().toISOString().slice(0, 10);
+        if (typeof XLSX !== "undefined") {
+          const ws = XLSX.utils.json_to_sheet(rows);
+          const wb = XLSX.utils.book_new();
+          XLSX.utils.book_append_sheet(wb, ws, "Sticker_Stock_Summary");
+          XLSX.writeFile(wb, `AWB_Sticker_Stock_Summary_${dateStr}.xlsx`);
+        } else {
+          const headers = Object.keys(rows[0]);
+          const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+          const csv = "\uFEFF" + [headers.map(esc).join(","), ...rows.map(r => headers.map(h => esc(r[h])).join(","))].join("\n");
+          const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = `AWB_Sticker_Stock_Summary_${dateStr}.csv`;
+          a.click();
+          URL.revokeObjectURL(a.href);
+        }
       };
 
       window.bbOpsRender = function () {
-        if (!document.getElementById("bbOpsAwbBody")) return;
-        opsStock = JSON.parse(localStorage.getItem(STOCK_STORAGE_KEY) || "[]");
-        const availCount = p => opsStock.filter(x => x.carrier === p && x.status === "AVAILABLE").length;
+        const cardsGrid = document.getElementById("bbStockCardsGrid");
+        const summaryBody = document.getElementById("bbOpsSummaryBody");
+        if (!cardsGrid || !summaryBody) return;
 
-        const gokulamLeft = availCount("Sree Gokulam Speed & Safe");
-        const marutiLeft = availCount("Shree Maruti");
-        const fastTrackLeft = availCount("Shree Maruti Fast Track");
-        const f119Left = availCount("COMPANY (F119)");
-        const f738Left = availCount("COMPANY (F738)");
-        const lgLeft = availCount("COMPANY (LG)");
-        const indiaPostLeft = availCount("India Post");
-        const delhiveryLeft = availCount("Delhivery");
-        const bbLogisticLeft = availCount("Blue in Black Logistic");
+        const seriesMap = loadStickerSeries();
+        const billedAwbs = collectBilledAwbNumbers();
 
-        const prem119Left = opsStock.filter(x => x.carrier === "Premium Sticker" && x.franchisee === "119 (PTA)" && x.status === "AVAILABLE").length;
-        const prem738Left = opsStock.filter(x => x.carrier === "Premium Sticker" && x.franchisee === "738 (APA)" && x.status === "AVAILABLE").length;
+        // Low stock scrolling alert across all categories
+        const lowAlerts = [];
+        const allStats = STICKER_CATEGORIES.map(cat => {
+          const st = computeCategoryStats(cat, seriesMap, billedAwbs);
+          if (st.available < cat.minAlert) {
+            lowAlerts.push(`⚠️ LOW STOCK: ${cat.label} — Available: ${st.available} (Min: ${cat.minAlert})`);
+          }
+          return { cat, st };
+        });
 
-        document.getElementById("bbOpsCntGokulam").innerText = gokulamLeft;
-        document.getElementById("bbOpsCntMaruti").innerText = marutiLeft;
-        document.getElementById("bbOpsCntFastTrack").innerText = fastTrackLeft;
-        document.getElementById("bbOpsCntF119").innerText = f119Left;
-        document.getElementById("bbOpsCntF738").innerText = f738Left;
-        document.getElementById("bbOpsCntLg").innerText = lgLeft;
-        document.getElementById("bbOpsCntIndiaPost").innerText = indiaPostLeft;
-        document.getElementById("bbOpsCntDelhivery").innerText = delhiveryLeft;
-        document.getElementById("bbOpsCntBbLogistic").innerText = bbLogisticLeft;
-        document.getElementById("bbOpsCntPremium").innerText = prem119Left + prem738Left;
-        document.getElementById("bbOpsPremiumBreakdown").innerText = `119 (PTA): ${prem119Left} · 738 (APA): ${prem738Left}`;
-        document.getElementById("bbOpsCntUsed").innerText = opsStock.filter(x => x.status === "USED").length;
-
-        const gokulamAlert = document.getElementById("bbOpsGokulamAlert");
-        if (gokulamLeft < 25) {
-          gokulamAlert.style.display = "block";
-          gokulamAlert.innerText = `CRITICAL ALERT: Sree Gokulam Speed & Safe stock is ${gokulamLeft} (below 25). This reminder stays on screen until stock is updated.`;
-        } else {
-          gokulamAlert.style.display = "none";
-        }
-
-        const msgs = [];
-        const okItems = [];
-        if (gokulamLeft >= 25) okItems.push(`Sree Gokulam Speed & Safe (${gokulamLeft})`);
-        if (f119Left < 60) msgs.push(`Low Stock Alert: COMPANY (F119) has ${f119Left} left (minimum 60 required).`);
-        else okItems.push(`COMPANY (F119) (${f119Left})`);
-        if (f738Left < 60) msgs.push(`Low Stock Alert: COMPANY (F738) has ${f738Left} left (minimum 60 required).`);
-        else okItems.push(`COMPANY (F738) (${f738Left})`);
-        if (lgLeft < 10) msgs.push(`Low Stock Alert: COMPANY (LG) has ${lgLeft} left (below 10).`);
-        else okItems.push(`COMPANY (LG) (${lgLeft})`);
-        if (marutiLeft < 10) msgs.push(`Low Stock Reminder: Shree Maruti has ${marutiLeft} left (below 10).`);
-        else okItems.push(`Shree Maruti (${marutiLeft})`);
-        if (fastTrackLeft < 4) msgs.push(`Low Stock Reminder: Shree Maruti Fast Track has ${fastTrackLeft} left (below 4).`);
-        else okItems.push(`Shree Maruti Fast Track (${fastTrackLeft})`);
-        if (indiaPostLeft > 0) okItems.push(`India Post (${indiaPostLeft})`);
-        if (delhiveryLeft > 0) okItems.push(`Delhivery (${delhiveryLeft})`);
-        if (bbLogisticLeft > 0) okItems.push(`Blue in Black Logistic (${bbLogisticLeft})`);
-        if (prem119Left + prem738Left > 0) okItems.push(`Premium Sticker (${prem119Left + prem738Left})`);
-
-        const okBox = document.getElementById("bbOpsOkAlert");
-        if (okBox) {
-          if (okItems.length) {
-            okBox.style.display = "block";
-            okBox.innerText = `AVAILABLE STOCK (Not in Minimum Stock): ${okItems.join(" • ")}`;
+        const scrollBox = document.getElementById("bbOpsScrollAlert");
+        const scrollTrack = document.getElementById("bbOpsScrollTrack");
+        if (scrollBox && scrollTrack) {
+          if (lowAlerts.length) {
+            scrollBox.style.display = "block";
+            scrollTrack.textContent = lowAlerts.join("   |   ");
           } else {
-            okBox.style.display = "none";
+            scrollBox.style.display = "none";
           }
         }
 
-        const otherBox = document.getElementById("bbOpsOtherAlerts");
-        if (msgs.length) {
-          otherBox.style.display = "block";
-          otherBox.innerHTML = msgs.join("<br>");
-        } else {
-          otherBox.style.display = "none";
-        }
-
-        const fCarrier = document.getElementById("bbOpsFilterCarrier").value;
-        const fFranchisee = document.getElementById("bbOpsFilterFranchisee").value;
-        const fStatus = document.getElementById("bbOpsFilterStatus").value;
-        const q = (document.getElementById("bbOpsSearch").value || "").trim().toLowerCase();
-
-        const filtered = opsStock.filter(x => {
-          if (fCarrier !== "ALL" && x.carrier !== fCarrier) return false;
-          if (fFranchisee !== "ALL" && x.franchisee !== fFranchisee) return false;
-          if (fStatus !== "ALL" && x.status !== fStatus) return false;
-          if (q && !x.code.toLowerCase().includes(q) && !(x.refNote || "").toLowerCase().includes(q) && !(x.franchisee || "").toLowerCase().includes(q)) return false;
-          return true;
+        // Render visible cards for selected provider/branch on one screen
+        const visibleItems = allStats.filter(({ cat }) => {
+          if (activeStockProvider === "SGSS") return cat.provider === "SGSS" && cat.branch === activeSgssBranch;
+          return cat.provider === "MARUTI";
         });
 
-        document.getElementById("bbOpsAwbBody").innerHTML = filtered.map(x => `
-          <tr>
-            <td><strong>${escHtml(x.code)}</strong></td>
-            <td>${escHtml(x.carrier)}</td>
-            <td>${x.franchisee ? `<span class="badge-fr">${escHtml(x.franchisee)}</span>` : "-"}</td>
-            <td><span class="${x.status === "AVAILABLE" ? "badge-avail" : "badge-used"}">${x.status}</span></td>
-            <td>${x.usedAt ? `${x.usedAt}${x.refNote ? ` · ${escHtml(x.refNote)}` : ""}` : "-"}</td>
-            <td style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="bb-ops-btn" style="background:${x.status === "AVAILABLE" ? "#d97706" : "#059669"};color:#fff;" onclick="bbOpsToggleStatus('${x.id}')">${x.status === "AVAILABLE" ? "Mark Used" : "Mark Available"}</button>
-              <button type="button" class="bb-ops-btn" style="background:#dc2626;color:#fff;" onclick="bbOpsRemoveItem('${x.id}')">Delete</button>
-            </td>
-          </tr>
-        `).join("") || `<tr><td colspan="6" style="text-align:center;color:#64748b;">No numbers added yet.</td></tr>`;
+        cardsGrid.innerHTML = visibleItems.map(({ cat, st }) => {
+          const isLow = st.available < cat.minAlert;
+          const entry = seriesMap[cat.key] || { start: "", end: "" };
+          return `
+            <div class="bb-stock-item-card ${isLow ? "low-stock" : ""}">
+              <div class="bb-stock-card-head">
+                <div class="bb-stock-card-title">${escHtml(cat.label)}</div>
+                <span class="bb-stock-avail-pill">Stock: ${st.available}</span>
+              </div>
+              <div class="bb-stock-range-inputs">
+                <div>
+                  <label for="stkStart_${cat.key}">Start Sticker No</label>
+                  <input id="stkStart_${cat.key}" type="text" value="${escHtml(entry.start || "")}" placeholder="e.g. 10001" />
+                </div>
+                <div>
+                  <label for="stkEnd_${cat.key}">End Sticker No</label>
+                  <input id="stkEnd_${cat.key}" type="text" value="${escHtml(entry.end || "")}" placeholder="e.g. 10100" />
+                </div>
+              </div>
+              <div class="bb-stock-meta-row">
+                <div>Running Sticker<strong>${escHtml(st.running)}</strong></div>
+                <div>Total Used<strong>${st.used} / ${st.totalRange}</strong></div>
+              </div>
+              <button type="button" class="bb-ops-btn" style="background:#0b1f44;color:#fbbf24;width:100%;" onclick="saveStickerCategoryRange('${cat.key}')">Save / Update ${escHtml(cat.label)}</button>
+            </div>
+          `;
+        }).join("");
+
+        // Render full Auto Summary table
+        summaryBody.innerHTML = allStats.map(({ cat, st }) => {
+          const isLow = st.available < cat.minAlert;
+          return `
+            <tr style="${isLow ? "background:#fef2f2;" : ""}">
+              <td><strong>${escHtml(cat.label)}</strong></td>
+              <td>${escHtml(st.start)}</td>
+              <td>${escHtml(st.end)}</td>
+              <td style="color:#1d4ed8;"><strong>${escHtml(st.running)}</strong></td>
+              <td>${st.used}</td>
+              <td style="color:${isLow ? "#dc2626" : "#15803d"};font-weight:900;">${st.available}</td>
+              <td>&lt; ${cat.minAlert}</td>
+            </tr>
+          `;
+        }).join("");
       };
 
       // BOOKING DETAILS LOGIC (India Post, Shree Maruti, Delhivery, BB International + 9 Fields + Excel Export)
@@ -3950,7 +3932,7 @@
 
         // Also read any billing records stored in localStorage by billing.html
         Object.keys(localStorage).forEach(k => {
-          if (k === STOCK_STORAGE_KEY || k === BOOKING_DETAILS_KEY || k === "bb_zami_last_ticket_no") return;
+          if (k === STOCK_STORAGE_KEY || k === STOCK_SERIES_KEY || k === BOOKING_DETAILS_KEY || k === "bb_zami_last_ticket_no") return;
           try {
             const parsed = JSON.parse(localStorage.getItem(k) || "null");
             const arr = Array.isArray(parsed)

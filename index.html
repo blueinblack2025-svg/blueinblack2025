@@ -37,6 +37,10 @@
       scroll-behavior: smooth;
     }
 
+    [id] {
+      scroll-margin-top: 165px;
+    }
+
     body {
       background-color: var(--bg-page);
       color: var(--text-dark);
@@ -1739,7 +1743,7 @@
       z-index: 2500;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
       overflow-y: auto;
     }
 
@@ -1847,16 +1851,16 @@
       cursor: pointer;
     }
 
-    /* B&B HOLDING OPERATION FOLDER MODAL */
+    /* B&B HOLDING OPERATION FOLDER MODAL — Wider Screen */
     .passcode-card {
       background: #0d111a;
       border: 2px solid var(--gold-bright);
       border-radius: 14px;
-      max-width: 1120px;
-      width: 100%;
-      max-height: 92vh;
+      max-width: 1280px;
+      width: 96vw;
+      max-height: 94vh;
       overflow-y: auto;
-      padding: 0 22px 22px;
+      padding: 0 24px 24px;
       color: #ffffff;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
       position: relative;
@@ -1939,7 +1943,7 @@
       justify-content: flex-start;
     }
 
-    /* Operation Folder Grid (Always inside modal) */
+    /* Operation Folder Grid */
     .op-folder-grid {
       display: none;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -2003,13 +2007,96 @@
     }
 
     /* Embedded AWB / Sticker Stock Box inside BB OPS */
-    .bb-ops-stock-panel {
+    .bb-ops-stock-panel,
+    .bb-ops-tracking-panel {
       display: none;
       background: #f8fafc;
       color: #0f172a;
       border-radius: 10px;
-      padding: 14px;
+      padding: 16px;
       border: 1.5px solid var(--gold-bright);
+    }
+
+    .bb-ops-sub-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 10px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+
+    .bb-sub-chip {
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid #94a3b8;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .bb-sub-chip:hover,
+    .bb-sub-chip.active {
+      background: #0b1f44;
+      color: #fbbf24;
+      border-color: #0b1f44;
+    }
+
+    .bb-sticker-focus-box {
+      display: none;
+      background: #ffffff;
+      border: 2px solid #0b1f44;
+      border-left: 5px solid var(--gold-bright);
+      border-radius: 9px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .bb-sticker-focus-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .bb-sticker-stat-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .bb-sticker-stat-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 10px 12px;
+    }
+
+    .bb-sticker-stat-card span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .bb-sticker-stat-card strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 900;
+      color: #0b1f44;
+      margin-top: 2px;
+      word-break: break-word;
     }
 
     .bb-ops-ok-alert {
@@ -2050,7 +2137,7 @@
 
     .bb-ops-kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 8px;
       margin-bottom: 12px;
     }
@@ -2094,7 +2181,8 @@
     }
 
     .bb-ops-stock-panel label,
-    .bb-ops-booking-panel label {
+    .bb-ops-booking-panel label,
+    .bb-ops-tracking-panel label {
       display: block;
       font-size: 11px;
       font-weight: 700;
@@ -2105,7 +2193,9 @@
     .bb-ops-stock-panel input,
     .bb-ops-stock-panel select,
     .bb-ops-booking-panel input,
-    .bb-ops-booking-panel select {
+    .bb-ops-booking-panel select,
+    .bb-ops-tracking-panel input,
+    .bb-ops-tracking-panel select {
       width: 100%;
       padding: 7px 9px;
       border: 1px solid #cbd5e1;
@@ -2133,7 +2223,8 @@
     }
 
     .bb-ops-stock-panel table,
-    .bb-ops-booking-panel table {
+    .bb-ops-booking-panel table,
+    .bb-ops-tracking-panel table {
       width: 100%;
       border-collapse: collapse;
       font-size: 12px;
@@ -2142,7 +2233,9 @@
     .bb-ops-stock-panel th,
     .bb-ops-stock-panel td,
     .bb-ops-booking-panel th,
-    .bb-ops-booking-panel td {
+    .bb-ops-booking-panel td,
+    .bb-ops-tracking-panel th,
+    .bb-ops-tracking-panel td {
       padding: 7px 8px;
       border-bottom: 1px solid #e2e8f0;
       text-align: left;
@@ -2150,7 +2243,8 @@
     }
 
     .bb-ops-stock-panel th,
-    .bb-ops-booking-panel th {
+    .bb-ops-booking-panel th,
+    .bb-ops-tracking-panel th {
       background: #0b1f44;
       color: #ffffff;
       font-size: 11px;
@@ -2409,7 +2503,7 @@
       </div>
 
       <nav class="nav-links">
-        <a href="#printing-services">Print Work &amp; Quote</a>
+        <a href="#get-a-quote" onclick="selectQuoteTabFromNav('printing')">Print Work &amp; Quote</a>
         <a href="#logistics-gallery">Logistics Work</a>
         <a href="#courier-network">Services</a>
         <a href="#happy-clients">Happy Clients</a>
@@ -2481,7 +2575,7 @@
             </div>
             <div class="mini-div">
               <strong>BB DOMESTIC &amp; INTERNATIONAL</strong>
-              <span>Shree Maruti, Speed &amp; Safe, Delhivery, India Post &amp; BLUEIN BLACK INTERNATIONAL</span>
+              <span>Shree Maruti Integrated Logistic, Sree Gokulam Speed &amp; Safe, Delhivery, India Post &amp; BLUEIN BLACK INTERNATIONAL</span>
             </div>
           </div>
 
@@ -2723,7 +2817,7 @@
           <div class="net-grid">
             <div class="net-box">
               <div class="net-head">
-                <h4>Shree Maruti</h4>
+                <h4>Shree Maruti Integrated Logistic</h4>
                 <span class="net-tag">Pan-India</span>
               </div>
               <p>Authorized franchise for nationwide express documents, parcels &amp; surface cargo.</p>
@@ -2889,7 +2983,7 @@
               <label for="logCourier">Service Network</label>
               <select id="logCourier">
                 <option value="BB DOMESTIC & INTERNATIONAL">BB DOMESTIC &amp; INTERNATIONAL</option>
-                <option value="Shree Maruti">Shree Maruti</option>
+                <option value="Shree Maruti Integrated Logistic">Shree Maruti Integrated Logistic</option>
                 <option value="Sree Gokulam Speed &amp; Safe">Sree Gokulam Speed &amp; Safe</option>
                 <option value="Delhivery">Delhivery</option>
                 <option value="India Post">India Post</option>
@@ -2987,7 +3081,7 @@
       <!-- All 11 Domestic & International Service Partners -->
       <div class="courier-slider" aria-label="Domestic and International Courier Partners">
         <div class="slider-track">
-          <div class="partner-logo-box"><img src="maruti.png.png" alt="Shree Maruti Courier" /><span>Shree Maruti Courier</span></div><div class="partner-logo-box"><img src="gokulam.png.png" alt="Sree Gokulam Speed & Safe" /><span>Sree Gokulam Speed &amp; Safe</span></div><div class="partner-logo-box"><img src="delhivery.png.png" alt="Delhivery" /><span>Delhivery</span></div><div class="partner-logo-box"><img src="indiapost.png.png" alt="India Post" /><span>India Post</span></div><div class="partner-logo-box"><img src="xpressbees.png.png" alt="Xpressbees" /><span>Xpressbees</span></div><div class="partner-logo-box"><img src="shadowfax.png.png" alt="Shadowfax" /><span>Shadowfax</span></div><div class="partner-logo-box"><img src="amazone.png" alt="Amazon Shipping" /><span>Amazon Shipping</span></div><div class="partner-logo-box"><img src="dhl.png" alt="DHL" /><span>DHL</span></div><div class="partner-logo-box"><img src="fedex.png" alt="FedEx" /><span>FedEx</span></div><div class="partner-logo-box"><img src="aramex.png" alt="Aramex" /><span>Aramex</span></div><div class="partner-logo-box"><img src="ups.png" alt="UPS" /><span>UPS</span></div><div class="partner-logo-box"><img src="maruti.png.png" alt="Shree Maruti Courier" /><span>Shree Maruti Courier</span></div><div class="partner-logo-box"><img src="gokulam.png.png" alt="Sree Gokulam Speed & Safe" /><span>Sree Gokulam Speed &amp; Safe</span></div><div class="partner-logo-box"><img src="delhivery.png.png" alt="Delhivery" /><span>Delhivery</span></div><div class="partner-logo-box"><img src="indiapost.png.png" alt="India Post" /><span>India Post</span></div><div class="partner-logo-box"><img src="xpressbees.png.png" alt="Xpressbees" /><span>Xpressbees</span></div><div class="partner-logo-box"><img src="shadowfax.png.png" alt="Shadowfax" /><span>Shadowfax</span></div><div class="partner-logo-box"><img src="amazone.png" alt="Amazon Shipping" /><span>Amazon Shipping</span></div><div class="partner-logo-box"><img src="dhl.png" alt="DHL" /><span>DHL</span></div><div class="partner-logo-box"><img src="fedex.png" alt="FedEx" /><span>FedEx</span></div><div class="partner-logo-box"><img src="aramex.png" alt="Aramex" /><span>Aramex</span></div><div class="partner-logo-box"><img src="ups.png" alt="UPS" /><span>UPS</span></div>
+          <div class="partner-logo-box"><img src="maruti.png.png" alt="Shree Maruti Integrated Logistic" /><span>Shree Maruti Integrated Logistic</span></div><div class="partner-logo-box"><img src="gokulam.png.png" alt="Sree Gokulam Speed & Safe" /><span>Sree Gokulam Speed &amp; Safe</span></div><div class="partner-logo-box"><img src="delhivery.png.png" alt="Delhivery" /><span>Delhivery</span></div><div class="partner-logo-box"><img src="indiapost.png.png" alt="India Post" /><span>India Post</span></div><div class="partner-logo-box"><img src="xpressbees.png.png" alt="Xpressbees" /><span>Xpressbees</span></div><div class="partner-logo-box"><img src="shadowfax.png.png" alt="Shadowfax" /><span>Shadowfax</span></div><div class="partner-logo-box"><img src="amazone.png" alt="Amazon Shipping" /><span>Amazon Shipping</span></div><div class="partner-logo-box"><img src="dhl.png" alt="DHL" /><span>DHL</span></div><div class="partner-logo-box"><img src="fedex.png" alt="FedEx" /><span>FedEx</span></div><div class="partner-logo-box"><img src="aramex.png" alt="Aramex" /><span>Aramex</span></div><div class="partner-logo-box"><img src="ups.png" alt="UPS" /><span>UPS</span></div><div class="partner-logo-box"><img src="maruti.png.png" alt="Shree Maruti Integrated Logistic" /><span>Shree Maruti Integrated Logistic</span></div><div class="partner-logo-box"><img src="gokulam.png.png" alt="Sree Gokulam Speed & Safe" /><span>Sree Gokulam Speed &amp; Safe</span></div><div class="partner-logo-box"><img src="delhivery.png.png" alt="Delhivery" /><span>Delhivery</span></div><div class="partner-logo-box"><img src="indiapost.png.png" alt="India Post" /><span>India Post</span></div><div class="partner-logo-box"><img src="xpressbees.png.png" alt="Xpressbees" /><span>Xpressbees</span></div><div class="partner-logo-box"><img src="shadowfax.png.png" alt="Shadowfax" /><span>Shadowfax</span></div><div class="partner-logo-box"><img src="amazone.png" alt="Amazon Shipping" /><span>Amazon Shipping</span></div><div class="partner-logo-box"><img src="dhl.png" alt="DHL" /><span>DHL</span></div><div class="partner-logo-box"><img src="fedex.png" alt="FedEx" /><span>FedEx</span></div><div class="partner-logo-box"><img src="aramex.png" alt="Aramex" /><span>Aramex</span></div><div class="partner-logo-box"><img src="ups.png" alt="UPS" /><span>UPS</span></div>
         </div>
       </div>
 
@@ -3213,11 +3307,11 @@
             <span class="op-f-sub">GST &amp; Accounts</span>
           </a>
 
-          <a href="track.html" class="op-folder-item">
+          <button type="button" id="opTrackingTabBtn" class="op-folder-item" onclick="switchBbOpsView('tracking')">
             <span class="op-f-icon">&#128269;</span>
             <span class="op-f-title">TRACKING</span>
-            <span class="op-f-sub">Live AWB Status</span>
-          </a>
+            <span class="op-f-sub">In-Page AWB Search</span>
+          </button>
 
           <button type="button" id="opBookingTabBtn" class="op-folder-item" onclick="switchBbOpsView('booking')">
             <span class="op-f-icon">&#128230;</span>
@@ -3228,7 +3322,7 @@
           <button type="button" id="opStockTabBtn" class="op-folder-item active-folder" onclick="switchBbOpsView('stock')">
             <span class="op-f-icon">&#128203;</span>
             <span class="op-f-title">AWB &amp; STICKER STOCK</span>
-            <span class="op-f-sub">Alerts &amp; Series</span>
+            <span class="op-f-sub">SGCF-F738 · SGCF-F119 · SMIL</span>
           </button>
         </div>
       </div>
@@ -3250,6 +3344,40 @@
           <button type="button" class="bb-ops-btn" style="background:#0f172a;color:#fff;" onclick="bbOpsExportCsv()">Export CSV</button>
         </div>
 
+        <!-- Requested Sticker & Franchisee Filter Bar -->
+        <div class="bb-ops-sub-bar" id="bbStickerQuickBar">
+          <button type="button" class="bb-sub-chip" data-group="ALL" onclick="selectStickerGroup('ALL')">All Stock</button>
+          <button type="button" class="bb-sub-chip" data-group="SGCF - F738" onclick="selectStickerGroup('SGCF - F738')">SGCF - F738</button>
+          <button type="button" class="bb-sub-chip" data-group="SGCF - F119" onclick="selectStickerGroup('SGCF - F119')">SGCF - F119</button>
+          <button type="button" class="bb-sub-chip" data-group="Shree Maruti (SMIL)" onclick="selectStickerGroup('Shree Maruti (SMIL)')">Shree Maruti — SMIL (Shree Maruti Integrated Logistic)</button>
+          <button type="button" class="bb-sub-chip" data-group="SGSS" onclick="selectStickerGroup('SGSS')">SGSS (Sree Gokulam Speed &amp; Safe)</button>
+        </div>
+
+        <!-- Sub-options & Sticker Details Box (Shown when clicking SGCF - F738, SGCF - F119, or Shree Maruti SMIL) -->
+        <div id="bbStickerFocusBox" class="bb-sticker-focus-box">
+          <div class="bb-sticker-focus-head">
+            <strong id="bbFocusTitle" style="font-size:14px;color:#0b1f44;">Sticker Details</strong>
+            <div id="bbFocusSubOptions" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+          </div>
+
+          <div class="bb-sticker-stat-cards">
+            <div class="bb-sticker-stat-card">
+              <span>Selected Option / Sticker Type</span>
+              <strong id="bbFocusOptionName">-</strong>
+            </div>
+            <div class="bb-sticker-stat-card">
+              <span>Stock Total Qty (Available)</span>
+              <strong id="bbFocusTotalQty">0</strong>
+            </div>
+            <div class="bb-sticker-stat-card">
+              <span>Running Sticker Number</span>
+              <strong id="bbFocusRunningNo">No sticker in stock</strong>
+            </div>
+          </div>
+
+          <div style="font-size:11.5px;color:#475569;font-weight:600;" id="bbFocusBreakdownNote"></div>
+        </div>
+
         <div id="bbOpsOkAlert" class="bb-ops-ok-alert"></div>
         <div id="bbOpsGokulamAlert" class="bb-ops-sticky-alert"></div>
         <div id="bbOpsOtherAlerts" class="bb-ops-other-alert"></div>
@@ -3261,7 +3389,7 @@
             <div class="bb-ops-kpi-sub">Stays until updated &ge; 25</div>
           </div>
           <div class="bb-ops-kpi">
-            <div class="bb-ops-kpi-lbl">Shree Maruti (&lt; 10)</div>
+            <div class="bb-ops-kpi-lbl">Shree Maruti Integrated Logistic (&lt; 10)</div>
             <div id="bbOpsCntMaruti" class="bb-ops-kpi-val">0</div>
             <div class="bb-ops-kpi-sub">Alert below 10</div>
           </div>
@@ -3317,7 +3445,7 @@
             <label>Category / Provider</label>
             <select id="bbOpsCarrierSel" onchange="bbOpsToggleFranchisee()">
               <option value="Sree Gokulam Speed & Safe">Sree Gokulam Speed &amp; Safe</option>
-              <option value="Shree Maruti">Shree Maruti</option>
+              <option value="Shree Maruti">Shree Maruti Integrated Logistic</option>
               <option value="Shree Maruti Fast Track">Shree Maruti Fast Track</option>
               <option value="COMPANY (F119)">COMPANY (F119)</option>
               <option value="COMPANY (F738)">COMPANY (F738)</option>
@@ -3330,10 +3458,19 @@
             </select>
           </div>
           <div id="bbOpsFranchiseeWrap" style="display:none;">
-            <label>Franchisee</label>
+            <label>Franchisee / Sticker Type</label>
             <select id="bbOpsFranchiseeSel">
               <option value="119 (PTA)">Franchisee 119 (PTA)</option>
               <option value="738 (APA)">Franchisee 738 (APA)</option>
+              <option value="Walking F738">Walking F738</option>
+              <option value="Company F738">Company F738</option>
+              <option value="Premium F738">Premium F738</option>
+              <option value="Walking F119">Walking F119</option>
+              <option value="Company F119">Company F119</option>
+              <option value="Premium F119">Premium F119</option>
+              <option value="LG F119">LG F119</option>
+              <option value="SMILE Walking">SMILE Walking</option>
+              <option value="SMIL Fast Track">SMIL Fast Track</option>
             </select>
           </div>
           <div>
@@ -3366,7 +3503,7 @@
               <select id="bbOpsFilterCarrier" style="width:auto;" onchange="bbOpsRender()">
                 <option value="ALL">All Categories</option>
                 <option value="Sree Gokulam Speed & Safe">Sree Gokulam Speed &amp; Safe</option>
-                <option value="Shree Maruti">Shree Maruti</option>
+                <option value="Shree Maruti">Shree Maruti Integrated Logistic</option>
                 <option value="Shree Maruti Fast Track">Shree Maruti Fast Track</option>
                 <option value="COMPANY (F119)">COMPANY (F119)</option>
                 <option value="COMPANY (F738)">COMPANY (F738)</option>
@@ -3378,7 +3515,16 @@
                 <option value="Atlantics">Atlantics</option>
               </select>
               <select id="bbOpsFilterFranchisee" style="width:auto;" onchange="bbOpsRender()">
-                <option value="ALL">All Franchisees</option>
+                <option value="ALL">All Sub-Options</option>
+                <option value="Walking F738">Walking F738</option>
+                <option value="Company F738">Company F738</option>
+                <option value="Premium F738">Premium F738</option>
+                <option value="Walking F119">Walking F119</option>
+                <option value="Company F119">Company F119</option>
+                <option value="Premium F119">Premium F119</option>
+                <option value="LG F119">LG F119</option>
+                <option value="SMILE Walking">SMILE Walking</option>
+                <option value="SMIL Fast Track">SMIL Fast Track</option>
                 <option value="119 (PTA)">Franchisee 119 (PTA)</option>
                 <option value="738 (APA)">Franchisee 738 (APA)</option>
               </select>
@@ -3395,13 +3541,54 @@
               <tr>
                 <th>Number</th>
                 <th>Category</th>
-                <th>Franchisee</th>
+                <th>Sub-Option / Franchisee</th>
                 <th>Status</th>
                 <th>Used Date / Ref</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody id="bbOpsAwbBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- IN-PAGE TRACKING SEARCH SECTION inside BB OPS -->
+      <div id="bbOpsTrackingPanel" class="bb-ops-tracking-panel">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <div style="font-weight:900;font-size:14px;color:#0b1f44;">LIVE TRACKING &amp; CONSECUTIVE AWB SEARCH (IN-PAGE)</div>
+          <span style="background:#fef3c7;color:#92400e;font-size:11px;font-weight:800;padding:3px 9px;border-radius:5px;">Stays Inside BB OPS</span>
+        </div>
+
+        <div class="bb-bd-filter-row">
+          <div class="bb-bd-field" style="flex:2;min-width:220px;">
+            <label for="trSearchInput">AWB / Consignment Number (Single or Comma-Separated)</label>
+            <input type="text" id="trSearchInput" placeholder="e.g. 9221442890 or 1001, 1002, 1003" onkeydown="if(event.key==='Enter') runInPageTrackingSearch()" />
+          </div>
+          <div class="bb-bd-field" style="max-width:140px;">
+            <label for="trConsecCount">Consecutive Count</label>
+            <input type="number" id="trConsecCount" min="1" max="50" value="1" />
+          </div>
+          <div class="bb-bd-field" style="flex:0 0 auto;min-width:auto;">
+            <button type="button" class="bb-ops-btn" style="background:#0b1f44;color:#fbbf24;height:34px;" onclick="runInPageTrackingSearch()">Search AWB</button>
+          </div>
+        </div>
+
+        <div id="trSearchStatusText" style="font-size:12px;font-weight:700;color:#334155;margin-bottom:8px;">Enter an AWB / Consignment number to view tracking details right here.</div>
+
+        <div class="bb-ops-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>AWB / Consignment No</th>
+                <th>Service / Provider</th>
+                <th>Status</th>
+                <th>Origin / Destination</th>
+                <th>Last Update / Remarks</th>
+              </tr>
+            </thead>
+            <tbody id="bbOpsTrackingBody">
+              <tr><td colspan="5" style="text-align:center;color:#64748b;">No tracking search run yet.</td></tr>
+            </tbody>
           </table>
         </div>
       </div>
@@ -3546,6 +3733,7 @@
       const STAFF_PASSCODE = "Blueinblack@2026";
       const GOOGLE_REVIEW_LINK = "https://g.page/r/Caq9bVJDwRbuEAE/review";
       const ZAMI_TICKET_ENDPOINT = "https://bib-ticket.blueinblack2025.workers.dev";
+      const TRACK_WORKER_URL = "https://bib-trac.blueinblack2025.workers.dev";
       const UNIFIED_LABEL = "BB DOMESTIC & INTERNATIONAL";
       const INTL_BRAND = "BLUEIN BLACK INTERNATIONAL";
 
@@ -3553,6 +3741,8 @@
       let zamiRateZone = "";
       let activeGalleryKey = null;
       let activeGalleryIndex = 0;
+      let activeStickerGroup = "ALL";
+      let activeStickerSubOption = "";
 
       function sanitizeBrand(val) {
         return String(val ?? "").replace(/atlantics?|atlantic/gi, INTL_BRAND);
@@ -3571,25 +3761,40 @@
         return `track.html?awb=${clean}`;
       }
 
+      window.selectQuoteTabFromNav = function (type) {
+        const targetBtn = document.querySelector(`.quote-tab[data-quote="${type}"]`);
+        if (targetBtn) targetBtn.click();
+      };
+
       // B&B HOLDING OPERATION FOLDER HANDLER
       window.switchBbOpsView = function (view) {
         const stockPanel = document.getElementById("bbOpsStockPanel");
         const bookingPanel = document.getElementById("bbOpsBookingPanel");
+        const trackingPanel = document.getElementById("bbOpsTrackingPanel");
         const stockBtn = document.getElementById("opStockTabBtn");
         const bookingBtn = document.getElementById("opBookingTabBtn");
+        const trackingBtn = document.getElementById("opTrackingTabBtn");
+
+        if (stockPanel) stockPanel.style.display = "none";
+        if (bookingPanel) bookingPanel.style.display = "none";
+        if (trackingPanel) trackingPanel.style.display = "none";
+
+        stockBtn?.classList.remove("active-folder");
+        bookingBtn?.classList.remove("active-folder");
+        trackingBtn?.classList.remove("active-folder");
 
         if (view === "booking") {
-          if (stockPanel) stockPanel.style.display = "none";
           if (bookingPanel) bookingPanel.style.display = "block";
-          if (bookingBtn) bookingBtn.classList.add("active-folder");
-          if (stockBtn) stockBtn.classList.remove("active-folder");
+          bookingBtn?.classList.add("active-folder");
           initBookingDateDefaults();
           window.renderBookingDetails();
+        } else if (view === "tracking") {
+          if (trackingPanel) trackingPanel.style.display = "block";
+          trackingBtn?.classList.add("active-folder");
+          document.getElementById("trSearchInput")?.focus();
         } else {
-          if (bookingPanel) bookingPanel.style.display = "none";
           if (stockPanel) stockPanel.style.display = "block";
-          if (stockBtn) stockBtn.classList.add("active-folder");
-          if (bookingBtn) bookingBtn.classList.remove("active-folder");
+          stockBtn?.classList.add("active-folder");
           window.bbOpsToggleFranchisee();
           window.bbOpsRender();
         }
@@ -3599,25 +3804,19 @@
         document.getElementById("passcodeErr").textContent = "";
         const lockSec = document.getElementById("opLockSection");
         const folderGrid = document.getElementById("opFolderGrid");
-        const stockPanel = document.getElementById("bbOpsStockPanel");
-        const bookingPanel = document.getElementById("bbOpsBookingPanel");
         const desc = document.getElementById("passcodeDesc");
 
         if (sessionStorage.getItem("bb_staff_auth") === "1") {
           lockSec.style.display = "none";
           folderGrid.style.display = "grid";
-          if (bookingPanel) bookingPanel.style.display = "none";
-          stockPanel.style.display = "block";
-          document.getElementById("opStockTabBtn")?.classList.add("active-folder");
-          document.getElementById("opBookingTabBtn")?.classList.remove("active-folder");
           desc.textContent = "Select Operation Module or Manage AWB / Sticker Stock";
-          window.bbOpsToggleFranchisee();
-          window.bbOpsRender();
+          window.switchBbOpsView("stock");
         } else {
           lockSec.style.display = "block";
           folderGrid.style.display = "none";
-          stockPanel.style.display = "none";
-          if (bookingPanel) bookingPanel.style.display = "none";
+          document.getElementById("bbOpsStockPanel").style.display = "none";
+          document.getElementById("bbOpsBookingPanel").style.display = "none";
+          document.getElementById("bbOpsTrackingPanel").style.display = "none";
           desc.textContent = "Authorized Personnel Only";
           const input = document.getElementById("passcodeInput");
           if (input) input.value = "";
@@ -3636,14 +3835,96 @@
           sessionStorage.setItem("bb_staff_auth", "1");
           document.getElementById("opLockSection").style.display = "none";
           document.getElementById("opFolderGrid").style.display = "grid";
-          document.getElementById("bbOpsStockPanel").style.display = "block";
           document.getElementById("passcodeDesc").textContent = "Select Operation Module or Manage AWB / Sticker Stock";
-          window.bbOpsToggleFranchisee();
-          window.bbOpsRender();
+          window.switchBbOpsView("stock");
         } else {
           document.getElementById("passcodeErr").textContent = "Access Denied";
           document.getElementById("passcodeInput").value = "";
         }
+      };
+
+      // IN-PAGE TRACKING SEARCH (Never leaves page)
+      window.runInPageTrackingSearch = async function () {
+        const rawInput = (document.getElementById("trSearchInput")?.value || "").trim();
+        const consecCount = Math.max(1, Math.min(50, Number(document.getElementById("trConsecCount")?.value || 1) || 1));
+        const tbody = document.getElementById("bbOpsTrackingBody");
+        const statusEl = document.getElementById("trSearchStatusText");
+        if (!tbody) return;
+
+        if (!rawInput) {
+          if (statusEl) statusEl.textContent = "Please enter an AWB / Consignment number.";
+          return;
+        }
+
+        const tokens = rawInput.split(/[\s,]+/).map(s => s.trim()).filter(Boolean);
+        const searchList = [];
+        if (tokens.length === 1 && consecCount > 1 && /^\d+$/.test(tokens[0])) {
+          const baseNum = BigInt(tokens[0]);
+          const padLen = tokens[0].length;
+          for (let i = 0; i < consecCount; i++) {
+            const valStr = String(baseNum + BigInt(i)).padStart(padLen, "0");
+            searchList.push(valStr);
+          }
+        } else {
+          tokens.forEach(t => searchList.push(t));
+        }
+
+        if (statusEl) statusEl.textContent = `Searching ${searchList.length} AWB number(s) inside BB OPS...`;
+
+        const rows = [];
+        for (const awb of searchList) {
+          let foundInfo = null;
+          try {
+            const url = `${TRACK_WORKER_URL}?awb=${encodeURIComponent(awb)}`;
+            const resp = await fetch(url);
+            if (resp.ok) {
+              const data = await resp.json();
+              if (data && (data.status || data.provider || data.events || data.currentStatus)) {
+                foundInfo = {
+                  awb,
+                  provider: data.provider || data.courier || data.service || UNIFIED_LABEL,
+                  status: data.currentStatus || data.status || "Updated",
+                  route: [data.origin, data.destination].filter(Boolean).join(" -> ") || "Pathanamthitta Hub",
+                  remarks: data.remarks || data.lastEvent || (Array.isArray(data.events) && data.events[0]?.status) || "Tracked via BB Worker"
+                };
+              }
+            }
+          } catch (_) {}
+
+          if (!foundInfo) {
+            const localStock = opsStock.find(x => x.code.toLowerCase() === awb.toLowerCase());
+            if (localStock) {
+              foundInfo = {
+                awb: localStock.code,
+                provider: localStock.carrier,
+                status: localStock.status === "USED" ? "Booked / Dispatched" : "Available in Stock",
+                route: "Pathanamthitta Hub",
+                remarks: localStock.refNote || (localStock.usedAt ? `Used on ${localStock.usedAt}` : "Ready for booking")
+              };
+            } else {
+              foundInfo = {
+                awb,
+                provider: UNIFIED_LABEL,
+                status: "Pending / Check Carrier Portal",
+                route: "Pathanamthitta Hub",
+                remarks: "No live event returned yet for this AWB"
+              };
+            }
+          }
+          rows.push(foundInfo);
+        }
+
+        tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td><strong>${escHtml(r.awb)}</strong></td>
+            <td>${escHtml(r.provider)}</td>
+            <td><span class="badge-fr">${escHtml(r.status)}</span></td>
+            <td>${escHtml(r.route)}</td>
+            <td>${escHtml(r.remarks)}</td>
+          </tr>
+        `).join("");
+
+        if (statusEl) statusEl.textContent = `Showing ${rows.length} result(s) inside BB OPS.`;
       };
 
       // BB OPS AWB & STICKER STOCK LOGIC
@@ -3658,12 +3939,142 @@
       window.bbOpsToggleFranchisee = function () {
         const c = document.getElementById("bbOpsCarrierSel")?.value;
         const wrap = document.getElementById("bbOpsFranchiseeWrap");
-        if (wrap) wrap.style.display = c === "Premium Sticker" ? "block" : "none";
+        if (wrap) {
+          wrap.style.display = (c === "Premium Sticker" || c === "COMPANY (F738)" || c === "COMPANY (F119)" || c === "Shree Maruti") ? "block" : "none";
+        }
       };
+
+      window.selectStickerGroup = function (groupName) {
+        activeStickerGroup = groupName;
+        activeStickerSubOption = "";
+
+        document.querySelectorAll("#bbStickerQuickBar .bb-sub-chip").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.group === groupName);
+        });
+
+        const focusBox = document.getElementById("bbStickerFocusBox");
+        const titleEl = document.getElementById("bbFocusTitle");
+        const subOptWrap = document.getElementById("bbFocusSubOptions");
+        const carrierFilter = document.getElementById("bbOpsFilterCarrier");
+        const subFilter = document.getElementById("bbOpsFilterFranchisee");
+
+        if (groupName === "SGCF - F738") {
+          if (carrierFilter) carrierFilter.value = "COMPANY (F738)";
+          if (subFilter) subFilter.value = "ALL";
+          activeStickerSubOption = "Walking F738";
+          if (titleEl) titleEl.textContent = "SGCF - F738 Sticker Details";
+          if (subOptWrap) {
+            subOptWrap.innerHTML = ["Walking F738", "Company F738", "Premium F738"].map(opt =>
+              `<button type="button" class="bb-sub-chip ${activeStickerSubOption === opt ? "active" : ""}" onclick="selectStickerSubOption('${opt}')">${opt}</button>`
+            ).join("");
+          }
+          if (focusBox) {
+            focusBox.style.display = "block";
+            focusBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        } else if (groupName === "SGCF - F119") {
+          if (carrierFilter) carrierFilter.value = "COMPANY (F119)";
+          if (subFilter) subFilter.value = "ALL";
+          activeStickerSubOption = "Walking F119";
+          if (titleEl) titleEl.textContent = "SGCF - F119 Sticker Details";
+          if (subOptWrap) {
+            subOptWrap.innerHTML = ["Walking F119", "Company F119", "Premium F119", "LG F119"].map(opt =>
+              `<button type="button" class="bb-sub-chip ${activeStickerSubOption === opt ? "active" : ""}" onclick="selectStickerSubOption('${opt}')">${opt}</button>`
+            ).join("");
+          }
+          if (focusBox) {
+            focusBox.style.display = "block";
+            focusBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        } else if (groupName === "Shree Maruti (SMIL)") {
+          if (carrierFilter) carrierFilter.value = "Shree Maruti";
+          if (subFilter) subFilter.value = "ALL";
+          activeStickerSubOption = "SMILE Walking";
+          if (titleEl) titleEl.textContent = "Shree Maruti Integrated Logistic (SMIL) Details";
+          if (subOptWrap) {
+            subOptWrap.innerHTML = ["SMILE Walking", "SMIL Fast Track"].map(opt =>
+              `<button type="button" class="bb-sub-chip ${activeStickerSubOption === opt ? "active" : ""}" onclick="selectStickerSubOption('${opt}')">${opt}</button>`
+            ).join("");
+          }
+          if (focusBox) {
+            focusBox.style.display = "block";
+            focusBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        } else if (groupName === "SGSS") {
+          if (carrierFilter) carrierFilter.value = "Sree Gokulam Speed & Safe";
+          if (subFilter) subFilter.value = "ALL";
+          if (titleEl) titleEl.textContent = "Sree Gokulam Speed & Safe (SGSS) Details";
+          if (subOptWrap) subOptWrap.innerHTML = `<span style="font-size:11px;font-weight:700;color:#475569;">Sree Gokulam Speed &amp; Safe</span>`;
+          if (focusBox) focusBox.style.display = "block";
+        } else {
+          if (carrierFilter) carrierFilter.value = "ALL";
+          if (subFilter) subFilter.value = "ALL";
+          if (focusBox) focusBox.style.display = "none";
+        }
+
+        window.bbOpsRender();
+      };
+
+      window.selectStickerSubOption = function (subOpt) {
+        activeStickerSubOption = subOpt;
+        const subFilter = document.getElementById("bbOpsFilterFranchisee");
+        if (subFilter) subFilter.value = subOpt;
+        document.querySelectorAll("#bbFocusSubOptions .bb-sub-chip").forEach(btn => {
+          btn.classList.toggle("active", btn.textContent.trim() === subOpt);
+        });
+        window.bbOpsRender();
+      };
+
+      function updateStickerFocusCard() {
+        const focusBox = document.getElementById("bbStickerFocusBox");
+        if (!focusBox || focusBox.style.display === "none") return;
+
+        let baseItems = [];
+        if (activeStickerGroup === "SGCF - F738") {
+          baseItems = opsStock.filter(x => x.carrier === "COMPANY (F738)" || ["Walking F738", "Company F738", "Premium F738"].includes(x.franchisee));
+        } else if (activeStickerGroup === "SGCF - F119") {
+          baseItems = opsStock.filter(x => x.carrier === "COMPANY (F119)" || x.carrier === "COMPANY (LG)" || ["Walking F119", "Company F119", "Premium F119", "LG F119"].includes(x.franchisee));
+        } else if (activeStickerGroup === "Shree Maruti (SMIL)") {
+          baseItems = opsStock.filter(x => x.carrier === "Shree Maruti" || x.carrier === "Shree Maruti Fast Track" || ["SMILE Walking", "SMIL Fast Track"].includes(x.franchisee));
+        } else if (activeStickerGroup === "SGSS") {
+          baseItems = opsStock.filter(x => x.carrier === "Sree Gokulam Speed & Safe");
+        }
+
+        const specificItems = activeStickerSubOption
+          ? baseItems.filter(x => x.franchisee === activeStickerSubOption || (activeStickerSubOption === "LG F119" && x.carrier === "COMPANY (LG)") || (activeStickerSubOption === "SMIL Fast Track" && x.carrier === "Shree Maruti Fast Track"))
+          : baseItems;
+
+        const targetPool = specificItems.length ? specificItems : baseItems;
+        const availPool = targetPool.filter(x => x.status === "AVAILABLE");
+        const runningItem = availPool[0] || targetPool[0] || null;
+
+        const optNameEl = document.getElementById("bbFocusOptionName");
+        const totalQtyEl = document.getElementById("bbFocusTotalQty");
+        const runningNoEl = document.getElementById("bbFocusRunningNo");
+        const noteEl = document.getElementById("bbFocusBreakdownNote");
+
+        if (optNameEl) optNameEl.textContent = activeStickerSubOption || activeStickerGroup;
+        if (totalQtyEl) totalQtyEl.textContent = `${availPool.length} Available (Total ${targetPool.length})`;
+        if (runningNoEl) runningNoEl.textContent = runningItem ? `${runningItem.code} (${runningItem.status})` : "No sticker in stock";
+        if (noteEl) {
+          if (activeStickerGroup === "SGCF - F738") {
+            noteEl.textContent = "Sub-options: Walking F738 · Company F738 · Premium F738";
+          } else if (activeStickerGroup === "SGCF - F119") {
+            noteEl.textContent = "Sub-options: Walking F119 · Company F119 · Premium F119 · LG F119";
+          } else if (activeStickerGroup === "Shree Maruti (SMIL)") {
+            noteEl.textContent = "SMIL = Shree Maruti Integrated Logistic · Sub-options: SMILE Walking · SMIL Fast Track";
+          } else if (activeStickerGroup === "SGSS") {
+            noteEl.textContent = "SGSS = Sree Gokulam Speed & Safe";
+          } else {
+            noteEl.textContent = "";
+          }
+        }
+      }
 
       window.bbOpsAddStock = function () {
         const carrier = document.getElementById("bbOpsCarrierSel").value;
-        const franchisee = carrier === "Premium Sticker" ? document.getElementById("bbOpsFranchiseeSel").value : "";
+        const franchiseeWrapVisible = document.getElementById("bbOpsFranchiseeWrap")?.style.display !== "none";
+        const franchisee = franchiseeWrapVisible ? document.getElementById("bbOpsFranchiseeSel").value : "";
         const prefix = (document.getElementById("bbOpsPrefix").value || "").trim();
         const startRaw = document.getElementById("bbOpsStartNum").value;
         const start = Number(startRaw);
@@ -3750,7 +4161,7 @@
       window.bbOpsExportCsv = function () {
         const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
         const rows = [
-          ["Category", "Franchisee", "Number", "Status", "Used_Date", "Reference"],
+          ["Category", "Sub_Option_Franchisee", "Number", "Status", "Used_Date", "Reference"],
           ...opsStock.map(x => [x.carrier, x.franchisee || "", x.code, x.status, x.usedAt, x.refNote])
         ];
         const blob = new Blob(["\uFEFF" + rows.map(r => r.map(esc).join(",")).join("\n")], { type: "text/csv;charset=utf-8;" });
@@ -3809,8 +4220,8 @@
         else okItems.push(`COMPANY (F738) (${f738Left})`);
         if (lgLeft < 10) msgs.push(`Low Stock Alert: COMPANY (LG) has ${lgLeft} left (below 10).`);
         else okItems.push(`COMPANY (LG) (${lgLeft})`);
-        if (marutiLeft < 10) msgs.push(`Low Stock Reminder: Shree Maruti has ${marutiLeft} left (below 10).`);
-        else okItems.push(`Shree Maruti (${marutiLeft})`);
+        if (marutiLeft < 10) msgs.push(`Low Stock Reminder: Shree Maruti Integrated Logistic has ${marutiLeft} left (below 10).`);
+        else okItems.push(`Shree Maruti Integrated Logistic (${marutiLeft})`);
         if (fastTrackLeft < 4) msgs.push(`Low Stock Reminder: Shree Maruti Fast Track has ${fastTrackLeft} left (below 4).`);
         else okItems.push(`Shree Maruti Fast Track (${fastTrackLeft})`);
         if (indiaPostLeft > 0) okItems.push(`India Post (${indiaPostLeft})`);
@@ -3835,6 +4246,8 @@
         } else {
           otherBox.style.display = "none";
         }
+
+        updateStickerFocusCard();
 
         const fCarrier = document.getElementById("bbOpsFilterCarrier").value;
         const fFranchisee = document.getElementById("bbOpsFilterFranchisee").value;
@@ -3928,7 +4341,6 @@
           manual.forEach(r => records.push(r));
         }
 
-        // Also read any billing records stored in localStorage by billing.html
         Object.keys(localStorage).forEach(k => {
           if (k === STOCK_STORAGE_KEY || k === BOOKING_DETAILS_KEY || k === "bb_zami_last_ticket_no") return;
           try {
@@ -4065,7 +4477,6 @@
           })
           .sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.customer).localeCompare(String(b.customer)));
 
-        // Customer-wise totals
         const byCustomer = new Map();
         let sumAmt = 0, sumDisc = 0, sumCred = 0, sumPay = 0, sumBal = 0, sumInPay = 0;
 
@@ -4479,7 +4890,6 @@
         window.location.href = buildTrackingLink(queryAwb);
       }
 
-      // Unified quote selector — printing and logistics share one quote area.
       document.querySelectorAll(".quote-tab").forEach((tab) => {
         tab.addEventListener("click", () => {
           const type = tab.dataset.quote;

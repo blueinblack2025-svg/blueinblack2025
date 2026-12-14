@@ -11,6 +11,9 @@
   <link rel="shortcut icon" href="favicon-b.png?v=22" />
   <link rel="apple-touch-icon" href="favicon-b.png?v=22" />
 
+  <!-- SheetJS for Excel (.xlsx) Export in Booking Details -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
   <style>
     :root {
       --navy: #0b1f44;
@@ -35,6 +38,16 @@
 
     html {
       scroll-behavior: smooth;
+    }
+
+    /* Fix sticky header overlap when clicking top nav links */
+    #printing-services,
+    #logistics-gallery,
+    #courier-network,
+    #happy-clients,
+    #google-reviews,
+    #office {
+      scroll-margin-top: 165px;
     }
 
     body {
@@ -2096,9 +2109,9 @@
     .bb-ops-stock-panel label,
     .bb-ops-booking-panel label {
       display: block;
-      font-size: 11px;
-      font-weight: 700;
-      color: #334155;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #1e293b;
       margin-bottom: 3px;
     }
 
@@ -2111,6 +2124,7 @@
       border: 1px solid #cbd5e1;
       border-radius: 6px;
       font-size: 12.5px;
+      font-weight: 600;
       color: #0f172a;
       background: #ffffff;
     }
@@ -2136,14 +2150,14 @@
     .bb-ops-booking-panel table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12px;
+      font-size: 12.5px;
     }
 
     .bb-ops-stock-panel th,
     .bb-ops-stock-panel td,
     .bb-ops-booking-panel th,
     .bb-ops-booking-panel td {
-      padding: 7px 8px;
+      padding: 8px 9px;
       border-bottom: 1px solid #e2e8f0;
       text-align: left;
       white-space: nowrap;
@@ -2153,8 +2167,15 @@
     .bb-ops-booking-panel th {
       background: #0b1f44;
       color: #ffffff;
-      font-size: 11px;
-      font-weight: 800;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+
+    /* Bold & Clear Styling for Booking Details Table */
+    #bbOpsBookingPanel td {
+      font-weight: 700;
+      color: #0f172a;
     }
 
     .badge-avail {
@@ -2252,12 +2273,14 @@
       border-left: 4px solid #0b1f44;
       border-radius: 7px;
       padding: 9px 11px;
-      font-size: 11.5px;
+      font-size: 12px;
+      font-weight: 700;
     }
 
     .bd-cust-card strong {
       display: block;
-      font-size: 12.5px;
+      font-size: 13px;
+      font-weight: 900;
       color: #0b1f44;
       margin-bottom: 3px;
     }
@@ -2375,7 +2398,7 @@
     header .iso-badge { width: 86px; height: auto; order: 2; flex-shrink: 0; }
     header .nav-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
     header .ops-lock { background: #202938; color: #fbbf24; border: 1px solid #a17b35; cursor: pointer; font: inherit; font-weight: 700; }
-    @media(max-width:850px) { header { position: relative; } header .header-inner { grid-template-columns: 1fr; } header .bb-full-banner { padding: 10px; gap: 8px; } header .bb-full-logo { width: 117px; max-width: 117px; height: 46px; } header .bb-full-subline { display: none; } header .iso-badge { width: 58px; } header .hero-brand-main { font-size: clamp(17px, 4vw, 30px); } header .hero-brand-sub { font-size: 10px; letter-spacing: 1px; } header .nav-actions { justify-content: flex-start; } .season-video-frame-16x9 { width: 100%; aspect-ratio: 4 / 3; max-height: none; } }
+    @media(max-width:850px) { header { position: relative; } #printing-services, #logistics-gallery, #courier-network, #happy-clients, #google-reviews, #office { scroll-margin-top: 20px; } header .header-inner { grid-template-columns: 1fr; } header .bb-full-banner { padding: 10px; gap: 8px; } header .bb-full-logo { width: 117px; max-width: 117px; height: 46px; } header .bb-full-subline { display: none; } header .iso-badge { width: 58px; } header .hero-brand-main { font-size: clamp(17px, 4vw, 30px); } header .hero-brand-sub { font-size: 10px; letter-spacing: 1px; } header .nav-actions { justify-content: flex-start; } .season-video-frame-16x9 { width: 100%; aspect-ratio: 4 / 3; max-height: none; } }
     @media(max-width:480px) { header .bb-full-banner { flex-wrap: wrap; } header .bb-full-left { flex-wrap: wrap; } }
   </style>
 </head>
@@ -3406,11 +3429,14 @@
         </div>
       </div>
 
-      <!-- BOOKING DETAILS SECTION (India Post, Delhivery, Blue in Black Logistic) -->
+      <!-- BOOKING DETAILS SECTION (India Post, Shree Maruti, Delhivery, BB International) -->
       <div id="bbOpsBookingPanel" class="bb-ops-booking-panel">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-          <div style="font-weight:900;font-size:14px;color:#0b1f44;">BOOKING DETAILS — CUSTOMER-WISE BILLING STATEMENT</div>
-          <span id="bdActiveRangeBadge" style="background:#dcfce7;color:#166534;font-size:11px;font-weight:800;padding:3px 9px;border-radius:5px;"></span>
+          <div style="font-weight:900;font-size:15px;color:#0b1f44;">BOOKING DETAILS — CUSTOMER-WISE BILLING STATEMENT</div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+            <span id="bdActiveRangeBadge" style="background:#dcfce7;color:#166534;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:5px;"></span>
+            <button type="button" class="bb-ops-btn" style="background:#15803d;color:#ffffff;" onclick="exportBookingDetailsExcel()">📊 Download Excel (.xlsx)</button>
+          </div>
         </div>
 
         <div class="bb-bd-filter-row">
@@ -3418,8 +3444,9 @@
             <label for="bdProviderSel">Service Provider</label>
             <select id="bdProviderSel" onchange="renderBookingDetails()">
               <option value="India Post">India Post</option>
+              <option value="Shree Maruti">Shree Maruti</option>
               <option value="Delhivery">Delhivery</option>
-              <option value="Blue in Black Logistic">Blue in Black Logistic</option>
+              <option value="BB International">BB International</option>
             </select>
           </div>
 
@@ -3438,7 +3465,7 @@
           </div>
 
           <div class="bb-bd-quick-dates" style="flex-basis:100%;">
-            <span style="font-size:11px;font-weight:800;color:#334155;">Quick Range:</span>
+            <span style="font-size:11.5px;font-weight:800;color:#334155;">Quick Range:</span>
             <button type="button" class="bb-ops-btn" style="background:#e2e8f0;color:#0f172a;padding:4px 8px;font-size:11px;" onclick="setDaySpanInMonth(1)">Day 1</button>
             <button type="button" class="bb-ops-btn" style="background:#e2e8f0;color:#0f172a;padding:4px 8px;font-size:11px;" onclick="setDaySpanInMonth(2)">1st - 2nd</button>
             <button type="button" class="bb-ops-btn" style="background:#e2e8f0;color:#0f172a;padding:4px 8px;font-size:11px;" onclick="setDaySpanInMonth(10)">1st - 10th</button>
@@ -3447,15 +3474,19 @@
         </div>
 
         <div class="bb-bd-manual-box">
-          <strong style="font-size:12px;color:#0b1f44;">Booking Entry (Auto-synced from Billing / Quick Log)</strong>
+          <strong style="font-size:12.5px;font-weight:900;color:#0b1f44;">Booking Entry (Auto-synced from Billing / Quick Log)</strong>
           <div class="bb-bd-manual-grid">
             <div>
-              <label for="bdEntryDate">Booking Date</label>
+              <label for="bdEntryDate">Date</label>
               <input type="date" id="bdEntryDate" />
             </div>
             <div>
-              <label for="bdEntryCustomer">Customer Name</label>
+              <label for="bdEntryCustomer">Customer</label>
               <input type="text" id="bdEntryCustomer" placeholder="Customer name" />
+            </div>
+            <div>
+              <label for="bdEntryReceiver">Receiver Name</label>
+              <input type="text" id="bdEntryReceiver" placeholder="Receiver name" />
             </div>
             <div>
               <label for="bdEntryFrom">From</label>
@@ -3470,32 +3501,22 @@
               <input type="text" id="bdEntryWeight" placeholder="e.g. 2.5 kg" />
             </div>
             <div>
-              <label for="bdEntryTracking">Tracking Number</label>
+              <label for="bdEntryTracking">Tracking No</label>
               <input type="text" id="bdEntryTracking" placeholder="Tracking No" />
             </div>
             <div>
-              <label for="bdEntryAmount">Amount (₹)</label>
+              <label for="bdEntryAmount">Total Amount (₹)</label>
               <input type="number" id="bdEntryAmount" step="0.01" placeholder="0.00" />
             </div>
             <div>
-              <label for="bdEntryDiscount">Discount (₹)</label>
-              <input type="number" id="bdEntryDiscount" step="0.01" placeholder="0.00" />
-            </div>
-            <div>
-              <label for="bdEntryCredit">Credit Amount (₹)</label>
-              <input type="number" id="bdEntryCredit" step="0.01" placeholder="0.00" />
-            </div>
-            <div>
-              <label for="bdEntryPayment">Payment (₹)</label>
-              <input type="number" id="bdEntryPayment" step="0.01" placeholder="0.00" />
-            </div>
-            <div>
-              <label for="bdEntryBalance">Balance (₹)</label>
-              <input type="number" id="bdEntryBalance" step="0.01" placeholder="0.00" />
-            </div>
-            <div>
-              <label for="bdEntryInPay">In-Payment (₹)</label>
-              <input type="number" id="bdEntryInPay" step="0.01" placeholder="0.00" />
+              <label for="bdEntryMode">Mode of Transport</label>
+              <select id="bdEntryMode">
+                <option value="Surface">Surface</option>
+                <option value="Air">Air</option>
+                <option value="Express">Express</option>
+                <option value="Premium">Premium</option>
+                <option value="Fast Track">Fast Track</option>
+              </select>
             </div>
             <div>
               <button type="button" class="bb-ops-btn" style="background:#16a34a;color:#fff;width:100%;" onclick="addBookingDetailEntry()">Save Record</button>
@@ -3507,24 +3528,21 @@
 
         <div class="bb-ops-table-wrap">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-            <strong id="bdSummaryTitle" style="font-size:12.5px;color:#0b1f44;">Booking Records</strong>
-            <span id="bdTotalsBadge" style="font-size:11.5px;font-weight:800;color:#0f172a;"></span>
+            <strong id="bdSummaryTitle" style="font-size:13px;font-weight:900;color:#0b1f44;">Booking Records</strong>
+            <span id="bdTotalsBadge" style="font-size:12.5px;font-weight:900;color:#0f172a;"></span>
           </div>
-          <table>
+          <table id="bbOpsBookingTable">
             <thead>
               <tr>
                 <th>Date</th>
                 <th>Customer</th>
+                <th>Receiver Name</th>
                 <th>From</th>
                 <th>Destination</th>
                 <th>Kg / Weight</th>
                 <th>Tracking No</th>
-                <th>Amount</th>
-                <th>Discount</th>
-                <th>Credit</th>
-                <th>Payment</th>
-                <th>Balance</th>
-                <th>In-Payment</th>
+                <th>Total Amount</th>
+                <th>Mode of Transport</th>
               </tr>
             </thead>
             <tbody id="bbOpsBookingBody"></tbody>
@@ -3864,14 +3882,16 @@
         `).join("") || `<tr><td colspan="6" style="text-align:center;color:#64748b;">No numbers added yet.</td></tr>`;
       };
 
-      // BOOKING DETAILS LOGIC (Provider + From Date To To Date + Customer-wise Billing Details)
+      // BOOKING DETAILS LOGIC (India Post, Shree Maruti, Delhivery, BB International + 9 Fields + Excel Export)
       const BOOKING_DETAILS_KEY = "bb_billing_booking_details_v2";
+      let lastRenderedBookingRows = [];
 
       function normalizeProviderName(raw) {
         const s = String(raw || "").trim().toLowerCase();
         if (s.includes("india") || s === "ip") return "India Post";
+        if (s.includes("maruti") || s === "smil") return "Shree Maruti";
         if (s.includes("delhivery") || s === "dlv") return "Delhivery";
-        if (s.includes("blue in black") || s.includes("bb logistic") || s.includes("bib") || s.includes("blue dart") || s.includes("bluedart")) return "Blue in Black Logistic";
+        if (s.includes("bb international") || s.includes("blue in black") || s.includes("bb logistic") || s.includes("bib") || s.includes("blue dart") || s.includes("bluedart")) return "BB International";
         return String(raw || "").trim();
       }
 
@@ -3940,36 +3960,30 @@
                   : (parsed && Array.isArray(parsed.invoices) ? parsed.invoices : null));
             if (!arr) return;
             arr.forEach(item => {
-              if (!item || typeof item !== "object") return;
+              if (!item || typeof item !== "object" || item.cancelled) return;
               const providerRaw = item.provider || item.serviceProvider || item.courier || item.carrier || item.network || item.category || "";
-              const tracking = item.trackingNumber || item.trackingNo || item.awb || item.awbNumber || item.docketNo || item.consignmentNo || "";
+              const tracking = item.trackingNumber || item.trackingNo || item.awbNo || item.awb || item.awbNumber || item.docketNo || item.consignmentNo || "";
               const customer = item.customerName || item.customer || item.partyName || item.senderName || item.name || "Customer";
+              const receiver = item.receiverName || item.receiver || item.consignee || "-";
               const dateVal = item.date || item.billDate || item.createdAt || item.bookingDate || "";
               const fromPlace = item.from || item.origin || item.pickup || "Pathanamthitta";
               const destPlace = item.destination || item.to || item.dest || "-";
-              const weightVal = item.weight || item.kg || item.qtyWeight || "-";
+              const weightVal = item.weight || item.kg || item.qtyWeight || (Array.isArray(item.items) && item.items[0] ? `${item.items[0].qty || ""} ${item.items[0].unit || ""}`.trim() : "-");
               const amount = Number(item.totalAmount ?? item.grandTotal ?? item.amount ?? item.netAmount ?? 0) || 0;
-              const discount = Number(item.discount ?? item.discountAmount ?? 0) || 0;
-              const credit = Number(item.creditAmount ?? item.credit ?? item.balanceDue ?? 0) || 0;
-              const payment = Number(item.payment ?? item.paidAmount ?? item.receivedAmount ?? 0) || 0;
-              const balance = Number(item.balance ?? item.dueAmount ?? 0) || 0;
-              const inPayment = Number(item.inPayment ?? item.inPay ?? item.advance ?? 0) || 0;
+              const mode = item.transportMode || item.modeOfTransport || item.mode || "Surface";
               const iso = toIsoDate(dateVal);
               if (iso && (providerRaw || tracking)) {
                 records.push({
                   date: iso,
                   provider: normalizeProviderName(providerRaw),
                   customer: String(customer),
+                  receiverName: String(receiver),
                   from: String(fromPlace),
                   destination: String(destPlace),
-                  weight: String(weightVal),
-                  trackingNumber: String(tracking),
+                  weight: String(weightVal || "-"),
+                  trackingNumber: String(tracking || "-"),
                   amount,
-                  discount,
-                  creditAmount: credit,
-                  payment,
-                  balance,
-                  inPayment
+                  modeOfTransport: String(mode)
                 });
               }
             });
@@ -3983,19 +3997,16 @@
         const date = toIsoDate(document.getElementById("bdEntryDate")?.value) || new Date().toISOString().slice(0, 10);
         const provider = normalizeProviderName(document.getElementById("bdProviderSel")?.value || "India Post");
         const customer = (document.getElementById("bdEntryCustomer")?.value || "").trim() || "Customer";
+        const receiverName = (document.getElementById("bdEntryReceiver")?.value || "").trim() || "-";
         const from = (document.getElementById("bdEntryFrom")?.value || "").trim() || "Pathanamthitta";
         const destination = (document.getElementById("bdEntryDest")?.value || "").trim() || "-";
         const weight = (document.getElementById("bdEntryWeight")?.value || "").trim() || "-";
         const trackingNumber = (document.getElementById("bdEntryTracking")?.value || "").trim();
         const amount = Number(document.getElementById("bdEntryAmount")?.value || 0) || 0;
-        const discount = Number(document.getElementById("bdEntryDiscount")?.value || 0) || 0;
-        const creditAmount = Number(document.getElementById("bdEntryCredit")?.value || 0) || 0;
-        const payment = Number(document.getElementById("bdEntryPayment")?.value || 0) || 0;
-        const balance = Number(document.getElementById("bdEntryBalance")?.value || 0) || 0;
-        const inPayment = Number(document.getElementById("bdEntryInPay")?.value || 0) || 0;
+        const modeOfTransport = document.getElementById("bdEntryMode")?.value || "Surface";
 
         if (!trackingNumber) {
-          alert("Please enter Tracking Number.");
+          alert("Please enter Tracking No.");
           return;
         }
 
@@ -4004,16 +4015,13 @@
           date,
           provider,
           customer,
+          receiverName,
           from,
           destination,
           weight,
           trackingNumber,
           amount,
-          discount,
-          creditAmount,
-          payment,
-          balance,
-          inPayment
+          modeOfTransport
         });
         localStorage.setItem(BOOKING_DETAILS_KEY, JSON.stringify(list));
 
@@ -4023,16 +4031,51 @@
         if (curTo && date > curTo) document.getElementById("bdToDate").value = date;
 
         document.getElementById("bdEntryCustomer").value = "";
+        document.getElementById("bdEntryReceiver").value = "";
         document.getElementById("bdEntryDest").value = "";
         document.getElementById("bdEntryWeight").value = "";
         document.getElementById("bdEntryTracking").value = "";
         document.getElementById("bdEntryAmount").value = "";
-        document.getElementById("bdEntryDiscount").value = "";
-        document.getElementById("bdEntryCredit").value = "";
-        document.getElementById("bdEntryPayment").value = "";
-        document.getElementById("bdEntryBalance").value = "";
-        document.getElementById("bdEntryInPay").value = "";
         window.renderBookingDetails();
+      };
+
+      window.exportBookingDetailsExcel = function () {
+        if (!lastRenderedBookingRows.length) {
+          alert("No records available to export for the selected provider and date range.");
+          return;
+        }
+        const provider = normalizeProviderName(document.getElementById("bdProviderSel")?.value || "Report");
+        const fromDate = toIsoDate(document.getElementById("bdFromDate")?.value) || "";
+        const toDate = toIsoDate(document.getElementById("bdToDate")?.value) || "";
+
+        const sheetRows = lastRenderedBookingRows.map(r => ({
+          "Date": r.date,
+          "Customer": r.customer || "Customer",
+          "Receiver Name": r.receiverName || "-",
+          "From": r.from || "Pathanamthitta",
+          "Destination": r.destination || "-",
+          "Kg / Weight": r.weight || "-",
+          "Tracking No": r.trackingNumber || "-",
+          "Total Amount (₹)": Number(r.amount || 0) || 0,
+          "Mode of Transport": r.modeOfTransport || "Surface"
+        }));
+
+        if (typeof XLSX !== "undefined") {
+          const ws = XLSX.utils.json_to_sheet(sheetRows);
+          const wb = XLSX.utils.book_new();
+          XLSX.utils.book_append_sheet(wb, ws, "Booking_Details");
+          XLSX.writeFile(wb, `Booking_Details_${provider.replace(/\s+/g, "_")}_${fromDate}_to_${toDate}.xlsx`);
+        } else {
+          const headers = Object.keys(sheetRows[0]);
+          const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+          const csv = "\uFEFF" + [headers.map(esc).join(","), ...sheetRows.map(r => headers.map(h => esc(r[h])).join(","))].join("\n");
+          const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = `Booking_Details_${provider.replace(/\s+/g, "_")}_${fromDate}_to_${toDate}.csv`;
+          a.click();
+          URL.revokeObjectURL(a.href);
+        }
       };
 
       window.renderBookingDetails = function () {
@@ -4065,37 +4108,23 @@
           })
           .sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.customer).localeCompare(String(b.customer)));
 
-        // Customer-wise totals
+        lastRenderedBookingRows = matched;
+
+        // Customer-wise totals (Total Amount only)
         const byCustomer = new Map();
-        let sumAmt = 0, sumDisc = 0, sumCred = 0, sumPay = 0, sumBal = 0, sumInPay = 0;
+        let sumAmt = 0;
 
         matched.forEach(r => {
           const amt = Number(r.amount || 0) || 0;
-          const disc = Number(r.discount || 0) || 0;
-          const cred = Number(r.creditAmount || 0) || 0;
-          const pay = Number(r.payment || 0) || 0;
-          const bal = Number(r.balance || 0) || 0;
-          const inP = Number(r.inPayment || 0) || 0;
-
           sumAmt += amt;
-          sumDisc += disc;
-          sumCred += cred;
-          sumPay += pay;
-          sumBal += bal;
-          sumInPay += inP;
 
           const cName = String(r.customer || "Customer").trim() || "Customer";
           if (!byCustomer.has(cName)) {
-            byCustomer.set(cName, { count: 0, amount: 0, discount: 0, credit: 0, payment: 0, balance: 0, inPayment: 0 });
+            byCustomer.set(cName, { count: 0, amount: 0 });
           }
           const agg = byCustomer.get(cName);
           agg.count += 1;
           agg.amount += amt;
-          agg.discount += disc;
-          agg.credit += cred;
-          agg.payment += pay;
-          agg.balance += bal;
-          agg.inPayment += inP;
         });
 
         const summaryGrid = document.getElementById("bdCustomerSummaryGrid");
@@ -4103,8 +4132,7 @@
           summaryGrid.innerHTML = Array.from(byCustomer.entries()).map(([cName, agg]) => `
             <div class="bd-cust-card">
               <strong>${escHtml(cName)} (${agg.count} booking${agg.count === 1 ? "" : "s"})</strong>
-              <div>Amt: ₹${agg.amount.toFixed(2)} · Disc: ₹${agg.discount.toFixed(2)} · Credit: ₹${agg.credit.toFixed(2)}</div>
-              <div>Pay: ₹${agg.payment.toFixed(2)} · Bal: ₹${agg.balance.toFixed(2)} · In-Pay: ₹${agg.inPayment.toFixed(2)}</div>
+              <div>Total Amount: ₹${agg.amount.toFixed(2)}</div>
             </div>
           `).join("");
         }
@@ -4115,25 +4143,22 @@
           titleEl.textContent = `${provider} (${fromDate} to ${toDate}) — ${matched.length} Record(s) across ${byCustomer.size} Customer(s)`;
         }
         if (totalsEl) {
-          totalsEl.textContent = `Amount: ₹${sumAmt.toFixed(2)} | Discount: ₹${sumDisc.toFixed(2)} | Credit: ₹${sumCred.toFixed(2)} | Payment: ₹${sumPay.toFixed(2)} | Balance: ₹${sumBal.toFixed(2)} | In-Payment: ₹${sumInPay.toFixed(2)}`;
+          totalsEl.textContent = `Total Amount: ₹${sumAmt.toFixed(2)}`;
         }
 
         tbody.innerHTML = matched.map(r => `
           <tr>
-            <td>${escHtml(r.date)}</td>
+            <td><strong>${escHtml(r.date)}</strong></td>
             <td><strong>${escHtml(r.customer || "Customer")}</strong></td>
-            <td>${escHtml(r.from || "Pathanamthitta")}</td>
-            <td>${escHtml(r.destination || "-")}</td>
-            <td>${escHtml(r.weight || "-")}</td>
+            <td><strong>${escHtml(r.receiverName || "-")}</strong></td>
+            <td><strong>${escHtml(r.from || "Pathanamthitta")}</strong></td>
+            <td><strong>${escHtml(r.destination || "-")}</strong></td>
+            <td><strong>${escHtml(r.weight || "-")}</strong></td>
             <td><strong>${escHtml(r.trackingNumber || "-")}</strong></td>
-            <td>₹${(Number(r.amount || 0) || 0).toFixed(2)}</td>
-            <td>₹${(Number(r.discount || 0) || 0).toFixed(2)}</td>
-            <td>₹${(Number(r.creditAmount || 0) || 0).toFixed(2)}</td>
-            <td>₹${(Number(r.payment || 0) || 0).toFixed(2)}</td>
-            <td>₹${(Number(r.balance || 0) || 0).toFixed(2)}</td>
-            <td>₹${(Number(r.inPayment || 0) || 0).toFixed(2)}</td>
+            <td><strong>₹${(Number(r.amount || 0) || 0).toFixed(2)}</strong></td>
+            <td><strong>${escHtml(r.modeOfTransport || "Surface")}</strong></td>
           </tr>
-        `).join("") || `<tr><td colspan="12" style="text-align:center;color:#64748b;">No records found for ${escHtml(provider)} between ${escHtml(fromDate)} and ${escHtml(toDate)}.</td></tr>`;
+        `).join("") || `<tr><td colspan="9" style="text-align:center;color:#64748b;font-weight:700;">No records found for ${escHtml(provider)} between ${escHtml(fromDate)} and ${escHtml(toDate)}.</td></tr>`;
       };
 
       const GOOGLE_REVIEWS = [

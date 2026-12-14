@@ -3372,7 +3372,7 @@
         </div>
       </div>
 
-      <!-- BOOKING DETAILS SECTION (India Post, Shree Maruti, Delhivery, BB International) -->
+      <!-- BOOKING DETAILS SECTION (All Providers Default + 4 Entries = 4 Separate Rows + Sl No 1,2,3,4,5...) -->
       <div id="bbOpsBookingPanel" class="bb-ops-booking-panel">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
           <div style="font-weight:900;font-size:15px;color:#0b1f44;">BOOKING DETAILS — CUSTOMER-WISE BILLING STATEMENT</div>
@@ -3386,6 +3386,7 @@
           <div class="bb-bd-field">
             <label for="bdProviderSel">Service Provider</label>
             <select id="bdProviderSel" onchange="renderBookingDetails()">
+              <option value="ALL">All Providers (All Bookings)</option>
               <option value="India Post">India Post</option>
               <option value="Shree Maruti">Shree Maruti</option>
               <option value="Delhivery">Delhivery</option>
@@ -3477,7 +3478,9 @@
           <table id="bbOpsBookingTable">
             <thead>
               <tr>
+                <th>Sl No</th>
                 <th>Date</th>
+                <th>Provider</th>
                 <th>Customer</th>
                 <th>Receiver Name</th>
                 <th>From</th>
@@ -3608,7 +3611,7 @@
       // UPDATED AWB & STICKER STOCK MANAGER (SGSS F738/F119 + SHREE MARUTI)
       // ============================================================
       const STOCK_SERIES_KEY = "bib_sticker_series_v3";
-      const STOCK_STORAGE_KEY = "bib_awb_stock_v2"; // preserved key name for exclusion in booking scan
+      const STOCK_STORAGE_KEY = "bib_awb_stock_v2";
 
       const STICKER_CATEGORIES = [
         { key: "F738_WALKING", provider: "SGSS", branch: "F738", label: "F738 - WALKING", minAlert: 25 },
@@ -3792,7 +3795,6 @@
         const seriesMap = loadStickerSeries();
         const billedAwbs = collectBilledAwbNumbers();
 
-        // Low stock scrolling alert across all categories
         const lowAlerts = [];
         const allStats = STICKER_CATEGORIES.map(cat => {
           const st = computeCategoryStats(cat, seriesMap, billedAwbs);
@@ -3813,7 +3815,6 @@
           }
         }
 
-        // Render visible cards for selected provider/branch on one screen
         const visibleItems = allStats.filter(({ cat }) => {
           if (activeStockProvider === "SGSS") return cat.provider === "SGSS" && cat.branch === activeSgssBranch;
           return cat.provider === "MARUTI";
@@ -3847,7 +3848,6 @@
           `;
         }).join("");
 
-        // Render full Auto Summary table
         summaryBody.innerHTML = allStats.map(({ cat, st }) => {
           const isLow = st.available < cat.minAlert;
           return `
@@ -3864,12 +3864,15 @@
         }).join("");
       };
 
-      // BOOKING DETAILS LOGIC (India Post, Shree Maruti, Delhivery, BB International + 9 Fields + Excel Export)
+      // ============================================================
+      // BOOKING DETAILS LOGIC (All Providers Auto List + 4 Entries = 4 Separate Rows + Sl No 1,2,3,4,5...)
+      // ============================================================
       const BOOKING_DETAILS_KEY = "bb_billing_booking_details_v2";
       let lastRenderedBookingRows = [];
 
       function normalizeProviderName(raw) {
         const s = String(raw || "").trim().toLowerCase();
+        if (!s || s === "all") return "ALL";
         if (s.includes("india") || s === "ip") return "India Post";
         if (s.includes("maruti") || s === "smil") return "Shree Maruti";
         if (s.includes("delhivery") || s === "dlv") return "Delhivery";
@@ -3930,7 +3933,7 @@
           manual.forEach(r => records.push(r));
         }
 
-        // Also read any billing records stored in localStorage by billing.html
+        // Read billing records from localStorage (expand multi-item logistics bills into 1 row per entry)
         Object.keys(localStorage).forEach(k => {
           if (k === STOCK_STORAGE_KEY || k === STOCK_SERIES_KEY || k === BOOKING_DETAILS_KEY || k === "bb_zami_last_ticket_no") return;
           try {
@@ -3943,30 +3946,58 @@
             if (!arr) return;
             arr.forEach(item => {
               if (!item || typeof item !== "object" || item.cancelled) return;
+              if (item.division && item.division !== "LOGISTICS") return;
               const providerRaw = item.provider || item.serviceProvider || item.courier || item.carrier || item.network || item.category || "";
-              const tracking = item.trackingNumber || item.trackingNo || item.awbNo || item.awb || item.awbNumber || item.docketNo || item.consignmentNo || "";
               const customer = item.customerName || item.customer || item.partyName || item.senderName || item.name || "Customer";
-              const receiver = item.receiverName || item.receiver || item.consignee || "-";
               const dateVal = item.date || item.billDate || item.createdAt || item.bookingDate || "";
               const fromPlace = item.from || item.origin || item.pickup || "Pathanamthitta";
-              const destPlace = item.destination || item.to || item.dest || "-";
-              const weightVal = item.weight || item.kg || item.qtyWeight || (Array.isArray(item.items) && item.items[0] ? `${item.items[0].qty || ""} ${item.items[0].unit || ""}`.trim() : "-");
-              const amount = Number(item.totalAmount ?? item.grandTotal ?? item.amount ?? item.netAmount ?? 0) || 0;
               const mode = item.transportMode || item.modeOfTransport || item.mode || "Surface";
               const iso = toIsoDate(dateVal);
-              if (iso && (providerRaw || tracking)) {
-                records.push({
-                  date: iso,
-                  provider: normalizeProviderName(providerRaw),
-                  customer: String(customer),
-                  receiverName: String(receiver),
-                  from: String(fromPlace),
-                  destination: String(destPlace),
-                  weight: String(weightVal || "-"),
-                  trackingNumber: String(tracking || "-"),
-                  amount,
-                  modeOfTransport: String(mode)
+              if (!iso) return;
+
+              const lineItems = Array.isArray(item.items) ? item.items : [];
+              if (lineItems.length > 0) {
+                lineItems.forEach(li => {
+                  const tracking = li.awbNo || li.trackingNo || item.awbNo || "-";
+                  const receiver = li.receiverName || item.receiverName || "-";
+                  const destPlace = li.dest || item.destination || item.dest || "-";
+                  const weightVal = li.qty ? `${li.qty} ${li.unit || "Kg"}` : "-";
+                  const rowAmt = Number(li.total ?? 0) || 0;
+                  if (providerRaw || (tracking && tracking !== "-")) {
+                    records.push({
+                      date: iso,
+                      provider: normalizeProviderName(providerRaw || "BB International"),
+                      customer: String(customer),
+                      receiverName: String(receiver || "-"),
+                      from: String(fromPlace),
+                      destination: String(destPlace || "-"),
+                      weight: String(weightVal),
+                      trackingNumber: String(tracking || "-"),
+                      amount: rowAmt,
+                      modeOfTransport: String(mode)
+                    });
+                  }
                 });
+              } else {
+                const tracking = item.trackingNumber || item.trackingNo || item.awbNo || item.awb || "";
+                const receiver = item.receiverName || item.receiver || "-";
+                const destPlace = item.destination || item.to || item.dest || "-";
+                const weightVal = item.weight || item.kg || "-";
+                const amount = Number(item.totalAmount ?? item.grandTotal ?? item.amount ?? 0) || 0;
+                if (providerRaw || tracking) {
+                  records.push({
+                    date: iso,
+                    provider: normalizeProviderName(providerRaw || "BB International"),
+                    customer: String(customer),
+                    receiverName: String(receiver || "-"),
+                    from: String(fromPlace),
+                    destination: String(destPlace || "-"),
+                    weight: String(weightVal || "-"),
+                    trackingNumber: String(tracking || "-"),
+                    amount,
+                    modeOfTransport: String(mode)
+                  });
+                }
               }
             });
           } catch (_) {}
@@ -3977,7 +4008,8 @@
 
       window.addBookingDetailEntry = function () {
         const date = toIsoDate(document.getElementById("bdEntryDate")?.value) || new Date().toISOString().slice(0, 10);
-        const provider = normalizeProviderName(document.getElementById("bdProviderSel")?.value || "India Post");
+        const selProv = normalizeProviderName(document.getElementById("bdProviderSel")?.value || "ALL");
+        const provider = selProv === "ALL" ? "BB International" : selProv;
         const customer = (document.getElementById("bdEntryCustomer")?.value || "").trim() || "Customer";
         const receiverName = (document.getElementById("bdEntryReceiver")?.value || "").trim() || "-";
         const from = (document.getElementById("bdEntryFrom")?.value || "").trim() || "Pathanamthitta";
@@ -4026,12 +4058,14 @@
           alert("No records available to export for the selected provider and date range.");
           return;
         }
-        const provider = normalizeProviderName(document.getElementById("bdProviderSel")?.value || "Report");
+        const provider = normalizeProviderName(document.getElementById("bdProviderSel")?.value || "ALL");
         const fromDate = toIsoDate(document.getElementById("bdFromDate")?.value) || "";
         const toDate = toIsoDate(document.getElementById("bdToDate")?.value) || "";
 
-        const sheetRows = lastRenderedBookingRows.map(r => ({
+        const sheetRows = lastRenderedBookingRows.map((r, idx) => ({
+          "Sl No": idx + 1,
           "Date": r.date,
+          "Provider": r.provider || "-",
           "Customer": r.customer || "Customer",
           "Receiver Name": r.receiverName || "-",
           "From": r.from || "Pathanamthitta",
@@ -4065,7 +4099,7 @@
         if (!tbody) return;
         initBookingDateDefaults();
 
-        const provider = normalizeProviderName(document.getElementById("bdProviderSel")?.value || "India Post");
+        const provider = normalizeProviderName(document.getElementById("bdProviderSel")?.value || "ALL");
         let fromDate = toIsoDate(document.getElementById("bdFromDate")?.value);
         let toDate = toIsoDate(document.getElementById("bdToDate")?.value);
         if (fromDate && toDate && fromDate > toDate) {
@@ -4074,14 +4108,15 @@
           toDate = tmp;
         }
 
+        const providerDisplay = provider === "ALL" ? "All Providers" : provider;
         const badgeEl = document.getElementById("bdActiveRangeBadge");
         if (badgeEl) {
-          badgeEl.textContent = `${provider} · From ${fromDate || "-"} To ${toDate || "-"}`;
+          badgeEl.textContent = `${providerDisplay} · From ${fromDate || "-"} To ${toDate || "-"}`;
         }
 
         const matched = collectBillingRecords()
           .filter(rec => {
-            if (normalizeProviderName(rec.provider) !== provider) return false;
+            if (provider !== "ALL" && normalizeProviderName(rec.provider) !== provider) return false;
             const d = toIsoDate(rec.date);
             if (!d) return false;
             if (fromDate && d < fromDate) return false;
@@ -4092,7 +4127,6 @@
 
         lastRenderedBookingRows = matched;
 
-        // Customer-wise totals (Total Amount only)
         const byCustomer = new Map();
         let sumAmt = 0;
 
@@ -4122,15 +4156,17 @@
         const titleEl = document.getElementById("bdSummaryTitle");
         const totalsEl = document.getElementById("bdTotalsBadge");
         if (titleEl) {
-          titleEl.textContent = `${provider} (${fromDate} to ${toDate}) — ${matched.length} Record(s) across ${byCustomer.size} Customer(s)`;
+          titleEl.textContent = `${providerDisplay} (${fromDate} to ${toDate}) — ${matched.length} Record(s) across ${byCustomer.size} Customer(s)`;
         }
         if (totalsEl) {
           totalsEl.textContent = `Total Amount: ₹${sumAmt.toFixed(2)}`;
         }
 
-        tbody.innerHTML = matched.map(r => `
+        tbody.innerHTML = matched.map((r, idx) => `
           <tr>
+            <td><strong>${idx + 1}</strong></td>
             <td><strong>${escHtml(r.date)}</strong></td>
+            <td><strong>${escHtml(r.provider || "-")}</strong></td>
             <td><strong>${escHtml(r.customer || "Customer")}</strong></td>
             <td><strong>${escHtml(r.receiverName || "-")}</strong></td>
             <td><strong>${escHtml(r.from || "Pathanamthitta")}</strong></td>
@@ -4140,7 +4176,7 @@
             <td><strong>₹${(Number(r.amount || 0) || 0).toFixed(2)}</strong></td>
             <td><strong>${escHtml(r.modeOfTransport || "Surface")}</strong></td>
           </tr>
-        `).join("") || `<tr><td colspan="9" style="text-align:center;color:#64748b;font-weight:700;">No records found for ${escHtml(provider)} between ${escHtml(fromDate)} and ${escHtml(toDate)}.</td></tr>`;
+        `).join("") || `<tr><td colspan="11" style="text-align:center;color:#64748b;font-weight:700;">No records found for ${escHtml(providerDisplay)} between ${escHtml(fromDate)} and ${escHtml(toDate)}.</td></tr>`;
       };
 
       const GOOGLE_REVIEWS = [

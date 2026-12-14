@@ -1929,10 +1929,10 @@
       justify-content: flex-start;
     }
 
-    /* Operation Folder Grid */
+    /* Operation Folder Grid (4 Items) */
     .op-folder-grid {
       display: none;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 10px;
       margin-top: 8px;
     }
@@ -1993,6 +1993,21 @@
       border-radius: 10px;
       padding: 14px;
       border: 1.5px solid var(--gold-bright);
+    }
+
+    .bb-ops-ok-alert {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #15803d;
+      color: #ffffff;
+      border: 2px solid #14532d;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-weight: 800;
+      font-size: 12.5px;
     }
 
     .bb-ops-sticky-alert {
@@ -2122,6 +2137,79 @@
       color: #334155;
     }
 
+    .badge-avail {
+      background: #dcfce7;
+      color: #166534;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 10.5px;
+    }
+
+    .badge-used {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 10.5px;
+    }
+
+    .badge-fr {
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 10.5px;
+    }
+
+    /* Booking Details Section inside BB OPS */
+    .bb-ops-booking-panel {
+      display: none;
+      margin-top: 14px;
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 10px;
+      padding: 14px;
+      border: 1.5px solid #22c55e;
+    }
+
+    .bb-bd-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .bb-bd-field {
+      display: flex;
+      flex-direction: column;
+      min-width: 135px;
+      flex: 1;
+    }
+
+    .bb-bd-manual-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .bb-bd-manual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+      align-items: end;
+      margin-top: 8px;
+    }
+
     /* Footer */
     footer {
       background: #05070a;
@@ -2150,7 +2238,7 @@
         grid-template-columns: repeat(3, 1fr);
       }
       .op-folder-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
@@ -3068,14 +3156,8 @@
         </div>
       </div>
 
-      <!-- Step 2: Operation Folders -->
+      <!-- Step 2: 4 Operation Folders -->
       <div class="op-folder-grid" id="opFolderGrid">
-        <a href="book.html" class="op-folder-item">
-          <span class="op-f-icon">&#128230;</span>
-          <span class="op-f-title">BOOKING</span>
-          <span class="op-f-sub">Courier &amp; Cargo</span>
-        </a>
-
         <a href="arrival.html" class="op-folder-item">
           <span class="op-f-icon">&#128666;</span>
           <span class="op-f-title">ARRIVAL</span>
@@ -3094,10 +3176,10 @@
           <span class="op-f-sub">Live AWB Status</span>
         </a>
 
-        <button type="button" id="opStockTabBtn" class="op-folder-item" onclick="toggleBbOpsStockPanel()">
+        <button type="button" id="opStockTabBtn" class="op-folder-item active-folder" onclick="switchBbOpsView('stock')">
           <span class="op-f-icon">&#128203;</span>
           <span class="op-f-title">AWB &amp; STICKER STOCK</span>
-          <span class="op-f-sub">Alerts &amp; Series</span>
+          <span class="op-f-sub">Alerts, Series &amp; Booking Details</span>
         </button>
       </div>
 
@@ -3105,9 +3187,13 @@
       <div id="bbOpsStockPanel" class="bb-ops-stock-panel">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
           <div style="font-weight:900;font-size:14px;color:#0f172a;">AWB / Docket &amp; Sticker Stock Manager (BB OPS)</div>
-          <button type="button" class="bb-ops-btn" style="background:#0f172a;color:#fff;" onclick="bbOpsExportCsv()">Export CSV</button>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="bb-ops-btn" style="background:#16a34a;color:#fff;" onclick="switchBbOpsView('booking')">Booking Details</button>
+            <button type="button" class="bb-ops-btn" style="background:#0f172a;color:#fff;" onclick="bbOpsExportCsv()">Export CSV</button>
+          </div>
         </div>
 
+        <div id="bbOpsOkAlert" class="bb-ops-ok-alert"></div>
         <div id="bbOpsGokulamAlert" class="bb-ops-sticky-alert"></div>
         <div id="bbOpsOtherAlerts" class="bb-ops-other-alert"></div>
 
@@ -3153,7 +3239,7 @@
             <div class="bb-ops-kpi-sub">Available stock</div>
           </div>
           <div class="bb-ops-kpi">
-            <div class="bb-ops-kpi-lbl">BB LOGISTIC</div>
+            <div class="bb-ops-kpi-lbl">BLUE IN BLACK LOGISTIC</div>
             <div id="bbOpsCntBbLogistic" class="bb-ops-kpi-val">0</div>
             <div class="bb-ops-kpi-sub">Available stock</div>
           </div>
@@ -3181,7 +3267,7 @@
               <option value="COMPANY (LG)">COMPANY (LG)</option>
               <option value="INDIA POST">INDIA POST</option>
               <option value="DELHIVERY">DELHIVERY</option>
-              <option value="BB LOGISTIC">BB LOGISTIC</option>
+              <option value="BLUE IN BLACK LOGISTIC">BLUE IN BLACK LOGISTIC</option>
               <option value="Premium Sticker">Premium Sticker</option>
               <option value="Atlantics">Atlantics</option>
             </select>
@@ -3230,7 +3316,7 @@
                 <option value="COMPANY (LG)">COMPANY (LG)</option>
                 <option value="INDIA POST">INDIA POST</option>
                 <option value="DELHIVERY">DELHIVERY</option>
-                <option value="BB LOGISTIC">BB LOGISTIC</option>
+                <option value="BLUE IN BLACK LOGISTIC">BLUE IN BLACK LOGISTIC</option>
                 <option value="Premium Sticker">Premium Sticker</option>
                 <option value="Atlantics">Atlantics</option>
               </select>
@@ -3259,6 +3345,115 @@
               </tr>
             </thead>
             <tbody id="bbOpsAwbBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BOOKING DETAILS SECTION (India Post, Delhivery, Blue in Black Logistic) -->
+      <div id="bbOpsBookingPanel" class="bb-ops-booking-panel">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <div style="font-weight:900;font-size:14px;color:#0f172a;">BOOKING DETAILS (Billing Records)</div>
+          <button type="button" class="bb-ops-btn" style="background:#0b1f44;color:#fbbf24;" onclick="switchBbOpsView('stock')">&larr; Back to AWB &amp; Sticker Stock</button>
+        </div>
+
+        <div class="bb-bd-filter-row">
+          <div class="bb-bd-field">
+            <label for="bdProviderSel">Service Provider</label>
+            <select id="bdProviderSel" onchange="renderBookingDetails()">
+              <option value="INDIA POST">INDIA POST</option>
+              <option value="DELHIVERY">DELHIVERY</option>
+              <option value="BLUE IN BLACK LOGISTIC">BLUE IN BLACK LOGISTIC</option>
+            </select>
+          </div>
+
+          <div class="bb-bd-field">
+            <label for="bdDayRange">Day / Range</label>
+            <select id="bdDayRange" onchange="renderBookingDetails()">
+              <option value="ALL">All Days (1 - 31)</option>
+              <option value="1-1">1 to 1 (1st)</option>
+              <option value="1-2">1 to 2 (1st - 2nd)</option>
+              <option value="1-10">1 to 10 (1st - 10th)</option>
+              <option value="11-20">11 to 20 (11th - 20th)</option>
+              <option value="21-31">21 to 31 (21st - 31st)</option>
+              <option value="SINGLE">Specific Day...</option>
+            </select>
+          </div>
+
+          <div class="bb-bd-field" id="bdSingleDayWrap" style="display:none;min-width:95px;flex:0.6;">
+            <label for="bdSingleDay">Day (1-31)</label>
+            <input type="number" id="bdSingleDay" min="1" max="31" placeholder="e.g. 14" oninput="renderBookingDetails()" />
+          </div>
+
+          <div class="bb-bd-field" style="min-width:110px;flex:0.7;">
+            <label for="bdMonthSel">Month</label>
+            <select id="bdMonthSel" onchange="renderBookingDetails()">
+              <option value="01">January (01)</option>
+              <option value="02">February (02)</option>
+              <option value="03">March (03)</option>
+              <option value="04">April (04)</option>
+              <option value="05">May (05)</option>
+              <option value="06">June (06)</option>
+              <option value="07">July (07)</option>
+              <option value="08">August (08)</option>
+              <option value="09">September (09)</option>
+              <option value="10">October (10)</option>
+              <option value="11">November (11)</option>
+              <option value="12" selected>December (12)</option>
+            </select>
+          </div>
+
+          <div class="bb-bd-field" style="min-width:100px;flex:0.65;">
+            <label for="bdYearInput">Year</label>
+            <input type="number" id="bdYearInput" min="2020" max="2099" value="2026" oninput="renderBookingDetails()" />
+          </div>
+        </div>
+
+        <div class="bb-bd-manual-box">
+          <strong style="font-size:12px;color:#0f172a;">Log / Sync Billing Booking Entry</strong>
+          <div class="bb-bd-manual-grid">
+            <div>
+              <label for="bdEntryDate">Billing Date</label>
+              <input type="date" id="bdEntryDate" />
+            </div>
+            <div>
+              <label for="bdEntryCustomer">Customer Name</label>
+              <input type="text" id="bdEntryCustomer" placeholder="Customer name" />
+            </div>
+            <div>
+              <label for="bdEntryTracking">Tracking Number</label>
+              <input type="text" id="bdEntryTracking" placeholder="AWB / Tracking No" />
+            </div>
+            <div>
+              <label for="bdEntryAmount">Amount (₹)</label>
+              <input type="number" id="bdEntryAmount" step="0.01" placeholder="0.00" />
+            </div>
+            <div>
+              <label for="bdEntryCredit">Credit Amount (₹)</label>
+              <input type="number" id="bdEntryCredit" step="0.01" placeholder="0.00" />
+            </div>
+            <div>
+              <button type="button" class="bb-ops-btn" style="background:#16a34a;color:#fff;width:100%;" onclick="addBookingDetailEntry()">Save Entry</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bb-ops-table-wrap">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <strong id="bdSummaryTitle" style="font-size:12.5px;color:#0f172a;">Filtered Billing Records</strong>
+            <span id="bdTotalsBadge" style="font-size:11.5px;font-weight:800;color:#0b1f44;"></span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Provider</th>
+                <th>Customer</th>
+                <th>Tracking Number</th>
+                <th>Amount (₹)</th>
+                <th>Credit Amount (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="bbOpsBookingBody"></tbody>
           </table>
         </div>
       </div>
@@ -3303,16 +3498,36 @@
       }
 
       // B&B HOLDING OPERATION FOLDER HANDLER
+      window.switchBbOpsView = function (view) {
+        const stockPanel = document.getElementById("bbOpsStockPanel");
+        const bookingPanel = document.getElementById("bbOpsBookingPanel");
+        const stockBtn = document.getElementById("opStockTabBtn");
+        if (view === "booking") {
+          if (stockPanel) stockPanel.style.display = "none";
+          if (bookingPanel) bookingPanel.style.display = "block";
+          if (stockBtn) stockBtn.classList.remove("active-folder");
+          window.renderBookingDetails();
+        } else {
+          if (bookingPanel) bookingPanel.style.display = "none";
+          if (stockPanel) stockPanel.style.display = "block";
+          if (stockBtn) stockBtn.classList.add("active-folder");
+          window.bbOpsToggleFranchisee();
+          window.bbOpsRender();
+        }
+      };
+
       window.openOperationFolder = function () {
         document.getElementById("passcodeErr").textContent = "";
         const lockSec = document.getElementById("opLockSection");
         const folderGrid = document.getElementById("opFolderGrid");
         const stockPanel = document.getElementById("bbOpsStockPanel");
+        const bookingPanel = document.getElementById("bbOpsBookingPanel");
         const desc = document.getElementById("passcodeDesc");
 
         if (sessionStorage.getItem("bb_staff_auth") === "1") {
           lockSec.style.display = "none";
           folderGrid.style.display = "grid";
+          if (bookingPanel) bookingPanel.style.display = "none";
           stockPanel.style.display = "block";
           desc.textContent = "Select Operation Module or Manage AWB / Sticker Stock";
           window.bbOpsToggleFranchisee();
@@ -3321,6 +3536,7 @@
           lockSec.style.display = "block";
           folderGrid.style.display = "none";
           stockPanel.style.display = "none";
+          if (bookingPanel) bookingPanel.style.display = "none";
           desc.textContent = "Authorized Personnel Only";
           const input = document.getElementById("passcodeInput");
           if (input) input.value = "";
@@ -3346,18 +3562,6 @@
         } else {
           document.getElementById("passcodeErr").textContent = "Access Denied";
           document.getElementById("passcodeInput").value = "";
-        }
-      };
-
-      window.toggleBbOpsStockPanel = function () {
-        const panel = document.getElementById("bbOpsStockPanel");
-        const btn = document.getElementById("opStockTabBtn");
-        const isOpen = panel.style.display === "block";
-        panel.style.display = isOpen ? "none" : "block";
-        if (btn) btn.classList.toggle("active-folder", !isOpen);
-        if (!isOpen) {
-          window.bbOpsToggleFranchisee();
-          window.bbOpsRender();
         }
       };
 
@@ -3489,7 +3693,7 @@
         const lgLeft = availCount("COMPANY (LG)");
         const indiaPostLeft = availCount("INDIA POST");
         const delhiveryLeft = availCount("DELHIVERY");
-        const bbLogisticLeft = availCount("BB LOGISTIC");
+        const bbLogisticLeft = availCount("BLUE IN BLACK LOGISTIC");
 
         const prem119Left = opsStock.filter(x => x.carrier === "Premium Sticker" && x.franchisee === "119 (PTA)" && x.status === "AVAILABLE").length;
         const prem738Left = opsStock.filter(x => x.carrier === "Premium Sticker" && x.franchisee === "738 (APA)" && x.status === "AVAILABLE").length;
@@ -3516,11 +3720,32 @@
         }
 
         const msgs = [];
+        const okItems = [];
+        if (gokulamLeft >= 25) okItems.push(`Sree Gokulam Speed & Safe (${gokulamLeft})`);
         if (f119Left < 60) msgs.push(`Low Stock Alert: COMPANY (F119) has ${f119Left} left (minimum 60 required).`);
+        else okItems.push(`COMPANY (F119) (${f119Left})`);
         if (f738Left < 60) msgs.push(`Low Stock Alert: COMPANY (F738) has ${f738Left} left (minimum 60 required).`);
+        else okItems.push(`COMPANY (F738) (${f738Left})`);
         if (lgLeft < 10) msgs.push(`Low Stock Alert: COMPANY (LG) has ${lgLeft} left (below 10).`);
+        else okItems.push(`COMPANY (LG) (${lgLeft})`);
         if (marutiLeft < 10) msgs.push(`Low Stock Reminder: Shree Maruti has ${marutiLeft} left (below 10).`);
+        else okItems.push(`Shree Maruti (${marutiLeft})`);
         if (fastTrackLeft < 4) msgs.push(`Low Stock Reminder: Shree Maruti Fast Track has ${fastTrackLeft} left (below 4).`);
+        else okItems.push(`Shree Maruti Fast Track (${fastTrackLeft})`);
+        if (indiaPostLeft > 0) okItems.push(`INDIA POST (${indiaPostLeft})`);
+        if (delhiveryLeft > 0) okItems.push(`DELHIVERY (${delhiveryLeft})`);
+        if (bbLogisticLeft > 0) okItems.push(`BLUE IN BLACK LOGISTIC (${bbLogisticLeft})`);
+        if (prem119Left + prem738Left > 0) okItems.push(`Premium Sticker (${prem119Left + prem738Left})`);
+
+        const okBox = document.getElementById("bbOpsOkAlert");
+        if (okBox) {
+          if (okItems.length) {
+            okBox.style.display = "block";
+            okBox.innerText = `STOCK AVAILABLE (Not in Minimum Stock): ${okItems.join(" • ")}`;
+          } else {
+            okBox.style.display = "none";
+          }
+        }
 
         const otherBox = document.getElementById("bbOpsOtherAlerts");
         if (msgs.length) {
@@ -3556,6 +3781,153 @@
             </td>
           </tr>
         `).join("") || `<tr><td colspan="6" style="text-align:center;color:#64748b;">No numbers added yet.</td></tr>`;
+      };
+
+      // BOOKING DETAILS LOGIC (Reads billing records from localStorage & manual billing entries)
+      const BOOKING_DETAILS_KEY = "bb_billing_booking_details_v1";
+
+      function normalizeProviderName(raw) {
+        const s = String(raw || "").trim().toUpperCase();
+        if (s.includes("INDIA POST") || s === "INDIAPOST" || s === "SPEED POST") return "INDIA POST";
+        if (s.includes("DELHIVERY")) return "DELHIVERY";
+        if (s.includes("BLUE IN BLACK") || s.includes("BB LOGISTIC") || s.includes("BLUEDART") || s.includes("BLUE DART")) return "BLUE IN BLACK LOGISTIC";
+        return s;
+      }
+
+      function collectBillingRecords() {
+        const records = [];
+        const manual = JSON.parse(localStorage.getItem(BOOKING_DETAILS_KEY) || "[]");
+        if (Array.isArray(manual)) {
+          manual.forEach(r => records.push(r));
+        }
+
+        // Scan localStorage for any billing invoice arrays/objects created by billing.html
+        const candidateKeys = ["bib_bills_v1", "bb_bills_v1", "bills", "invoices", "billing_invoices", "gst_bills"];
+        const allKeys = new Set([...candidateKeys, ...Object.keys(localStorage)]);
+        allKeys.forEach(k => {
+          if (k === STOCK_STORAGE_KEY || k === BOOKING_DETAILS_KEY || k === "bb_zami_last_ticket_no") return;
+          try {
+            const parsed = JSON.parse(localStorage.getItem(k) || "null");
+            const arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.bills) ? parsed.bills : (parsed && Array.isArray(parsed.invoices) ? parsed.invoices : null));
+            if (!arr) return;
+            arr.forEach(item => {
+              if (!item || typeof item !== "object") return;
+              const providerRaw = item.provider || item.serviceProvider || item.courier || item.carrier || item.network || item.category || "";
+              const tracking = item.trackingNumber || item.trackingNo || item.awb || item.awbNumber || item.docketNo || item.consignmentNo || "";
+              const customer = item.customerName || item.customer || item.partyName || item.senderName || item.name || "-";
+              const dateVal = item.date || item.billDate || item.createdAt || item.bookingDate || "";
+              const amount = Number(item.totalAmount ?? item.grandTotal ?? item.amount ?? item.netAmount ?? 0) || 0;
+              const credit = Number(item.creditAmount ?? item.credit ?? item.balanceDue ?? item.dueAmount ?? 0) || 0;
+              if (providerRaw || tracking) {
+                records.push({
+                  date: String(dateVal).slice(0, 10),
+                  provider: normalizeProviderName(providerRaw),
+                  customer,
+                  trackingNumber: String(tracking),
+                  amount,
+                  creditAmount: credit
+                });
+              }
+            });
+          } catch (_) {}
+        });
+        return records;
+      }
+
+      window.addBookingDetailEntry = function () {
+        const date = (document.getElementById("bdEntryDate")?.value || new Date().toISOString().slice(0, 10)).trim();
+        const provider = normalizeProviderName(document.getElementById("bdProviderSel")?.value || "INDIA POST");
+        const customer = (document.getElementById("bdEntryCustomer")?.value || "").trim() || "Customer";
+        const trackingNumber = (document.getElementById("bdEntryTracking")?.value || "").trim();
+        const amount = Number(document.getElementById("bdEntryAmount")?.value || 0) || 0;
+        const creditAmount = Number(document.getElementById("bdEntryCredit")?.value || 0) || 0;
+
+        if (!trackingNumber) {
+          alert("Please enter Tracking Number.");
+          return;
+        }
+
+        const list = JSON.parse(localStorage.getItem(BOOKING_DETAILS_KEY) || "[]");
+        list.push({ date, provider, customer, trackingNumber, amount, creditAmount });
+        localStorage.setItem(BOOKING_DETAILS_KEY, JSON.stringify(list));
+
+        if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+          const [y, m, d] = date.split("-");
+          document.getElementById("bdYearInput").value = y;
+          document.getElementById("bdMonthSel").value = m;
+          if (document.getElementById("bdDayRange").value === "SINGLE") {
+            document.getElementById("bdSingleDay").value = String(Number(d));
+          }
+        }
+
+        document.getElementById("bdEntryCustomer").value = "";
+        document.getElementById("bdEntryTracking").value = "";
+        document.getElementById("bdEntryAmount").value = "";
+        document.getElementById("bdEntryCredit").value = "";
+        window.renderBookingDetails();
+      };
+
+      window.renderBookingDetails = function () {
+        const tbody = document.getElementById("bbOpsBookingBody");
+        if (!tbody) return;
+
+        const provider = normalizeProviderName(document.getElementById("bdProviderSel")?.value || "INDIA POST");
+        const rangeMode = document.getElementById("bdDayRange")?.value || "ALL";
+        const singleWrap = document.getElementById("bdSingleDayWrap");
+        if (singleWrap) singleWrap.style.display = rangeMode === "SINGLE" ? "flex" : "none";
+
+        const month = document.getElementById("bdMonthSel")?.value || "12";
+        const year = String(document.getElementById("bdYearInput")?.value || "2026").trim();
+        const singleDay = Number(document.getElementById("bdSingleDay")?.value || 0);
+
+        let minDay = 1;
+        let maxDay = 31;
+        let rangeLabel = "1 - 31";
+        if (rangeMode === "1-1") { minDay = 1; maxDay = 1; rangeLabel = "1 to 1"; }
+        else if (rangeMode === "1-2") { minDay = 1; maxDay = 2; rangeLabel = "1 to 2"; }
+        else if (rangeMode === "1-10") { minDay = 1; maxDay = 10; rangeLabel = "1 to 10"; }
+        else if (rangeMode === "11-20") { minDay = 11; maxDay = 20; rangeLabel = "11 to 20"; }
+        else if (rangeMode === "21-31") { minDay = 21; maxDay = 31; rangeLabel = "21 to 31"; }
+        else if (rangeMode === "SINGLE" && singleDay >= 1 && singleDay <= 31) {
+          minDay = singleDay;
+          maxDay = singleDay;
+          rangeLabel = `Day ${singleDay}`;
+        }
+
+        const allRecs = collectBillingRecords();
+        const matched = allRecs.filter(rec => {
+          if (normalizeProviderName(rec.provider) !== provider) return false;
+          const dStr = String(rec.date || "").trim();
+          const mMatch = dStr.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+          if (!mMatch) return false;
+          const rYear = mMatch[1];
+          const rMonth = String(Number(mMatch[2])).padStart(2, "0");
+          const rDay = Number(mMatch[3]);
+          return rYear === year && rMonth === month && rDay >= minDay && rDay <= maxDay;
+        });
+
+        let totalAmt = 0;
+        let totalCred = 0;
+        matched.forEach(r => {
+          totalAmt += Number(r.amount || 0) || 0;
+          totalCred += Number(r.creditAmount || 0) || 0;
+        });
+
+        const summaryEl = document.getElementById("bdSummaryTitle");
+        const totalsEl = document.getElementById("bdTotalsBadge");
+        if (summaryEl) summaryEl.textContent = `${provider} · ${rangeLabel} · ${month}/${year} (${matched.length} record${matched.length === 1 ? "" : "s"})`;
+        if (totalsEl) totalsEl.textContent = `Total Amount: ₹${totalAmt.toFixed(2)} | Total Credit: ₹${totalCred.toFixed(2)}`;
+
+        tbody.innerHTML = matched.map(r => `
+          <tr>
+            <td>${escHtml(r.date || "-")}</td>
+            <td><strong>${escHtml(r.provider)}</strong></td>
+            <td>${escHtml(r.customer || "-")}</td>
+            <td><strong>${escHtml(r.trackingNumber || "-")}</strong></td>
+            <td>₹${(Number(r.amount || 0) || 0).toFixed(2)}</td>
+            <td>₹${(Number(r.creditAmount || 0) || 0).toFixed(2)}</td>
+          </tr>
+        `).join("") || `<tr><td colspan="6" style="text-align:center;color:#64748b;">No billing records found for ${escHtml(provider)} in ${escHtml(rangeLabel)} (${escHtml(month)}/${escHtml(year)}).</td></tr>`;
       };
 
       const GOOGLE_REVIEWS = [

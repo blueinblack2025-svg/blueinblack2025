@@ -26,7 +26,7 @@
       --wa-hover: #15803d;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -3207,11 +3207,11 @@
             <span class="op-f-sub">Inward &amp; Hub</span>
           </a>
 
-          <a href="billing.html" class="op-folder-item">
+          <button type="button" id="opBillingTabBtn" class="op-folder-item" onclick="switchBbOpsView('billing')">
             <span class="op-f-icon">&#129534;</span>
             <span class="op-f-title">BILLING</span>
-            <span class="op-f-sub">GST &amp; Accounts</span>
-          </a>
+            <span class="op-f-sub">Invoice &amp; Expenses</span>
+          </button>
 
           <a href="track.html" class="op-folder-item">
             <span class="op-f-icon">&#128269;</span>
@@ -3240,6 +3240,226 @@
         <div class="passcode-actions">
           <button type="button" class="modal-btn" style="background:#334155; color:#fff;" onclick="closePasscodeModal()">Cancel</button>
           <button type="button" class="modal-btn" onclick="verifyPasscodeModal()">Unlock &rarr;</button>
+        </div>
+      </div>
+
+      <!-- BILLING / EXPENSE / PURCHASE PANEL (Updated per 8 points from screenshots) -->
+      <div id="bbOpsBillingPanel" class="bb-ops-stock-panel" style="display:none;margin-bottom:12px;">
+        <style>
+          .bb-inv-strip { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; background:#0f172a; color:#fff; padding:10px 14px; border-radius:8px; margin-bottom:12px; }
+          .bb-inv-tabs { display:flex; flex-wrap:wrap; gap:6px; }
+          .bb-inv-tab { padding:6px 12px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:#e2e8f0; font-size:12px; font-weight:700; cursor:pointer; }
+          .bb-inv-tab.active { background:#f59e0b; color:#0f172a; border-color:#f59e0b; }
+          .bb-inv-box { background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:12px; margin-bottom:12px; }
+          .bb-inv-grid-4 { display:grid; grid-template-columns:repeat(4, minmax(70px, 1fr)); gap:8px; margin-bottom:10px; }
+          .bb-inv-grid-5 { display:grid; grid-template-columns:repeat(5, minmax(70px, 1fr)); gap:8px; margin-top:8px; }
+          .bb-line-table { width:100%; border-collapse:collapse; margin-top:10px; font-size:12px; }
+          .bb-line-table th, .bb-line-table td { padding:6px 6px; border-bottom:1px solid #e2e8f0; white-space:nowrap; }
+          .bb-line-table input, .bb-line-table select { padding:5px 6px; font-size:12px; height:31px; }
+          .bb-sub-landscape { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0b1f44; border-radius:8px; padding:12px 16px; margin-top:12px; }
+          .bb-sub-col { display:flex; flex-direction:column; gap:2px; min-width:130px; }
+          .bb-sub-col span { font-size:11px; color:#475569; font-weight:700; }
+          .bb-sub-col strong { font-size:14px; color:#0f172a; font-weight:900; }
+          .bb-act-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center; }
+          .btn-wp-sm { background:#16a34a; color:#fff; border:none; border-radius:6px; padding:6px 12px; font-size:12px; font-weight:800; cursor:pointer; }
+          .btn-save-sm { background:#2563eb; color:#fff; border:none; border-radius:6px; padding:6px 12px; font-size:12px; font-weight:800; cursor:pointer; }
+          @media(max-width:800px) { .bb-inv-grid-4, .bb-inv-grid-5 { grid-template-columns:repeat(2, minmax(70px, 1fr)); } }
+        </style>
+
+        <div class="bb-inv-strip">
+          <div>
+            <strong style="font-size:13.5px;color:#fbbf24;">Create Tax Invoice (A5 Landscape)</strong>
+            <span id="bbBillModeStatus" style="margin-left:10px;font-size:11px;background:#1e3a8a;padding:2px 8px;border-radius:4px;">Sale / Tax Invoice</span>
+          </div>
+          <div class="bb-inv-tabs">
+            <button type="button" class="bb-inv-tab active" data-bmode="sale" onclick="switchBillingSubMode('sale')">Tax Invoice</button>
+            <button type="button" class="bb-inv-tab" data-bmode="expense" onclick="switchBillingSubMode('expense')">Company Expenses</button>
+            <button type="button" class="bb-inv-tab" data-bmode="purchase" onclick="switchBillingSubMode('purchase')">Purchase</button>
+          </div>
+        </div>
+
+        <!-- SALE / TAX INVOICE MODE -->
+        <div id="bbSaleInvoiceSection">
+          <div class="bb-inv-box">
+            <div class="bb-inv-grid-4">
+              <div><label>1. Sale Category (B2B / B2C) *</label><select id="invSaleCat"><option>B2C (Retail / Walk-in)</option><option>B2B (GST Registered)</option></select></div>
+              <div><label>2. Customer Account Type *</label><select id="invAccType"><option>Walk-in / Cash Customer</option><option>Credit / Account Party</option></select></div>
+              <div><label>3. Place of Supply *</label><select id="invSupply"><option>32 - Kerala (CGST + SGST)</option><option>Outside Kerala (IGST)</option></select></div>
+              <div><label>Select Saved Party</label><select id="invSavedParty"><option>-- Choose Saved Party --</option></select></div>
+            </div>
+            <div class="bb-inv-grid-4">
+              <div><label>Customer / Business Name *</label><input type="text" id="invCustName" placeholder="Walk-in or Business Name" /></div>
+              <div><label>Customer WhatsApp Number *</label><input type="text" id="invCustWp" placeholder="e.g. 9847012345" /></div>
+              <div><label>Customer GSTIN</label><input type="text" id="invCustGstin" placeholder="32XXXXX..." /></div>
+              <div><label>Billing Address / State</label><input type="text" id="invCustAddr" placeholder="Place / District" /></div>
+            </div>
+          </div>
+
+          <!-- Provider (AWB removed from here & moved to Courier / Service line; Pieces unlimited) -->
+          <div class="bb-inv-box" style="border-color:#f59e0b;background:#fffbeb;">
+            <div class="bb-inv-grid-4">
+              <div>
+                <label>Provider (BB OPS Internal)</label>
+                <select id="invProvider">
+                  <option value="">-- Select Provider --</option>
+                  <option value="India Post">India Post</option>
+                  <option value="Sree Maruti">Sree Maruti</option>
+                  <option value="Delhivery">Delhivery</option>
+                  <option value="BB INTERNATIONAL">BB INTERNATIONAL</option>
+                </select>
+              </div>
+              <div>
+                <label>Destination *</label>
+                <input type="text" id="invDest" placeholder="e.g. Kochi / Dubai / UK" />
+              </div>
+              <div>
+                <label>Mode of Transport *</label>
+                <select id="invMode">
+                  <option value="Surface">Surface</option>
+                  <option value="Air">Air</option>
+                  <option value="Premium">Premium</option>
+                  <option value="Fast Track">Fast Track</option>
+                </select>
+              </div>
+              <div>
+                <label>Pieces (Unlimited) *</label>
+                <input type="number" id="invPieces" min="1" step="1" value="1" placeholder="Unlimited pieces" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Line Items Table with AWB / Docket per parcel line -->
+          <div class="bb-inv-box">
+            <div style="overflow-x:auto;">
+              <table class="bb-line-table" id="bbInvoiceItemsTable">
+                <thead>
+                  <tr>
+                    <th style="width:32px;">#</th>
+                    <th style="width:140px;">Courier / Service</th>
+                    <th style="width:130px;">AWB / Docket No</th>
+                    <th style="width:74px;">HSN</th>
+                    <th style="width:82px;">DOX/NON</th>
+                    <th style="width:74px;">Weight</th>
+                    <th style="width:74px;">Unit</th>
+                    <th style="width:84px;">Rate (₹)</th>
+                    <th style="width:94px;">Tax Type</th>
+                    <th style="width:72px;">GST %</th>
+                    <th style="width:86px;">Amount</th>
+                    <th style="width:32px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="bbInvoiceItemsBody">
+                  <tr>
+                    <td>1</td>
+                    <td><input type="text" class="ln-srv" placeholder="Type BB..." /></td>
+                    <td><input type="text" class="ln-awb" placeholder="AWB 1 / 2 / 3..." /></td>
+                    <td><input type="text" class="ln-hsn" placeholder="HSN" /></td>
+                    <td><select class="ln-dox"><option>DOX</option><option>NON</option></select></td>
+                    <td><input type="number" class="ln-wt" step="0.01" value="1" oninput="recalcBbInvoice()" /></td>
+                    <td><select class="ln-unit"><option>Kg</option><option>Pc</option><option>Gm</option></select></td>
+                    <td><input type="number" class="ln-rate" step="0.01" value="0" oninput="recalcBbInvoice()" /></td>
+                    <td><select class="ln-ttype" onchange="recalcBbInvoice()"><option>Without GST</option><option>With GST</option></select></td>
+                    <td><select class="ln-gst" onchange="recalcBbInvoice()"><option value="0">0%</option><option value="5">5%</option><option value="12">12%</option><option value="18">18%</option></select></td>
+                    <td class="ln-amt" style="font-weight:800;">0.00</td>
+                    <td><button type="button" class="bb-ops-btn" style="background:#fee2e2;color:#991b1b;padding:3px 7px;" onclick="removeBbInvoiceRow(this)">&times;</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div style="margin-top:8px;">
+              <button type="button" class="bb-ops-btn" style="background:#0f172a;color:#fff;" onclick="addBbInvoiceRow()">+ Add Line Item</button>
+            </div>
+
+            <!-- Landscape Professional Taxable Sub Total Strip -->
+            <div class="bb-sub-landscape">
+              <div class="bb-sub-col">
+                <span>Taxable Sub Total</span>
+                <strong id="bbTaxSubTotal">₹0.00</strong>
+              </div>
+              <div class="bb-sub-col">
+                <span>Discount (₹)</span>
+                <input type="number" id="bbInvDiscount" step="0.01" value="0" oninput="recalcBbInvoice()" style="width:100px;padding:4px 6px;border:1px solid #cbd5e1;border-radius:4px;" />
+              </div>
+              <div class="bb-sub-col">
+                <span>GST Total</span>
+                <strong id="bbGstTotal">₹0.00</strong>
+              </div>
+              <div class="bb-sub-col">
+                <span>TOTAL AMOUNT</span>
+                <strong id="bbGrandTotal" style="color:#1d4ed8;font-size:16px;">₹0.00</strong>
+              </div>
+              <div class="bb-sub-col">
+                <span>Received (₹)</span>
+                <input type="number" id="bbInvReceived" step="0.01" value="0" style="width:110px;padding:4px 6px;border:1px solid #cbd5e1;border-radius:4px;" />
+              </div>
+            </div>
+
+            <!-- Compact WP & Save Buttons -->
+            <div class="bb-act-row">
+              <button type="button" class="btn-wp-sm" onclick="sendInvoiceWp()">WP</button>
+              <button type="button" class="btn-save-sm" onclick="saveInvoiceRecord()">Save</button>
+              <span id="bbInvActionMsg" style="font-size:12px;font-weight:700;color:#15803d;"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- COMPANY EXPENSES & PURCHASE MODE -->
+        <div id="bbExpensePurchaseSection" style="display:none;">
+          <div class="bb-inv-box">
+            <strong id="bbExpPurTitle" style="font-size:13px;color:#0b1f44;">Company Expenses Entry</strong>
+            <div class="bb-inv-grid-5">
+              <div>
+                <label>Entry Type</label>
+                <select id="expPurType">
+                  <option value="Company Expense">Company Expense</option>
+                  <option value="Purchase">Purchase</option>
+                </select>
+              </div>
+              <div>
+                <label>Date</label>
+                <input type="date" id="expPurDate" />
+              </div>
+              <div>
+                <label>Category / Vendor</label>
+                <input type="text" id="expPurVendor" placeholder="e.g. Sticker / Fuel / Rent / Paper" />
+              </div>
+              <div>
+                <label>Amount (₹)</label>
+                <input type="number" id="expPurAmt" step="0.01" placeholder="0.00" />
+              </div>
+              <div>
+                <label>Payment Mode</label>
+                <select id="expPurPayMode">
+                  <option value="Cash">Cash</option>
+                  <option value="Bank / UPI / QR">Bank / UPI / QR</option>
+                  <option value="Credit">Credit</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top:8px;display:flex;gap:8px;align-items:center;">
+              <input type="text" id="expPurNote" placeholder="Remarks / Bill No (Optional)" style="max-width:320px;" />
+              <button type="button" class="btn-save-sm" onclick="saveExpPurEntry()">Save Entry</button>
+              <button type="button" class="btn-wp-sm" onclick="sendExpPurWp()">WP</button>
+            </div>
+          </div>
+
+          <div class="bb-ops-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th>Category / Vendor</th>
+                  <th>Pay Mode</th>
+                  <th>Remarks</th>
+                  <th>Amount (₹)</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="bbExpPurBody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -3575,24 +3795,217 @@
       window.switchBbOpsView = function (view) {
         const stockPanel = document.getElementById("bbOpsStockPanel");
         const bookingPanel = document.getElementById("bbOpsBookingPanel");
+        const billingPanel = document.getElementById("bbOpsBillingPanel");
         const stockBtn = document.getElementById("opStockTabBtn");
         const bookingBtn = document.getElementById("opBookingTabBtn");
+        const billingBtn = document.getElementById("opBillingTabBtn");
+
+        if (stockPanel) stockPanel.style.display = "none";
+        if (bookingPanel) bookingPanel.style.display = "none";
+        if (billingPanel) billingPanel.style.display = "none";
+        stockBtn?.classList.remove("active-folder");
+        bookingBtn?.classList.remove("active-folder");
+        billingBtn?.classList.remove("active-folder");
 
         if (view === "booking") {
-          if (stockPanel) stockPanel.style.display = "none";
           if (bookingPanel) bookingPanel.style.display = "block";
-          if (bookingBtn) bookingBtn.classList.add("active-folder");
-          if (stockBtn) stockBtn.classList.remove("active-folder");
+          bookingBtn?.classList.add("active-folder");
           initBookingDateDefaults();
           window.renderBookingDetails();
+        } else if (view === "billing") {
+          if (billingPanel) billingPanel.style.display = "block";
+          billingBtn?.classList.add("active-folder");
+          const dEl = document.getElementById("expPurDate");
+          if (dEl && !dEl.value) dEl.value = new Date().toISOString().slice(0, 10);
+          window.recalcBbInvoice();
+          window.renderExpPurTable();
         } else {
-          if (bookingPanel) bookingPanel.style.display = "none";
           if (stockPanel) stockPanel.style.display = "block";
-          if (stockBtn) stockBtn.classList.add("active-folder");
-          if (bookingBtn) bookingBtn.classList.remove("active-folder");
+          stockBtn?.classList.add("active-folder");
           window.bbOpsToggleFranchisee();
           window.bbOpsRender();
         }
+      };
+
+      // BILLING / EXPENSE / PURCHASE HELPERS (8 requested changes)
+      const EXP_PUR_KEY = "bb_ops_exp_pur_v1";
+      window.switchBillingSubMode = function (mode) {
+        document.querySelectorAll(".bb-inv-tab").forEach(b => b.classList.toggle("active", b.dataset.bmode === mode));
+        const saleSec = document.getElementById("bbSaleInvoiceSection");
+        const expSec = document.getElementById("bbExpensePurchaseSection");
+        const statusEl = document.getElementById("bbBillModeStatus");
+        const titleEl = document.getElementById("bbExpPurTitle");
+        const typeSel = document.getElementById("expPurType");
+
+        if (mode === "expense" || mode === "purchase") {
+          if (saleSec) saleSec.style.display = "none";
+          if (expSec) expSec.style.display = "block";
+          if (typeSel) typeSel.value = mode === "purchase" ? "Purchase" : "Company Expense";
+          if (titleEl) titleEl.textContent = mode === "purchase" ? "Purchase Entry (Vyapaar Style)" : "Company Expenses Entry (Vyapaar Style)";
+          if (statusEl) statusEl.textContent = mode === "purchase" ? "Purchase" : "Company Expenses";
+          window.renderExpPurTable();
+        } else {
+          if (saleSec) saleSec.style.display = "block";
+          if (expSec) expSec.style.display = "none";
+          if (statusEl) statusEl.textContent = "Sale / Tax Invoice";
+        }
+      };
+
+      window.addBbInvoiceRow = function () {
+        const tbody = document.getElementById("bbInvoiceItemsBody");
+        if (!tbody) return;
+        const idx = tbody.rows.length + 1;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${idx}</td>
+          <td><input type="text" class="ln-srv" placeholder="Type BB..." /></td>
+          <td><input type="text" class="ln-awb" placeholder="AWB 1 / 2 / 3..." /></td>
+          <td><input type="text" class="ln-hsn" placeholder="HSN" /></td>
+          <td><select class="ln-dox"><option>DOX</option><option>NON</option></select></td>
+          <td><input type="number" class="ln-wt" step="0.01" value="1" oninput="recalcBbInvoice()" /></td>
+          <td><select class="ln-unit"><option>Kg</option><option>Pc</option><option>Gm</option></select></td>
+          <td><input type="number" class="ln-rate" step="0.01" value="0" oninput="recalcBbInvoice()" /></td>
+          <td><select class="ln-ttype" onchange="recalcBbInvoice()"><option>Without GST</option><option>With GST</option></select></td>
+          <td><select class="ln-gst" onchange="recalcBbInvoice()"><option value="0">0%</option><option value="5">5%</option><option value="12">12%</option><option value="18">18%</option></select></td>
+          <td class="ln-amt" style="font-weight:800;">0.00</td>
+          <td><button type="button" class="bb-ops-btn" style="background:#fee2e2;color:#991b1b;padding:3px 7px;" onclick="removeBbInvoiceRow(this)">&times;</button></td>
+        `;
+        tbody.appendChild(tr);
+      };
+
+      window.removeBbInvoiceRow = function (btn) {
+        const tbody = document.getElementById("bbInvoiceItemsBody");
+        if (!tbody || tbody.rows.length <= 1) return;
+        btn.closest("tr")?.remove();
+        Array.from(tbody.rows).forEach((r, i) => { if (r.cells[0]) r.cells[0].textContent = String(i + 1); });
+        window.recalcBbInvoice();
+      };
+
+      window.recalcBbInvoice = function () {
+        const tbody = document.getElementById("bbInvoiceItemsBody");
+        if (!tbody) return;
+        let subTotal = 0;
+        let gstSum = 0;
+        Array.from(tbody.rows).forEach(r => {
+          const wt = Number(r.querySelector(".ln-wt")?.value || 0) || 0;
+          const rate = Number(r.querySelector(".ln-rate")?.value || 0) || 0;
+          const gstPct = Number(r.querySelector(".ln-gst")?.value || 0) || 0;
+          const base = wt * rate;
+          const gstAmt = base * (gstPct / 100);
+          const lineTotal = base + gstAmt;
+          subTotal += base;
+          gstSum += gstAmt;
+          const amtCell = r.querySelector(".ln-amt");
+          if (amtCell) amtCell.textContent = lineTotal.toFixed(2);
+        });
+        const disc = Number(document.getElementById("bbInvDiscount")?.value || 0) || 0;
+        const grand = Math.max(0, subTotal + gstSum - disc);
+        const subEl = document.getElementById("bbTaxSubTotal");
+        const gstEl = document.getElementById("bbGstTotal");
+        const grEl = document.getElementById("bbGrandTotal");
+        if (subEl) subEl.textContent = `₹${subTotal.toFixed(2)}`;
+        if (gstEl) gstEl.textContent = `₹${gstSum.toFixed(2)}`;
+        if (grEl) grEl.textContent = `₹${grand.toFixed(2)}`;
+      };
+
+      function getInvoiceSummaryText() {
+        const cust = (document.getElementById("invCustName")?.value || "").trim() || "Customer";
+        const provider = document.getElementById("invProvider")?.value || "-";
+        const dest = (document.getElementById("invDest")?.value || "").trim() || "-";
+        const mode = document.getElementById("invMode")?.value || "Surface";
+        const pcs = document.getElementById("invPieces")?.value || "1";
+        const awbs = Array.from(document.querySelectorAll("#bbInvoiceItemsBody .ln-awb")).map(i => i.value.trim()).filter(Boolean).join(", ") || "-";
+        const sub = document.getElementById("bbTaxSubTotal")?.textContent || "₹0.00";
+        const grand = document.getElementById("bbGrandTotal")?.textContent || "₹0.00";
+        return `*BB INVOICE*\nCustomer: ${cust}\nProvider: ${provider}\nMode: ${mode} | Pieces: ${pcs}\nDest: ${dest}\nAWBs: ${awbs}\nSub Total: ${sub}\nTotal: ${grand}`;
+      }
+
+      window.saveInvoiceRecord = function () {
+        const cust = (document.getElementById("invCustName")?.value || "").trim() || "Customer";
+        const provider = document.getElementById("invProvider")?.value || "India Post";
+        const dest = (document.getElementById("invDest")?.value || "").trim() || "-";
+        const awbs = Array.from(document.querySelectorAll("#bbInvoiceItemsBody .ln-awb")).map(i => i.value.trim()).filter(Boolean).join(", ");
+        const totalNum = Number((document.getElementById("bbGrandTotal")?.textContent || "0").replace(/[^\d.]/g, "")) || 0;
+        const discNum = Number(document.getElementById("bbInvDiscount")?.value || 0) || 0;
+        const payNum = Number(document.getElementById("bbInvReceived")?.value || 0) || 0;
+        const today = new Date().toISOString().slice(0, 10);
+
+        const list = JSON.parse(localStorage.getItem(BOOKING_DETAILS_KEY) || "[]");
+        list.push({
+          date: today,
+          provider,
+          customer: cust,
+          from: "Pathanamthitta",
+          destination: dest,
+          weight: `${document.getElementById("invPieces")?.value || "1"} pc`,
+          trackingNumber: awbs,
+          amount: totalNum,
+          discount: discNum,
+          creditAmount: Math.max(0, totalNum - payNum),
+          payment: payNum,
+          balance: Math.max(0, totalNum - payNum),
+          inPayment: payNum
+        });
+        localStorage.setItem(BOOKING_DETAILS_KEY, JSON.stringify(list));
+        const msgEl = document.getElementById("bbInvActionMsg");
+        if (msgEl) { msgEl.textContent = "Saved!"; setTimeout(() => { if (msgEl) msgEl.textContent = ""; }, 2500); }
+      };
+
+      window.sendInvoiceWp = function () {
+        window.saveInvoiceRecord();
+        const wp = (document.getElementById("invCustWp")?.value || "").replace(/\D/g, "");
+        const txt = encodeURIComponent(getInvoiceSummaryText());
+        const url = wp ? `https://wa.me/${wp}?text=${txt}` : `https://wa.me/917592888789?text=${txt}`;
+        window.open(url, "_blank", "noopener");
+      };
+
+      window.saveExpPurEntry = function () {
+        const type = document.getElementById("expPurType")?.value || "Company Expense";
+        const date = document.getElementById("expPurDate")?.value || new Date().toISOString().slice(0, 10);
+        const vendor = (document.getElementById("expPurVendor")?.value || "").trim() || "-";
+        const amount = Number(document.getElementById("expPurAmt")?.value || 0) || 0;
+        const payMode = document.getElementById("expPurPayMode")?.value || "Cash";
+        const note = (document.getElementById("expPurNote")?.value || "").trim() || "-";
+        if (amount <= 0) { alert("Please enter Amount."); return; }
+        const arr = JSON.parse(localStorage.getItem(EXP_PUR_KEY) || "[]");
+        arr.unshift({ id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, type, date, vendor, amount, payMode, note });
+        localStorage.setItem(EXP_PUR_KEY, JSON.stringify(arr));
+        document.getElementById("expPurVendor").value = "";
+        document.getElementById("expPurAmt").value = "";
+        document.getElementById("expPurNote").value = "";
+        window.renderExpPurTable();
+      };
+
+      window.deleteExpPurEntry = function (id) {
+        const arr = JSON.parse(localStorage.getItem(EXP_PUR_KEY) || "[]").filter(x => x.id !== id);
+        localStorage.setItem(EXP_PUR_KEY, JSON.stringify(arr));
+        window.renderExpPurTable();
+      };
+
+      window.sendExpPurWp = function () {
+        const arr = JSON.parse(localStorage.getItem(EXP_PUR_KEY) || "[]");
+        const top = arr[0];
+        const msg = top
+          ? `*${top.type.toUpperCase()}*\nDate: ${top.date}\nVendor: ${top.vendor}\nAmount: ₹${Number(top.amount).toFixed(2)}\nMode: ${top.payMode}\nNote: ${top.note}`
+          : "Expense / Purchase log";
+        window.open(`https://wa.me/917592888789?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      };
+
+      window.renderExpPurTable = function () {
+        const tbody = document.getElementById("bbExpPurBody");
+        if (!tbody) return;
+        const arr = JSON.parse(localStorage.getItem(EXP_PUR_KEY) || "[]");
+        tbody.innerHTML = arr.map(r => `
+          <tr>
+            <td>${escHtml(r.date)}</td>
+            <td><span class="badge-fr">${escHtml(r.type)}</span></td>
+            <td><strong>${escHtml(r.vendor)}</strong></td>
+            <td>${escHtml(r.payMode)}</td>
+            <td>${escHtml(r.note)}</td>
+            <td><strong>₹${(Number(r.amount) || 0).toFixed(2)}</strong></td>
+            <td><button type="button" class="bb-ops-btn" style="background:#dc2626;color:#fff;padding:3px 8px;" onclick="deleteExpPurEntry('${r.id}')">Del</button></td>
+          </tr>
+        `).join("") || `<tr><td colspan="7" style="text-align:center;color:#64748b;">No expense or purchase entries yet.</td></tr>`;
       };
 
       window.openOperationFolder = function () {
@@ -3601,15 +4014,18 @@
         const folderGrid = document.getElementById("opFolderGrid");
         const stockPanel = document.getElementById("bbOpsStockPanel");
         const bookingPanel = document.getElementById("bbOpsBookingPanel");
+        const billingPanel = document.getElementById("bbOpsBillingPanel");
         const desc = document.getElementById("passcodeDesc");
 
         if (sessionStorage.getItem("bb_staff_auth") === "1") {
           lockSec.style.display = "none";
           folderGrid.style.display = "grid";
           if (bookingPanel) bookingPanel.style.display = "none";
+          if (billingPanel) billingPanel.style.display = "none";
           stockPanel.style.display = "block";
           document.getElementById("opStockTabBtn")?.classList.add("active-folder");
           document.getElementById("opBookingTabBtn")?.classList.remove("active-folder");
+          document.getElementById("opBillingTabBtn")?.classList.remove("active-folder");
           desc.textContent = "Select Operation Module or Manage AWB / Sticker Stock";
           window.bbOpsToggleFranchisee();
           window.bbOpsRender();
@@ -3618,6 +4034,7 @@
           folderGrid.style.display = "none";
           stockPanel.style.display = "none";
           if (bookingPanel) bookingPanel.style.display = "none";
+          if (billingPanel) billingPanel.style.display = "none";
           desc.textContent = "Authorized Personnel Only";
           const input = document.getElementById("passcodeInput");
           if (input) input.value = "";

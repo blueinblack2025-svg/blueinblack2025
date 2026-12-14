@@ -264,1154 +264,327 @@
   }
 }
 @layer utilities {
-  .visible {
-    visibility: visible;
-  }
-  .fixed {
-    position: fixed;
-  }
-  .sticky {
-    position: sticky;
-  }
-  .inset-0 {
-    inset: calc(var(--spacing) * 0);
-  }
-  .top-0 {
-    top: calc(var(--spacing) * 0);
-  }
-  .z-30 {
-    z-index: 30;
-  }
-  .z-50 {
-    z-index: 50;
-  }
-  .col-span-5 {
-    grid-column: span 5 / span 5;
-  }
-  .col-span-6 {
-    grid-column: span 6 / span 6;
-  }
-  .col-span-7 {
-    grid-column: span 7 / span 7;
-  }
-  .mx-auto {
-    margin-inline: auto;
-  }
-  .mt-0\.5 {
-    margin-top: calc(var(--spacing) * 0.5);
-  }
-  .mt-1 {
-    margin-top: calc(var(--spacing) * 1);
-  }
-  .mt-1\.5 {
-    margin-top: calc(var(--spacing) * 1.5);
-  }
-  .mt-2 {
-    margin-top: calc(var(--spacing) * 2);
-  }
-  .mt-3 {
-    margin-top: calc(var(--spacing) * 3);
-  }
-  .mt-4 {
-    margin-top: calc(var(--spacing) * 4);
-  }
-  .mt-5 {
-    margin-top: calc(var(--spacing) * 5);
-  }
-  .mt-auto {
-    margin-top: auto;
-  }
-  .mb-0\.5 {
-    margin-bottom: calc(var(--spacing) * 0.5);
-  }
-  .mb-1 {
-    margin-bottom: calc(var(--spacing) * 1);
-  }
-  .mb-1\.5 {
-    margin-bottom: calc(var(--spacing) * 1.5);
-  }
-  .mb-2 {
-    margin-bottom: calc(var(--spacing) * 2);
-  }
-  .mb-3 {
-    margin-bottom: calc(var(--spacing) * 3);
-  }
-  .mb-4 {
-    margin-bottom: calc(var(--spacing) * 4);
-  }
-  .ml-0\.5 {
-    margin-left: calc(var(--spacing) * 0.5);
-  }
-  .ml-2 {
-    margin-left: calc(var(--spacing) * 2);
-  }
-  .block {
-    display: block;
-  }
-  .flex {
-    display: flex;
-  }
-  .grid {
-    display: grid;
-  }
-  .hidden {
-    display: none;
-  }
-  .table {
-    display: table;
-  }
-  .table-cell {
-    display: table-cell;
-  }
-  .h-4 {
-    height: calc(var(--spacing) * 4);
-  }
-  .h-10 {
-    height: calc(var(--spacing) * 10);
-  }
-  .h-12 {
-    height: calc(var(--spacing) * 12);
-  }
-  .h-16 {
-    height: calc(var(--spacing) * 16);
-  }
-  .h-60 {
-    height: calc(var(--spacing) * 60);
-  }
-  .h-fit {
-    height: fit-content;
-  }
-  .max-h-\[450px\] {
-    max-height: 450px;
-  }
-  .w-4 {
-    width: calc(var(--spacing) * 4);
-  }
-  .w-7 {
-    width: calc(var(--spacing) * 7);
-  }
-  .w-10 {
-    width: calc(var(--spacing) * 10);
-  }
-  .w-14 {
-    width: calc(var(--spacing) * 14);
-  }
-  .w-16 {
-    width: calc(var(--spacing) * 16);
-  }
-  .w-18 {
-    width: calc(var(--spacing) * 18);
-  }
-  .w-20 {
-    width: calc(var(--spacing) * 20);
-  }
-  .w-22 {
-    width: calc(var(--spacing) * 22);
-  }
-  .w-24 {
-    width: calc(var(--spacing) * 24);
-  }
-  .w-28 {
-    width: calc(var(--spacing) * 28);
-  }
-  .w-32 {
-    width: calc(var(--spacing) * 32);
-  }
-  .w-36 {
-    width: calc(var(--spacing) * 36);
-  }
-  .w-48 {
-    width: calc(var(--spacing) * 48);
-  }
-  .w-auto {
-    width: auto;
-  }
-  .w-full {
-    width: 100%;
-  }
-  .max-w-2xl {
-    max-width: var(--container-2xl);
-  }
-  .max-w-4xl {
-    max-width: var(--container-4xl);
-  }
-  .max-w-7xl {
-    max-width: var(--container-7xl);
-  }
-  .max-w-md {
-    max-width: var(--container-md);
-  }
-  .flex-shrink-0 {
-    flex-shrink: 0;
-  }
-  .border-collapse {
-    border-collapse: collapse;
-  }
-  .cursor-pointer {
-    cursor: pointer;
-  }
-  .grid-cols-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .grid-cols-12 {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-  .flex-col {
-    flex-direction: column;
-  }
-  .flex-wrap {
-    flex-wrap: wrap;
-  }
-  .items-center {
-    align-items: center;
-  }
-  .items-end {
-    align-items: flex-end;
-  }
-  .items-start {
-    align-items: flex-start;
-  }
-  .items-stretch {
-    align-items: stretch;
-  }
-  .justify-between {
-    justify-content: space-between;
-  }
-  .justify-center {
-    justify-content: center;
-  }
-  .justify-end {
-    justify-content: flex-end;
-  }
-  .gap-1 {
-    gap: calc(var(--spacing) * 1);
-  }
-  .gap-1\.5 {
-    gap: calc(var(--spacing) * 1.5);
-  }
-  .gap-2 {
-    gap: calc(var(--spacing) * 2);
-  }
-  .gap-2\.5 {
-    gap: calc(var(--spacing) * 2.5);
-  }
-  .gap-3 {
-    gap: calc(var(--spacing) * 3);
-  }
-  .gap-4 {
-    gap: calc(var(--spacing) * 4);
-  }
-  .space-y-1 {
-    :where(& > :not(:last-child)) {
-      --tw-space-y-reverse: 0;
-      margin-block-start: calc(calc(var(--spacing) * 1) * var(--tw-space-y-reverse));
-      margin-block-end: calc(calc(var(--spacing) * 1) * calc(1 - var(--tw-space-y-reverse)));
-    }
-  }
-  .space-y-1\.5 {
-    :where(& > :not(:last-child)) {
-      --tw-space-y-reverse: 0;
-      margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse));
-      margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse)));
-    }
-  }
-  .space-y-2 {
-    :where(& > :not(:last-child)) {
-      --tw-space-y-reverse: 0;
-      margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
-      margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
-    }
-  }
-  .space-y-2\.5 {
-    :where(& > :not(:last-child)) {
-      --tw-space-y-reverse: 0;
-      margin-block-start: calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse));
-      margin-block-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse)));
-    }
-  }
-  .space-y-3 {
-    :where(& > :not(:last-child)) {
-      --tw-space-y-reverse: 0;
-      margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
-      margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
-    }
-  }
-  .space-y-4 {
-    :where(& > :not(:last-child)) {
-      --tw-space-y-reverse: 0;
-      margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
-      margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
-    }
-  }
-  .gap-x-2 {
-    column-gap: calc(var(--spacing) * 2);
-  }
-  .space-x-1 {
-    :where(& > :not(:last-child)) {
-      --tw-space-x-reverse: 0;
-      margin-inline-start: calc(calc(var(--spacing) * 1) * var(--tw-space-x-reverse));
-      margin-inline-end: calc(calc(var(--spacing) * 1) * calc(1 - var(--tw-space-x-reverse)));
-    }
-  }
-  .space-x-2 {
-    :where(& > :not(:last-child)) {
-      --tw-space-x-reverse: 0;
-      margin-inline-start: calc(calc(var(--spacing) * 2) * var(--tw-space-x-reverse));
-      margin-inline-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-x-reverse)));
-    }
-  }
-  .space-x-3 {
-    :where(& > :not(:last-child)) {
-      --tw-space-x-reverse: 0;
-      margin-inline-start: calc(calc(var(--spacing) * 3) * var(--tw-space-x-reverse));
-      margin-inline-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-x-reverse)));
-    }
-  }
-  .gap-y-0\.5 {
-    row-gap: calc(var(--spacing) * 0.5);
-  }
-  .divide-y {
-    :where(& > :not(:last-child)) {
-      --tw-divide-y-reverse: 0;
-      border-bottom-style: var(--tw-border-style);
-      border-top-style: var(--tw-border-style);
-      border-top-width: calc(1px * var(--tw-divide-y-reverse));
-      border-bottom-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
-    }
-  }
-  .overflow-x-auto {
-    overflow-x: auto;
-  }
-  .overflow-y-auto {
-    overflow-y: auto;
-  }
-  .rounded {
-    border-radius: 0.25rem;
-  }
-  .rounded-2xl {
-    border-radius: var(--radius-2xl);
-  }
-  .rounded-full {
-    border-radius: calc(infinity * 1px);
-  }
-  .rounded-lg {
-    border-radius: var(--radius-lg);
-  }
-  .rounded-xl {
-    border-radius: var(--radius-xl);
-  }
-  .border {
-    border-style: var(--tw-border-style);
-    border-width: 1px;
-  }
-  .border-2 {
-    border-style: var(--tw-border-style);
-    border-width: 2px;
-  }
-  .border-x {
-    border-inline-style: var(--tw-border-style);
-    border-inline-width: 1px;
-  }
-  .border-t {
-    border-top-style: var(--tw-border-style);
-    border-top-width: 1px;
-  }
-  .border-b {
-    border-bottom-style: var(--tw-border-style);
-    border-bottom-width: 1px;
-  }
-  .border-b-2 {
-    border-bottom-style: var(--tw-border-style);
-    border-bottom-width: 2px;
-  }
-  .border-l {
-    border-left-style: var(--tw-border-style);
-    border-left-width: 1px;
-  }
-  .border-dashed {
-    --tw-border-style: dashed;
-    border-style: dashed;
-  }
-  .border-amber-200 {
-    border-color: var(--color-amber-200);
-  }
-  .border-amber-300 {
-    border-color: var(--color-amber-300);
-  }
-  .border-amber-400 {
-    border-color: var(--color-amber-400);
-  }
-  .border-blue-200 {
-    border-color: var(--color-blue-200);
-  }
-  .border-blue-400 {
-    border-color: var(--color-blue-400);
-  }
-  .border-blue-500 {
-    border-color: var(--color-blue-500);
-  }
-  .border-blue-600 {
-    border-color: var(--color-blue-600);
-  }
-  .border-emerald-200 {
-    border-color: var(--color-emerald-200);
-  }
-  .border-emerald-300 {
-    border-color: var(--color-emerald-300);
-  }
-  .border-emerald-400 {
-    border-color: var(--color-emerald-400);
-  }
-  .border-emerald-500 {
-    border-color: var(--color-emerald-500);
-  }
-  .border-indigo-200 {
-    border-color: var(--color-indigo-200);
-  }
-  .border-purple-500 {
-    border-color: var(--color-purple-500);
-  }
-  .border-purple-600 {
-    border-color: var(--color-purple-600);
-  }
-  .border-rose-200 {
-    border-color: var(--color-rose-200);
-  }
-  .border-rose-300 {
-    border-color: var(--color-rose-300);
-  }
-  .border-slate-200 {
-    border-color: var(--color-slate-200);
-  }
-  .border-slate-300 {
-    border-color: var(--color-slate-300);
-  }
-  .border-slate-400 {
-    border-color: var(--color-slate-400);
-  }
-  .border-slate-600 {
-    border-color: var(--color-slate-600);
-  }
-  .border-slate-700 {
-    border-color: var(--color-slate-700);
-  }
-  .border-transparent {
-    border-color: transparent;
-  }
-  .bg-amber-50 {
-    background-color: var(--color-amber-50);
-  }
-  .bg-amber-100 {
-    background-color: var(--color-amber-100);
-  }
-  .bg-amber-200\/80 {
-    background-color: rgba(254, 230, 133, 0.8);
-  }
-  .bg-amber-500 {
-    background-color: var(--color-amber-500);
-  }
-  .bg-amber-600 {
-    background-color: var(--color-amber-600);
-  }
-  .bg-blue-50 {
-    background-color: var(--color-blue-50);
-  }
-  .bg-blue-100 {
-    background-color: var(--color-blue-100);
-  }
-  .bg-blue-600 {
-    background-color: var(--color-blue-600);
-  }
-  .bg-emerald-50 {
-    background-color: var(--color-emerald-50);
-  }
-  .bg-emerald-50\/40 {
-    background-color: rgba(236, 253, 245, 0.4);
-  }
-  .bg-emerald-100 {
-    background-color: var(--color-emerald-100);
-  }
-  .bg-emerald-500\/20 {
-    background-color: rgba(0, 188, 125, 0.2);
-  }
-  .bg-emerald-600 {
-    background-color: var(--color-emerald-600);
-  }
-  .bg-indigo-50 {
-    background-color: var(--color-indigo-50);
-  }
-  .bg-indigo-100 {
-    background-color: var(--color-indigo-100);
-  }
-  .bg-indigo-700 {
-    background-color: var(--color-indigo-700);
-  }
-  .bg-purple-50\/40 {
-    background-color: rgba(250, 245, 255, 0.4);
-  }
-  .bg-purple-100 {
-    background-color: var(--color-purple-100);
-  }
-  .bg-purple-700 {
-    background-color: var(--color-purple-700);
-  }
-  .bg-red-100 {
-    background-color: var(--color-red-100);
-  }
-  .bg-rose-50 {
-    background-color: var(--color-rose-50);
-  }
-  .bg-rose-50\/70 {
-    background-color: rgba(255, 241, 242, 0.7);
-  }
-  .bg-rose-100 {
-    background-color: var(--color-rose-100);
-  }
-  .bg-rose-600 {
-    background-color: var(--color-rose-600);
-  }
-  .bg-slate-50 {
-    background-color: var(--color-slate-50);
-  }
-  .bg-slate-100 {
-    background-color: var(--color-slate-100);
-  }
-  .bg-slate-200 {
-    background-color: var(--color-slate-200);
-  }
-  .bg-slate-800 {
-    background-color: var(--color-slate-800);
-  }
-  .bg-slate-900 {
-    background-color: var(--color-slate-900);
-  }
-  .bg-slate-900\/80 {
-    background-color: rgba(15, 23, 43, 0.8);
-  }
-  .bg-slate-900\/85 {
-    background-color: rgba(15, 23, 43, 0.85);
-  }
-  .bg-teal-100 {
-    background-color: var(--color-teal-100);
-  }
-  .bg-teal-600 {
-    background-color: var(--color-teal-600);
-  }
-  .bg-white {
-    background-color: var(--color-white);
-  }
-  .object-contain {
-    object-fit: contain;
-  }
-  .p-0\.5 {
-    padding: calc(var(--spacing) * 0.5);
-  }
-  .p-1 {
-    padding: calc(var(--spacing) * 1);
-  }
-  .p-1\.5 {
-    padding: calc(var(--spacing) * 1.5);
-  }
-  .p-2 {
-    padding: calc(var(--spacing) * 2);
-  }
-  .p-2\.5 {
-    padding: calc(var(--spacing) * 2.5);
-  }
-  .p-3 {
-    padding: calc(var(--spacing) * 3);
-  }
-  .p-3\.5 {
-    padding: calc(var(--spacing) * 3.5);
-  }
-  .p-4 {
-    padding: calc(var(--spacing) * 4);
-  }
-  .p-5 {
-    padding: calc(var(--spacing) * 5);
-  }
-  .p-6 {
-    padding: calc(var(--spacing) * 6);
-  }
-  .px-1 {
-    padding-inline: calc(var(--spacing) * 1);
-  }
-  .px-1\.5 {
-    padding-inline: calc(var(--spacing) * 1.5);
-  }
-  .px-2 {
-    padding-inline: calc(var(--spacing) * 2);
-  }
-  .px-2\.5 {
-    padding-inline: calc(var(--spacing) * 2.5);
-  }
-  .px-3 {
-    padding-inline: calc(var(--spacing) * 3);
-  }
-  .px-3\.5 {
-    padding-inline: calc(var(--spacing) * 3.5);
-  }
-  .px-4 {
-    padding-inline: calc(var(--spacing) * 4);
-  }
-  .px-6 {
-    padding-inline: calc(var(--spacing) * 6);
-  }
-  .py-0\.5 {
-    padding-block: calc(var(--spacing) * 0.5);
-  }
-  .py-1 {
-    padding-block: calc(var(--spacing) * 1);
-  }
-  .py-1\.5 {
-    padding-block: calc(var(--spacing) * 1.5);
-  }
-  .py-2 {
-    padding-block: calc(var(--spacing) * 2);
-  }
-  .py-2\.5 {
-    padding-block: calc(var(--spacing) * 2.5);
-  }
-  .py-3 {
-    padding-block: calc(var(--spacing) * 3);
-  }
-  .pt-0\.5 {
-    padding-top: calc(var(--spacing) * 0.5);
-  }
-  .pt-1 {
-    padding-top: calc(var(--spacing) * 1);
-  }
-  .pt-2 {
-    padding-top: calc(var(--spacing) * 2);
-  }
-  .pt-4 {
-    padding-top: calc(var(--spacing) * 4);
-  }
-  .pr-2 {
-    padding-right: calc(var(--spacing) * 2);
-  }
-  .pb-0\.5 {
-    padding-bottom: calc(var(--spacing) * 0.5);
-  }
-  .pb-1 {
-    padding-bottom: calc(var(--spacing) * 1);
-  }
-  .pb-2 {
-    padding-bottom: calc(var(--spacing) * 2);
-  }
-  .pb-3 {
-    padding-bottom: calc(var(--spacing) * 3);
-  }
-  .pl-2 {
-    padding-left: calc(var(--spacing) * 2);
-  }
-  .text-center {
-    text-align: center;
-  }
-  .text-left {
-    text-align: left;
-  }
-  .text-right {
-    text-align: right;
-  }
-  .text-2xl {
-    font-size: var(--text-2xl);
-    line-height: var(--tw-leading, var(--text-2xl--line-height));
-  }
-  .text-base {
-    font-size: var(--text-base);
-    line-height: var(--tw-leading, var(--text-base--line-height));
-  }
-  .text-lg {
-    font-size: var(--text-lg);
-    line-height: var(--tw-leading, var(--text-lg--line-height));
-  }
-  .text-sm {
-    font-size: var(--text-sm);
-    line-height: var(--tw-leading, var(--text-sm--line-height));
-  }
-  .text-xl {
-    font-size: var(--text-xl);
-    line-height: var(--tw-leading, var(--text-xl--line-height));
-  }
-  .text-xs {
-    font-size: var(--text-xs);
-    line-height: var(--tw-leading, var(--text-xs--line-height));
-  }
-  .text-\[7\.5px\] {
-    font-size: 7.5px;
-  }
-  .text-\[8\.5px\] {
-    font-size: 8.5px;
-  }
-  .text-\[9\.5px\] {
-    font-size: 9.5px;
-  }
-  .text-\[9px\] {
-    font-size: 9px;
-  }
-  .text-\[10px\] {
-    font-size: 10px;
-  }
-  .text-\[11px\] {
-    font-size: 11px;
-  }
-  .leading-none {
-    --tw-leading: 1;
-    line-height: 1;
-  }
-  .leading-snug {
-    --tw-leading: var(--leading-snug);
-    line-height: var(--leading-snug);
-  }
-  .leading-tight {
-    --tw-leading: var(--leading-tight);
-    line-height: var(--leading-tight);
-  }
-  .font-bold {
-    --tw-font-weight: var(--font-weight-bold);
-    font-weight: var(--font-weight-bold);
-  }
-  .font-extrabold {
-    --tw-font-weight: var(--font-weight-extrabold);
-    font-weight: var(--font-weight-extrabold);
-  }
-  .font-medium {
-    --tw-font-weight: var(--font-weight-medium);
-    font-weight: var(--font-weight-medium);
-  }
-  .font-normal {
-    --tw-font-weight: var(--font-weight-normal);
-    font-weight: var(--font-weight-normal);
-  }
-  .font-semibold {
-    --tw-font-weight: var(--font-weight-semibold);
-    font-weight: var(--font-weight-semibold);
-  }
-  .tracking-tight {
-    --tw-tracking: var(--tracking-tight);
-    letter-spacing: var(--tracking-tight);
-  }
-  .tracking-wide {
-    --tw-tracking: var(--tracking-wide);
-    letter-spacing: var(--tracking-wide);
-  }
-  .tracking-wider {
-    --tw-tracking: var(--tracking-wider);
-    letter-spacing: var(--tracking-wider);
-  }
-  .whitespace-nowrap {
-    white-space: nowrap;
-  }
-  .text-amber-800 {
-    color: var(--color-amber-800);
-  }
-  .text-amber-900 {
-    color: var(--color-amber-900);
-  }
-  .text-blue-700 {
-    color: var(--color-blue-700);
-  }
-  .text-blue-800 {
-    color: var(--color-blue-800);
-  }
-  .text-blue-900 {
-    color: var(--color-blue-900);
-  }
-  .text-blue-950 {
-    color: var(--color-blue-950);
-  }
-  .text-emerald-300 {
-    color: var(--color-emerald-300);
-  }
-  .text-emerald-600 {
-    color: var(--color-emerald-600);
-  }
-  .text-emerald-700 {
-    color: var(--color-emerald-700);
-  }
-  .text-emerald-800 {
-    color: var(--color-emerald-800);
-  }
-  .text-emerald-900 {
-    color: var(--color-emerald-900);
-  }
-  .text-emerald-950 {
-    color: var(--color-emerald-950);
-  }
-  .text-indigo-700 {
-    color: var(--color-indigo-700);
-  }
-  .text-indigo-800 {
-    color: var(--color-indigo-800);
-  }
-  .text-indigo-900 {
-    color: var(--color-indigo-900);
-  }
-  .text-indigo-950 {
-    color: var(--color-indigo-950);
-  }
-  .text-purple-800 {
-    color: var(--color-purple-800);
-  }
-  .text-purple-900 {
-    color: var(--color-purple-900);
-  }
-  .text-red-500 {
-    color: var(--color-red-500);
-  }
-  .text-red-600 {
-    color: var(--color-red-600);
-  }
-  .text-red-800 {
-    color: var(--color-red-800);
-  }
-  .text-rose-600 {
-    color: var(--color-rose-600);
-  }
-  .text-rose-700 {
-    color: var(--color-rose-700);
-  }
-  .text-rose-800 {
-    color: var(--color-rose-800);
-  }
-  .text-rose-950 {
-    color: var(--color-rose-950);
-  }
-  .text-slate-300 {
-    color: var(--color-slate-300);
-  }
-  .text-slate-400 {
-    color: var(--color-slate-400);
-  }
-  .text-slate-500 {
-    color: var(--color-slate-500);
-  }
-  .text-slate-600 {
-    color: var(--color-slate-600);
-  }
-  .text-slate-700 {
-    color: var(--color-slate-700);
-  }
-  .text-slate-800 {
-    color: var(--color-slate-800);
-  }
-  .text-slate-900 {
-    color: var(--color-slate-900);
-  }
-  .text-teal-700 {
-    color: var(--color-teal-700);
-  }
-  .text-teal-800 {
-    color: var(--color-teal-800);
-  }
-  .text-white {
-    color: var(--color-white);
-  }
-  .uppercase {
-    text-transform: uppercase;
-  }
-  .tabular-nums {
-    --tw-numeric-spacing: tabular-nums;
-    font-variant-numeric: var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,);
-  }
-  .accent-emerald-600 {
-    accent-color: var(--color-emerald-600);
-  }
-  .shadow {
-    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
-  .shadow-2xl {
-    --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
-  .shadow-md {
-    --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
-  .shadow-sm {
-    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
-  .transition {
-    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, visibility, content-visibility, overlay, pointer-events;
-    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
-    transition-duration: var(--tw-duration, var(--default-transition-duration));
-  }
-  .hover\:bg-amber-100 {
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-amber-100);
-      }
-    }
-  }
-  .hover\:bg-amber-600 {
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-amber-600);
-      }
-    }
-  }
-  .hover\:bg-blue-50 {
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-blue-50);
-      }
-    }
-  }
-  .hover\:bg-blue-100 {
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-blue-100);
-      }
-    }
-  }
-  .hover\:bg-blue-700 {
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-blue-700);
-      }
-    }
-  }
-  .hover\:bg-emerald-100 {
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-emerald-100);
-      }
-    }
-  }
-  .hover\:bg-emerald-700 {
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-emerald-700);
-      }
-    }
-  }
-  .hover\:bg-rose-100 {
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-rose-100);
-      }
-    }
-  }
-  .hover\:bg-rose-700 {
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-rose-700);
-      }
-    }
-  }
-  .hover\:bg-slate-50 {
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-slate-50);
-      }
-    }
-  }
-  .hover\:bg-slate-300 {
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-slate-300);
-      }
-    }
-  }
-  .hover\:bg-slate-700 {
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-slate-700);
-      }
-    }
-  }
-  .hover\:bg-slate-800 {
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-slate-800);
-      }
-    }
-  }
-  .hover\:bg-slate-900 {
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-slate-900);
-      }
-    }
-  }
-  .hover\:bg-teal-700 {
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-teal-700);
-      }
-    }
-  }
-  .hover\:text-white {
-    &:hover {
-      @media (hover: hover) {
-        color: var(--color-white);
-      }
-    }
-  }
-  .sm\:flex {
-    @media (width >= 40rem) {
-      display: flex;
-    }
-  }
-  .sm\:flex-wrap {
-    @media (width >= 40rem) {
-      flex-wrap: wrap;
-    }
-  }
-  .md\:col-span-2 {
-    @media (width >= 48rem) {
-      grid-column: span 2 / span 2;
-    }
-  }
-  .md\:w-96 {
-    @media (width >= 48rem) {
-      width: calc(var(--spacing) * 96);
-    }
-  }
-  .md\:grid-cols-2 {
-    @media (width >= 48rem) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  .md\:grid-cols-3 {
-    @media (width >= 48rem) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  .md\:grid-cols-4 {
-    @media (width >= 48rem) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-  .md\:grid-cols-5 {
-    @media (width >= 48rem) {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-  }
+  .visible { visibility: visible; }
+  .fixed { position: fixed; }
+  .sticky { position: sticky; }
+  .inset-0 { inset: calc(var(--spacing) * 0); }
+  .top-0 { top: calc(var(--spacing) * 0); }
+  .z-30 { z-index: 30; }
+  .z-50 { z-index: 50; }
+  .col-span-5 { grid-column: span 5 / span 5; }
+  .col-span-6 { grid-column: span 6 / span 6; }
+  .col-span-7 { grid-column: span 7 / span 7; }
+  .mx-auto { margin-inline: auto; }
+  .mt-0\.5 { margin-top: calc(var(--spacing) * 0.5); }
+  .mt-1 { margin-top: calc(var(--spacing) * 1); }
+  .mt-1\.5 { margin-top: calc(var(--spacing) * 1.5); }
+  .mt-2 { margin-top: calc(var(--spacing) * 2); }
+  .mt-3 { margin-top: calc(var(--spacing) * 3); }
+  .mt-4 { margin-top: calc(var(--spacing) * 4); }
+  .mt-5 { margin-top: calc(var(--spacing) * 5); }
+  .mt-auto { margin-top: auto; }
+  .mb-0\.5 { margin-bottom: calc(var(--spacing) * 0.5); }
+  .mb-1 { margin-bottom: calc(var(--spacing) * 1); }
+  .mb-1\.5 { margin-bottom: calc(var(--spacing) * 1.5); }
+  .mb-2 { margin-bottom: calc(var(--spacing) * 2); }
+  .mb-3 { margin-bottom: calc(var(--spacing) * 3); }
+  .mb-4 { margin-bottom: calc(var(--spacing) * 4); }
+  .ml-0\.5 { margin-left: calc(var(--spacing) * 0.5); }
+  .ml-2 { margin-left: calc(var(--spacing) * 2); }
+  .block { display: block; }
+  .flex { display: flex; }
+  .grid { display: grid; }
+  .hidden { display: none; }
+  .table { display: table; }
+  .table-cell { display: table-cell; }
+  .h-4 { height: calc(var(--spacing) * 4); }
+  .h-10 { height: calc(var(--spacing) * 10); }
+  .h-12 { height: calc(var(--spacing) * 12); }
+  .h-16 { height: calc(var(--spacing) * 16); }
+  .h-60 { height: calc(var(--spacing) * 60); }
+  .h-fit { height: fit-content; }
+  .max-h-\[450px\] { max-height: 450px; }
+  .w-4 { width: calc(var(--spacing) * 4); }
+  .w-7 { width: calc(var(--spacing) * 7); }
+  .w-10 { width: calc(var(--spacing) * 10); }
+  .w-14 { width: calc(var(--spacing) * 14); }
+  .w-16 { width: calc(var(--spacing) * 16); }
+  .w-18 { width: calc(var(--spacing) * 18); }
+  .w-20 { width: calc(var(--spacing) * 20); }
+  .w-22 { width: calc(var(--spacing) * 22); }
+  .w-24 { width: calc(var(--spacing) * 24); }
+  .w-28 { width: calc(var(--spacing) * 28); }
+  .w-32 { width: calc(var(--spacing) * 32); }
+  .w-36 { width: calc(var(--spacing) * 36); }
+  .w-48 { width: calc(var(--spacing) * 48); }
+  .w-auto { width: auto; }
+  .w-full { width: 100%; }
+  .max-w-2xl { max-width: var(--container-2xl); }
+  .max-w-4xl { max-width: var(--container-4xl); }
+  .max-w-7xl { max-width: var(--container-7xl); }
+  .max-w-md { max-width: var(--container-md); }
+  .flex-shrink-0 { flex-shrink: 0; }
+  .border-collapse { border-collapse: collapse; }
+  .cursor-pointer { cursor: pointer; }
+  .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .flex-col { flex-direction: column; }
+  .flex-wrap { flex-wrap: wrap; }
+  .items-center { align-items: center; }
+  .items-end { align-items: flex-end; }
+  .items-start { align-items: flex-start; }
+  .items-stretch { align-items: stretch; }
+  .justify-between { justify-content: space-between; }
+  .justify-center { justify-content: center; }
+  .justify-end { justify-content: flex-end; }
+  .gap-1 { gap: calc(var(--spacing) * 1); }
+  .gap-1\.5 { gap: calc(var(--spacing) * 1.5); }
+  .gap-2 { gap: calc(var(--spacing) * 2); }
+  .gap-2\.5 { gap: calc(var(--spacing) * 2.5); }
+  .gap-3 { gap: calc(var(--spacing) * 3); }
+  .gap-4 { gap: calc(var(--spacing) * 4); }
+  .space-y-1 { :where(& > :not(:last-child)) { --tw-space-y-reverse: 0; margin-block-start: calc(calc(var(--spacing) * 1) * var(--tw-space-y-reverse)); margin-block-end: calc(calc(var(--spacing) * 1) * calc(1 - var(--tw-space-y-reverse))); } }
+  .space-y-1\.5 { :where(& > :not(:last-child)) { --tw-space-y-reverse: 0; margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse)); margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse))); } }
+  .space-y-2 { :where(& > :not(:last-child)) { --tw-space-y-reverse: 0; margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse)); margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse))); } }
+  .space-y-2\.5 { :where(& > :not(:last-child)) { --tw-space-y-reverse: 0; margin-block-start: calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse)); margin-block-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse))); } }
+  .space-y-3 { :where(& > :not(:last-child)) { --tw-space-y-reverse: 0; margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse)); margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse))); } }
+  .space-y-4 { :where(& > :not(:last-child)) { --tw-space-y-reverse: 0; margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse)); margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse))); } }
+  .gap-x-2 { column-gap: calc(var(--spacing) * 2); }
+  .space-x-1 { :where(& > :not(:last-child)) { --tw-space-x-reverse: 0; margin-inline-start: calc(calc(var(--spacing) * 1) * var(--tw-space-x-reverse)); margin-inline-end: calc(calc(var(--spacing) * 1) * calc(1 - var(--tw-space-x-reverse))); } }
+  .space-x-2 { :where(& > :not(:last-child)) { --tw-space-x-reverse: 0; margin-inline-start: calc(calc(var(--spacing) * 2) * var(--tw-space-x-reverse)); margin-inline-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-x-reverse))); } }
+  .space-x-3 { :where(& > :not(:last-child)) { --tw-space-x-reverse: 0; margin-inline-start: calc(calc(var(--spacing) * 3) * var(--tw-space-x-reverse)); margin-inline-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-x-reverse))); } }
+  .gap-y-0\.5 { row-gap: calc(var(--spacing) * 0.5); }
+  .divide-y { :where(& > :not(:last-child)) { --tw-divide-y-reverse: 0; border-bottom-style: var(--tw-border-style); border-top-style: var(--tw-border-style); border-top-width: calc(1px * var(--tw-divide-y-reverse)); border-bottom-width: calc(1px * calc(1 - var(--tw-divide-y-reverse))); } }
+  .overflow-x-auto { overflow-x: auto; }
+  .overflow-y-auto { overflow-y: auto; }
+  .rounded { border-radius: 0.25rem; }
+  .rounded-2xl { border-radius: var(--radius-2xl); }
+  .rounded-full { border-radius: calc(infinity * 1px); }
+  .rounded-lg { border-radius: var(--radius-lg); }
+  .rounded-xl { border-radius: var(--radius-xl); }
+  .border { border-style: var(--tw-border-style); border-width: 1px; }
+  .border-2 { border-style: var(--tw-border-style); border-width: 2px; }
+  .border-x { border-inline-style: var(--tw-border-style); border-inline-width: 1px; }
+  .border-t { border-top-style: var(--tw-border-style); border-top-width: 1px; }
+  .border-b { border-bottom-style: var(--tw-border-style); border-bottom-width: 1px; }
+  .border-b-2 { border-bottom-style: var(--tw-border-style); border-bottom-width: 2px; }
+  .border-l { border-left-style: var(--tw-border-style); border-left-width: 1px; }
+  .border-dashed { --tw-border-style: dashed; border-style: dashed; }
+  .border-amber-200 { border-color: var(--color-amber-200); }
+  .border-amber-300 { border-color: var(--color-amber-300); }
+  .border-amber-400 { border-color: var(--color-amber-400); }
+  .border-blue-200 { border-color: var(--color-blue-200); }
+  .border-blue-400 { border-color: var(--color-blue-400); }
+  .border-blue-500 { border-color: var(--color-blue-500); }
+  .border-blue-600 { border-color: var(--color-blue-600); }
+  .border-emerald-200 { border-color: var(--color-emerald-200); }
+  .border-emerald-300 { border-color: var(--color-emerald-300); }
+  .border-emerald-400 { border-color: var(--color-emerald-400); }
+  .border-emerald-500 { border-color: var(--color-emerald-500); }
+  .border-indigo-200 { border-color: var(--color-indigo-200); }
+  .border-purple-500 { border-color: var(--color-purple-500); }
+  .border-purple-600 { border-color: var(--color-purple-600); }
+  .border-rose-200 { border-color: var(--color-rose-200); }
+  .border-rose-300 { border-color: var(--color-rose-300); }
+  .border-slate-200 { border-color: var(--color-slate-200); }
+  .border-slate-300 { border-color: var(--color-slate-300); }
+  .border-slate-400 { border-color: var(--color-slate-400); }
+  .border-slate-600 { border-color: var(--color-slate-600); }
+  .border-slate-700 { border-color: var(--color-slate-700); }
+  .border-transparent { border-color: transparent; }
+  .bg-amber-50 { background-color: var(--color-amber-50); }
+  .bg-amber-100 { background-color: var(--color-amber-100); }
+  .bg-amber-200\/80 { background-color: rgba(254, 230, 133, 0.8); }
+  .bg-amber-500 { background-color: var(--color-amber-500); }
+  .bg-amber-600 { background-color: var(--color-amber-600); }
+  .bg-blue-50 { background-color: var(--color-blue-50); }
+  .bg-blue-100 { background-color: var(--color-blue-100); }
+  .bg-blue-600 { background-color: var(--color-blue-600); }
+  .bg-emerald-50 { background-color: var(--color-emerald-50); }
+  .bg-emerald-50\/40 { background-color: rgba(236, 253, 245, 0.4); }
+  .bg-emerald-100 { background-color: var(--color-emerald-100); }
+  .bg-emerald-500\/20 { background-color: rgba(0, 188, 125, 0.2); }
+  .bg-emerald-600 { background-color: var(--color-emerald-600); }
+  .bg-indigo-50 { background-color: var(--color-indigo-50); }
+  .bg-indigo-100 { background-color: var(--color-indigo-100); }
+  .bg-indigo-700 { background-color: var(--color-indigo-700); }
+  .bg-purple-50\/40 { background-color: rgba(250, 245, 255, 0.4); }
+  .bg-purple-100 { background-color: var(--color-purple-100); }
+  .bg-purple-700 { background-color: var(--color-purple-700); }
+  .bg-red-100 { background-color: var(--color-red-100); }
+  .bg-rose-50 { background-color: var(--color-rose-50); }
+  .bg-rose-50\/70 { background-color: rgba(255, 241, 242, 0.7); }
+  .bg-rose-100 { background-color: var(--color-rose-100); }
+  .bg-rose-600 { background-color: var(--color-rose-600); }
+  .bg-slate-50 { background-color: var(--color-slate-50); }
+  .bg-slate-100 { background-color: var(--color-slate-100); }
+  .bg-slate-200 { background-color: var(--color-slate-200); }
+  .bg-slate-800 { background-color: var(--color-slate-800); }
+  .bg-slate-900 { background-color: var(--color-slate-900); }
+  .bg-slate-900\/80 { background-color: rgba(15, 23, 43, 0.8); }
+  .bg-slate-900\/85 { background-color: rgba(15, 23, 43, 0.85); }
+  .bg-teal-100 { background-color: var(--color-teal-100); }
+  .bg-teal-600 { background-color: var(--color-teal-600); }
+  .bg-white { background-color: var(--color-white); }
+  .object-contain { object-fit: contain; }
+  .p-0\.5 { padding: calc(var(--spacing) * 0.5); }
+  .p-1 { padding: calc(var(--spacing) * 1); }
+  .p-1\.5 { padding: calc(var(--spacing) * 1.5); }
+  .p-2 { padding: calc(var(--spacing) * 2); }
+  .p-2\.5 { padding: calc(var(--spacing) * 2.5); }
+  .p-3 { padding: calc(var(--spacing) * 3); }
+  .p-3\.5 { padding: calc(var(--spacing) * 3.5); }
+  .p-4 { padding: calc(var(--spacing) * 4); }
+  .p-5 { padding: calc(var(--spacing) * 5); }
+  .p-6 { padding: calc(var(--spacing) * 6); }
+  .px-1 { padding-inline: calc(var(--spacing) * 1); }
+  .px-1\.5 { padding-inline: calc(var(--spacing) * 1.5); }
+  .px-2 { padding-inline: calc(var(--spacing) * 2); }
+  .px-2\.5 { padding-inline: calc(var(--spacing) * 2.5); }
+  .px-3 { padding-inline: calc(var(--spacing) * 3); }
+  .px-3\.5 { padding-inline: calc(var(--spacing) * 3.5); }
+  .px-4 { padding-inline: calc(var(--spacing) * 4); }
+  .px-6 { padding-inline: calc(var(--spacing) * 6); }
+  .py-0\.5 { padding-block: calc(var(--spacing) * 0.5); }
+  .py-1 { padding-block: calc(var(--spacing) * 1); }
+  .py-1\.5 { padding-block: calc(var(--spacing) * 1.5); }
+  .py-2 { padding-block: calc(var(--spacing) * 2); }
+  .py-2\.5 { padding-block: calc(var(--spacing) * 2.5); }
+  .py-3 { padding-block: calc(var(--spacing) * 3); }
+  .pt-0\.5 { padding-top: calc(var(--spacing) * 0.5); }
+  .pt-1 { padding-top: calc(var(--spacing) * 1); }
+  .pt-2 { padding-top: calc(var(--spacing) * 2); }
+  .pt-4 { padding-top: calc(var(--spacing) * 4); }
+  .pr-2 { padding-right: calc(var(--spacing) * 2); }
+  .pb-0\.5 { padding-bottom: calc(var(--spacing) * 0.5); }
+  .pb-1 { padding-bottom: calc(var(--spacing) * 1); }
+  .pb-2 { padding-bottom: calc(var(--spacing) * 2); }
+  .pb-3 { padding-bottom: calc(var(--spacing) * 3); }
+  .pl-2 { padding-left: calc(var(--spacing) * 2); }
+  .text-center { text-align: center; }
+  .text-left { text-align: left; }
+  .text-right { text-align: right; }
+  .text-2xl { font-size: var(--text-2xl); line-height: var(--tw-leading, var(--text-2xl--line-height)); }
+  .text-base { font-size: var(--text-base); line-height: var(--tw-leading, var(--text-base--line-height)); }
+  .text-lg { font-size: var(--text-lg); line-height: var(--tw-leading, var(--text-lg--line-height)); }
+  .text-sm { font-size: var(--text-sm); line-height: var(--tw-leading, var(--text-sm--line-height)); }
+  .text-xl { font-size: var(--text-xl); line-height: var(--tw-leading, var(--text-xl--line-height)); }
+  .text-xs { font-size: var(--text-xs); line-height: var(--tw-leading, var(--text-xs--line-height)); }
+  .text-\[7\.5px\] { font-size: 7.5px; }
+  .text-\[8\.5px\] { font-size: 8.5px; }
+  .text-\[9\.5px\] { font-size: 9.5px; }
+  .text-\[9px\] { font-size: 9px; }
+  .text-\[10px\] { font-size: 10px; }
+  .text-\[11px\] { font-size: 11px; }
+  .leading-none { --tw-leading: 1; line-height: 1; }
+  .leading-snug { --tw-leading: var(--leading-snug); line-height: var(--leading-snug); }
+  .leading-tight { --tw-leading: var(--leading-tight); line-height: var(--leading-tight); }
+  .font-bold { --tw-font-weight: var(--font-weight-bold); font-weight: var(--font-weight-bold); }
+  .font-extrabold { --tw-font-weight: var(--font-weight-extrabold); font-weight: var(--font-weight-extrabold); }
+  .font-medium { --tw-font-weight: var(--font-weight-medium); font-weight: var(--font-weight-medium); }
+  .font-normal { --tw-font-weight: var(--font-weight-normal); font-weight: var(--font-weight-normal); }
+  .font-semibold { --tw-font-weight: var(--font-weight-semibold); font-weight: var(--font-weight-semibold); }
+  .tracking-tight { --tw-tracking: var(--tracking-tight); letter-spacing: var(--tracking-tight); }
+  .tracking-wide { --tw-tracking: var(--tracking-wide); letter-spacing: var(--tracking-wide); }
+  .tracking-wider { --tw-tracking: var(--tracking-wider); letter-spacing: var(--tracking-wider); }
+  .whitespace-nowrap { white-space: nowrap; }
+  .text-amber-800 { color: var(--color-amber-800); }
+  .text-amber-900 { color: var(--color-amber-900); }
+  .text-blue-700 { color: var(--color-blue-700); }
+  .text-blue-800 { color: var(--color-blue-800); }
+  .text-blue-900 { color: var(--color-blue-900); }
+  .text-blue-950 { color: var(--color-blue-950); }
+  .text-emerald-300 { color: var(--color-emerald-300); }
+  .text-emerald-600 { color: var(--color-emerald-600); }
+  .text-emerald-700 { color: var(--color-emerald-700); }
+  .text-emerald-800 { color: var(--color-emerald-800); }
+  .text-emerald-900 { color: var(--color-emerald-900); }
+  .text-emerald-950 { color: var(--color-emerald-950); }
+  .text-indigo-700 { color: var(--color-indigo-700); }
+  .text-indigo-800 { color: var(--color-indigo-800); }
+  .text-indigo-900 { color: var(--color-indigo-900); }
+  .text-indigo-950 { color: var(--color-indigo-950); }
+  .text-purple-800 { color: var(--color-purple-800); }
+  .text-purple-900 { color: var(--color-purple-900); }
+  .text-red-500 { color: var(--color-red-500); }
+  .text-red-600 { color: var(--color-red-600); }
+  .text-red-800 { color: var(--color-red-800); }
+  .text-rose-600 { color: var(--color-rose-600); }
+  .text-rose-700 { color: var(--color-rose-700); }
+  .text-rose-800 { color: var(--color-rose-800); }
+  .text-rose-950 { color: var(--color-rose-950); }
+  .text-slate-300 { color: var(--color-slate-300); }
+  .text-slate-400 { color: var(--color-slate-400); }
+  .text-slate-500 { color: var(--color-slate-500); }
+  .text-slate-600 { color: var(--color-slate-600); }
+  .text-slate-700 { color: var(--color-slate-700); }
+  .text-slate-800 { color: var(--color-slate-800); }
+  .text-slate-900 { color: var(--color-slate-900); }
+  .text-teal-700 { color: var(--color-teal-700); }
+  .text-teal-800 { color: var(--color-teal-800); }
+  .text-white { color: var(--color-white); }
+  .uppercase { text-transform: uppercase; }
+  .tabular-nums { --tw-numeric-spacing: tabular-nums; font-variant-numeric: var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,); }
+  .accent-emerald-600 { accent-color: var(--color-emerald-600); }
+  .shadow { --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)); box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
+  .shadow-2xl { --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25)); box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
+  .shadow-md { --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1)); box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
+  .shadow-sm { --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)); box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
+  .transition { transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, visibility, content-visibility, overlay, pointer-events; transition-timing-function: var(--tw-ease, var(--default-transition-timing-function)); transition-duration: var(--tw-duration, var(--default-transition-duration)); }
+  .hover\:bg-amber-100:hover { @media (hover: hover) { background-color: var(--color-amber-100); } }
+  .hover\:bg-amber-600:hover { @media (hover: hover) { background-color: var(--color-amber-600); } }
+  .hover\:bg-blue-50:hover { @media (hover: hover) { background-color: var(--color-blue-50); } }
+  .hover\:bg-blue-100:hover { @media (hover: hover) { background-color: var(--color-blue-100); } }
+  .hover\:bg-blue-700:hover { @media (hover: hover) { background-color: var(--color-blue-700); } }
+  .hover\:bg-emerald-100:hover { @media (hover: hover) { background-color: var(--color-emerald-100); } }
+  .hover\:bg-emerald-700:hover { @media (hover: hover) { background-color: var(--color-emerald-700); } }
+  .hover\:bg-rose-100:hover { @media (hover: hover) { background-color: var(--color-rose-100); } }
+  .hover\:bg-rose-700:hover { @media (hover: hover) { background-color: var(--color-rose-700); } }
+  .hover\:bg-slate-50:hover { @media (hover: hover) { background-color: var(--color-slate-50); } }
+  .hover\:bg-slate-300:hover { @media (hover: hover) { background-color: var(--color-slate-300); } }
+  .hover\:bg-slate-700:hover { @media (hover: hover) { background-color: var(--color-slate-700); } }
+  .hover\:bg-slate-800:hover { @media (hover: hover) { background-color: var(--color-slate-800); } }
+  .hover\:bg-slate-900:hover { @media (hover: hover) { background-color: var(--color-slate-900); } }
+  .hover\:bg-teal-700:hover { @media (hover: hover) { background-color: var(--color-teal-700); } }
+  .hover\:text-white:hover { @media (hover: hover) { color: var(--color-white); } }
+  .sm\:flex { @media (width >= 40rem) { display: flex; } }
+  .sm\:flex-wrap { @media (width >= 40rem) { flex-wrap: wrap; } }
+  .md\:col-span-2 { @media (width >= 48rem) { grid-column: span 2 / span 2; } }
+  .md\:w-96 { @media (width >= 48rem) { width: calc(var(--spacing) * 96); } }
+  .md\:grid-cols-2 { @media (width >= 48rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .md\:grid-cols-3 { @media (width >= 48rem) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .md\:grid-cols-4 { @media (width >= 48rem) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .md\:grid-cols-5 { @media (width >= 48rem) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 }
-@property --tw-space-y-reverse {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0;
-}
-@property --tw-space-x-reverse {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0;
-}
-@property --tw-divide-y-reverse {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0;
-}
-@property --tw-border-style {
-  syntax: "*";
-  inherits: false;
-  initial-value: solid;
-}
-@property --tw-leading {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-font-weight {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-tracking {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-ordinal {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-slashed-zero {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-numeric-figure {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-numeric-spacing {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-numeric-fraction {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-shadow {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0 0 #0000;
-}
-@property --tw-shadow-color {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-shadow-alpha {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 100%;
-}
-@property --tw-inset-shadow {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0 0 #0000;
-}
-@property --tw-inset-shadow-color {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-inset-shadow-alpha {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 100%;
-}
-@property --tw-ring-color {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-ring-shadow {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0 0 #0000;
-}
-@property --tw-inset-ring-color {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-inset-ring-shadow {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0 0 #0000;
-}
-@property --tw-ring-inset {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-ring-offset-width {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-@property --tw-ring-offset-color {
-  syntax: "*";
-  inherits: false;
-  initial-value: #fff;
-}
-@property --tw-ring-offset-shadow {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0 0 #0000;
-}
+@property --tw-space-y-reverse { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-space-x-reverse { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-divide-y-reverse { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-border-style { syntax: "*"; inherits: false; initial-value: solid; }
+@property --tw-leading { syntax: "*"; inherits: false; }
+@property --tw-font-weight { syntax: "*"; inherits: false; }
+@property --tw-tracking { syntax: "*"; inherits: false; }
+@property --tw-ordinal { syntax: "*"; inherits: false; }
+@property --tw-slashed-zero { syntax: "*"; inherits: false; }
+@property --tw-numeric-figure { syntax: "*"; inherits: false; }
+@property --tw-numeric-spacing { syntax: "*"; inherits: false; }
+@property --tw-numeric-fraction { syntax: "*"; inherits: false; }
+@property --tw-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+@property --tw-shadow-color { syntax: "*"; inherits: false; }
+@property --tw-shadow-alpha { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+@property --tw-inset-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+@property --tw-inset-shadow-color { syntax: "*"; inherits: false; }
+@property --tw-inset-shadow-alpha { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+@property --tw-ring-color { syntax: "*"; inherits: false; }
+@property --tw-ring-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+@property --tw-inset-ring-color { syntax: "*"; inherits: false; }
+@property --tw-inset-ring-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+@property --tw-ring-inset { syntax: "*"; inherits: false; }
+@property --tw-ring-offset-width { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --tw-ring-offset-color { syntax: "*"; inherits: false; initial-value: #fff; }
+@property --tw-ring-offset-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
-    *, ::before, ::after, ::backdrop {
+    *, ::after, ::before, ::backdrop {
       --tw-space-y-reverse: 0;
       --tw-space-x-reverse: 0;
       --tw-divide-y-reverse: 0;
@@ -1443,7 +616,7 @@
 }
 
 .hidden{display:none!important} #navLogoImg{height:40px;width:auto;max-width:150px;object-fit:contain} #pInvoiceLogo{height:48px;width:auto;max-width:120px;object-fit:contain} #pPaymentQr{width:64px;height:64px;object-fit:contain} .a5-landscape,.a4-portrait{box-sizing:border-box} @media print{#printArea{box-shadow:none}}
-</style>
+  </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js"></script>
@@ -1492,7 +665,7 @@
   </div>
 </div>
 
-<!-- TOP NAVBAR -->
+<!-- TOP NAVBAR (UNTOUCHED STRUCTURE & LABELS) -->
 <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
   <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
     <div class="flex items-center gap-3">
@@ -1564,7 +737,6 @@
         <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-lg">↓</div>
       </div>
 
-      <!-- NEW: BANK / UPI & CASH COLLECTION BREAKDOWN CARD -->
       <div class="bg-white p-5 rounded-xl shadow-sm border border-blue-200">
         <div class="text-xs font-bold text-slate-500 uppercase">Collection Mode Breakdown</div>
         <div class="mt-2 space-y-1.5 text-sm">
@@ -1684,24 +856,21 @@
         </div>
       </div>
 
-      <!-- LOGISTICS PROVIDER (BB OPS INTERNAL ONLY — HIDDEN ON CUSTOMER INVOICE) + AWB / DESTINATION / MODE / PIECES -->
-      <div id="logisticsFieldsBox" class="hidden grid md:grid-cols-5 gap-3 mb-4 bg-amber-50 p-3.5 rounded-lg border border-amber-300">
+      <!-- LOGISTICS BAR: Provider (INDIA POST, SHREE MARUTI, DELHIVERY, BB INTERNATIONAL) + Destination + Mode of Transport (Pieces removed; AWB moved to each line item) -->
+      <div id="logisticsFieldsBox" class="hidden grid md:grid-cols-3 gap-3 mb-4 bg-amber-50 p-3.5 rounded-lg border border-amber-300">
         <div>
           <label class="block text-xs font-bold text-amber-900 mb-1">Provider (BB OPS Internal)</label>
           <select id="invProviderSelect" onchange="onProviderChange()" class="w-full border border-amber-400 rounded-lg px-3 py-2 text-sm font-bold bg-white">
             <option value="">-- Select Provider --</option>
             <option value="INDIA POST">INDIA POST</option>
+            <option value="SHREE MARUTI">SHREE MARUTI</option>
             <option value="DELHIVERY">DELHIVERY</option>
-            <option value="BB LOGISTIC">BB LOGISTIC</option>
+            <option value="BB INTERNATIONAL">BB INTERNATIONAL</option>
           </select>
         </div>
         <div>
-          <label class="block text-xs font-bold text-amber-900 mb-1">AWB / Docket Number *</label>
-          <input type="text" id="invAwbNo" oninput="lookupBbOpsBookingForProvider()" placeholder="e.g. SM123456789" class="w-full border border-amber-400 rounded-lg px-3 py-2 text-sm font-bold uppercase bg-white" />
-        </div>
-        <div>
           <label class="block text-xs font-bold text-amber-900 mb-1">Destination *</label>
-          <input type="text" id="invDest" placeholder="e.g. Kochi / Dubai / UK" class="w-full border border-amber-400 rounded-lg px-3 py-2 text-sm bg-white" />
+          <input type="text" id="invDest" oninput="updateStatementDestinationMirror()" placeholder="e.g. Kochi / Dubai / UK" class="w-full border border-amber-400 rounded-lg px-3 py-2 text-sm bg-white" />
         </div>
         <div>
           <label class="block text-xs font-bold text-amber-900 mb-1">Mode of Transport *</label>
@@ -1709,28 +878,15 @@
             <option value="Surface">Surface</option>
             <option value="Air">Air</option>
             <option value="Express">Express</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-amber-900 mb-1">Pieces (1 - 10) *</label>
-          <select id="invPieces" class="w-full border border-amber-400 rounded-lg px-3 py-2 text-sm font-bold bg-white">
-            <option value="1">1 Piece</option>
-            <option value="2">2 Pieces</option>
-            <option value="3">3 Pieces</option>
-            <option value="4">4 Pieces</option>
-            <option value="5">5 Pieces</option>
-            <option value="6">6 Pieces</option>
-            <option value="7">7 Pieces</option>
-            <option value="8">8 Pieces</option>
-            <option value="9">9 Pieces</option>
-            <option value="10">10 Pieces</option>
+            <option value="Premium">Premium</option>
+            <option value="Fast Track">Fast Track</option>
           </select>
         </div>
       </div>
 
       <!-- LINE ITEMS TABLE -->
       <div class="overflow-x-auto mb-4">
-        <div class="text-[11px] text-blue-700 font-semibold mb-1.5">💡 Select <strong>Without GST / With GST (Excl / Incl)</strong> and <strong>GST % (0, 5, 12, 18)</strong>. Even on "Without GST" items, choosing 5/12/18% adds GST to the final price.</div>
+        <div class="text-[11px] text-blue-700 font-semibold mb-1.5">💡 Select <strong>Without GST / With GST (Excl / Incl)</strong> and <strong>GST % (0, 5, 12, 18)</strong>. Even on "Without GST" items, choosing 5/12/18% adds GST to the final price. In Logistics, enter individual <strong>AWB No</strong> per row for multiple parcels.</div>
         <table class="w-full text-left border-collapse text-sm">
           <thead id="invItemsThead"></thead>
           <tbody id="invoiceRows"></tbody>
@@ -1918,7 +1074,7 @@
     </div>
   </section>
 
-  <!-- TAB 5: PAY-IN & PAY-OUT -->
+  <!-- TAB 5: PAY-IN & PAY-OUT (WITH PURCHASE & COMPANY EXPENSES OPTIONS) -->
   <section id="cashTab" class="tab-content hidden space-y-4">
     <div class="grid md:grid-cols-4 gap-3">
       <div class="bg-indigo-50 border border-indigo-200 p-4 rounded-xl">
@@ -1937,29 +1093,42 @@
         <div class="text-[11px] text-blue-700 mt-0.5">Bank/UPI + Cash Combined</div>
       </div>
       <div class="bg-rose-50 border border-rose-200 p-4 rounded-xl">
-        <div class="text-xs font-bold text-rose-700 uppercase">⬆️ Total Pay-Out (Expenses)</div>
+        <div class="text-xs font-bold text-rose-700 uppercase">⬆️ Total Pay-Out / Purchase / Exp</div>
         <div class="text-xl font-extrabold text-rose-950 mt-1 num-col">₹<span id="sumOutCard">0.00</span></div>
-        <div class="text-[11px] text-rose-700 mt-0.5">All Division Pay-Outs</div>
+        <div class="text-[11px] text-rose-700 mt-0.5">Pay-Out + Purchase + Company Expenses</div>
       </div>
     </div>
 
     <div class="grid md:grid-cols-3 gap-4">
       <div class="bg-white p-5 rounded-xl shadow-sm border h-fit">
-        <h3 class="font-bold text-base mb-3">Record Pay-In / Pay-Out</h3>
+        <h3 class="font-bold text-base mb-3">Record Pay-In / Pay-Out / Purchase / Expense</h3>
         <div class="space-y-3 text-sm">
-          <select id="txType" class="w-full border rounded-lg px-3 py-2 font-bold">
+          <select id="txType" onchange="handleTxTypeChange()" class="w-full border rounded-lg px-3 py-2 font-bold">
             <option value="PAY_IN">⬇️ PAY-IN (Payment Received from Customer)</option>
-            <option value="PAY_OUT">⬆️ PAY-OUT (Expense / Supplier Payment)</option>
+            <option value="PAY_OUT">⬆️ PAY-OUT (Supplier Payment / General Out)</option>
+            <option value="PURCHASE">🛒 PURCHASE (Stock / Material / Sticker Purchase)</option>
+            <option value="COMPANY_EXPENSE">🏢 COMPANY EXPENSES (Vyapar Expense Entry)</option>
           </select>
           <input type="date" id="txDate" class="w-full border rounded-lg px-3 py-2" />
-          <select id="txParty" class="w-full border rounded-lg px-3 py-2"><option value="">-- Select Party --</option></select>
-          <input type="number" id="txAmount" placeholder="Amount (₹) *" class="w-full border rounded-lg px-3 py-2 font-bold" />
+          <select id="txParty" class="w-full border rounded-lg px-3 py-2"><option value="">-- Select Party / Supplier --</option></select>
+          <div id="txExpenseCatBox" class="hidden grid grid-cols-2 gap-2">
+            <select id="txExpenseCategory" class="w-full border rounded-lg px-2.5 py-2 text-xs font-bold bg-slate-50">
+              <option value="Office / Rent">Office / Rent</option>
+              <option value="Electricity / WiFi">Electricity / WiFi</option>
+              <option value="Fuel / Travel">Fuel / Travel</option>
+              <option value="Staff / Wages">Staff / Wages</option>
+              <option value="Printing / Logistics Exp">Printing / Logistics Exp</option>
+              <option value="Other Expense">Other Expense</option>
+            </select>
+            <input type="text" id="txBillRef" placeholder="Bill / Voucher No." class="w-full border rounded-lg px-2.5 py-2 text-xs" />
+          </div>
+          <input type="number" step="0.01" id="txAmount" placeholder="Amount (₹) *" class="w-full border rounded-lg px-3 py-2 font-bold" />
           <select id="txMode" class="w-full border rounded-lg px-3 py-2 font-semibold">
             <option value="UPI / Mswipe QR">UPI / Mswipe QR</option>
             <option value="Bank Transfer">Bank Transfer</option>
             <option value="Cash">Cash</option>
           </select>
-          <input type="text" id="txNote" placeholder="Notes (e.g. Bill Balance Received)" class="w-full border rounded-lg px-3 py-2" />
+          <input type="text" id="txNote" placeholder="Notes (e.g. Bill Balance / Purchase / Expense)" class="w-full border rounded-lg px-3 py-2" />
           <button onclick="addTransaction(true)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-lg">📲 Save & Send Receipt on WhatsApp</button>
           <button onclick="addTransaction(false)" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-semibold py-2 rounded-lg text-xs">Save Entry Only</button>
         </div>
@@ -1967,11 +1136,11 @@
 
       <div class="md:col-span-2 bg-white p-5 rounded-xl shadow-sm border">
         <div class="flex flex-wrap justify-between items-center mb-3 gap-2">
-          <h3 class="font-bold text-base">Daybook / Pay-In & Pay-Out (<span class="divText">PRINTING</span>)</h3>
+          <h3 class="font-bold text-base">Daybook / Pay-In, Pay-Out, Purchase & Company Expenses (<span class="divText">PRINTING</span>)</h3>
           <div class="text-xs space-x-3 font-bold num-col">
             <span class="text-indigo-700">Bank/UPI: ₹<span id="sumBankUpiDiv">0</span></span>
             <span class="text-emerald-700">Cash: ₹<span id="sumCashDiv">0</span></span>
-            <span class="text-red-600">Out: ₹<span id="sumOut">0</span></span>
+            <span class="text-red-600">Out/Exp/Pur: ₹<span id="sumOut">0</span></span>
           </div>
         </div>
         <div class="overflow-x-auto">
@@ -1980,11 +1149,11 @@
               <tr class="bg-slate-100 text-xs">
                 <th class="p-2.5">Date</th>
                 <th class="p-2.5">Type</th>
-                <th class="p-2.5">Party / Note</th>
+                <th class="p-2.5">Party / Category / Note</th>
                 <th class="p-2.5">Payment Mode</th>
                 <th class="p-2.5 text-right">Bank / UPI (₹)</th>
                 <th class="p-2.5 text-right">Cash (₹)</th>
-                <th class="p-2.5 text-right">Pay-Out (₹)</th>
+                <th class="p-2.5 text-right">Out / Pur / Exp (₹)</th>
                 <th class="p-2.5 text-center">WA</th>
               </tr>
             </thead>
@@ -2153,7 +1322,7 @@
             <div><strong>AWB No:</strong> <span id="pAwb"></span></div>
             <div><strong>Destination:</strong> <span id="pDest"></span></div>
             <div><strong>Mode:</strong> <span id="pMode"></span></div>
-            <div><strong>Pieces:</strong> <span id="pPiecesWt"></span></div>
+            <div><strong>Provider:</strong> <span id="pProviderDisp"></span></div>
           </div>
           <div class="text-right text-[9px] text-blue-800 font-bold mt-auto" id="pTrackUrlBanner">https://blueinblack.in</div>
         </div>
@@ -2164,11 +1333,11 @@
         <tbody id="pItemsBody"></tbody>
       </table>
 
-      <!-- PROPERLY ALIGNED SUMMARY BAR -->
-      <div id="pSummaryStrip" class="border-x border-b border-slate-400 bg-slate-50 px-2.5 py-1.5 text-[9.5px] grid grid-cols-2 sm:flex sm:flex-wrap justify-between items-center gap-2 font-bold">
-        <div>Sub Total: <span class="font-extrabold">₹<span id="pSub">0.00</span></span></div>
+      <!-- PROFESSIONAL LANDSCAPE TAXABLE SUB TOTAL & SUMMARY STRIP -->
+      <div id="pSummaryStrip" class="border-x border-b border-slate-400 bg-slate-50 px-3 py-1.5 text-[9.5px] flex flex-wrap justify-between items-center gap-2 font-bold">
+        <div class="bg-white border border-slate-300 px-2 py-0.5 rounded text-slate-800">Taxable Sub Total: <span class="font-extrabold">₹<span id="pSub">0.00</span></span></div>
         <div id="pDiscBadge" class="hidden text-amber-800">Discount: -₹<span id="pDisc">0.00</span></div>
-        <div class="text-[11px] font-extrabold text-slate-900 bg-amber-200/80 px-2 py-0.5 rounded border border-amber-400">Total: ₹<span id="pGrand">0.00</span></div>
+        <div class="text-[11px] font-extrabold text-slate-900 bg-amber-200/80 px-2.5 py-0.5 rounded border border-amber-400">Grand Total: ₹<span id="pGrand">0.00</span></div>
         <div class="text-emerald-800">Received: ₹<span id="pRec">0.00</span></div>
         <div>Balance: ₹<span id="pBal">0.00</span></div>
         <div id="pPrevBalWrap" class="hidden text-slate-600">Previous Bal: ₹<span id="pPrevBal">0.00</span></div>
@@ -2227,6 +1396,7 @@
   const BACKUP_SNOOZE_KEY = "bib_billing_backup_snooze";
   const BACKUP_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000;
   const BB_OPS_ONLINE_AWB_KEY = "bib_bb_ops_online_awb_v1";
+  const STICKER_STOCK_KEYS = ["bib_sticker_stock_v1", "bib_bb_ops_sticker_stock_v1", "bib_sgss_sticker_stock_v1"];
 
   const DEFAULT_BANK = {
     bankName: "KERALA GRAMIN BANK, PATHANAMTHITTA",
@@ -2263,7 +1433,46 @@
   document.getElementById("gstMonth").value = today.slice(0, 7);
   document.getElementById("stmtMonth").value = today.slice(0, 7);
 
-  // BB OPS Provider Lookup (Internal only; never printed on customer invoice)
+  function updateStatementDestinationMirror() {
+    // Keeps destination ready for statement and invoice without adding extra sticker footers
+  }
+
+  // Keep sticker auto-deduct active when billing, without appending extra sticker detail lines
+  function applyStickerAutoDeduction(inv, deltaSign = -1) {
+    if (!inv || inv.division !== "LOGISTICS" || inv.docType === "PROFORMA" || inv.cancelled) return;
+    const awbs = (inv.items || []).map(it => (it.awbNo || "").trim()).filter(Boolean);
+    const count = awbs.length || 1;
+    STICKER_STOCK_KEYS.forEach(key => {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          let rem = count;
+          parsed.forEach(st => {
+            if (rem <= 0 || typeof st !== "object" || st === null) return;
+            const cur = Number(st.stock ?? st.qty ?? st.remaining ?? 0);
+            if (!isNaN(cur)) {
+              const nextVal = Math.max(0, cur + (deltaSign * rem));
+              if ("stock" in st) st.stock = nextVal;
+              else if ("qty" in st) st.qty = nextVal;
+              else if ("remaining" in st) st.remaining = nextVal;
+              rem = 0;
+            }
+          });
+          localStorage.setItem(key, JSON.stringify(parsed));
+        } else if (parsed && typeof parsed === "object") {
+          const prov = (inv.provider || "").toUpperCase();
+          const targetKey = Object.keys(parsed).find(k => prov && k.toUpperCase().includes(prov));
+          if (targetKey && typeof parsed[targetKey] === "number") {
+            parsed[targetKey] = Math.max(0, parsed[targetKey] + (deltaSign * count));
+            localStorage.setItem(key, JSON.stringify(parsed));
+          }
+        }
+      } catch (_) {}
+    });
+  }
+
   function getBbOpsBookingRecords() {
     try {
       const online = JSON.parse(localStorage.getItem(BB_OPS_ONLINE_AWB_KEY) || "[]");
@@ -2273,21 +1482,19 @@
     }
   }
 
-  function applyBbOpsRecordToForm(rec) {
+  function applyBbOpsRecordToForm(rec, targetRow = null) {
     if (!rec) return;
-    const awbInput = document.getElementById("invAwbNo");
     const destInput = document.getElementById("invDest");
     const partyInput = document.getElementById("invPartyName");
     const phoneInput = document.getElementById("invPartyPhone");
-    const piecesSelect = document.getElementById("invPieces");
 
-    if (awbInput && rec.awb) awbInput.value = String(rec.awb).toUpperCase();
     if (destInput && rec.to && !destInput.value.trim()) destInput.value = rec.to;
     if (partyInput && rec.receiver && rec.receiver !== "Receiver" && !partyInput.value.trim()) partyInput.value = rec.receiver;
     if (phoneInput && rec.contact && rec.contact !== "-" && !phoneInput.value.trim()) phoneInput.value = rec.contact;
-    if (piecesSelect && rec.qty) {
-      const qNum = String(parseInt(rec.qty, 10) || 1);
-      if ([...piecesSelect.options].some(o => o.value === qNum)) piecesSelect.value = qNum;
+
+    if (targetRow && rec.awb) {
+      const awbEl = targetRow.querySelector(".i-awb");
+      if (awbEl && !awbEl.value.trim()) awbEl.value = String(rec.awb).toUpperCase();
     }
     updateLivePrevBalance();
   }
@@ -2299,19 +1506,22 @@
     const matched = records.find(r => {
       const s = `${r.partner || ""} ${r.serviceLabel || ""}`.toUpperCase();
       if (prov === "INDIA POST") return s.includes("INDIA POST") || s.includes("IP");
+      if (prov === "SHREE MARUTI") return s.includes("MARUTI") || s.includes("SMIL");
       if (prov === "DELHIVERY") return s.includes("DELHIVERY") || s.includes("DLV");
-      if (prov === "BB LOGISTIC") return s.includes("BB") || s.includes("LOGISTIC") || s.includes("AIR") || s.includes("DAAKIA");
+      if (prov === "BB INTERNATIONAL") return s.includes("BB") || s.includes("INTL") || s.includes("LOGISTIC") || s.includes("AIR");
       return false;
     });
-    if (matched) applyBbOpsRecordToForm(matched);
+    const firstRow = document.querySelector("#invoiceRows tr");
+    if (matched) applyBbOpsRecordToForm(matched, firstRow);
   }
 
-  function lookupBbOpsBookingForProvider() {
-    const awbVal = (document.getElementById("invAwbNo")?.value || "").trim().toLowerCase();
+  function lookupRowAwbBooking(inputEl) {
+    const awbVal = (inputEl?.value || "").trim().toLowerCase();
     if (!awbVal) return;
+    inputEl.value = inputEl.value.toUpperCase();
     const records = getBbOpsBookingRecords();
     const rec = records.find(r => String(r.awb || "").trim().toLowerCase() === awbVal);
-    if (rec) applyBbOpsRecordToForm(rec);
+    if (rec) applyBbOpsRecordToForm(rec, inputEl.closest("tr"));
   }
 
   function checkBackupReminder() {
@@ -2382,9 +1592,7 @@
         const remote = await res.json();
         if (remote && remote.data) backupObj = remote;
       }
-    } catch (e) {
-      // Fallback to in-memory/local db if offline
-    }
+    } catch (e) {}
 
     if (format === "csv") {
       const dataNode = backupObj.data || db;
@@ -2393,11 +1601,14 @@
             Date: inv.date,
             DocType: inv.docType,
             Number: inv.invNo,
+            Status: inv.cancelled ? "CANCELLED" : "ACTIVE",
             Division: inv.division,
             Category: inv.b2Type,
             Customer: inv.partyName,
             Phone: inv.partyPhone,
             GSTIN: inv.partyGst,
+            Destination: inv.dest || "",
+            AWBs: (inv.items || []).map(x => x.awbNo).filter(Boolean).join(" / "),
             SubTotal: inv.subTotal,
             CGST: inv.cgst,
             SGST: inv.sgst,
@@ -2405,8 +1616,7 @@
             Discount: inv.discount,
             GrandTotal: inv.grandTotal,
             Received: inv.received,
-            PayMode: inv.payMode,
-            AWB: inv.awbNo || ""
+            PayMode: inv.payMode
           }))
         : (Array.isArray(dataNode.items) ? dataNode.items : [{}]);
 
@@ -2456,12 +1666,12 @@
 
   function getNextInvoiceNumber(docType) {
     if (docType === "PROFORMA") {
-      const usedNums = db.invoices.filter(i => i.docType === "PROFORMA").map(i => parseInt(String(i.invNo).replace(PRO_PREFIX, ""), 10)).filter(n => !isNaN(n));
+      const usedNums = db.invoices.filter(i => i.docType === "PROFORMA" && !i.cancelled).map(i => parseInt(String(i.invNo).replace(PRO_PREFIX, ""), 10)).filter(n => !isNaN(n));
       let next = 1;
       while (usedNums.includes(next)) next++;
       return PRO_PREFIX + String(next).padStart(3, "0");
     } else {
-      const usedNums = db.invoices.filter(i => i.docType !== "PROFORMA").map(i => parseInt(String(i.invNo).replace(INV_PREFIX, ""), 10)).filter(n => !isNaN(n));
+      const usedNums = db.invoices.filter(i => i.docType !== "PROFORMA" && !i.cancelled).map(i => parseInt(String(i.invNo).replace(INV_PREFIX, ""), 10)).filter(n => !isNaN(n));
       let next = START_INV_NUMBER;
       while (usedNums.includes(next)) next++;
       return INV_PREFIX + next;
@@ -2607,6 +1817,12 @@
     return digits.length === 10 ? "91" + digits : digits;
   }
 
+  function getInvoiceAwbs(inv) {
+    const rowAwbs = (inv.items || []).map(it => (it.awbNo || "").trim()).filter(Boolean);
+    if (rowAwbs.length) return rowAwbs;
+    return inv.awbNo ? [inv.awbNo.trim()] : [];
+  }
+
   function buildTrackUrl(awb) {
     const clean = encodeURIComponent(String(awb || "").trim());
     return clean ? `https://blueinblack.in/track.html?awb=${clean}` : "https://blueinblack.in/track.html";
@@ -2614,7 +1830,7 @@
 
   function getPartyPreviousBalance(partyName, excludeInvId = null) {
     if (!partyName || partyName.toLowerCase() === "walk-in customer") return 0;
-    const pastInvoices = db.invoices.filter(inv => inv.docType !== "PROFORMA" && inv.id !== excludeInvId && inv.partyName.toLowerCase() === partyName.toLowerCase());
+    const pastInvoices = db.invoices.filter(inv => inv.docType !== "PROFORMA" && !inv.cancelled && inv.id !== excludeInvId && inv.partyName.toLowerCase() === partyName.toLowerCase());
     const billed = pastInvoices.reduce((s, x) => s + x.grandTotal, 0);
     const invPaid = pastInvoices.reduce((s, x) => s + x.received, 0);
     const extraPayIn = db.transactions.filter(t => t.type === "PAY_IN" && (t.party || "").toLowerCase() === partyName.toLowerCase()).reduce((s, x) => s + x.amount, 0);
@@ -2625,7 +1841,7 @@
     const isPro = inv.docType === "PROFORMA";
     const hasTax = inv.items.some(it => (it.gst || 0) > 0);
     const docLabel = isPro ? "Proforma Invoice" : (hasTax ? "Tax Invoice" : "Sale Invoice");
-    const thisBillBal = Math.max(0, inv.grandTotal - inv.received);
+    const thisBillBal = inv.cancelled ? 0 : Math.max(0, inv.grandTotal - inv.received);
     const prevBal = inv.prevBalance || 0;
     const totalNetDue = prevBal + thisBillBal;
 
@@ -2633,13 +1849,13 @@
       "Greetings from BLUEIN BLACK™",
       "We are pleased to have you as a valuable customer. Please find the details of your transaction.",
       "",
-      `${docLabel}: ${inv.invNo}`,
+      `${docLabel}: ${inv.invNo}${inv.cancelled ? " (CANCELLED)" : ""}`,
       `Date: ${inv.date}`,
       `Customer: ${inv.partyName}`,
       `Invoice Amount: ₹${inv.grandTotal.toFixed(2)}`
     ];
 
-    if (!isPro) {
+    if (!isPro && !inv.cancelled) {
       lines.push(`Received: ₹${inv.received.toFixed(2)}`);
       lines.push(`Balance: ₹${thisBillBal.toFixed(2)}`);
       if (inv.custType === "CREDIT" || prevBal > 0) {
@@ -2649,10 +1865,11 @@
     }
 
     if (inv.division === "LOGISTICS") {
+      const awbList = getInvoiceAwbs(inv);
       lines.push("");
-      if (inv.awbNo) lines.push(`AWB No: ${inv.awbNo} (${inv.pieces || 1} Pcs)`);
+      if (awbList.length) lines.push(`AWB No(s): ${awbList.join(", ")}`);
       if (inv.dest) lines.push(`Destination: ${inv.dest}`);
-      lines.push(`Track Shipment: ${buildTrackUrl(inv.awbNo)}`);
+      lines.push(`Track Shipment: ${buildTrackUrl(awbList[0] || "")}`);
     } else {
       lines.push("");
       lines.push(`Website: https://blueinblack.in`);
@@ -2783,9 +2000,9 @@
   function renderItemsTableHeader() {
     const thead = document.getElementById("invItemsThead");
     if (currentDivision === "LOGISTICS") {
-      thead.innerHTML = `<tr class="bg-slate-800 text-white text-xs"><th class="p-2 w-7">#</th><th class="p-2">Courier / Service</th><th class="p-2 w-18">HSN</th><th class="p-2 w-24">DOX/NON</th><th class="p-2 w-18">Weight</th><th class="p-2 w-20">Unit</th><th class="p-2 w-22">Rate (₹)</th><th class="p-2 w-28">Tax Type</th><th class="p-2 w-20">GST %</th><th class="p-2 w-24 text-right">Amount</th><th class="p-2 w-7"></th></tr>`;
+      thead.innerHTML = `<tr class="bg-slate-800 text-white text-xs"><th class="p-2 w-7">#</th><th class="p-2">Courier / Service</th><th class="p-2 w-28">AWB No</th><th class="p-2 w-16">HSN</th><th class="p-2 w-24">DOX/NON</th><th class="p-2 w-16">Weight</th><th class="p-2 w-20">Unit</th><th class="p-2 w-20">Rate (₹)</th><th class="p-2 w-28">Tax Type</th><th class="p-2 w-18">GST %</th><th class="p-2 w-28 text-right">Amount</th><th class="p-2 w-8 text-center"></th></tr>`;
     } else {
-      thead.innerHTML = `<tr class="bg-slate-800 text-white text-xs"><th class="p-2 w-7">#</th><th class="p-2">Item / Printing Description</th><th class="p-2 w-18">HSN</th><th class="p-2 w-18">Qty</th><th class="p-2 w-20">Unit</th><th class="p-2 w-24">Rate (₹)</th><th class="p-2 w-28">Tax Type</th><th class="p-2 w-20">GST %</th><th class="p-2 w-24 text-right">Amount</th><th class="p-2 w-7"></th></tr>`;
+      thead.innerHTML = `<tr class="bg-slate-800 text-white text-xs"><th class="p-2 w-7">#</th><th class="p-2">Item / Printing Description</th><th class="p-2 w-18">HSN</th><th class="p-2 w-18">Qty</th><th class="p-2 w-20">Unit</th><th class="p-2 w-24">Rate (₹)</th><th class="p-2 w-28">Tax Type</th><th class="p-2 w-20">GST %</th><th class="p-2 w-28 text-right">Amount</th><th class="p-2 w-8 text-center"></th></tr>`;
     }
   }
 
@@ -2837,7 +2054,7 @@
     let bankUpiTotal = 0;
     let cashTotal = 0;
 
-    db.invoices.filter(i => i.docType !== "PROFORMA").forEach(inv => {
+    db.invoices.filter(i => i.docType !== "PROFORMA" && !i.cancelled).forEach(inv => {
       const rec = inv.received || 0;
       if (rec > 0) {
         if (inv.payMode === "PAID_CASH") cashTotal += rec;
@@ -2854,10 +2071,14 @@
     return { bankUpiTotal, cashTotal };
   }
 
+  function isOutflowTx(tx) {
+    return tx.type === "PAY_OUT" || tx.type === "PURCHASE" || tx.type === "COMPANY_EXPENSE";
+  }
+
   function renderDashboard() {
     const period = document.getElementById("dashPeriod").value;
     const curMonth = today.slice(0, 7);
-    const taxInvoices = db.invoices.filter(i => i.docType !== "PROFORMA");
+    const taxInvoices = db.invoices.filter(i => i.docType !== "PROFORMA" && !i.cancelled);
 
     const totalBilledAll = taxInvoices.reduce((s, x) => s + x.grandTotal, 0);
     const totalInvPaidAll = taxInvoices.reduce((s, x) => s + x.received, 0);
@@ -2872,7 +2093,7 @@
     document.getElementById("dashReceivable").innerText = totalReceivable.toLocaleString("en-IN");
     document.getElementById("dashRecParties").innerText = recPartiesSet.size;
 
-    const totalPayOut = db.transactions.filter(t => t.type === "PAY_OUT").reduce((s, x) => s + x.amount, 0);
+    const totalPayOut = db.transactions.filter(isOutflowTx).reduce((s, x) => s + x.amount, 0);
     document.getElementById("dashPayable").innerText = totalPayOut.toLocaleString("en-IN");
 
     const filteredSales = period === "MONTH" ? taxInvoices.filter(i => i.date.startsWith(curMonth)) : taxInvoices;
@@ -2993,7 +2214,7 @@
   }
 
   function getPartyFinancials(partyName) {
-    const pInvoices = db.invoices.filter(inv => inv.docType !== "PROFORMA" && inv.partyName.toLowerCase() === partyName.toLowerCase());
+    const pInvoices = db.invoices.filter(inv => inv.docType !== "PROFORMA" && !inv.cancelled && inv.partyName.toLowerCase() === partyName.toLowerCase());
     const billed = pInvoices.reduce((s, x) => s + x.grandTotal, 0);
     const invPaid = pInvoices.reduce((s, x) => s + x.received, 0);
     const extraPayIn = db.transactions.filter(t => t.type === "PAY_IN" && (t.party || "").toLowerCase() === partyName.toLowerCase()).reduce((s, x) => s + x.amount, 0);
@@ -3021,8 +2242,8 @@
   function refreshDropdowns() {
     const partyOpts = `<option value="">-- Choose Saved Party --</option>` + db.parties.map(p => `<option value="${p.id}">${p.name} ${p.gst ? '(B2B)' : ''}</option>`).join("");
     document.getElementById("invPartySelect").innerHTML = partyOpts;
-    
-    const nameOpts = `<option value="">-- Select Party --</option>` + db.parties.map(p => `<option value="${p.name}">${p.name}</option>`).join("");
+
+    const nameOpts = `<option value="">-- Select Party / Supplier --</option>` + db.parties.map(p => `<option value="${p.name}">${p.name}</option>`).join("");
     document.getElementById("txParty").innerHTML = nameOpts;
     document.getElementById("stmtPartySelect").innerHTML = nameOpts;
 
@@ -3055,6 +2276,7 @@
     openCustomerStatementPdf();
   }
 
+  // Party Statement with AWB + GST + Destination
   function openCustomerStatementPdf() {
     const partyName = document.getElementById("stmtPartySelect").value;
     if (!partyName) return alert("Please select a Customer / Party first");
@@ -3067,15 +2289,35 @@
     sheet.classList.add("a4-portrait");
 
     let ledgerEntries = [];
-    db.invoices.filter(i => i.docType !== "PROFORMA" && i.partyName.toLowerCase() === partyName.toLowerCase()).forEach(inv => {
+    db.invoices.filter(i => i.docType !== "PROFORMA" && !i.cancelled && i.partyName.toLowerCase() === partyName.toLowerCase()).forEach(inv => {
       if (rangeMode === "ALL" || inv.date.startsWith(monthFilter)) {
         const itemSummary = inv.items.map(it => it.name).join(", ");
-        ledgerEntries.push({ date: inv.date, particulars: `${inv.invNo} (${itemSummary})`, billed: inv.grandTotal, paid: inv.received });
+        const awbList = getInvoiceAwbs(inv);
+        const awbText = awbList.length ? awbList.join(", ") : "-";
+        const gstText = inv.partyGst || (inv.items.some(it => (it.gst || 0) > 0) ? `${inv.items.find(it => (it.gst || 0) > 0).gst}% GST` : "-");
+        const destText = inv.dest || inv.partyAddr || "-";
+        ledgerEntries.push({
+          date: inv.date,
+          particulars: `${inv.invNo} (${itemSummary})`,
+          awb: awbText,
+          gst: gstText,
+          dest: destText,
+          billed: inv.grandTotal,
+          paid: inv.received
+        });
       }
     });
     db.transactions.filter(t => t.type === "PAY_IN" && (t.party || "").toLowerCase() === partyName.toLowerCase()).forEach(tx => {
       if (rangeMode === "ALL" || tx.date.startsWith(monthFilter)) {
-        ledgerEntries.push({ date: tx.date, particulars: `Payment Received (${tx.mode}${tx.note ? ' - ' + tx.note : ''})`, billed: 0, paid: tx.amount });
+        ledgerEntries.push({
+          date: tx.date,
+          particulars: `Payment Received (${tx.mode}${tx.note ? ' - ' + tx.note : ''})`,
+          awb: "-",
+          gst: partyObj.gst || "-",
+          dest: "-",
+          billed: 0,
+          paid: tx.amount
+        });
       }
     });
     ledgerEntries.sort((a, b) => a.date.localeCompare(b.date));
@@ -3099,15 +2341,15 @@
     document.getElementById("pPrevBalWrap").classList.add("hidden");
     document.getElementById("pCurrDueWrap").classList.add("hidden");
 
-    document.getElementById("pTableHead").innerHTML = `<tr class="bg-slate-900 text-white"><th class="border border-slate-400 p-2 w-10 text-center">Sl No</th><th class="border border-slate-400 p-2 w-24 text-left">Date</th><th class="border border-slate-400 p-2 text-left">Particulars / Bill Details</th><th class="border border-slate-400 p-2 w-24 text-right">Billed (₹)</th><th class="border border-slate-400 p-2 w-24 text-right">Paid (₹)</th><th class="border border-slate-400 p-2 w-24 text-right">Balance (₹)</th></tr>`;
+    document.getElementById("pTableHead").innerHTML = `<tr class="bg-slate-900 text-white"><th class="border border-slate-400 p-1.5 w-8 text-center">Sl</th><th class="border border-slate-400 p-1.5 w-20 text-left">Date</th><th class="border border-slate-400 p-1.5 text-left">Particulars / Bill</th><th class="border border-slate-400 p-1.5 w-24 text-left">AWB</th><th class="border border-slate-400 p-1.5 w-24 text-left">GST</th><th class="border border-slate-400 p-1.5 w-24 text-left">Destination</th><th class="border border-slate-400 p-1.5 w-20 text-right">Billed (₹)</th><th class="border border-slate-400 p-1.5 w-20 text-right">Paid (₹)</th><th class="border border-slate-400 p-1.5 w-22 text-right">Balance (₹)</th></tr>`;
 
     let runningBal = 0, sumBilled = 0, sumPaid = 0;
     document.getElementById("pItemsBody").innerHTML = ledgerEntries.map((row, idx) => {
       runningBal += (row.billed - row.paid);
       sumBilled += row.billed;
       sumPaid += row.paid;
-      return `<tr><td class="border border-slate-400 p-2 text-center font-bold">${idx + 1}</td><td class="border border-slate-400 p-2">${row.date}</td><td class="border border-slate-400 p-2 font-medium">${row.particulars}</td><td class="border border-slate-400 p-2 text-right">${row.billed > 0 ? row.billed.toFixed(2) : '-'}</td><td class="border border-slate-400 p-2 text-right text-emerald-700 font-semibold">${row.paid > 0 ? row.paid.toFixed(2) : '-'}</td><td class="border border-slate-400 p-2 text-right font-bold">${runningBal.toFixed(2)}</td></tr>`;
-    }).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-500">No transactions found.</td></tr>`;
+      return `<tr><td class="border border-slate-400 p-1.5 text-center font-bold">${idx + 1}</td><td class="border border-slate-400 p-1.5">${row.date}</td><td class="border border-slate-400 p-1.5 font-medium">${row.particulars}</td><td class="border border-slate-400 p-1.5 font-semibold text-amber-900">${row.awb}</td><td class="border border-slate-400 p-1.5">${row.gst}</td><td class="border border-slate-400 p-1.5">${row.dest}</td><td class="border border-slate-400 p-1.5 text-right">${row.billed > 0 ? row.billed.toFixed(2) : '-'}</td><td class="border border-slate-400 p-1.5 text-right text-emerald-700 font-semibold">${row.paid > 0 ? row.paid.toFixed(2) : '-'}</td><td class="border border-slate-400 p-1.5 text-right font-bold">${runningBal.toFixed(2)}</td></tr>`;
+    }).join("") || `<tr><td colspan="9" class="p-4 text-center text-slate-500">No transactions found.</td></tr>`;
 
     document.getElementById("pSub").innerText = sumBilled.toFixed(2);
     document.getElementById("pGrand").innerText = sumBilled.toFixed(2);
@@ -3174,12 +2416,16 @@
       : (waNum ? `https://api.whatsapp.com/send?phone=${waNum}&text=${msg}` : `https://api.whatsapp.com/send?text=${msg}`);
   }
 
+  // Waste / Recycle bin SVG icon
+  const WASTE_BIN_ICON = `<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>`;
+
   function addInvoiceRow(item = {}) {
     const tbody = document.getElementById("invoiceRows");
     const tr = document.createElement("tr");
     tr.className = "border-b";
 
     const name = item.name || "";
+    const awbNo = item.awbNo || "";
     const hsn = item.hsn || "";
     const qty = item.qty || 1;
     const rate = item.rate || 0;
@@ -3187,6 +2433,7 @@
     const gst = item.gst !== undefined ? item.gst : 0;
     const dType = item.dType || "DOX";
     const unit = item.unit || (currentDivision === "LOGISTICS" ? "Kg" : "Pcs");
+    const initAmt = item.total !== undefined ? Number(item.total).toFixed(2) : "0.00";
 
     const taxSelectHtml = `<select class="w-full border rounded px-1 py-1 i-taxmode text-xs font-semibold" onchange="isManualGrandOverride=false; recalcTotals()"><option value="WITHOUT" ${taxMode==='WITHOUT'?'selected':''}>Without GST</option><option value="EXCLUDED" ${taxMode==='EXCLUDED'?'selected':''}>With GST (Excl)</option><option value="INCLUDED" ${taxMode==='INCLUDED'?'selected':''}>With GST (Incl)</option></select>`;
     const gstSelectHtml = `<select class="w-full border rounded px-1 py-1 i-gst font-bold" onchange="isManualGrandOverride=false; recalcTotals()"><option value="0" ${gst==0?'selected':''}>0%</option><option value="5" ${gst==5?'selected':''}>5%</option><option value="12" ${gst==12?'selected':''}>12%</option><option value="18" ${gst==18?'selected':''}>18%</option></select>`;
@@ -3205,66 +2452,80 @@
       <option value="Trip" ${unit==='Trip'?'selected':''}>Trip</option>
     `;
 
+    const delBtnHtml = `<button type="button" title="Delete Row" onclick="this.closest('tr').remove(); isManualGrandOverride=false; recalcTotals();" class="text-slate-500 hover:text-red-600 p-1 rounded">${WASTE_BIN_ICON}</button>`;
+
     if (currentDivision === "LOGISTICS") {
-      tr.innerHTML = `<td class="p-1.5 text-center row-idx"></td><td class="p-1.5"><input type="text" list="itemSuggestionsList" oninput="autoFillItemFromInput(this)" onchange="autoFillItemFromInput(this)" class="w-full border rounded px-2 py-1 i-name" value="${name}" placeholder="Type BB..." /></td><td class="p-1.5"><input type="text" class="w-full border rounded px-1.5 py-1 i-hsn" value="${hsn}" /></td><td class="p-1.5"><select class="w-full border rounded px-1 py-1 i-dtype font-semibold"><option value="DOX" ${dType==='DOX'?'selected':''}>DOX</option><option value="NON-DOX" ${dType==='NON-DOX'?'selected':''}>NON-DOX</option></select></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-qty num-col" value="${qty}" oninput="isManualGrandOverride=false; recalcTotals()" /></td><td class="p-1.5"><select class="w-full border rounded px-1 py-1 i-unit">${unitOptions}</select></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-rate num-col" value="${rate}" oninput="isManualGrandOverride=false; recalcTotals()" /></td><td class="p-1.5">${taxSelectHtml}</td><td class="p-1.5">${gstSelectHtml}</td><td class="p-1.5 text-right font-bold i-total num-col">0.00</td><td class="p-1.5 text-center"><button onclick="this.closest('tr').remove(); isManualGrandOverride=false; recalcTotals();" class="text-red-500 font-bold">×</button></td>`;
+      tr.innerHTML = `<td class="p-1.5 text-center row-idx"></td><td class="p-1.5"><input type="text" list="itemSuggestionsList" oninput="autoFillItemFromInput(this)" onchange="autoFillItemFromInput(this)" class="w-full border rounded px-2 py-1 i-name" value="${name}" placeholder="Type BB..." /></td><td class="p-1.5"><input type="text" oninput="lookupRowAwbBooking(this)" class="w-full border border-amber-300 rounded px-1.5 py-1 i-awb uppercase font-semibold text-xs" value="${awbNo}" placeholder="AWB No" /></td><td class="p-1.5"><input type="text" class="w-full border rounded px-1.5 py-1 i-hsn" value="${hsn}" /></td><td class="p-1.5"><select class="w-full border rounded px-1 py-1 i-dtype font-semibold"><option value="DOX" ${dType==='DOX'?'selected':''}>DOX</option><option value="NON-DOX" ${dType==='NON-DOX'?'selected':''}>NON-DOX</option></select></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-qty num-col" value="${qty}" oninput="isManualGrandOverride=false; recalcTotals()" /></td><td class="p-1.5"><select class="w-full border rounded px-1 py-1 i-unit">${unitOptions}</select></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-rate num-col" value="${rate}" oninput="isManualGrandOverride=false; recalcTotals()" /></td><td class="p-1.5">${taxSelectHtml}</td><td class="p-1.5">${gstSelectHtml}</td><td class="p-1.5 text-right"><input type="number" step="0.01" class="w-24 border border-slate-300 rounded px-1.5 py-1 text-right font-bold i-total num-col bg-white" value="${initAmt}" oninput="onRowAmountEdit(this)" /></td><td class="p-1.5 text-center">${delBtnHtml}</td>`;
     } else {
-      tr.innerHTML = `<td class="p-1.5 text-center row-idx"></td><td class="p-1.5"><input type="text" list="itemSuggestionsList" oninput="autoFillItemFromInput(this)" onchange="autoFillItemFromInput(this)" class="w-full border rounded px-2 py-1 i-name" value="${name}" placeholder="Type BB..." /></td><td class="p-1.5"><input type="text" class="w-full border rounded px-1.5 py-1 i-hsn" value="${hsn}" /></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-qty num-col" value="${qty}" oninput="isManualGrandOverride=false; recalcTotals()" /></td><td class="p-1.5"><select class="w-full border rounded px-1 py-1 i-unit">${unitOptions}</select></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-rate num-col" value="${rate}" oninput="isManualGrandOverride=false; recalcTotals()" /></td><td class="p-1.5">${taxSelectHtml}</td><td class="p-1.5">${gstSelectHtml}</td><td class="p-1.5 text-right font-bold i-total num-col">0.00</td><td class="p-1.5 text-center"><button onclick="this.closest('tr').remove(); isManualGrandOverride=false; recalcTotals();" class="text-red-500 font-bold">×</button></td>`;
+      tr.innerHTML = `<td class="p-1.5 text-center row-idx"></td><td class="p-1.5"><input type="text" list="itemSuggestionsList" oninput="autoFillItemFromInput(this)" onchange="autoFillItemFromInput(this)" class="w-full border rounded px-2 py-1 i-name" value="${name}" placeholder="Type BB..." /></td><td class="p-1.5"><input type="text" class="w-full border rounded px-1.5 py-1 i-hsn" value="${hsn}" /></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-qty num-col" value="${qty}" oninput="isManualGrandOverride=false; recalcTotals()" /></td><td class="p-1.5"><select class="w-full border rounded px-1 py-1 i-unit">${unitOptions}</select></td><td class="p-1.5"><input type="number" step="0.01" class="w-full border rounded px-1.5 py-1 i-rate num-col" value="${rate}" oninput="isManualGrandOverride=false; recalcTotals()" /></td><td class="p-1.5">${taxSelectHtml}</td><td class="p-1.5">${gstSelectHtml}</td><td class="p-1.5 text-right"><input type="number" step="0.01" class="w-24 border border-slate-300 rounded px-1.5 py-1 text-right font-bold i-total num-col bg-white" value="${initAmt}" oninput="onRowAmountEdit(this)" /></td><td class="p-1.5 text-center">${delBtnHtml}</td>`;
     }
 
     tbody.appendChild(tr);
-    recalcTotals();
-  }
-
-  function autoFillItemFromInput(inputEl) {
-    const matched = db.items.find(i => i.division === currentDivision && i.name.toLowerCase() === inputEl.value.trim().toLowerCase());
-    if (matched) {
-      const tr = inputEl.closest("tr");
-      if (tr.querySelector(".i-hsn")) tr.querySelector(".i-hsn").value = matched.hsn || "";
-      tr.querySelector(".i-rate").value = matched.rate || 0;
-      tr.querySelector(".i-gst").value = matched.gst !== undefined ? matched.gst : 0;
-      if (matched.taxMode && tr.querySelector(".i-taxmode")) tr.querySelector(".i-taxmode").value = matched.taxMode;
-      if (matched.unit && tr.querySelector(".i-unit")) tr.querySelector(".i-unit").value = matched.unit;
-      if (matched.dType && tr.querySelector(".i-dtype")) tr.querySelector(".i-dtype").value = matched.dType;
-      isManualGrandOverride = false;
+    if (item.total !== undefined) {
+      const amtEl = tr.querySelector(".i-total");
+      amtEl.dataset.manual = "1";
+      recalcFromManualRows();
+    } else {
       recalcTotals();
     }
   }
 
-  function addSelectedItem(sel) {
-    const item = db.items.find(i => i.id == sel.value);
-    if (item) {
-      isManualGrandOverride = false;
-      addInvoiceRow(item);
+  function onRowAmountEdit(amtInput) {
+    const tr = amtInput.closest("tr");
+    amtInput.dataset.manual = "1";
+    const qty = parseFloat(tr.querySelector(".i-qty").value) || 1;
+    const rowAmt = parseFloat(amtInput.value) || 0;
+    const taxMode = tr.querySelector(".i-taxmode").value;
+    const gst = parseFloat(tr.querySelector(".i-gst").value) || 0;
+
+    let baseLine = rowAmt;
+    if (gst > 0 && taxMode !== "INCLUDED") {
+      baseLine = rowAmt / (1 + gst / 100);
     }
-    sel.value = "";
+    if (qty > 0) {
+      tr.querySelector(".i-rate").value = (baseLine / qty).toFixed(2);
+    }
+    isManualGrandOverride = false;
+    recalcFromManualRows();
   }
 
-  function recalcTotals() {
+  function recalcFromManualRows() {
     const stateMode = document.getElementById("invGstMode").value;
     let subTaxable = 0, totalTax = 0;
 
     document.querySelectorAll("#invoiceRows tr").forEach((tr, idx) => {
       tr.querySelector(".row-idx").innerText = idx + 1;
-      const qty = parseFloat(tr.querySelector(".i-qty").value) || 0;
-      const rate = parseFloat(tr.querySelector(".i-rate").value) || 0;
+      const amtEl = tr.querySelector(".i-total");
       const taxMode = tr.querySelector(".i-taxmode").value;
       const gst = parseFloat(tr.querySelector(".i-gst").value) || 0;
-      const grossLine = qty * rate;
 
-      let taxable = 0, tax = 0, rowTotal = 0;
-      if (gst === 0) {
-        taxable = grossLine; tax = 0; rowTotal = grossLine;
-      } else if (taxMode === "INCLUDED") {
-        taxable = grossLine / (1 + gst / 100); tax = grossLine - taxable; rowTotal = grossLine;
+      if (amtEl.dataset.manual === "1") {
+        const rowTotal = parseFloat(amtEl.value) || 0;
+        let taxable = rowTotal, tax = 0;
+        if (gst > 0) {
+          if (taxMode === "INCLUDED") { taxable = rowTotal / (1 + gst / 100); tax = rowTotal - taxable; }
+          else { taxable = rowTotal / (1 + gst / 100); tax = rowTotal - taxable; }
+        }
+        subTaxable += taxable;
+        totalTax += tax;
       } else {
-        taxable = grossLine; tax = taxable * (gst / 100); rowTotal = taxable + tax;
+        const qty = parseFloat(tr.querySelector(".i-qty").value) || 0;
+        const rate = parseFloat(tr.querySelector(".i-rate").value) || 0;
+        const grossLine = qty * rate;
+        let taxable = 0, tax = 0, rowTotal = 0;
+        if (gst === 0) { taxable = grossLine; tax = 0; rowTotal = grossLine; }
+        else if (taxMode === "INCLUDED") { taxable = grossLine / (1 + gst / 100); tax = grossLine - taxable; rowTotal = grossLine; }
+        else { taxable = grossLine; tax = taxable * (gst / 100); rowTotal = taxable + tax; }
+        subTaxable += taxable;
+        totalTax += tax;
+        amtEl.value = rowTotal.toFixed(2);
       }
-
-      subTaxable += taxable;
-      totalTax += tax;
-      tr.querySelector(".i-total").innerText = rowTotal.toFixed(2);
     });
 
+    applyComputedSummary(subTaxable, totalTax, stateMode);
+  }
+
+  function applyComputedSummary(subTaxable, totalTax, stateMode) {
     const disc = parseFloat(document.getElementById("invDiscount").value) || 0;
     const rawTotal = Math.max(0, subTaxable + totalTax - disc);
     const roundedTotal = Math.round(rawTotal);
@@ -3298,6 +2559,65 @@
     if (document.getElementById("invPaidCheck").checked) document.getElementById("invReceived").value = finalGrand.toFixed(2);
     else if (!editingInvoiceId) document.getElementById("invReceived").value = "0.00";
     updateLivePrevBalance();
+  }
+
+  function autoFillItemFromInput(inputEl) {
+    const matched = db.items.find(i => i.division === currentDivision && i.name.toLowerCase() === inputEl.value.trim().toLowerCase());
+    if (matched) {
+      const tr = inputEl.closest("tr");
+      if (tr.querySelector(".i-hsn")) tr.querySelector(".i-hsn").value = matched.hsn || "";
+      tr.querySelector(".i-rate").value = matched.rate || 0;
+      tr.querySelector(".i-gst").value = matched.gst !== undefined ? matched.gst : 0;
+      if (matched.taxMode && tr.querySelector(".i-taxmode")) tr.querySelector(".i-taxmode").value = matched.taxMode;
+      if (matched.unit && tr.querySelector(".i-unit")) tr.querySelector(".i-unit").value = matched.unit;
+      if (matched.dType && tr.querySelector(".i-dtype")) tr.querySelector(".i-dtype").value = matched.dType;
+      if (tr.querySelector(".i-total")) delete tr.querySelector(".i-total").dataset.manual;
+      isManualGrandOverride = false;
+      recalcTotals();
+    }
+  }
+
+  function addSelectedItem(sel) {
+    const item = db.items.find(i => i.id == sel.value);
+    if (item) {
+      isManualGrandOverride = false;
+      addInvoiceRow(item);
+    }
+    sel.value = "";
+  }
+
+  function recalcTotals() {
+    const anyManual = Array.from(document.querySelectorAll("#invoiceRows .i-total")).some(el => el.dataset.manual === "1");
+    if (anyManual) {
+      recalcFromManualRows();
+      return;
+    }
+    const stateMode = document.getElementById("invGstMode").value;
+    let subTaxable = 0, totalTax = 0;
+
+    document.querySelectorAll("#invoiceRows tr").forEach((tr, idx) => {
+      tr.querySelector(".row-idx").innerText = idx + 1;
+      const qty = parseFloat(tr.querySelector(".i-qty").value) || 0;
+      const rate = parseFloat(tr.querySelector(".i-rate").value) || 0;
+      const taxMode = tr.querySelector(".i-taxmode").value;
+      const gst = parseFloat(tr.querySelector(".i-gst").value) || 0;
+      const grossLine = qty * rate;
+
+      let taxable = 0, tax = 0, rowTotal = 0;
+      if (gst === 0) {
+        taxable = grossLine; tax = 0; rowTotal = grossLine;
+      } else if (taxMode === "INCLUDED") {
+        taxable = grossLine / (1 + gst / 100); tax = grossLine - taxable; rowTotal = grossLine;
+      } else {
+        taxable = grossLine; tax = taxable * (gst / 100); rowTotal = taxable + tax;
+      }
+
+      subTaxable += taxable;
+      totalTax += tax;
+      tr.querySelector(".i-total").value = rowTotal.toFixed(2);
+    });
+
+    applyComputedSummary(subTaxable, totalTax, stateMode);
   }
 
   function onManualGrandTotalChange() {
@@ -3343,7 +2663,8 @@
 
     document.querySelectorAll("#invoiceRows tr").forEach(tr => {
       const name = tr.querySelector(".i-name").value.trim();
-      if (name) {
+      const awbNo = tr.querySelector(".i-awb") ? tr.querySelector(".i-awb").value.trim().toUpperCase() : "";
+      if (name || awbNo) {
         const qty = parseFloat(tr.querySelector(".i-qty").value) || 0;
         const rate = parseFloat(tr.querySelector(".i-rate").value) || 0;
         const taxMode = tr.querySelector(".i-taxmode").value;
@@ -3357,9 +2678,18 @@
         }
 
         items.push({
-          name, hsn: tr.querySelector(".i-hsn").value.trim(), dType: tr.querySelector(".i-dtype") ? tr.querySelector(".i-dtype").value : "",
-          qty, unit: tr.querySelector(".i-unit") ? tr.querySelector(".i-unit").value : "Pcs", rate, taxMode, gst, taxable, taxAmt,
-          total: parseFloat(tr.querySelector(".i-total").innerText) || 0
+          name: name || (awbNo ? `Parcel (${awbNo})` : "Item"),
+          awbNo,
+          hsn: tr.querySelector(".i-hsn").value.trim(),
+          dType: tr.querySelector(".i-dtype") ? tr.querySelector(".i-dtype").value : "",
+          qty,
+          unit: tr.querySelector(".i-unit") ? tr.querySelector(".i-unit").value : "Pcs",
+          rate,
+          taxMode,
+          gst,
+          taxable,
+          taxAmt,
+          total: parseFloat(tr.querySelector(".i-total").value) || 0
         });
       }
     });
@@ -3380,26 +2710,51 @@
     const prevBalance = docType === "PROFORMA" ? 0 : getPartyPreviousBalance(partyName, editingInvoiceId);
 
     const effectivePayMode = (received > 0 || isPaidChecked) ? document.getElementById("invPayMode").value : "UNPAID / CREDIT";
+    const combinedAwbs = items.map(x => x.awbNo).filter(Boolean).join(", ");
 
     const inv = {
-      id: editingInvoiceId || Date.now(), docType, division: currentDivision, b2Type: partyGst ? "B2B" : b2Type, custType,
-      gstMode: hasTax ? stateMode : "NONE", invNo: document.getElementById("invNo").value.trim(), date: document.getElementById("invDate").value,
-      partyName, partyPhone: document.getElementById("invPartyPhone").value.trim(), partyGst, partyAddr: document.getElementById("invPartyAddr").value.trim(),
-      payMode: effectivePayMode, isPaidChecked: (received >= grandTotal && grandTotal > 0),
+      id: editingInvoiceId || Date.now(),
+      docType,
+      division: currentDivision,
+      b2Type: partyGst ? "B2B" : b2Type,
+      custType,
+      gstMode: hasTax ? stateMode : "NONE",
+      invNo: document.getElementById("invNo").value.trim(),
+      date: document.getElementById("invDate").value,
+      partyName,
+      partyPhone: document.getElementById("invPartyPhone").value.trim(),
+      partyGst,
+      partyAddr: document.getElementById("invPartyAddr").value.trim(),
+      payMode: effectivePayMode,
+      isPaidChecked: (received >= grandTotal && grandTotal > 0),
       provider: document.getElementById("invProviderSelect")?.value || "",
-      awbNo: document.getElementById("invAwbNo").value.trim().toUpperCase(), dest: document.getElementById("invDest").value.trim(),
-      transportMode: document.getElementById("invTransportMode").value, pieces: document.getElementById("invPieces").value,
-      items, subTotal, cgst, sgst, igst, discount, grandTotal, received, prevBalance
+      awbNo: combinedAwbs,
+      dest: document.getElementById("invDest").value.trim(),
+      transportMode: document.getElementById("invTransportMode").value,
+      items,
+      subTotal,
+      cgst,
+      sgst,
+      igst,
+      discount,
+      grandTotal,
+      received,
+      prevBalance,
+      cancelled: false
     };
 
     if (editingInvoiceId) {
       const idx = db.invoices.findIndex(x => x.id === editingInvoiceId);
-      if (idx !== -1) db.invoices[idx] = inv;
+      if (idx !== -1) {
+        inv.cancelled = !!db.invoices[idx].cancelled;
+        db.invoices[idx] = inv;
+      }
       editingInvoiceId = null;
       document.getElementById("editModeBadge").classList.add("hidden");
       document.getElementById("cancelEditBtn").classList.add("hidden");
     } else {
       db.invoices.unshift(inv);
+      applyStickerAutoDeduction(inv, -1);
     }
 
     saveDB();
@@ -3412,10 +2767,28 @@
     }
   }
 
+  function cancelInvoiceBill(id) {
+    const inv = db.invoices.find(x => x.id === id);
+    if (!inv) return;
+    if (inv.cancelled) {
+      if (!confirm(`Restore cancelled bill ${inv.invNo}?`)) return;
+      inv.cancelled = false;
+      applyStickerAutoDeduction(inv, -1);
+    } else {
+      if (!confirm(`Cancel bill ${inv.invNo} (${inv.partyName})? It will be marked CANCELLED and excluded from active sales/balance.`)) return;
+      if (!inv.cancelled) applyStickerAutoDeduction(inv, +1);
+      inv.cancelled = true;
+    }
+    saveDB();
+    renderInvoices();
+    renderParties();
+    renderDashboard();
+  }
+
   function deleteInvoice(id) {
     const inv = db.invoices.find(x => x.id === id);
     if (!inv) return;
-    if (!confirm(`Cancel & Delete ${inv.invNo} (${inv.partyName})? Its number ${inv.invNo} will be reused for the next bill.`)) return;
+    if (!confirm(`Delete ${inv.invNo} (${inv.partyName})? Its number ${inv.invNo} will be reused for the next bill.`)) return;
     db.invoices = db.invoices.filter(x => x.id !== id);
     saveDB();
     renderInvoices();
@@ -3447,9 +2820,7 @@
     document.getElementById("invPartyGst").value = "";
     document.getElementById("invPartyAddr").value = "";
     if (document.getElementById("invProviderSelect")) document.getElementById("invProviderSelect").value = "";
-    document.getElementById("invAwbNo").value = "";
     document.getElementById("invDest").value = "";
-    document.getElementById("invPieces").value = "1";
     document.getElementById("invDiscount").value = "0";
     document.getElementById("invDocType").value = "INVOICE";
     document.getElementById("invB2Type").value = "B2C";
@@ -3481,13 +2852,16 @@
     document.getElementById("invPartyGst").value = inv.partyGst;
     document.getElementById("invPartyAddr").value = inv.partyAddr;
     if (document.getElementById("invProviderSelect")) document.getElementById("invProviderSelect").value = inv.provider || "";
-    document.getElementById("invAwbNo").value = inv.awbNo || "";
     document.getElementById("invDest").value = inv.dest || "";
-    document.getElementById("invPieces").value = inv.pieces || "1";
+    if (inv.transportMode) document.getElementById("invTransportMode").value = inv.transportMode;
     document.getElementById("invDiscount").value = inv.discount || 0;
     if (inv.payMode && inv.payMode !== "UNPAID / CREDIT") document.getElementById("invPayMode").value = inv.payMode;
     document.getElementById("invoiceRows").innerHTML = "";
-    inv.items.forEach(it => addInvoiceRow(it));
+    inv.items.forEach((it, idx) => {
+      const rowObj = { ...it };
+      if (!rowObj.awbNo && idx === 0 && inv.awbNo) rowObj.awbNo = inv.awbNo;
+      addInvoiceRow(rowObj);
+    });
     recalcTotals();
     document.getElementById("grandTotalInput").value = inv.grandTotal.toFixed(2);
     onManualGrandTotalChange();
@@ -3545,7 +2919,7 @@
       document.getElementById("pSupply").innerText = inv.gstMode === "KERALA" ? "32-Kerala" : "Inter-State (IGST)";
     }
 
-    document.getElementById("pInvNo").innerText = inv.invNo;
+    document.getElementById("pInvNo").innerText = inv.invNo + (inv.cancelled ? " [CANCELLED]" : "");
     document.getElementById("pInvDate").innerText = inv.date;
     document.getElementById("pB2Badge").innerText = inv.partyGst ? "B2B" : (inv.b2Type || "B2C");
     document.getElementById("pToHeader").innerText = `Bill To (${inv.custType === "CREDIT" ? "Credit Account" : "Walk-in"}):`;
@@ -3556,17 +2930,18 @@
 
     const isPaid = inv.received >= inv.grandTotal && inv.grandTotal > 0;
     const modeDisplay = inv.payMode === "PAID_CASH" ? "Cash" : (inv.payMode === "PAID_UPI" ? "Bank / UPI" : "Credit");
-    document.getElementById("pPayModeLabel").innerText = inv.docType === "PROFORMA" ? "Proforma" : (isPaid || inv.received > 0 ? modeDisplay : (inv.custType === "CREDIT" ? "Credit" : "Unpaid"));
+    document.getElementById("pPayModeLabel").innerText = inv.cancelled ? "Cancelled" : (inv.docType === "PROFORMA" ? "Proforma" : (isPaid || inv.received > 0 ? modeDisplay : (inv.custType === "CREDIT" ? "Credit" : "Unpaid")));
 
-    const trackUrl = inv.division === "LOGISTICS" ? buildTrackUrl(inv.awbNo) : "https://blueinblack.in";
+    const awbList = getInvoiceAwbs(inv);
+    const trackUrl = inv.division === "LOGISTICS" ? buildTrackUrl(awbList[0] || "") : "https://blueinblack.in";
     document.getElementById("pTrackUrlBanner").innerText = inv.division === "LOGISTICS" ? `Track: ${trackUrl}` : "https://blueinblack.in";
 
     if (inv.division === "LOGISTICS") {
       document.getElementById("pLogisticsStrip").classList.remove("hidden");
-      document.getElementById("pAwb").innerText = inv.awbNo || "-";
+      document.getElementById("pAwb").innerText = awbList.length ? awbList.join(", ") : "-";
       document.getElementById("pDest").innerText = inv.dest || "-";
       document.getElementById("pMode").innerText = inv.transportMode || "Surface";
-      document.getElementById("pPiecesWt").innerText = `${inv.pieces || 1} Pcs`;
+      document.getElementById("pProviderDisp").innerText = inv.provider || "-";
       document.getElementById("pPrintingNoticeBox").classList.add("hidden");
     } else {
       document.getElementById("pLogisticsStrip").classList.add("hidden");
@@ -3574,16 +2949,17 @@
     }
 
     const hasAnyHsn = inv.items.some(it => (it.hsn || "").trim() !== "");
+    const hasAnyRowAwb = inv.items.some(it => (it.awbNo || "").trim() !== "");
 
     if (inv.division === "LOGISTICS") {
-      document.getElementById("pTableHead").innerHTML = `<tr class="bg-slate-100 text-slate-900 font-bold"><th class="border border-slate-400 px-1.5 py-1 w-7 text-center">#</th><th class="border border-slate-400 px-2 py-1 text-left">Item Name</th>${hasAnyHsn ? `<th class="border border-slate-400 px-1.5 py-1 w-14 text-center">HSN</th>` : ""}<th class="border border-slate-400 px-1.5 py-1 w-16 text-center">Type</th><th class="border border-slate-400 px-1.5 py-1 w-16 text-center">Weight</th><th class="border border-slate-400 px-2 py-1 w-20 text-right">Price/Unit</th>${hasTax ? `<th class="border border-slate-400 px-2 py-1 w-20 text-right">GST(₹)</th>` : ""}<th class="border border-slate-400 px-2 py-1 w-22 text-right">Amount(₹)</th></tr>`;
-      document.getElementById("pItemsBody").innerHTML = inv.items.map((it, idx) => `<tr><td class="border border-slate-400 px-1.5 py-1 text-center">${idx + 1}</td><td class="border border-slate-400 px-2 py-1 font-semibold">${it.name}</td>${hasAnyHsn ? `<td class="border border-slate-400 px-1.5 py-1 text-center">${it.hsn || ""}</td>` : ""}<td class="border border-slate-400 px-1.5 py-1 text-center font-bold">${it.dType || "DOX"}</td><td class="border border-slate-400 px-1.5 py-1 text-center">${it.qty} ${it.unit || "Kg"}</td><td class="border border-slate-400 px-2 py-1 text-right">₹${it.rate.toFixed(2)}</td>${hasTax ? `<td class="border border-slate-400 px-2 py-1 text-right">₹${(it.taxAmt || 0).toFixed(2)} (${it.gst}%)</td>` : ""}<td class="border border-slate-400 px-2 py-1 text-right font-bold">₹${it.total.toFixed(2)}</td></tr>`).join("");
+      document.getElementById("pTableHead").innerHTML = `<tr class="bg-slate-100 text-slate-900 font-bold"><th class="border border-slate-400 px-1.5 py-1 w-7 text-center">#</th><th class="border border-slate-400 px-2 py-1 text-left">Item Name</th>${hasAnyRowAwb ? `<th class="border border-slate-400 px-1.5 py-1 w-24 text-left">AWB No</th>` : ""}${hasAnyHsn ? `<th class="border border-slate-400 px-1.5 py-1 w-14 text-center">HSN</th>` : ""}<th class="border border-slate-400 px-1.5 py-1 w-16 text-center">Type</th><th class="border border-slate-400 px-1.5 py-1 w-16 text-center">Weight</th><th class="border border-slate-400 px-2 py-1 w-20 text-right">Price/Unit</th>${hasTax ? `<th class="border border-slate-400 px-2 py-1 w-20 text-right">GST(₹)</th>` : ""}<th class="border border-slate-400 px-2 py-1 w-22 text-right">Amount(₹)</th></tr>`;
+      document.getElementById("pItemsBody").innerHTML = inv.items.map((it, idx) => `<tr><td class="border border-slate-400 px-1.5 py-1 text-center">${idx + 1}</td><td class="border border-slate-400 px-2 py-1 font-semibold">${it.name}</td>${hasAnyRowAwb ? `<td class="border border-slate-400 px-1.5 py-1 font-bold text-amber-900">${it.awbNo || "-"}</td>` : ""}${hasAnyHsn ? `<td class="border border-slate-400 px-1.5 py-1 text-center">${it.hsn || ""}</td>` : ""}<td class="border border-slate-400 px-1.5 py-1 text-center font-bold">${it.dType || "DOX"}</td><td class="border border-slate-400 px-1.5 py-1 text-center">${it.qty} ${it.unit || "Kg"}</td><td class="border border-slate-400 px-2 py-1 text-right">₹${it.rate.toFixed(2)}</td>${hasTax ? `<td class="border border-slate-400 px-2 py-1 text-right">₹${(it.taxAmt || 0).toFixed(2)} (${it.gst}%)</td>` : ""}<td class="border border-slate-400 px-2 py-1 text-right font-bold">₹${it.total.toFixed(2)}</td></tr>`).join("");
     } else {
       document.getElementById("pTableHead").innerHTML = `<tr class="bg-slate-100 text-slate-900 font-bold"><th class="border border-slate-400 px-1.5 py-1 w-7 text-center">#</th><th class="border border-slate-400 px-2 py-1 text-left">Item Name</th>${hasAnyHsn ? `<th class="border border-slate-400 px-1.5 py-1 w-14 text-center">HSN</th>` : ""}<th class="border border-slate-400 px-1.5 py-1 w-18 text-center">Quantity</th><th class="border border-slate-400 px-2 py-1 w-20 text-right">Price/Unit</th>${hasTax ? `<th class="border border-slate-400 px-2 py-1 w-20 text-right">GST(₹)</th>` : ""}<th class="border border-slate-400 px-2 py-1 w-22 text-right">Amount(₹)</th></tr>`;
       document.getElementById("pItemsBody").innerHTML = inv.items.map((it, idx) => `<tr><td class="border border-slate-400 px-1.5 py-1 text-center">${idx + 1}</td><td class="border border-slate-400 px-2 py-1 font-semibold">${it.name}</td>${hasAnyHsn ? `<td class="border border-slate-400 px-1.5 py-1 text-center">${it.hsn || ""}</td>` : ""}<td class="border border-slate-400 px-1.5 py-1 text-center">${it.qty} ${it.unit || "Pcs"}</td><td class="border border-slate-400 px-2 py-1 text-right">₹${it.rate.toFixed(2)}</td>${hasTax ? `<td class="border border-slate-400 px-2 py-1 text-right">₹${(it.taxAmt || 0).toFixed(2)} (${it.gst}%)</td>` : ""}<td class="border border-slate-400 px-2 py-1 text-right font-bold">₹${it.total.toFixed(2)}</td></tr>`).join("");
     }
 
-    const thisBal = Math.max(0, inv.grandTotal - inv.received);
+    const thisBal = inv.cancelled ? 0 : Math.max(0, inv.grandTotal - inv.received);
     const prevBal = inv.prevBalance || 0;
     const netTotalDue = prevBal + thisBal;
 
@@ -3595,7 +2971,7 @@
     if (inv.discount > 0) { document.getElementById("pDiscBadge").classList.remove("hidden"); document.getElementById("pDisc").innerText = inv.discount.toFixed(2); }
     else document.getElementById("pDiscBadge").classList.add("hidden");
 
-    if (inv.docType !== "PROFORMA" && (inv.custType === "CREDIT" || prevBal > 0)) {
+    if (!inv.cancelled && inv.docType !== "PROFORMA" && (inv.custType === "CREDIT" || prevBal > 0)) {
       document.getElementById("pPrevBalWrap").classList.remove("hidden");
       document.getElementById("pCurrDueWrap").classList.remove("hidden");
       document.getElementById("pPrevBal").innerText = prevBal.toFixed(2);
@@ -3656,9 +3032,10 @@
     renderInvoices();
   }
 
+  // Small, simple buttons in Sale & Proforma List: Green "WP", "Save", plus compact Edit, Cancel, Delete icons
   function renderInvoices() {
     const q = document.getElementById("searchInv").value.toLowerCase();
-    const taxOnly = db.invoices.filter(i => i.docType !== "PROFORMA");
+    const taxOnly = db.invoices.filter(i => i.docType !== "PROFORMA" && !i.cancelled);
     const totSale = taxOnly.reduce((s, x) => s + x.grandTotal, 0);
     const totRec = taxOnly.reduce((s, x) => s + x.received, 0);
     const { bankUpiTotal, cashTotal } = getPaymentModeTotals();
@@ -3673,19 +3050,59 @@
       let matchFilter = true;
       if (histFilter === "B2B") matchFilter = i.b2Type === "B2B" || !!i.partyGst;
       else if (histFilter === "PROFORMA") matchFilter = i.docType === "PROFORMA";
-      else if (histFilter === "CREDIT") matchFilter = i.docType !== "PROFORMA" && i.custType === "CREDIT";
-      else if (histFilter === "WALKIN") matchFilter = i.docType !== "PROFORMA" && (i.custType || "WALKIN") === "WALKIN";
-      return matchFilter && (i.invNo.toLowerCase().includes(q) || i.partyName.toLowerCase().includes(q) || (i.awbNo || "").toLowerCase().includes(q));
+      else if (histFilter === "CREDIT") matchFilter = i.docType !== "PROFORMA" && !i.cancelled && i.custType === "CREDIT";
+      else if (histFilter === "WALKIN") matchFilter = i.docType !== "PROFORMA" && !i.cancelled && (i.custType || "WALKIN") === "WALKIN";
+      const awbHaystack = getInvoiceAwbs(i).join(" ").toLowerCase();
+      return matchFilter && (i.invNo.toLowerCase().includes(q) || i.partyName.toLowerCase().includes(q) || awbHaystack.includes(q));
     });
 
+    const editSmallIcon = `<svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>`;
+    const cancelSmallIcon = `<svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><line x1="8" y1="12" x2="16" y2="12"></line></svg>`;
+    const delSmallIcon = `<svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>`;
+
     document.getElementById("invoiceListBody").innerHTML = list.map(i => {
-      const bal = Math.max(0, i.grandTotal - i.received);
+      const bal = i.cancelled ? 0 : Math.max(0, i.grandTotal - i.received);
       const isPro = i.docType === "PROFORMA";
+      const awbList = getInvoiceAwbs(i);
       const b2Tag = (i.b2Type === "B2B" || i.partyGst) ? `<span class="bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded text-[10px] font-bold">B2B</span>` : `<span class="bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded text-[10px]">B2C</span>`;
-      const statusBadge = isPro ? `<span class="bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full text-xs font-bold">Proforma</span>` : (bal === 0 ? `<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-xs font-bold">Paid</span>` : `<span class="bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full text-xs font-bold">Unpaid</span>`);
-      const payBadge = i.payMode === "PAID_CASH" ? `<span class="bg-teal-100 text-teal-800 px-2 py-0.5 rounded text-xs font-bold">Cash</span>` : (i.payMode === "PAID_UPI" ? `<span class="bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded text-xs font-bold">Bank/UPI</span>` : `<span class="text-xs text-slate-500">Credit</span>`);
-      return `<tr class="border-b hover:bg-slate-50"><td class="p-3">${i.date}</td><td class="p-3 font-bold text-blue-700">${i.invNo} ${b2Tag}</td><td class="p-3 font-semibold">${i.partyName}${i.awbNo ? `<div class="text-[11px] text-amber-800">AWB: ${i.awbNo} (${i.pieces || 1} Pcs)</div>` : ''}</td><td class="p-3 text-xs">${isPro ? 'Proforma' : i.division}</td><td class="p-3">${isPro ? '-' : payBadge}</td><td class="p-3 text-right font-bold num-col">₹${i.grandTotal.toFixed(2)}</td><td class="p-3 text-right num-col ${bal>0 && !isPro ?'text-rose-600 font-bold':''}">₹${isPro ? '0.00' : bal.toFixed(2)}</td><td class="p-3">${statusBadge}</td><td class="p-3 text-center space-x-1 whitespace-nowrap"><button onclick='openPrintPreview(${JSON.stringify(i)}); shareBillImageToWhatsApp(${JSON.stringify(i)});' class="bg-emerald-600 text-white px-2 py-1 rounded text-xs font-bold">📲 WA Pic</button><button onclick='openPrintPreview(${JSON.stringify(i)})' class="bg-slate-800 text-white px-2 py-1 rounded text-xs">A5</button><button onclick='editInvoice(${i.id})' class="bg-amber-500 text-white px-2 py-1 rounded text-xs">✏️</button><button onclick='deleteInvoice(${i.id})' class="bg-rose-600 text-white px-2 py-1 rounded text-xs">🗑️</button>${isPro ? `<button onclick="convertProformaToInvoice(${i.id})" class="bg-blue-600 text-white px-2 py-1 rounded text-xs font-bold">Convert</button>` : ''}</td></tr>`;
+      const statusBadge = i.cancelled
+        ? `<span class="bg-red-100 text-red-800 px-2 py-0.5 rounded-full text-[11px] font-bold">Cancelled</span>`
+        : (isPro
+          ? `<span class="bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full text-[11px] font-bold">Proforma</span>`
+          : (bal === 0
+            ? `<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-[11px] font-bold">Paid</span>`
+            : `<span class="bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full text-[11px] font-bold">Unpaid</span>`));
+      const payBadge = i.payMode === "PAID_CASH" ? `<span class="bg-teal-100 text-teal-800 px-1.5 py-0.5 rounded text-[11px] font-bold">Cash</span>` : (i.payMode === "PAID_UPI" ? `<span class="bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded text-[11px] font-bold">Bank/UPI</span>` : `<span class="text-[11px] text-slate-500">Credit</span>`);
+
+      return `<tr class="border-b hover:bg-slate-50 ${i.cancelled ? 'opacity-65' : ''}">
+        <td class="p-2.5 text-xs">${i.date}</td>
+        <td class="p-2.5 font-bold text-blue-700 text-xs">${i.invNo} ${b2Tag}</td>
+        <td class="p-2.5 font-semibold text-xs">${i.partyName}${awbList.length ? `<div class="text-[10px] text-amber-800">AWB: ${awbList.join(", ")}${i.dest ? ` → ${i.dest}` : ''}</div>` : (i.dest ? `<div class="text-[10px] text-slate-500">Dest: ${i.dest}</div>` : '')}</td>
+        <td class="p-2.5 text-xs">${isPro ? 'Proforma' : i.division}</td>
+        <td class="p-2.5">${(isPro || i.cancelled) ? '-' : payBadge}</td>
+        <td class="p-2.5 text-right font-bold num-col text-xs">₹${i.grandTotal.toFixed(2)}</td>
+        <td class="p-2.5 text-right num-col text-xs ${bal>0 && !isPro && !i.cancelled ?'text-rose-600 font-bold':''}">₹${(isPro || i.cancelled) ? '0.00' : bal.toFixed(2)}</td>
+        <td class="p-2.5">${statusBadge}</td>
+        <td class="p-2.5 text-center space-x-1 whitespace-nowrap">
+          <button type="button" onclick='openPrintPreview(${JSON.stringify(i)}); shareBillImageToWhatsApp(${JSON.stringify(i)});' class="bg-emerald-600 hover:bg-emerald-700 text-white px-2 py-0.5 rounded text-[11px] font-bold">WP</button>
+          <button type="button" onclick='openPrintPreview(${JSON.stringify(i)})' class="bg-slate-800 hover:bg-slate-900 text-white px-2 py-0.5 rounded text-[11px] font-semibold">Save</button>
+          <button type="button" title="Edit Bill" onclick='editInvoice(${i.id})' class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 px-1.5 py-0.5 rounded text-[11px]">${editSmallIcon}</button>
+          <button type="button" title="${i.cancelled ? 'Restore Bill' : 'Cancel Bill'}" onclick='cancelInvoiceBill(${i.id})' class="bg-slate-100 hover:bg-amber-100 text-slate-700 border border-slate-300 px-1.5 py-0.5 rounded text-[11px]">${cancelSmallIcon}</button>
+          <button type="button" title="Delete Bill" onclick='deleteInvoice(${i.id})' class="bg-slate-100 hover:bg-red-100 text-slate-700 border border-slate-300 px-1.5 py-0.5 rounded text-[11px]">${delSmallIcon}</button>
+          ${isPro && !i.cancelled ? `<button type="button" onclick="convertProformaToInvoice(${i.id})" class="bg-blue-600 text-white px-2 py-0.5 rounded text-[11px] font-bold">Convert</button>` : ''}
+        </td>
+      </tr>`;
     }).join("");
+  }
+
+  function handleTxTypeChange() {
+    const t = document.getElementById("txType").value;
+    const catBox = document.getElementById("txExpenseCatBox");
+    if (t === "COMPANY_EXPENSE" || t === "PURCHASE") {
+      catBox.classList.remove("hidden");
+    } else {
+      catBox.classList.add("hidden");
+    }
   }
 
   function sendPayInWhatsApp(tx) {
@@ -3703,16 +3120,19 @@
     const type = document.getElementById("txType").value;
     const date = document.getElementById("txDate").value;
     const party = document.getElementById("txParty").value;
+    const category = document.getElementById("txExpenseCategory")?.value || "";
+    const billRef = document.getElementById("txBillRef")?.value.trim() || "";
     const amount = parseFloat(document.getElementById("txAmount").value) || 0;
     const mode = document.getElementById("txMode").value;
     const note = document.getElementById("txNote").value.trim();
     if (!amount) return alert("Enter Amount");
 
-    const tx = { id: Date.now(), division: currentDivision, type, date, party, amount, mode, note };
+    const tx = { id: Date.now(), division: currentDivision, type, date, party, category, billRef, amount, mode, note };
     db.transactions.unshift(tx);
     saveDB();
     document.getElementById("txAmount").value = "";
     document.getElementById("txNote").value = "";
+    if (document.getElementById("txBillRef")) document.getElementById("txBillRef").value = "";
     renderTransactions();
     renderParties();
     renderDashboard();
@@ -3721,7 +3141,7 @@
 
   function renderTransactions() {
     const { bankUpiTotal, cashTotal } = getPaymentModeTotals();
-    const allOut = db.transactions.filter(t => t.type === "PAY_OUT").reduce((s, x) => s + x.amount, 0);
+    const allOut = db.transactions.filter(isOutflowTx).reduce((s, x) => s + x.amount, 0);
 
     document.getElementById("bankUpiGrandTotal").innerText = bankUpiTotal.toFixed(2);
     document.getElementById("cashGrandTotal").innerText = cashTotal.toFixed(2);
@@ -3746,10 +3166,18 @@
         outCell = `<span class="text-rose-600 font-bold">₹${t.amount.toFixed(2)}</span>`;
       }
 
+      const typeBadgeClass = t.type === "PAY_IN"
+        ? "bg-emerald-100 text-emerald-800"
+        : (t.type === "PURCHASE"
+          ? "bg-amber-100 text-amber-900"
+          : (t.type === "COMPANY_EXPENSE" ? "bg-purple-100 text-purple-900" : "bg-red-100 text-red-800"));
+
+      const metaParts = [t.party, t.category ? `[${t.category}]` : "", t.billRef ? `#${t.billRef}` : "", t.note].filter(Boolean).join(" ");
+
       return `<tr class="border-b">
         <td class="p-2.5">${t.date}</td>
-        <td class="p-2.5"><span class="px-2 py-0.5 rounded text-xs font-bold ${t.type==='PAY_IN'?'bg-emerald-100 text-emerald-800':'bg-red-100 text-red-800'}">${t.type}</span></td>
-        <td class="p-2.5 font-semibold">${t.party || ""} <span class="text-slate-500 font-normal">${t.note}</span></td>
+        <td class="p-2.5"><span class="px-2 py-0.5 rounded text-xs font-bold ${typeBadgeClass}">${t.type}</span></td>
+        <td class="p-2.5 font-semibold">${metaParts}</td>
         <td class="p-2.5 text-xs font-semibold">${t.mode}</td>
         <td class="p-2.5 text-right num-col">${bankCell}</td>
         <td class="p-2.5 text-right num-col">${cashCell}</td>
@@ -3765,7 +3193,7 @@
 
   function renderGstReport() {
     const m = document.getElementById("gstMonth").value;
-    const list = db.invoices.filter(i => i.docType !== "PROFORMA" && i.date.startsWith(m) && (i.cgst > 0 || i.sgst > 0 || i.igst > 0));
+    const list = db.invoices.filter(i => i.docType !== "PROFORMA" && !i.cancelled && i.date.startsWith(m) && (i.cgst > 0 || i.sgst > 0 || i.igst > 0));
     let taxVal = 0, cgst = 0, sgst = 0, igst = 0, grand = 0;
     document.getElementById("gstTableBody").innerHTML = list.map(i => {
       taxVal += i.subTotal; cgst += i.cgst; sgst += i.sgst; igst += i.igst; grand += i.grandTotal;

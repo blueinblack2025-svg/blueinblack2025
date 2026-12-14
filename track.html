@@ -676,6 +676,7 @@
         />
         <select id="separatePartnerSelect" class="search-select">
           <option value="">Auto Detect</option>
+          <option value="delhivery">Delhivery</option>
           <option value="speedandsafe">Sree Gokulam Speed &amp; Safe</option>
           <option value="shreemaruti">Shree Maruti</option>
           <option value="intl">International</option>
@@ -802,6 +803,7 @@
       const code = String(awb || "").trim();
       const dest = String(toVal || "").toLowerCase().trim();
 
+      if (p.includes("delhivery")) return "delhivery";
       if (p.includes("india") || p.includes("post")) return "indiapost";
       if (/^[A-Z]{2}\d{9}[A-Z]{2}$/i.test(code)) return "indiapost";
 
@@ -810,6 +812,9 @@
       if (!p && dest && ["uk", "united kingdom", "uae", "usa", "canada", "malta", "great britain", "dubai", "qatar", "oman", "saudi", "kuwait", "bahrain", "europe", "australia"].some(k => dest.includes(k))) {
         return "intl";
       }
+
+      if (!p && /^\d{12,15}$/.test(code)) return "delhivery";
+
       if (p.includes("speed") || p.includes("gokulam") || p.includes("safe")) return "speedandsafe";
       if (!p && /^\d{6,9}$/.test(code)) return "speedandsafe";
       return "shreemaruti";
@@ -820,7 +825,7 @@
       if (s.includes("deliver") && !s.includes("out for") && !s.includes("out_for") && !s.includes("undeliver")) return 3;
       if (s.includes("arriv") || s.includes("out for") || s.includes("out_for") || s.includes("inscanned_at_cp") || s.includes("hub") || s.includes("destination")) return 2;
       if (s.includes("transit") || s.includes("dispatch") || s.includes("inscan") || s.includes("outscan") || s.includes("bagged")) return 1;
-      if (s.includes("book") || s.includes("confirm") || s.includes("order") || s.includes("ready_for")) return 0;
+      if (s.includes("book") || s.includes("confirm") || s.includes("order") || s.includes("ready_for") || s.includes("manifest")) return 0;
       return 1;
     }
 
@@ -871,24 +876,28 @@
       }
       const controller = new AbortController();
       activeFetchController = controller;
-      const timer = setTimeout(() => controller.abort(), 3200);
+      const timer = setTimeout(() => controller.abort(), 4000);
 
       try {
         const primaryKey = modeKey === "intl"
           ? "atlantics"
           : modeKey === "indiapost"
             ? "indiapost"
-            : modeKey === "speedandsafe"
-              ? "speedandsafe"
-              : "shreemaruti";
+            : modeKey === "delhivery"
+              ? "delhivery"
+              : modeKey === "speedandsafe"
+                ? "speedandsafe"
+                : "shreemaruti";
 
         const keys = hasExplicitPartner
           ? [primaryKey]
-          : (primaryKey === "speedandsafe"
-              ? ["speedandsafe", "shreemaruti"]
-              : primaryKey === "shreemaruti"
-                ? ["shreemaruti", "speedandsafe"]
-                : [primaryKey]);
+          : (primaryKey === "delhivery"
+              ? ["delhivery", "shreemaruti", "speedandsafe"]
+              : primaryKey === "speedandsafe"
+                ? ["speedandsafe", "shreemaruti", "delhivery"]
+                : primaryKey === "shreemaruti"
+                  ? ["shreemaruti", "speedandsafe", "delhivery"]
+                  : [primaryKey]);
 
         const result = await Promise.any(
           keys.map(k => fetchSinglePartner(k, awb, controller.signal))
@@ -935,6 +944,19 @@
 
     function extractScanRows(live) {
       if (!live) return [];
+
+      // Delhivery Raw API format support
+      if (live.ShipmentData && Array.isArray(live.ShipmentData) && live.ShipmentData[0]?.Shipment?.Scans) {
+        const sh = live.ShipmentData[0].Shipment;
+        return sh.Scans.map(s => ({
+          source: s.ScanDetail?.ScannedLocation || sh.Origin || "-",
+          dest: s.ScanDetail?.ScannedLocation || sh.Destination || "-",
+          status: s.ScanDetail?.Scan || "In Transit",
+          remarks: s.ScanDetail?.Instructions || "",
+          date: s.ScanDetail?.ScanDateTime || "-"
+        })).reverse();
+      }
+
       const candidates = [
         live.statuses,
         live.scans,
@@ -987,7 +1009,11 @@
         }
       }
 
+      const dlvShipment = live?.ShipmentData?.[0]?.Shipment || {};
+
       const fallback =
+        dlvShipment?.Destination ||
+        dlvShipment?.Consignee?.City ||
         live?.orderInformation?.destinationLocation?.city ||
         live?.destination ||
         live?.place ||
@@ -1086,7 +1112,8 @@
       const brandName = isIntl ? INTL_BRAND : DOMESTIC_BRAND;
 
       const live = await fetchLiveData(modeKey, awb, Boolean(rawPartner));
-      const kvData = (live && !Array.isArray(live) && !live.orderInformation && !Array.isArray(live.statuses)) ? live : null;
+      const dlvShipment = live?.ShipmentData?.[0]?.Shipment || {};
+      const kvData = (live && !Array.isArray(live) && !live.orderInformation && !Array.isArray(live.statuses) && !live.ShipmentData) ? live : null;
       const orderInfo = live?.orderInformation || {};
       const liveRows = extractScanRows(live);
       const firstRow = liveRows[0] || (kvData || {});
@@ -1106,6 +1133,7 @@
         ? INTL_FIXED_ORIGIN
         : (
             fromParam ||
+            dlvShipment?.Origin ||
             orderInfo?.sourceLocation?.city ||
             kvData?.origin ||
             kvData?.from ||
@@ -1134,6 +1162,7 @@
       const rawSender =
         params.get("sender") ||
         params.get("consignor") ||
+        dlvShipment?.SenderName ||
         orderInfo?.senderDetails?.sender_name ||
         firstRow.consignor ||
         firstRow.consignorname ||
@@ -1145,6 +1174,7 @@
       const rawConsignee =
         params.get("receiver") ||
         params.get("consignee") ||
+        dlvShipment?.Consignee?.Name ||
         orderInfo?.receiverDetails?.receiver_name ||
         firstRow.consignee ||
         firstRow.consigneename ||
@@ -1153,12 +1183,17 @@
 
       const consigneeName = cleanText(rawConsignee || "Receiver");
 
-      const explicitReceiverPhone = extractPhoneFromAny(params.get("receiver_phone") || params.get("r_contact") || "");
+      const explicitReceiverPhone = extractPhoneFromAny(
+        params.get("receiver_phone") ||
+        params.get("r_contact") ||
+        dlvShipment?.Consignee?.Telephone?.[0] ||
+        ""
+      );
       const consigneeContactRow = explicitReceiverPhone
         ? `<tr><td class="info-label">Contact :</td><td>${esc(explicitReceiverPhone)}</td></tr>`
         : "";
 
-      const qtyVal = cleanText(params.get("qty") || firstRow.qty || kvData?.qty || "1");
+      const qtyVal = cleanText(params.get("qty") || dlvShipment?.Quantity || firstRow.qty || kvData?.qty || "1");
       const docTypeVal = cleanText(
         params.get("doc_type") ||
         params.get("type") ||
@@ -1174,7 +1209,13 @@
         : cleanText(firstRow.travelmode || kvData?.travelmode || (isIntl ? "Air" : "Surface"));
 
       const explicitStageParam = (params.get("stage") || params.get("status") || "").trim();
-      const latestLiveStatus = firstRow.status || firstRow.category || kvData?.status || kvData?.currentStatus || "";
+      const latestLiveStatus =
+        dlvShipment?.Status?.Status ||
+        firstRow.status ||
+        firstRow.category ||
+        kvData?.status ||
+        kvData?.currentStatus ||
+        "";
       const latestStatusRaw = explicitStageParam || latestLiveStatus || (isIndiaPost ? "Booking Confirmed" : "In Transit");
       const activeIdx = getStageIndex(latestStatusRaw);
 
@@ -1201,7 +1242,13 @@
         `;
       }).join("");
 
-      const fallbackDate = formatIstDateTime(params.get("date") || kvData?.bookingDate || orderInfo?.createdAt || "-");
+      const fallbackDate = formatIstDateTime(
+        params.get("date") ||
+        dlvShipment?.PickUpDate ||
+        kvData?.bookingDate ||
+        orderInfo?.createdAt ||
+        "-"
+      );
       const statusDisplay = buildRowStatusText(firstRow, explicitStageParam || latestLiveStatus || stages[activeIdx].label);
       const urlScans = parseUrlScans(params.get("scans") || params.get("history") || "", fromLocation, franchiseeAddress, statusDisplay, fallbackDate, "");
 

@@ -876,7 +876,7 @@
       }
       const controller = new AbortController();
       activeFetchController = controller;
-      const timer = setTimeout(() => controller.abort(), 4000);
+      const timer = setTimeout(() => controller.abort(), 4500);
 
       try {
         const primaryKey = modeKey === "intl"
@@ -945,6 +945,19 @@
     function extractScanRows(live) {
       if (!live) return [];
 
+      // Daakia / Delhivery Data.TrackingList format
+      if (live.Data && Array.isArray(live.Data.TrackingList) && live.Data.TrackingList.length) {
+        const list = live.Data.TrackingList;
+        const originLoc = list[list.length - 1]?.location || "-";
+        return list.map(item => ({
+          source: item.location || originLoc,
+          dest: item.location || "-",
+          status: item.shipStatus || live.Data.lastStatus || "Booked",
+          remarks: item.message || "",
+          date: item.eventTime || live.Data.lastStatusDate || "-"
+        }));
+      }
+
       // Delhivery Raw API format support
       if (live.ShipmentData && Array.isArray(live.ShipmentData) && live.ShipmentData[0]?.Shipment?.Scans) {
         const sh = live.ShipmentData[0].Shipment;
@@ -1010,6 +1023,7 @@
       }
 
       const dlvShipment = live?.ShipmentData?.[0]?.Shipment || {};
+      const daakiaList = live?.Data?.TrackingList || [];
 
       const fallback =
         dlvShipment?.Destination ||
@@ -1019,6 +1033,7 @@
         live?.place ||
         live?.consigneeplace ||
         parsedRoute?.to ||
+        daakiaList?.[0]?.location ||
         rows?.[0]?.dest ||
         rows?.[0]?.destination ||
         rows?.[0]?.location ||
@@ -1112,8 +1127,9 @@
       const brandName = isIntl ? INTL_BRAND : DOMESTIC_BRAND;
 
       const live = await fetchLiveData(modeKey, awb, Boolean(rawPartner));
+      const dlvData = live?.Data || null;
       const dlvShipment = live?.ShipmentData?.[0]?.Shipment || {};
-      const kvData = (live && !Array.isArray(live) && !live.orderInformation && !Array.isArray(live.statuses) && !live.ShipmentData) ? live : null;
+      const kvData = (live && !Array.isArray(live) && !live.orderInformation && !Array.isArray(live.statuses) && !live.ShipmentData && !live.Data) ? live : null;
       const orderInfo = live?.orderInformation || {};
       const liveRows = extractScanRows(live);
       const firstRow = liveRows[0] || (kvData || {});
@@ -1134,6 +1150,7 @@
         : (
             fromParam ||
             dlvShipment?.Origin ||
+            dlvData?.TrackingList?.[dlvData.TrackingList.length - 1]?.location ||
             orderInfo?.sourceLocation?.city ||
             kvData?.origin ||
             kvData?.from ||
@@ -1210,6 +1227,7 @@
 
       const explicitStageParam = (params.get("stage") || params.get("status") || "").trim();
       const latestLiveStatus =
+        dlvData?.lastStatus ||
         dlvShipment?.Status?.Status ||
         firstRow.status ||
         firstRow.category ||
@@ -1244,6 +1262,7 @@
 
       const fallbackDate = formatIstDateTime(
         params.get("date") ||
+        dlvData?.lastStatusDate ||
         dlvShipment?.PickUpDate ||
         kvData?.bookingDate ||
         orderInfo?.createdAt ||

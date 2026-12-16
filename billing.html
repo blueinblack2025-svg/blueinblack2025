@@ -1352,7 +1352,7 @@
     <span class="font-bold text-xs" id="modalPreviewTitle">A5 Landscape Preview</span>
     <div class="flex flex-wrap gap-1.5">
       <button id="sharePicWaBtn" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg">📤 Share Bill Pic to WhatsApp</button>
-      <button id="directWaChatBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg">📲 Direct Customer Chat (Text + Copy Pic)</button>
+      <button id="directWaChatBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg">📲 Send PDF via WhatsApp</button>
       <button id="copyImgBtn" class="bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-bold px-3 py-2 rounded-lg">🖼️ Save / Copy A5 Image</button>
       <button onclick="downloadInvoicePng()" class="bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-lg">⬇ Download PNG</button>
       <button id="pdfShareBtn" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-lg">📄 Download PDF</button>
@@ -2602,7 +2602,9 @@
     document.getElementById("pBal").innerText = runningBal.toFixed(2);
 
     populateBankOnPrint();
+    document.querySelectorAll('#sharePicWaBtn, #copyImgBtn, #printModal [onclick="downloadInvoicePng()"]').forEach(btn => btn.hidden = false);
     document.getElementById("sharePicWaBtn").onclick = () => shareBillImageToWhatsApp({ invNo: "STMT", partyName, partyPhone: partyObj.phone, grandTotal: sumBilled, received: sumPaid, items: [] });
+    document.getElementById("directWaChatBtn").textContent = "📲 Direct Customer Chat (Text + Copy Pic)";
     document.getElementById("directWaChatBtn").onclick = () => {
       const msg = encodeURIComponent(`Greetings from BLUEIN BLACK™\nWe are pleased to have you as a valuable customer. Please find the details of your statement.\n\nCustomer: ${partyName}\nTotal Billed: ₹${sumBilled.toFixed(2)}\nTotal Paid: ₹${sumPaid.toFixed(2)}\nNet Balance Due: ₹${runningBal.toFixed(2)}\n\nThanks for doing business with us.\nRegards,\nBLUEIN BLACK™ Acc Dept.`);
       const waNum = formatWaPhone(partyObj.phone);
@@ -2901,24 +2903,46 @@
     updateLivePrevBalance();
   }
 
+  let billingKey = "", sendingPdf = false;
   async function sendBillingWhatsApp(inv) {
-    const phone = formatWaPhone(inv.partyPhone);
-    if (!/^[1-9][0-9]{7,14}$/.test(phone)) throw new Error("Invalid WhatsApp number");
-    const res = await fetch("https://bb-whatsapp.blueinblack2025.workers.dev", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        phone,
-        customerName: inv.partyName,
-        serviceType: inv.division === "PRINTING" ? "Printing" : "Logistics",
-        invoiceNo: inv.invNo,
-        amount: inv.grandTotal,
-        awbNo: inv.awbNo || "N/A"
-      })
-    });
-    const data = await res.json();
-    if (!res.ok || !data.ok) throw new Error(data.error?.message || data.error?.error?.message || (typeof data.error === "string" && data.error) || "WhatsApp send failed (HTTP " + res.status + ")");
-    return data;
+    if (sendingPdf) throw Error("Another PDF is being prepared. Please wait.");
+    if (inv.cancelled) throw Error("Cancelled invoice");
+    const phone = formatWaPhone(inv.partyPhone.replace(/^0(?=\d{10}$)/, ""));
+    if (!/^[1-9]\d{7,14}$/.test(phone)) throw Error("Check WhatsApp number");
+    sendingPdf = true;
+    try {
+      const area = document.getElementById("printArea");
+      if (document.getElementById("pInvNo").innerText.trim() !== inv.invNo) throw Error("Check invoice preview");
+      const snapshot = area.cloneNode(true);
+      snapshot.style.minHeight = "147mm";
+      billingKey ||= (prompt("Billing send key (not Meta token)") || "").trim();
+      if (!billingKey) throw Error("Send cancelled");
+      await document.fonts.ready;
+      const pdf = await html2pdf().set({
+        margin:0, image:{type:"jpeg",quality:0.98},
+        html2canvas:{scale:2,useCORS:true},
+        jsPDF:{unit:"mm",format:"a5",orientation:"landscape"}
+      }).from(snapshot).outputPdf("blob");
+      const form = new FormData();
+      const logistics = inv.division === "LOGISTICS";
+      const awbs = logistics ? [...new Set(getInvoiceAwbs(inv))] : [];
+      const due = Math.max(0,inv.grandTotal-inv.received);
+      const previous = Number(inv.prevBalance || 0);
+      const money = n => Number(n).toFixed(2);
+      const values = [inv.partyName, inv.invNo, inv.date, money(inv.grandTotal),
+        money(inv.received),money(due),money(previous),money(previous+due)];
+      if(logistics) values.push(inv.provider || "N/A",inv.dest || "N/A",inv.transportMode || "N/A",
+        awbs.join(", ") || "N/A",awbs.map(buildTrackUrl).join(" | ") || "Tracking pending");
+      form.append("bill", JSON.stringify({phone,logistics,values}));
+      form.append("pdf",pdf,"invoice.pdf");
+      const res = await fetch("https://bb-whatsapp.blueinblack2025.workers.dev",{
+        method:"POST",headers:{"X-Billing-Key":billingKey},body:form
+      });
+      if(res.status===401) billingKey="";
+      const data = await res.json();
+      if(!res.ok || !data.ok || !data.messageId) throw Error(data.error || "Check PDF Worker deployment");
+      return data;
+    } finally { sendingPdf=false; }
   }
 
   async function submitBillingWhatsApp(inv, button) {
@@ -3293,8 +3317,11 @@
     }
 
     populateBankOnPrint();
+    document.querySelectorAll('#sharePicWaBtn, #copyImgBtn, #printModal [onclick="downloadInvoicePng()"]').forEach(btn => btn.hidden = true);
     document.getElementById("sharePicWaBtn").onclick = () => shareBillImageToWhatsApp(inv);
-    document.getElementById("directWaChatBtn").onclick = () => directSendCustomerWhatsApp(inv, true);
+    const apiButton = document.getElementById("directWaChatBtn");
+    apiButton.textContent = "📲 Send PDF via WhatsApp";
+    apiButton.onclick = () => submitBillingWhatsApp(inv, apiButton);
     document.getElementById("copyImgBtn").onclick = () => copyOrSaveA5Image(inv);
     document.getElementById("pdfShareBtn").onclick = () => downloadPdfOnly(inv, "a5", "landscape");
     document.getElementById("printModal").classList.remove("hidden");

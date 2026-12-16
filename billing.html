@@ -2901,6 +2901,39 @@
     updateLivePrevBalance();
   }
 
+  async function sendBillingWhatsApp(inv) {
+    const phone = formatWaPhone(inv.partyPhone);
+    if (!/^[1-9][0-9]{7,14}$/.test(phone)) throw new Error("Invalid WhatsApp number");
+    const res = await fetch("https://bb-whatsapp.blueinblack2025.workers.dev", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        phone,
+        customerName: inv.partyName,
+        serviceType: inv.division === "PRINTING" ? "Printing" : "Logistics",
+        invoiceNo: inv.invNo,
+        amount: inv.grandTotal,
+        awbNo: inv.awbNo || "N/A"
+      })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error?.message || data.error?.error?.message || (typeof data.error === "string" && data.error) || "WhatsApp send failed (HTTP " + res.status + ")");
+    return data;
+  }
+
+  async function submitBillingWhatsApp(inv, button) {
+    if (button?.disabled) return;
+    if (button) button.disabled = true;
+    try {
+      await sendBillingWhatsApp(inv);
+      alert("WhatsApp request accepted for " + inv.invNo + ". Delivery not yet confirmed.");
+    } catch (err) {
+      alert("WhatsApp send unconfirmed for " + inv.invNo + ": " + err.message);
+    } finally {
+      if (button) button.disabled = false;
+    }
+  }
+
   function saveAndPrintInvoice(directWhatsApp = false) {
     const docType = document.getElementById("invDocType").value;
     const stateMode = document.getElementById("invGstMode").value;
@@ -3014,7 +3047,7 @@
     renderDashboard();
 
     if (directWhatsApp) {
-      shareBillImageToWhatsApp(inv);
+      submitBillingWhatsApp(inv);
     }
   }
 
@@ -3337,7 +3370,7 @@
         <td class="p-2.5 text-right num-col text-xs ${bal>0 && !isPro && !i.cancelled ?'text-rose-600 font-bold':''}">₹${(isPro || i.cancelled) ? '0.00' : bal.toFixed(2)}</td>
         <td class="p-2.5">${statusBadge}</td>
         <td class="p-2.5 text-center space-x-1 whitespace-nowrap">
-          <button type="button" onclick='openPrintPreview(${JSON.stringify(i)}); shareBillImageToWhatsApp(${JSON.stringify(i)});' class="bg-emerald-600 hover:bg-emerald-700 text-white px-2 py-0.5 rounded text-[11px] font-bold">WP</button>
+          <button type="button" onclick='const bill = JSON.parse(decodeURIComponent("${encodeURIComponent(JSON.stringify(i)).replace(/'/g, "%27")}")); openPrintPreview(bill); submitBillingWhatsApp(bill, this);' class="bg-emerald-600 hover:bg-emerald-700 text-white px-2 py-0.5 rounded text-[11px] font-bold">WP</button>
           <button type="button" onclick='openPrintPreview(${JSON.stringify(i)})' class="bg-slate-800 hover:bg-slate-900 text-white px-2 py-0.5 rounded text-[11px] font-semibold">Save</button>
           <button type="button" title="Edit Bill" onclick='editInvoice(${i.id})' class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 px-1.5 py-0.5 rounded text-[11px]">${editSmallIcon}</button>
           <button type="button" title="${i.cancelled ? 'Restore Bill' : 'Cancel Bill'}" onclick='cancelInvoiceBill(${i.id})' class="bg-slate-100 hover:bg-amber-100 text-slate-700 border border-slate-300 px-1.5 py-0.5 rounded text-[11px]">${cancelSmallIcon}</button>

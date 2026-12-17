@@ -2915,7 +2915,39 @@
       if (document.getElementById("pInvNo").innerText.trim() !== inv.invNo) throw Error("Check invoice preview");
       const snapshot = area.cloneNode(true);
       snapshot.style.minHeight = "147mm";
-      billingKey ||= (prompt("Billing send key (not Meta token)") || "").trim();
+      
+
+billingKey=localStorage.getItem("bbSendDevice")||"";
+
+if(!billingKey){
+
+ if(!confirm(
+ "Authorize this private billing computer? No invoice will be sent now."
+ )){
+  throw Error("Setup cancelled");
+ }
+
+ const key=Array.from(
+  crypto.getRandomValues(new Uint8Array(32)),
+  b=>b.toString(16).padStart(2,"0")
+ ).join("");
+
+ if(prompt(
+ "Copy this private key to Cloudflare bb-whatsapp BILLING_KEY. Do not share.",
+ key
+ )!==key){
+  throw Error("Setup cancelled");
+ }
+
+ localStorage.setItem("bbSendDevice",key);
+
+ throw Error(
+ "Setup saved. Deploy the secret before using WP again."
+ );
+
+}
+
+
       if (!billingKey) throw Error("Send cancelled");
       await document.fonts.ready;
       const pdf = await html2pdf().set({
@@ -2938,7 +2970,7 @@
       const res = await fetch("https://bb-whatsapp.blueinblack2025.workers.dev",{
         method:"POST",headers:{"X-Billing-Key":billingKey},body:form
       });
-      if(res.status===401) billingKey="";
+      if(res.status===401){billingKey="";localStorage.removeItem("bbSendDevice")}
       const data = await res.json();
       if(!res.ok || !data.ok || !data.messageId) throw Error(data.error || "Check PDF Worker deployment");
       return data;

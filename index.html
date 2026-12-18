@@ -3111,7 +3111,7 @@
               <h3>BLUEIN BLACK &mdash; PRINTING &amp; LOGISTICS</h3>
               <p><strong>Address:</strong> Kairali Building, Ring Road (Sreevalsam Road), Opp. Jockey Showroom, Near City Cycle, Pathanamthitta, Kerala 689645</p>
               <p><strong>Landmark:</strong> Opposite Jockey Showroom / Near City Cycle, Ring Road</p>
-              <p style="font-weight: 700; color: var(--navy);">GPS: 9.269020, 76.791362 &bull; Email: info@blueinblack.in</p>
+              <p style="font-weight: 700; color: var(--navy);">GPS: 9.269020, 76.791362 &bull; Email: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="472e29212807252b32222e29252b26242c692e29">[email&#160;protected]</a></p>
               <div class="office-btns">
                 <a href="https://maps.google.com/?q=9.269020,76.791362" target="_blank" rel="noopener" class="btn-top btn-top-navy">Open Full Google Maps &rarr;</a>
                 <a href="https://maps.google.com/maps?daddr=9.269020,76.791362" target="_blank" rel="noopener" class="btn-top btn-top-gold">Get Directions</a>
@@ -3505,7 +3505,7 @@
     </div>
   </footer>
 
-  <script>
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
     (function () {
       const STAFF_PASSCODE = "Blueinblack@2026";
       const GOOGLE_REVIEW_LINK = "https://g.page/r/Caq9bVJDwRbuEAE/review";
@@ -3741,7 +3741,7 @@
         const sPart = extractNumericPart(startVal);
         const ePart = extractNumericPart(endVal);
         if (!sPart || !ePart || ePart.num < sPart.num) {
-          alert("Please enter valid Start Sticker and End Sticker numbers.");
+          alert("Enter valid starting and ending sticker numbers.");
           return;
         }
         const seriesMap = loadStickerSeries();
@@ -4020,7 +4020,7 @@
         const modeOfTransport = document.getElementById("bdEntryMode")?.value || "Surface";
 
         if (!trackingNumber) {
-          alert("Please enter Tracking No.");
+          alert("Enter a tracking number.");
           return;
         }
 
@@ -4055,7 +4055,7 @@
 
       window.exportBookingDetailsExcel = function () {
         if (!lastRenderedBookingRows.length) {
-          alert("No records available to export for the selected provider and date range.");
+          alert("No records match the selected provider and date range.");
           return;
         }
         const provider = normalizeProviderName(document.getElementById("bdProviderSel")?.value || "ALL");

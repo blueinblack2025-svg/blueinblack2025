@@ -635,6 +635,36 @@
     .a5-landscape { width: 210mm; min-height: 148mm; background: white; padding: 6mm 8mm; margin: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.22); }
     .a4-portrait { width: 210mm; min-height: 297mm; background: white; padding: 12mm; margin: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.22); }
   </style>
+<style id="bb-ops-compact">
+@media screen{
+body>header:has(#divPrinting){background:#0b1932!important;color:white}
+header:has(#divPrinting)>div,header:has(#divPrinting) nav>div{max-width:1400px!important;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+header:has(#divPrinting)>div>div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+header:has(#divPrinting)>div>div:nth-child(2){padding:3px;background:#192c49;border-radius:9px}
+header:has(#divPrinting) button,header:has(#divPrinting) label,#printModal>div:first-child button{font:600 12px/1.3 system-ui!important;white-space:nowrap;border-radius:7px!important;box-shadow:none!important;padding:8px 10px!important}
+header:has(#divPrinting)>div>div:last-child :is(button,label){color:#eef4ff!important;background:#223552!important;border:1px solid #354966}
+header:has(#divPrinting)>div>div:last-child button:first-child,header:has(#divPrinting) .bg-blue-600,#printModal #directWaChatBtn{color:white!important;background:#2458d6!important}
+header:has(#divPrinting) nav{background:#142642!important;overflow:auto}
+header:has(#divPrinting) nav>div{padding:2px 10px;gap:2px;flex-wrap:nowrap;width:max-content;min-width:100%}
+header:has(#divPrinting) button:hover,#printModal>div:first-child button:hover{filter:brightness(1.15)}
+#printModal>div:first-child{background:white;max-width:970px!important;margin:0 auto 12px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;padding:10px 14px;color:#152744}
+#modalPreviewTitle{font:700 13px system-ui}
+#printModal>div:first-child>div{display:flex;flex-wrap:wrap;gap:5px}
+#printModal>div:first-child button{background:#eef3fa!important;color:#1c3556!important}
+#printModal>div:first-child button[hidden]{display:none!important}
+@media(max-width:760px){header:has(#divPrinting)>div{padding:8px;gap:6px}header:has(#divPrinting)>div>div:last-child{flex-wrap:nowrap;max-width:100%;overflow:auto}header:has(#divPrinting) button,#printModal>div:first-child button{padding:9px 7px!important;font-size:11px!important}#printModal>div:first-child{padding:10px}}
+}
+@media screen{
+#bibBackupBanner:not(.hidden){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:#fffaf0;border:1px solid #ebd8ac;border-left:4px solid #c17c10;padding:14px 18px;border-radius:10px;color:#513608;font:13px/1.5 system-ui}
+#bibBackupBanner>div:first-child>span{display:none}
+#bibBackupBanner strong{display:block;font-weight:700;font-size:14px}
+#bibBackupMsg{margin:0;color:#655533}
+#bibBackupBanner>div:last-child{display:flex;gap:7px;flex-wrap:wrap}
+#bibBackupBanner button{border:1px solid #d3dae4;border-radius:7px;padding:9px 11px;background:white;color:#14284a;box-shadow:none;font:600 12px system-ui;cursor:pointer}
+#bibBackupBanner button:first-child{background:#183465;color:white;border-color:#183465}
+#bibBackupBanner button:hover{filter:brightness(.94)}
+}
+</style>
 </head>
 <body class="text-slate-800">
 
@@ -741,14 +771,14 @@
     <div class="flex items-center gap-2">
       <span class="text-base">⚠️</span>
       <div>
-        <strong class="font-extrabold">Billing Backup Reminder:</strong>
-        <span id="bibBackupMsg" class="font-medium ml-1">7 ദിവസമായി ബില്ലിംഗ് ബാക്കപ്പ് എടുത്തിട്ടില്ല — സുരക്ഷയ്ക്കായി ഇപ്പോൾ ഡൗൺലോഡ് ചെയ്യുക.</span>
+        <strong class="font-extrabold">Billing backup reminder</strong>
+        <span id="bibBackupMsg" class="font-medium ml-1">No previous export is recorded in this browser. Download a full backup to keep a local copy.</span>
       </div>
     </div>
     <div class="flex flex-wrap items-center gap-2">
-      <button type="button" onclick="exportBillingBackup('json')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg shadow">💾 Download JSON</button>
-      <button type="button" onclick="exportBillingBackup('csv')" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-3 py-1.5 rounded-lg shadow">📊 Download CSV</button>
-      <button type="button" onclick="snoozeBackupReminder()" class="bg-white hover:bg-amber-50 border border-amber-400 text-amber-900 font-semibold px-2.5 py-1.5 rounded-lg">ഇന്ന് മറയ്ക്കുക</button>
+      <button type="button" onclick="exportBillingBackup('json')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg shadow">Download full backup (JSON)</button>
+      <button type="button" onclick="exportBillingBackup('csv')" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-3 py-1.5 rounded-lg shadow">Export invoices (CSV)</button>
+      <button type="button" onclick="snoozeBackupReminder()" class="bg-white hover:bg-amber-50 border border-amber-400 text-amber-900 font-semibold px-2.5 py-1.5 rounded-lg">Dismiss for today</button>
     </div>
   </div>
 
@@ -1370,7 +1400,7 @@
           <div>
             <h1 class="text-lg font-extrabold tracking-tight text-slate-900 leading-none">BLUEIN BLACK<sup class="text-[9px] font-extrabold ml-0.5">TM</sup></h1>
             <p class="text-[9px] text-slate-700 mt-0.5">Kairali Building, Nearby Sreevalsam Grand Hotel, Ring Road, Pathanamthitta - 689645</p>
-            <p class="text-[9px] font-semibold text-slate-800" id="pContactLine">Phone: 8891888040 | Email: info@blueinblack.in</p>
+            <p class="text-[9px] font-semibold text-slate-800" id="pContactLine">Phone: 8891888040 | Email: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f1989f979eb1939d8494989f939d90929adf989f">[email&#160;protected]</a></p>
             <p id="pCompanyGstBadge" class="text-[9px] font-extrabold text-slate-900">GSTIN: 32BEVPMN4252C1ZK &nbsp;|&nbsp; State: 32-Kerala</p>
           </div>
         </div>
@@ -1458,7 +1488,7 @@
   </div>
 </div>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
   const WORKER_URL = "https://billkv.blueinblack2025.workers.dev";
   const WORKER_PIN = "2026";
   const START_INV_NUMBER = 1013;
@@ -1610,10 +1640,10 @@
     const msgEl = document.getElementById("bibBackupMsg");
     if (msgEl) {
       if (!lastTs) {
-        msgEl.innerText = "ഇതുവരെ ബില്ലിംഗ് ബാക്കപ്പ് എടുത്തിട്ടില്ല — സുരക്ഷയ്ക്കായി JSON അല്ലെങ്കിൽ CSV ഡൗൺലോഡ് ചെയ്യുക.";
+        msgEl.innerText = "No previous export is recorded in this browser. Download a full backup to keep a local copy.";
       } else {
         const days = Math.floor((Date.now() - lastTs) / (24 * 60 * 60 * 1000));
-        msgEl.innerText = `${days} ദിവസമായി ബില്ലിംഗ് ബാക്കപ്പ് എടുത്തിട്ടില്ല — ഇപ്പോൾ ഡൗൺലോഡ് ചെയ്യുക.`;
+        msgEl.innerText = `${days} days have passed since the last export in this browser. Download a full backup.`;
       }
     }
     if (isOverdue) banner.classList.remove("hidden");
@@ -1709,12 +1739,12 @@
       db = await res.json();
       if (!db.items || db.items.length === 0) db.items = [...DEFAULT_ITEMS];
       if (!db.bank) db.bank = { ...DEFAULT_BANK };
-      document.getElementById("syncStatus").innerText = "● Cloud Synced";
+      document.getElementById("syncStatus").innerText = "● Synced to cloud";
     } catch (e) {
       const local = localStorage.getItem("bib_local_db");
       db = local ? JSON.parse(local) : { items: [...DEFAULT_ITEMS], parties: [], invoices: [], transactions: [], logo: "", bank: { ...DEFAULT_BANK } };
       if (!db.bank) db.bank = { ...DEFAULT_BANK };
-      document.getElementById("syncStatus").innerText = "● Local Mode";
+      document.getElementById("syncStatus").innerText = "● Local mode";
     }
     loadBankInputs();
     applyLogo();
@@ -1726,15 +1756,15 @@
   async function saveDB() {
     localStorage.setItem("bib_local_db", JSON.stringify(db));
     try {
-      document.getElementById("syncStatus").innerText = "⏳ Saving...";
+      document.getElementById("syncStatus").innerText = "Saving…";
       await fetch(WORKER_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-Auth-Pin": WORKER_PIN },
         body: JSON.stringify(db)
       });
-      document.getElementById("syncStatus").innerText = "● Cloud Synced";
+      document.getElementById("syncStatus").innerText = "● Synced to cloud";
     } catch (e) {
-      document.getElementById("syncStatus").innerText = "● Saved Locally";
+      document.getElementById("syncStatus").innerText = "● Saved on this device";
     }
   }
 
@@ -1769,7 +1799,7 @@
       if (!db.bank) db.bank = { ...DEFAULT_BANK };
       db.bank.customQrImg = evt.target.result;
       saveDB();
-      alert("Custom Shop QR Image saved!");
+      alert("Your custom payment QR code has been saved.");
     };
     reader.readAsDataURL(file);
   }
@@ -1777,7 +1807,7 @@
   function clearCustomQr() {
     if (db.bank) db.bank.customQrImg = "";
     saveDB();
-    alert("Reset to UPI ID QR generator.");
+    alert("The QR code now uses your UPI ID.");
   }
 
   function saveBankDetails() {
@@ -1791,7 +1821,7 @@
       customQrImg: existingQr
     };
     saveDB();
-    alert("Bank & UPI Details Saved!");
+    alert("Your bank and UPI details have been saved.");
   }
 
   function uploadLogo(e) {
@@ -1802,7 +1832,7 @@
       db.logo = evt.target.result;
       applyLogo();
       saveDB();
-      alert("BLUEIN BLACK™ Logo saved!");
+      alert("The business logo has been saved.");
     };
     reader.readAsDataURL(file);
   }
@@ -1874,7 +1904,7 @@
     const gst = document.getElementById("qpGst").value.trim().toUpperCase();
     const addr = document.getElementById("qpAddr").value.trim();
     const state = document.getElementById("qpState").value;
-    if (!name) return alert("Enter Customer / Party Name");
+    if (!name) return alert("Enter the customer or business name.");
 
     const newP = { id: Date.now(), b2Type: gst ? "B2B" : b2Type, name, phone, email, gst, addr, state };
     db.parties.push(newP);
@@ -2250,7 +2280,7 @@
     const rate = parseFloat(document.getElementById("itemRate").value) || 0;
     const gst = parseFloat(document.getElementById("itemGst").value) || 0;
     const taxMode = document.getElementById("itemTaxMode").value;
-    if (!name) return alert("Enter Item Name");
+    if (!name) return alert("Enter an item name.");
 
     if (editingItemId) {
       const idx = db.items.findIndex(x => x.id === editingItemId);
@@ -2325,7 +2355,7 @@
     const gst = document.getElementById("pGst").value.trim().toUpperCase();
     const addr = document.getElementById("pAddr").value.trim();
     const state = document.getElementById("pState").value;
-    if (!name) return alert("Enter Party Name");
+    if (!name) return alert("Enter a customer or business name.");
 
     if (editingPartyId) {
       const idx = db.parties.findIndex(x => x.id === editingPartyId);
@@ -2556,7 +2586,7 @@
   // Party Statement with AWB + GST + Destination (uses edited rows if edited)
   function openCustomerStatementPdf() {
     const partyName = document.getElementById("stmtPartySelect").value;
-    if (!partyName) return alert("Please select a Customer / Party first");
+    if (!partyName) return alert("Select a customer or business to continue.");
     const monthFilter = document.getElementById("stmtMonth").value;
     const rangeMode = document.getElementById("stmtRangeMode").value;
     const partyObj = db.parties.find(p => p.name === partyName) || { name: partyName, phone: "", addr: "", gst: "" };
@@ -2635,7 +2665,7 @@
   }
 
   function fillWaTemplate(type) {
-    if (!selectedWaParty) return alert("Select a party from the left list first");
+    if (!selectedWaParty) return alert("Select a customer from the list.");
     const { pInvoices, billed, totalPaid, bal } = getPartyFinancials(selectedWaParty.name);
     const box = document.getElementById("waMessageBox");
     const b = db.bank || DEFAULT_BANK;
@@ -2654,7 +2684,7 @@
   }
 
   function sendCustomWaMessage() {
-    if (!selectedWaParty) return alert("Select a party first");
+    if (!selectedWaParty) return alert("Select a customer to continue.");
     const msg = encodeURIComponent(document.getElementById("waMessageBox").value);
     const waNum = formatWaPhone(selectedWaParty.phone);
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -2924,7 +2954,7 @@ if(!billingKey){
  if(!confirm(
  "Authorize this private billing computer? No invoice will be sent now."
  )){
-  throw Error("Setup cancelled");
+  throw Error("Setup was cancelled.");
  }
 
  const key=Array.from(
@@ -2936,7 +2966,7 @@ if(!billingKey){
  "Copy this private key to Cloudflare bb-whatsapp BILLING_KEY. Do not share.",
  key
  )!==key){
-  throw Error("Setup cancelled");
+  throw Error("Setup was cancelled.");
  }
 
  localStorage.setItem("bbSendDevice",key);
@@ -2982,9 +3012,9 @@ if(!billingKey){
     if (button) button.disabled = true;
     try {
       await sendBillingWhatsApp(inv);
-      alert("WhatsApp request accepted for " + inv.invNo + ". Delivery not yet confirmed.");
+      alert("WhatsApp accepted the request for " + inv.invNo + ". Delivery is pending confirmation.");
     } catch (err) {
-      alert("WhatsApp send unconfirmed for " + inv.invNo + ": " + err.message);
+      alert("WhatsApp could not confirm delivery for " + inv.invNo + ": " + err.message);
     } finally {
       if (button) button.disabled = false;
     }
@@ -3032,7 +3062,7 @@ if(!billingKey){
         });
       }
     });
-    if (!items.length) return alert("Add at least 1 item");
+    if (!items.length) return alert("Add at least one item to the bill.");
 
     const partyName = document.getElementById("invPartyName").value.trim() || "Walk-in Customer";
     const partyGst = document.getElementById("invPartyGst").value.trim().toUpperCase();
@@ -3140,7 +3170,7 @@ if(!billingKey){
   function convertProformaToInvoice(id) {
     const pro = db.invoices.find(x => x.id === id);
     if (!pro) return;
-    if (!confirm(`Convert Proforma Invoice ${pro.invNo} into a Tax Invoice?`)) return;
+    if (!confirm(`Convert proforma invoice ${pro.invNo} to a tax invoice?`)) return;
     pro.docType = "INVOICE";
     pro.invNo = getNextInvoiceNumber("INVOICE");
     pro.date = today;
@@ -3470,7 +3500,7 @@ if(!billingKey){
     const amount = parseFloat(document.getElementById("txAmount").value) || 0;
     const mode = document.getElementById("txMode").value;
     const note = document.getElementById("txNote").value.trim();
-    if (!amount) return alert("Enter Amount");
+    if (!amount) return alert("Enter a payment amount.");
 
     const tx = { id: Date.now(), division: currentDivision, type, date, party, category, billRef, amount, mode, note };
     db.transactions.unshift(tx);

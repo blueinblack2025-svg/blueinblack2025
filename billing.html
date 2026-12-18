@@ -682,7 +682,44 @@ header:has(#divPrinting) button:hover,#printModal>div:first-child button:hover{f
 }
 }
 </style>
-</head>
+<style id="classic-edit">
+@media screen{
+html{scroll-padding-top:var(--barHeight,125px)}
+#invoiceListBody td:last-child{white-space:normal;min-width:218px}
+#invoiceListBody td:last-child button,#editStrip button{font:600 12px system-ui;padding:6px 9px;border-radius:6px;margin:2px}
+#invoiceListBody [title="Edit Bill"],#editStrip button{background:#2358d4;color:white;border:0}
+#invoiceListBody [title="Delete Bill"]{color:#a42232}
+#editStrip{background:#eff5ff;color:#17376d;padding:9px 12px;border-radius:9px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 13px system-ui}
+#editStrip[hidden]{display:none}#editStrip span{margin-right:auto}
+#editStrip button:last-child{background:white;color:#214369;border:1px solid #ccd7ea}
+#invoiceTab input:read-only{background:#f1f5fa}
+#invoiceTab:has(#editStrip:not([hidden])) #editModeBadge{display:none}
+#invoiceTab #cancelEditBtn{margin-right:auto}
+#invoiceTab #cancelEditBtn:not(.hidden){display:block}
+#invoiceTab div:has(>#cancelEditBtn){flex-wrap:wrap}
+@media(max-width:700px){#editStrip span{width:100%}
+header:has(#divPrinting){position:relative!important;top:auto!important}
+html{scroll-padding-top:8px}
+header:has(#divPrinting)>div>div:last-child>*{flex-shrink:0;white-space:nowrap}
+#invoiceTab #quickItemPicker{width:100%;margin:6px 0}
+#invoiceTab div:has(>#quickItemPicker){width:100%}
+#invoiceTab table:has(#invoiceRows),#invoiceRows,#invoiceRows tr{display:block;width:100%}
+#invoiceTab #invItemsThead{display:none}
+#invoiceRows tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:6px;border:1px solid #cfdceb;border-radius:9px;margin:8px 0}
+#invoiceRows tr td{display:block;min-width:0;width:auto!important}
+#invoiceRows tr td:nth-child(2),#invoiceRows tr td:first-child{grid-column:1/-1}
+#invoiceRows tr td[data-label]:before{display:block;content:attr(data-label);font:600 11px system-ui;color:#405572;margin-bottom:4px}
+#invoiceRows input,#invoiceRows select{min-height:38px;max-width:100%;width:100%}
+#invoiceRows tr td:first-child{background:#152744;color:white;border-radius:4px;text-align:left}
+#invoiceRows tr td:first-child:before{content:"Item "}
+#invoiceRows tr td:last-child button{min-height:38px;color:#ac2636}
+#invoiceRows tr td:last-child button:after{content:"Remove"}
+#invoiceTab>div:not(#editStrip){padding:10px}
+#invoiceTab input,#invoiceTab select{max-width:100%}
+#invoiceTab div:has(>#cancelEditBtn) button{min-height:40px}
+#invoiceTab div:has(>#invNo){max-width:100%}}
+}
+</style></head>
 <body class="text-slate-800">
 
 <datalist id="itemSuggestionsList"></datalist>
@@ -744,7 +781,7 @@ header:has(#divPrinting) button:hover,#printModal>div:first-child button:hover{f
   <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
     <div class="flex items-center gap-3">
       <img id="navLogoImg" src="" alt="" class="h-10 w-auto rounded bg-white p-0.5 hidden" />
-      <div id="navLogoBadge" class="bg-blue-600 px-3 py-1.5 rounded-lg font-extrabold tracking-wide text-sm">BB HOLDING</div>
+      <div id="navLogoBadge" class="bg-blue-600 px-3 py-1.5 rounded-lg font-extrabold tracking-wide text-sm">BB</div>
       <div>
         <h1 class="font-bold text-base leading-tight">BLUEIN BLACK<sup class="text-[10px] font-bold ml-0.5">TM</sup></h1>
         <p class="text-[11px] text-slate-400">GSTIN: 32BEVPMN4252C1ZK | Pathanamthitta</p>
@@ -854,6 +891,7 @@ header:has(#divPrinting) button:hover,#printModal>div:first-child button:hover{f
 
   <!-- TAB 1: CREATE / EDIT INVOICE -->
   <section id="invoiceTab" class="tab-content space-y-4">
+<div id="editStrip" hidden><span id="editSummary"></span><button type="button" onclick="saveAndPrintInvoice(false)">Update Bill</button><button type="button" onclick="cancelEdit()">Cancel Edit</button></div>
     <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
       <div class="flex flex-wrap justify-between items-center border-b pb-3 mb-4 gap-2">
         <div>
@@ -1025,8 +1063,8 @@ header:has(#divPrinting) button:hover,#printModal>div:first-child button:hover{f
 
           <div class="flex items-center justify-end gap-2 pt-2 border-t">
             <button id="cancelEditBtn" onclick="cancelEdit()" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg">Cancel</button>
-            <button onclick="saveAndPrintInvoice(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-1.5 rounded-lg shadow-sm">WP</button>
-            <button onclick="saveAndPrintInvoice(false)" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-1.5 rounded-lg shadow-sm">Save</button>
+            <button id="shareClassic" onclick="saveAndPrintInvoice(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-1.5 rounded-lg shadow-sm">WP</button>
+            <button id="saveClassic" onclick="saveAndPrintInvoice(false)" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-1.5 rounded-lg shadow-sm">Save</button>
           </div>
         </div>
       </div>
@@ -1774,11 +1812,12 @@ header:has(#divPrinting) button:hover,#printModal>div:first-child button:hover{f
     localStorage.setItem("bib_local_db", JSON.stringify(db));
     try {
       document.getElementById("syncStatus").innerText = "Saving…";
-      await fetch(WORKER_URL, {
+      const savedResponse=await fetch(WORKER_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-Auth-Pin": WORKER_PIN },
         body: JSON.stringify(db)
       });
+      if(!savedResponse.ok)throw Error("Cloud save failed");
       document.getElementById("syncStatus").innerText = "● Synced to cloud";
     } catch (e) {
       document.getElementById("syncStatus").innerText = "● Saved on this device";
@@ -1787,12 +1826,12 @@ header:has(#divPrinting) button:hover,#printModal>div:first-child button:hover{f
 
   function getNextInvoiceNumber(docType) {
     if (docType === "PROFORMA") {
-      const usedNums = db.invoices.filter(i => i.docType === "PROFORMA" && !i.cancelled).map(i => parseInt(String(i.invNo).replace(PRO_PREFIX, ""), 10)).filter(n => !isNaN(n));
+      const usedNums = db.invoices.filter(i => i.docType === "PROFORMA").map(i => parseInt(String(i.invNo).replace(PRO_PREFIX, ""), 10)).filter(n => !isNaN(n));
       let next = 1;
       while (usedNums.includes(next)) next++;
       return PRO_PREFIX + String(next).padStart(3, "0");
     } else {
-      const usedNums = db.invoices.filter(i => i.docType !== "PROFORMA" && !i.cancelled).map(i => parseInt(String(i.invNo).replace(INV_PREFIX, ""), 10)).filter(n => !isNaN(n));
+      const usedNums = db.invoices.filter(i => i.docType !== "PROFORMA").map(i => parseInt(String(i.invNo).replace(INV_PREFIX, ""), 10)).filter(n => !isNaN(n));
       let next = START_INV_NUMBER;
       while (usedNums.includes(next)) next++;
       return INV_PREFIX + next;
@@ -2109,6 +2148,7 @@ header:has(#divPrinting) button:hover,#printModal>div:first-child button:hover{f
   }
 
   function openNewBill(docType) {
+    if(editingInvoiceId&&!confirm("Discard changes and start a new document?"))return;
     cancelEdit();
     document.getElementById("invDocType").value = docType;
     handleDocTypeChange();
@@ -2756,6 +2796,8 @@ header:has(#divPrinting) button:hover,#printModal>div:first-child button:hover{f
     }
 
     tbody.appendChild(tr);
+    const labels=document.querySelectorAll("#invItemsThead th");
+    Array.from(tr.cells).forEach((td,j)=>{if(j>0&&j<tr.cells.length-1)td.dataset.label=labels[j]?.textContent.trim()||"Item"});
     if (item.total !== undefined) {
       const amtEl = tr.querySelector(".i-total");
       amtEl.dataset.manual = "1";
@@ -2851,7 +2893,10 @@ header:has(#divPrinting) button:hover,#printModal>div:first-child button:hover{f
     }
 
     const finalGrand = parseFloat(document.getElementById("grandTotalInput").value) || 0;
-    if (document.getElementById("invPaidCheck").checked) document.getElementById("invReceived").value = finalGrand.toFixed(2);
+    if (editingInvoiceId) {
+      const paid=document.getElementById("invReceived");
+      document.getElementById("invPaidCheck").checked=finalGrand>0&&Number(paid.value)===finalGrand;
+    } else if (document.getElementById("invPaidCheck").checked) document.getElementById("invReceived").value = finalGrand.toFixed(2);
     else if (!editingInvoiceId) document.getElementById("invReceived").value = "0.00";
     updateLivePrevBalance();
   }
@@ -2944,7 +2989,7 @@ header:has(#divPrinting) button:hover,#printModal>div:first-child button:hover{f
     }
 
     document.getElementById("roundOffDisplay").innerText = "Manual";
-    if (document.getElementById("invPaidCheck").checked) {
+    if (!editingInvoiceId && document.getElementById("invPaidCheck").checked) {
       document.getElementById("invReceived").value = manualGrand.toFixed(2);
     }
     updateLivePrevBalance();
@@ -3130,11 +3175,16 @@ if(!billingKey){
       cancelled: false
     };
 
+    if(!inv.invNo||db.invoices.some(x=>x.id!==inv.id&&String(x.invNo).trim().toUpperCase()===inv.invNo.toUpperCase()))return alert("Enter a unique document number.");
+    if(received<0||received>grandTotal)return alert("Check the amount received before saving.");
     if (editingInvoiceId) {
       const idx = db.invoices.findIndex(x => x.id === editingInvoiceId);
+      const old=db.invoices[idx];
+      if(!old||old.cancelled||old.invNo!==inv.invNo)return alert("Reopen the original document.");
+      if(!confirm("Update "+inv.invNo+"?\nTotal ₹"+old.grandTotal.toFixed(2)+" → ₹"+grandTotal.toFixed(2)+"\nReceived ₹"+Number(old.received||0).toFixed(2)+" → ₹"+received.toFixed(2)+(directWhatsApp?"\nThis will also send the document via WhatsApp.":"")))return;
       if (idx !== -1) {
         inv.cancelled = !!db.invoices[idx].cancelled;
-        db.invoices[idx] = inv;
+        db.invoices[idx] = {...old,...inv,updatedAt:new Date().toISOString()};
       }
       editingInvoiceId = null;
       document.getElementById("editModeBadge").classList.add("hidden");
@@ -3199,13 +3249,12 @@ if(!billingKey){
   }
 
   function resetInvoiceForm() {
+    classicMode(null);
     isManualGrandOverride = false;
     document.getElementById("invoiceRows").innerHTML = "";
+    document.getElementById("invDate").value=new Date(Date.now()+19800000).toISOString().slice(0,10);
     document.getElementById("invPartySelect").value = "";
-    document.getElementById("invPartyName").value = "";
-    document.getElementById("invPartyPhone").value = "";
-    document.getElementById("invPartyGst").value = "";
-    document.getElementById("invPartyAddr").value = "";
+    for(const id of ["invPartyName","invPartyPhone","invPartyGst","invPartyAddr"])document.getElementById(id).value="";
     if (document.getElementById("invProviderSelect")) document.getElementById("invProviderSelect").value = "";
     document.getElementById("invDiscount").value = "0";
     document.getElementById("invDocType").value = "INVOICE";
@@ -3220,7 +3269,10 @@ if(!billingKey){
   function editInvoice(id) {
     const inv = db.invoices.find(x => x.id === id);
     if (!inv) return;
+    if(inv.cancelled)return alert("Restore this bill before editing.");
+    if(editingInvoiceId&&!confirm("Discard the current changes?"))return;
     editingInvoiceId = inv.id;
+    classicMode(inv);
     isManualGrandOverride = true;
     setDivision(inv.division);
     showTab("invoiceTab", document.getElementById("tabBtnNew"));
@@ -3232,9 +3284,9 @@ if(!billingKey){
     document.getElementById("invDate").value = inv.date;
     document.getElementById("invB2Type").value = inv.b2Type || (inv.partyGst ? "B2B" : "B2C");
     document.getElementById("invCustType").value = inv.custType || "WALKIN";
-    if (inv.gstMode !== "NONE") document.getElementById("invGstMode").value = inv.gstMode || "KERALA";
+    document.getElementById("invGstMode").value = inv.gstMode==="IGST"?"IGST":"KERALA";
     document.getElementById("invPartyName").value = inv.partyName;
-    document.getElementById("invPartyPhone").value = inv.partyPhone;
+    document.getElementById("invPartyPhone").value = inv.partyPhone||"";
     document.getElementById("invPartyGst").value = inv.partyGst;
     document.getElementById("invPartyAddr").value = inv.partyAddr;
     if (document.getElementById("invProviderSelect")) document.getElementById("invProviderSelect").value = inv.provider || "";
@@ -3250,7 +3302,7 @@ if(!billingKey){
     });
     recalcTotals();
     document.getElementById("grandTotalInput").value = inv.grandTotal.toFixed(2);
-    onManualGrandTotalChange();
+    isManualGrandOverride=false;
     document.getElementById("invPaidCheck").checked = (inv.received >= inv.grandTotal && inv.grandTotal > 0);
     document.getElementById("invReceived").value = (inv.received || 0).toFixed(2);
     updateLivePrevBalance();
@@ -3477,10 +3529,10 @@ if(!billingKey){
         <td class="p-2.5">${statusBadge}</td>
         <td class="p-2.5 text-center space-x-1 whitespace-nowrap">
           <button type="button" onclick='const bill = JSON.parse(decodeURIComponent("${encodeURIComponent(JSON.stringify(i)).replace(/'/g, "%27")}")); openPrintPreview(bill); submitBillingWhatsApp(bill, this);' class="bg-emerald-600 hover:bg-emerald-700 text-white px-2 py-0.5 rounded text-[11px] font-bold">WP</button>
-          <button type="button" onclick='openPrintPreview(${JSON.stringify(i)})' class="bg-slate-800 hover:bg-slate-900 text-white px-2 py-0.5 rounded text-[11px] font-semibold">Save</button>
-          <button type="button" title="Edit Bill" onclick='editInvoice(${i.id})' class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 px-1.5 py-0.5 rounded text-[11px]">${editSmallIcon}</button>
-          <button type="button" title="${i.cancelled ? 'Restore Bill' : 'Cancel Bill'}" onclick='cancelInvoiceBill(${i.id})' class="bg-slate-100 hover:bg-amber-100 text-slate-700 border border-slate-300 px-1.5 py-0.5 rounded text-[11px]">${cancelSmallIcon}</button>
-          <button type="button" title="Delete Bill" onclick='deleteInvoice(${i.id})' class="bg-slate-100 hover:bg-red-100 text-slate-700 border border-slate-300 px-1.5 py-0.5 rounded text-[11px]">${delSmallIcon}</button>
+          <button type="button" onclick='openPrintPreview(db.invoices.find(x=>x.id===${i.id}))' class="bg-slate-800 hover:bg-slate-900 text-white px-2 py-0.5 rounded text-[11px] font-semibold">Preview</button>
+          <button type="button" title="Edit Bill" onclick='editInvoice(${i.id})' class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 px-1.5 py-0.5 rounded text-[11px]">Edit</button>
+          <button type="button" title="${i.cancelled ? 'Restore Bill' : 'Cancel Bill'}" onclick='cancelInvoiceBill(${i.id})' class="bg-slate-100 hover:bg-amber-100 text-slate-700 border border-slate-300 px-1.5 py-0.5 rounded text-[11px]">${i.cancelled ? 'Restore' : 'Cancel'}</button>
+          <button type="button" title="Delete Bill" onclick='deleteInvoice(${i.id})' class="bg-slate-100 hover:bg-red-100 text-slate-700 border border-slate-300 px-1.5 py-0.5 rounded text-[11px]">Delete</button>
           ${isPro && !i.cancelled ? `<button type="button" onclick="convertProformaToInvoice(${i.id})" class="bg-blue-600 text-white px-2 py-0.5 rounded text-[11px] font-bold">Convert</button>` : ''}
         </td>
       </tr>`;
@@ -3604,6 +3656,26 @@ if(!billingKey){
     XLSX.writeFile(wb, `BLUEIN_BLACK_GST_${m}.xlsx`);
   }
 
+  function classicMode(inv){
+    const get=id=>document.getElementById(id);
+    get("editStrip").hidden=!inv;
+    get("editSummary").textContent=inv?"Editing "+inv.invNo+"  ·  Original total ₹"+Number(inv.grandTotal).toFixed(2)+"  ·  Received ₹"+Number(inv.received||0).toFixed(2):"";
+    get("saveClassic").textContent=inv?"Update Bill":"Save & Preview";
+    get("shareClassic").textContent=inv?"Update & Send via WhatsApp":"Save & Send via WhatsApp";
+    get("invNo").readOnly=!!inv;
+    for(const id of ["invDocType","divPrinting","divLogistics"])get(id).disabled=!!inv;
+    if(inv)requestAnimationFrame(()=>get("editStrip").scrollIntoView({block:"start"}));
+  }
+  new ResizeObserver(([e])=>document.documentElement.style.setProperty("--barHeight",(e.target.offsetHeight+12)+"px")).observe(document.querySelector("header"));
+  function refreshLine(e){
+    if(e.target.matches(".i-qty,.i-rate,.i-taxmode,.i-gst")){
+      delete e.target.closest("tr").querySelector(".i-total").dataset.manual;
+      isManualGrandOverride=false;
+    }
+  }
+  for(const event of ["input","change"])document.getElementById("invoiceRows").addEventListener(event,refreshLine,true);
+  document.getElementById("invDiscount").addEventListener("input",()=>isManualGrandOverride=false,true);
+  classicMode(null);
   bootApp();
 </script>
 </body>

@@ -665,6 +665,23 @@ header:has(#divPrinting) button:hover,#printModal>div:first-child button:hover{f
 #bibBackupBanner button:hover{filter:brightness(.94)}
 }
 </style>
+<style>
+@media screen{
+#printModal>div:first-child{width:100%;max-width:210mm!important;padding:6px 9px!important;margin:0 auto 8px!important;border-radius:8px!important;gap:6px;box-sizing:border-box}
+#printModal #modalPreviewTitle{display:flex;align-items:center;gap:9px;font:650 13px/1.4 system-ui;overflow-wrap:anywhere;min-width:0}
+#printModal #modalPreviewTitle:before{content:"A5 Landscape";white-space:nowrap;font:600 11px/1.5 system-ui;color:#30579f;background:#eef4ff;border-radius:4px;padding:3px 7px}
+#printModal:has(.a4-portrait) #modalPreviewTitle:before{content:"A4 Portrait"}
+#printModal>div:first-child>div{gap:5px;max-width:100%}
+#printModal>div:first-child button{padding:0 10px!important;min-height:30px;font:600 12px/1.3 system-ui!important;border:0;border-radius:5px!important;cursor:pointer}
+#printModal>div:first-child button:disabled{opacity:.65;cursor:wait}
+#printModal>div:first-child button:focus-visible{outline:2px solid #3877e6;outline-offset:1px}
+@media(max-width:680px){
+#printModal>div:first-child{position:sticky;left:0;padding:8px!important;gap:8px}
+#printModal>div:first-child>div{width:100%;display:grid;grid-template-columns:1fr 1fr}#printModal>div:first-child button{white-space:normal}
+#printModal>div:first-child button{flex:1 1 auto;min-height:36px;padding:0 7px!important}
+}
+}
+</style>
 </head>
 <body class="text-slate-800">
 
@@ -1381,12 +1398,12 @@ header:has(#divPrinting) button:hover,#printModal>div:first-child button:hover{f
   <div class="max-w-4xl mx-auto mb-3 flex flex-wrap justify-between items-center gap-2 bg-white p-2.5 rounded-xl shadow">
     <span class="font-bold text-xs" id="modalPreviewTitle">A5 Landscape Preview</span>
     <div class="flex flex-wrap gap-1.5">
-      <button id="sharePicWaBtn" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg">📤 Share Bill Pic to WhatsApp</button>
-      <button id="directWaChatBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg">📲 Send PDF via WhatsApp</button>
-      <button id="copyImgBtn" class="bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-bold px-3 py-2 rounded-lg">🖼️ Save / Copy A5 Image</button>
-      <button onclick="downloadInvoicePng()" class="bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-lg">⬇ Download PNG</button>
-      <button id="pdfShareBtn" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-lg">📄 Download PDF</button>
-      <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-2 rounded-lg">🖨️ Print</button>
+      <button id="sharePicWaBtn" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg">Share Image via WhatsApp</button>
+      <button id="directWaChatBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg">Send PDF via WhatsApp</button>
+      <button id="copyImgBtn" class="bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-bold px-3 py-2 rounded-lg">Save / Copy Image</button>
+      <button onclick="downloadInvoicePng()" class="bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-lg">Download PNG</button>
+      <button id="pdfShareBtn" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-lg">Download PDF</button>
+      <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-2 rounded-lg">Print</button>
       <button onclick="closePrintModal()" class="bg-slate-200 text-slate-800 text-xs font-bold px-2.5 py-2 rounded-lg">Close</button>
     </div>
   </div>
@@ -2598,7 +2615,7 @@ header:has(#divPrinting) button:hover,#printModal>div:first-child button:hover{f
     const ledgerEntries = customStatementRows || buildLedgerRowsForParty(partyName, monthFilter, rangeMode);
 
     applyLogo();
-    document.getElementById("modalPreviewTitle").innerText = `A4 Customer Statement - ${partyName}`;
+    document.getElementById("modalPreviewTitle").innerText = `Statement · ${partyName}`;
     document.getElementById("pDocTitle").innerText = "Account Statement";
     document.getElementById("pNoLabel").innerText = "Period:";
     document.getElementById("pInvNo").innerText = rangeMode === "MONTH" ? monthFilter : "Full Statement";
@@ -2634,7 +2651,7 @@ header:has(#divPrinting) button:hover,#printModal>div:first-child button:hover{f
     populateBankOnPrint();
     document.querySelectorAll('#sharePicWaBtn, #copyImgBtn, #printModal [onclick="downloadInvoicePng()"]').forEach(btn => btn.hidden = false);
     document.getElementById("sharePicWaBtn").onclick = () => shareBillImageToWhatsApp({ invNo: "STMT", partyName, partyPhone: partyObj.phone, grandTotal: sumBilled, received: sumPaid, items: [] });
-    document.getElementById("directWaChatBtn").textContent = "📲 Direct Customer Chat (Text + Copy Pic)";
+    document.getElementById("directWaChatBtn").textContent = "Open Chat & Copy Image";
     document.getElementById("directWaChatBtn").onclick = () => {
       const msg = encodeURIComponent(`Greetings from BLUEIN BLACK™\nWe are pleased to have you as a valuable customer. Please find the details of your statement.\n\nCustomer: ${partyName}\nTotal Billed: ₹${sumBilled.toFixed(2)}\nTotal Paid: ₹${sumPaid.toFixed(2)}\nNet Balance Due: ₹${runningBal.toFixed(2)}\n\nThanks for doing business with us.\nRegards,\nBLUEIN BLACK™ Acc Dept.`);
       const waNum = formatWaPhone(partyObj.phone);
@@ -3268,7 +3285,7 @@ if(!billingKey){
     sheet.classList.add("a5-landscape");
     const hasTax = inv.items.some(it => (it.gst || 0) > 0);
 
-    document.getElementById("modalPreviewTitle").innerText = `A5 Landscape Preview - ${inv.invNo}`;
+    document.getElementById("modalPreviewTitle").innerText = `${inv.invNo}`;
     document.getElementById("pContactLine").innerText = inv.division === "PRINTING" ? "Phone: 8891888040 | Email: info@blueinblack.in | https://blueinblack.in" : "Phone: 7592888789 | Email: info@blueinblack.in | https://blueinblack.in/track.html";
 
     if (inv.docType === "PROFORMA") {
@@ -3382,7 +3399,7 @@ if(!billingKey){
     document.querySelectorAll('#sharePicWaBtn, #copyImgBtn, #printModal [onclick="downloadInvoicePng()"]').forEach(btn => btn.hidden = true);
     document.getElementById("sharePicWaBtn").onclick = () => shareBillImageToWhatsApp(inv);
     const apiButton = document.getElementById("directWaChatBtn");
-    apiButton.textContent = "📲 Send PDF via WhatsApp";
+    apiButton.textContent = "Send PDF via WhatsApp";
     apiButton.onclick = () => submitBillingWhatsApp(inv, apiButton);
     document.getElementById("copyImgBtn").onclick = () => copyOrSaveA5Image(inv);
     document.getElementById("pdfShareBtn").onclick = () => downloadPdfOnly(inv, "a5", "landscape");

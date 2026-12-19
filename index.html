@@ -4558,6 +4558,40 @@
       imgs[1].addEventListener("load", start);
       start();
     })();
-  </script>
+  </script><!-- BB D1 STOCK UPDATE START -->
+<style>
+#bbOpsStockPanel{
+  display:none!important;
+}
+</style>
+
+<script>
+(()=>{
+ const b=document.getElementById('opStockTabBtn')
+ const p=document.getElementById('bbOpsStockPanel')
+
+ if(!b||!p)return
+
+ for(const key of ['stock','excel']){
+  const a=p.querySelector(
+    'a[href$="?go='+key+'"]'
+  )
+
+  if(!a)continue
+
+  a.removeAttribute('style')
+  a.className='op-folder-item'
+  a.textContent=key==='stock'
+    ?'📋 D1 Sticker Stock'
+    :'📊 Billing Excel'
+
+  b.before(a)
+ }
+
+ b.remove()
+ window.bbOpsRender=()=>{}
+})()
+</script>
+<!-- BB D1 STOCK UPDATE END -->
 </body>
 </html>

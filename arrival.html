@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bluein Black Logistics - Parcel Arrival Alert</title>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <meta name="theme-color" content="#091934"><style>
+  <meta name="theme-color" content="#091934"><script defer crossorigin="anonymous" integrity="sha384-BzBxP10ZE72aitqj5UMmUsbKFliP/DZqA8Wq+BNNhlIJDGoEd1tpkMYXOg9+n6sB" src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script><style>
 *{box-sizing:border-box}body{margin:0;background:#f1f5fa;color:#101e36;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 header{background:#091934;color:white;border-bottom:3px solid #2668ef}
 nav,main{width:min(990px,92%);margin:auto}nav,h1,button,a,.scan-actions,.tools,.brand{display:flex;align-items:center;gap:9px}
@@ -27,11 +27,11 @@ small,.status-bar{font-size:13px;color:#50647f;display:block;margin:8px 0 0;text
 .tools button{font-size:13px;padding:5px}.btn-map{border:0;margin-top:12px}
 .toast{display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#091934;color:white;padding:12px 22px;border-radius:10px}
 @media(max-width:760px){nav{height:58px}.brand{font-size:16px}nav small{letter-spacing:1px;font-size:10px}.grid{display:block}main{max-width:530px;padding-bottom:32px}section,details{padding:16px;margin-bottom:14px}h1{font-size:23px;margin:18px 0 14px}summary{margin:0}.scan-box{padding:11px}.scan-actions button{padding:0 4px;gap:5px}.mode select{max-width:68%}}
-</style></head><body>
+.mode button[aria-pressed=true]{background:#103b84;color:white;border-color:#103b84}.mode{gap:6px}.mode button{padding:4px;font-size:14px}.chip{overflow-wrap:anywhere;word-break:break-word;padding:8px}#scanStatus{color:#263d63}</style></head><body>
 <header><nav><div class="brand"><i>BB</i> BLUEIN BLACK</div><small>OPERATIONS</small></nav></header>
 <main><h1><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 2 7v10l10 5 10-5V7L12 2ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5v4"/></svg>Parcel arrival</h1>
 <div class="grid"><section><div class="scan-box">
-<div class="mode"><label for="target">Scan label</label><select id="target" onchange="resetScan()"><option value="phone">Mobile number</option><option value="awb">AWB number</option></select></div>
+<div class="mode"><button id="awbMode" onclick="resetScan('awb')">AWB barcode</button><button id="phoneMode" onclick="resetScan('phone')">Mobile</button></div>
 <div class="scan-actions">
         <button type="button" class="btn-scan" onclick="startLiveCamera()"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h4l2-3h6l2 3h4v14H3ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Live scan</button>
         <button type="button" class="btn-scan" onclick="document.getElementById('photoFile').click()"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v18H3ZM3 17l6-6 4 4 3-3 5 5M16 7v1"/></svg>Photo scan</button>
@@ -127,88 +127,74 @@ ${MAP_LINK}`;
       document.getElementById("preview").textContent = buildMessage();
     }
 
-    function extractMobileNumbers(rawText) {
-      const cleaned = rawText.replace(/[\s\-().]/g, "");
-      const matches = cleaned.match(/(?:\+?91|0)?([6-9]\d{9})/g) || [];
-      const unique = [];
-      for (const m of matches) {
-        const digits = m.replace(/\D/g, "");
-        const tenDigit = digits.length > 10 ? digits.slice(-10) : digits;
-        if (tenDigit.length === 10 && !unique.includes(tenDigit)) {
-          unique.push(tenDigit);
-        }
-      }
-      return unique;
-    }
-
-    function applyPhone(num) {
-      document.getElementById("phone").value = num;
-      updatePreview();
-      document.getElementById("scanStatus").textContent = `✅ Captured: ${num}`;
-    }
-
-    function renderPhoneChips(numbers) {
-      const container = document.getElementById("detectedChips");
-      container.innerHTML = "";
-      if (!numbers.length) return;
-
-      applyPhone(numbers[0]);
-      numbers.forEach((num) => {
-        const chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = "chip";
-        chip.textContent = `📞 ${num}`;
-        chip.onclick = () => applyPhone(num);
-        container.appendChild(chip);
-      });
-    }
-
-    if(matchMedia('(max-width:760px)').matches)document.querySelector('details').open=false
-    let generation=0
-    function resetScan(){
-      stopLiveCamera()
-      document.getElementById('detectedChips').replaceChildren()
-      document.getElementById('scanStatus').textContent=document.getElementById('target').value==='awb'?'Scan the printed AWB digits or letters.':''
-    }
-    window.addEventListener('pagehide',stopLiveCamera)
-    async function runOCRFromSource(sourceEl, isLiveFrame = false) {
-      if (isRecognizing) return;
-      isRecognizing = true;
-      const statusEl = document.getElementById("scanStatus");
-      if (!isLiveFrame) statusEl.textContent = "Scanning...";
-
-      try {
-        const epoch=generation
-        const result = await Tesseract.recognize(sourceEl, "eng");
-        if(epoch!==generation)return
-        if(document.getElementById('target').value==='awb'){
-          const ids=[...new Set((result.data.text||'').match(/\b[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\b/g)||[])].filter(x=>x.length>=6&&x.length<=40&&/\d{4}/.test(x))
-          const box=document.getElementById('detectedChips')
-          box.replaceChildren()
-          statusEl.textContent=ids.length?'Tap the correct AWB. Check it against the label.':'No AWB found. Focus on the printed number.'
-          if(ids.length&&isLiveFrame)stopLiveCamera()
-          for(const id of ids){
-            const b=document.createElement('button')
-            b.className='chip'; b.textContent=id
-            b.onclick=()=>{document.getElementById('trackUrl').value=id;updatePreview();statusEl.textContent='Check AWB '+id+' against the label.'}
-            box.append(b)
-          }
-          return
-        }
-        const found = extractMobileNumbers(result.data.text || "");
-        if (found.length > 0) {
-          renderPhoneChips(found);
-          if (isLiveFrame) stopLiveCamera();
-        } else if (!isLiveFrame) {
-          statusEl.textContent = "No 10-digit number found. Try again.";
-        }
-      } catch (err) {
-        if (!isLiveFrame) statusEl.textContent = "Scan failed. Enter manually.";
-      } finally {
-        isRecognizing = false;
-      }
-    }
-
+if(matchMedia('(max-width:760px)').matches)document.querySelector('details').open=false
+const el=id=>document.getElementById(id)
+let generation=0, mode='awb'
+function note(text){el('scanStatus').textContent=text}
+function resetScan(next=mode){
+ stopLiveCamera()
+ mode=next
+ for(const id of ['awb','phone'])el(id+'Mode').setAttribute('aria-pressed',String(id===mode))
+ el('detectedChips').replaceChildren()
+ note(mode==='awb'?'Keep one AWB barcode in view, with the bars upright.':'Focus on the receiver’s mobile number only.')
+}
+resetScan()
+window.addEventListener('pagehide',stopLiveCamera)
+function decodeBarcode(src){
+ const z=window.ZXing
+ if(!z)throw Error('Scanner unavailable')
+ const w=src.naturalWidth||src.width,h=src.naturalHeight||src.height
+ const c=document.createElement('canvas'),scale=Math.min(1,2200/Math.max(w,h))
+ c.width=Math.round(w*scale);c.height=Math.round(h*scale)
+ c.getContext('2d').drawImage(src,0,0,c.width,c.height)
+ const hints=new Map([[z.DecodeHintType.TRY_HARDER,true],[z.DecodeHintType.POSSIBLE_FORMATS,[z.BarcodeFormat.CODE_128,z.BarcodeFormat.CODE_39,z.BarcodeFormat.CODE_93,z.BarcodeFormat.ITF,z.BarcodeFormat.CODABAR]]])
+ const bitmap=new z.BinaryBitmap(new z.HybridBinarizer(new z.HTMLCanvasElementLuminanceSource(c)))
+ try{
+ const value=new z.MultiFormatReader().decode(bitmap,hints).getText().trim()
+ return /^[A-Za-z0-9-]{4,40}$/.test(value)?[value]:[]
+ }catch{return []}
+}
+function phones(text){
+ const found=new Set()
+ for(const line of text.split(/[\r\n]/)){
+ const parts=line.split(/\b(?:awb|tracking|consignment|barcode|mobile|mob|tel|phone|contact|ph)\b/i)
+ const labels=[...line.matchAll(/\b(?:awb|tracking|consignment|barcode|mobile|mob|tel|phone|contact|ph)\b/ig)]
+ parts.forEach((part,i)=>{
+ if(i&&/^(awb|tracking|consignment|barcode)$/i.test(labels[i-1][0]))return
+ for(const m of part.matchAll(/(?:^|[^a-z0-9])(?:(?:\+?91|0)[ .-]*)?([6-9](?:[ .-]*\d){9})(?![a-z0-9])/ig)){
+ const n=m[1].replace(/\D/g,'')
+ if(n!==el('trackUrl').value.trim())found.add(n)
+ }
+ })
+ }
+ return [...found]
+}
+async function runOCRFromSource(src,live=false){
+ if(isRecognizing)return
+ const epoch=generation,barcode=mode==='awb'
+ isRecognizing=true
+ try{
+ note(barcode?'Reading barcode…':'Reading mobile number…')
+ const values=barcode?decodeBarcode(src):phones((await Tesseract.recognize(src,'eng')).data.text||'')
+ if(epoch!==generation)return
+ if(!values.length){note(barcode?'No supported barcode found. Centre the entire barcode or enter the AWB manually.':'No mobile found. Focus on the receiver’s number.');return}
+ if(live)stopLiveCamera()
+ note(barcode?'Compare with the printed AWB, then tap to confirm.':'Tap only the receiver’s mobile number.')
+ const box=el('detectedChips')
+ box.replaceChildren()
+ for(const value of values){
+ const b=document.createElement('button')
+ b.className='chip';b.type='button';b.textContent=(barcode?'Use AWB · ':'Use mobile · ')+value
+ b.onclick=()=>{
+ if(barcode?formatPhone(el('phone').value)==='91'+value:el('trackUrl').value.trim()===value){note('AWB and mobile match. Check the label.');return}
+ el(barcode?'trackUrl':'phone').value=value
+ updatePreview();box.replaceChildren();note(barcode?'AWB added. Select Mobile to scan the phone number.':'Mobile added. Check the number before sending.')
+ }
+ box.append(b)
+ }
+ }catch{if(epoch===generation)note('Scanner unavailable. Reload or enter the number manually.')}
+ finally{isRecognizing=false}
+}
     async function startLiveCamera() { resetScan(); const session=generation;
       const video = document.getElementById("video");
       const stopBtn = document.getElementById("stopCamBtn");
@@ -230,7 +216,7 @@ ${MAP_LINK}`;
             canvas.getContext("2d").drawImage(video, 0, 0);
             runOCRFromSource(canvas, true);
           }
-        }, 1800);
+        }, mode==='awb'?450:1800);
       } catch (e) {
         statusEl.textContent = "Camera unavailable. Use Photo Scan.";
       }
@@ -250,7 +236,9 @@ ${MAP_LINK}`;
       const file = event.target.files[0]; event.target.value=""; resetScan();
       if (!file) return;
       const img = new Image();
-      img.onload = () => runOCRFromSource(img, false);
+      const ticket=generation
+      img.onload=async()=>{if(ticket===generation)await runOCRFromSource(img,false);URL.revokeObjectURL(img.src)}
+      img.onerror=()=>{URL.revokeObjectURL(img.src);note('Try a JPEG photo.')}
       img.src = URL.createObjectURL(file);
     }
 
@@ -270,6 +258,7 @@ function directArrival(){
  let awb=document.getElementById('trackUrl').value.trim()
  if(/^https?:/i.test(awb)){try{awb=new URL(awb).searchParams.get('awb')||''}catch{awb=''}}
  if(!/^[-A-Za-z0-9]{4,40}$/.test(awb))return status.textContent='Enter the AWB number for direct send.'
+ if(phone==='91'+awb)return status.textContent='Check AWB and mobile number.'
  stopLiveCamera()
  packet={type:'bb-arrival',phone,awb,courier:document.getElementById('courier').value}
  popup=window.open(connectOrigin+'/app/?arrival','_blank')
@@ -283,7 +272,7 @@ window.addEventListener('message',e=>{
 
 function sendWhatsApp() {
       const phone = formatPhone(document.getElementById("phone").value.trim());
-      if (phone.length < 12) {
+      if (!/^91[6-9]\d{9}$/.test(phone)||phone==='91'+el('trackUrl').value.trim()) {
         alert("Please scan or enter a valid 10-digit mobile number.");
         return;
       }

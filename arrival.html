@@ -245,7 +245,9 @@
     </div>
 
     <div class="btn-group">
-      <button type="button" class="main-btn btn-wa" onclick="sendWhatsApp()">📲 Send via WhatsApp</button>
+      <button type="button" class="main-btn btn-wa" onclick="directArrival()">Direct WhatsApp · BB Connect</button>
+<small id="directStatus" role="status">Enter AWB and check the number before sending.</small>
+<button type="button" class="main-btn btn-copy" onclick="sendWhatsApp()">Open WhatsApp manually</button>
       <button type="button" class="main-btn btn-copy" onclick="copyMessage()">📋 Copy Message</button>
       <a class="btn-link btn-map" href="https://maps.google.com/?q=9.269020,76.791362" target="_blank" rel="noopener">📍 Office Location Map</a>
     </div>
@@ -411,7 +413,28 @@ ${MAP_LINK}`;
       return digits;
     }
 
-    function sendWhatsApp() {
+    const connectOrigin='https://bb-ai-connect.blueinblack2025.workers.dev'
+let popup,packet
+function directArrival(){
+ const status=document.getElementById('directStatus')
+ let phone=document.getElementById('phone').value.replace(/[\s()+-]/g,'')
+ if(phone.length===10)phone='91'+phone
+ if(!/^91[6-9]\d{9}$/.test(phone))return status.textContent='Check the Indian mobile number.'
+ let awb=document.getElementById('trackUrl').value.trim()
+ if(/^https?:/i.test(awb)){try{awb=new URL(awb).searchParams.get('awb')||''}catch{awb=''}}
+ if(!/^[-A-Za-z0-9]{4,40}$/.test(awb))return status.textContent='Enter the AWB number for direct send.'
+ stopLiveCamera()
+ packet={type:'bb-arrival',phone,awb,courier:document.getElementById('courier').value}
+ popup=window.open(connectOrigin+'/app/?arrival','_blank')
+ status.textContent=popup?'Check the number in BB Connect and confirm.':'Allow pop-ups for this site.'
+}
+window.addEventListener('message',e=>{
+ if(!popup||e.origin!==connectOrigin||e.source!==popup)return
+ if(e.data?.type==='bb-ready')popup.postMessage(packet,connectOrigin)
+ if(e.data?.type==='bb-accepted')document.getElementById('directStatus').textContent='WhatsApp accepted AWB '+packet.awb+' for +'+packet.phone+'.'
+})
+
+function sendWhatsApp() {
       const phone = formatPhone(document.getElementById("phone").value.trim());
       if (phone.length < 12) {
         alert("Please scan or enter a valid 10-digit mobile number.");

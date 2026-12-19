@@ -654,7 +654,49 @@ const journey=displayRows.map(r=>{
 const booked=displayRows.find(r=>/booked|shipment confirmed|booking confirmed|order confirmed/i.test(r.status));
 const bookDate=booked?.date||formatIstDateTime(kvData?.bookingDate||orderInfo?.createdAt||'');
 const [delDay,delTime]=idx===3?parts(liveRows.length||urlScans.length?lastUpdationRow.date:formatIstDateTime(dlvData?.lastStatusDate||kvData?.deliveryDate||'')):['',''];
-function field(k,v){return '<div><dt>'+k+'</dt><dd>'+esc(!v||v==='-'?'—':v)+'</dd></div>'}
+function field(k,v){
+
+  if(k==="Booked on"){
+
+    const dates=liveRows
+      .map(r=>Date.parse(r.processdate))
+      .filter(Number.isFinite);
+
+    if(
+      modeKey==="speedandsafe" &&
+      !booked &&
+      dates.length
+    ){
+      k="First Scan";
+      v=parts(
+        formatIstDateTime(Math.min(...dates))
+      )[0];
+    }
+
+    const first=[...liveRows]
+      .reverse()
+      .find(r=>/^Booked\b/i.test(r.status));
+
+    const raw=isIntl
+      ? kvData?.bookingDate
+      : first?.date;
+
+    const m=String(raw||"").match(
+      /^(\d{2})[-/](\d{2})[-/](\d{4})/
+    );
+
+    if(m){
+      v=parts(
+        m[1]+"/"+m[2]+"/"+m[3]+" 00:00"
+      )[0];
+    }
+  }
+
+  return '<div><dt>'+k+
+    '</dt><dd>'+
+    esc(!v||v==='-'?'—':v)+
+    '</dd></div>';
+}
 sheet.innerHTML=`
 <div class="hero ${idx===3?'finished':idx<0?'waiting':''}">
 <div class="line"><div><span class="pill">${esc(label)}</span><div class="ticket"><span>AWB</span>${esc(awb)}<button id="copyCurrent"><svg width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="6" width="10" height="10" rx="2"/><path d="M3 12H2V2H12V3"/></svg>Copy</button></div></div>

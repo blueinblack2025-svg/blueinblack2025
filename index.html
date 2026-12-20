@@ -4230,6 +4230,7 @@
       window.openZamiChat = function () { document.getElementById("zamiPanel")?.classList.add("open"); };
       window.toggleZamiChat = function () { document.getElementById("zamiPanel")?.classList.toggle("open"); };
       window.resetZamiChat = function () {
+        if(document.getElementById("zamiChatStream").childElementCount&&!confirm("Clear this Zami chat?"))return;
         zamiState = "idle";
         zamiRateZone = "";
         document.getElementById("zamiWelcomeBlock").style.display = "block";

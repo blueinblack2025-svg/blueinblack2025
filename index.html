@@ -2832,11 +2832,11 @@ document.querySelectorAll('[data-story]').forEach(b=>b.onclick=()=>{const n=Numb
           <div class="net-grid">
             <div class="net-box">
               <div class="net-head">
-<h4>BLUEIN BLACK FlashTrack</h4>
-<span class="net-tag">Urgent</span>
+<h4>Shree Maruti</h4>
+                <span class="net-tag">Pan-India</span>
               </div>
-<p>Check dispatch cutoffs for time-sensitive documents and parcels.</p>
-<div class="net-sub">Subject to route availability</div>
+              <p>Authorized franchise for nationwide express documents, parcels &amp; surface cargo.</p>
+              <div class="net-sub">19,000+ Indian Pin Codes</div>
             </div>
 
             <div class="net-box">
@@ -2894,7 +2894,7 @@ document.querySelectorAll('[data-story]').forEach(b=>b.onclick=()=>{const n=Numb
           <div id="quote-printing-panel"><div class="quote-panel-card prt-panel quote-choice-panel" id="printing-quote-box">
           <div class="quote-panel-head">
 <h3>Printing &amp; uniforms</h3>
-            <span class="quote-panel-badge prt-b">Printing Dept: +91 8891 888 040</span>
+            <span class="quote-panel-badge prt-b">WhatsApp: +91 7592 888 789</span>
           </div>
 
           <div class="q-row-prt">
@@ -2963,7 +2963,7 @@ document.querySelectorAll('[data-story]').forEach(b=>b.onclick=()=>{const n=Numb
           <div id="quote-logistics-panel" hidden><div class="quote-panel-card log-panel quote-choice-panel" id="logistics-quote-box">
           <div class="quote-panel-head">
 <h3>Pickup &amp; shipping</h3>
-            <span class="quote-panel-badge log-b">Logistics Dept: +91 7592 888 789</span>
+            <span class="quote-panel-badge log-b">WhatsApp: +91 7592 888 789</span>
           </div>
 
           <div class="q-row-log">
@@ -4330,7 +4330,7 @@ document.querySelectorAll('[data-story]').forEach(b=>b.onclick=()=>{const n=Numb
           addZamiUserBubble("Printing & Custom Orders");
           zamiBotReplyWithTyping(
             `We handle <strong>DTF Printing, Sublimation &amp; Mugs, PVC ID Cards, Team Jerseys, and Corporate Uniforms</strong>.` +
-            `<div class="zami-action-row"><a href="https://wa.me/918891888040?text=Hi%20ZAMI%20(BB%20HOLDING),%20I%20need%20a%20printing%20quote." target="_blank" rel="noopener" class="zami-pill-btn wa">WhatsApp Printing &rarr;</a></div>`
+            `<div class="zami-action-row"><a href="https://wa.me/917592888789?text=Hi%20ZAMI%20(BB%20HOLDING),%20I%20need%20a%20printing%20quote." target="_blank" rel="noopener" class="zami-pill-btn wa">WhatsApp Printing &rarr;</a></div>`
           );
         } else if (type === "branch") {
           zamiState = "idle";
@@ -4366,7 +4366,7 @@ document.querySelectorAll('[data-story]').forEach(b=>b.onclick=()=>{const n=Numb
         zamiTrack((fields[fields.length-1]?.value || '').trim());
       };
       function zamiContact(print, message) {
-        const wa = print ? '918891888040' : '917592888789';
+        const wa = '917592888789';
         return `<div class="zami-action-row"><a class="zami-pill-btn wa" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(message)}">WhatsApp Team</a><a class="zami-pill-btn gold" href="mailto:info@blueinblack.in?subject=${encodeURIComponent(print?'Printing enquiry':'Shipping enquiry')}&amp;body=${encodeURIComponent(message)}">Email Team</a></div>`;
       }
       function zamiRates(zone, lang) {
@@ -4401,7 +4401,7 @@ document.querySelectorAll('[data-story]').forEach(b=>b.onclick=()=>{const n=Numb
           } catch (_) {}
         }
 
-        const targetWa = dept.toLowerCase().includes("print") ? "918891888040" : "917592888789";
+        const targetWa = '917592888789';
         const waMsg = `*BB HOLDING — SUPPORT TICKET*\nTicket ID: *${ticketNo}*\nName: ${name}\nMobile: ${phone}\nDepartment: ${dept}\nRef / AWB: ${awb}\nIssue: ${desc}`;
         addZamiBotHtml(
           `<div class="zami-ticket-receipt"><div class="tkt-id-badge">Ticket ID: ${ticketNo}</div><br/><strong>Name:</strong> ${escHtml(name)}<br/><strong>Department:</strong> ${escHtml(dept)}<div class="zami-action-row" style="margin-top:8px;"><a href="https://wa.me/${targetWa}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener" class="zami-pill-btn wa">Send Ticket on WhatsApp &rarr;</a></div></div>`
@@ -4505,7 +4505,7 @@ document.querySelectorAll('[data-story]').forEach(b=>b.onclick=()=>{const n=Numb
         const material = document.getElementById("prtMaterial").value;
         const placement = document.getElementById("prtPlacement").value.trim() || "Standard";
         const msg = `*BLUEIN BLACK PRINTING (BB HOLDING)*\nCustomer: ${customer}\nProduct: ${product}\nQuantity: ${qty}\nColor: ${color}\nNeck Type: ${neck}\nSleeve: ${sleeve}\nMaterial / Type: ${material}\nPrint / Pocket: ${placement}`;
-        window.open(`https://wa.me/918891888040?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+        window.open(`https://wa.me/917592888789?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
       };
 
       window.sendLogisticsQuote = function () {

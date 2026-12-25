@@ -38,6 +38,7 @@
       display: inline-block; margin-bottom: 14px;
     }
     .lock-logo img { height: 50px; display: block; object-fit: contain; }
+    .logo-fallback { color: #0b0f19; font-weight: 800; font-size: 18px; letter-spacing: 1px; padding: 6px 8px; }
     .lock-box p { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
     .lock-box input {
       width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border);
@@ -60,7 +61,7 @@
     .brand { padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px; text-align: center; }
     .logo-wrap {
       background: #ffffff; border-radius: 10px; padding: 8px 12px;
-      margin-bottom: 8px; display: flex; justify-content: center; align-items: center;
+      margin-bottom: 8px; display: flex; justify-content: center; align-items: center; min-height: 58px;
     }
     .logo-wrap img { max-width: 100%; height: 46px; object-fit: contain; display: block; }
     .brand span { font-size: 12px; color: var(--muted); display: block; }
@@ -86,8 +87,8 @@
     .section { display: none; }
     .section.active { display: block; }
 
-    /* Sub-tabs (TR Billing Providers & Branches) */
-    .sub-tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    /* Sub-tabs */
+    .sub-tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
     .sub-tab {
       background: var(--card); border: 1px solid var(--border); color: var(--muted);
       padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer;
@@ -98,6 +99,31 @@
       padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
     .branch-tab.active { background: var(--success); border-color: var(--success); color: #fff; }
+
+    /* Calendar Grid */
+    .cal-weekdays {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 8px;
+      text-align: center; font-size: 12px; font-weight: 700; color: var(--muted);
+    }
+    .cal-weekdays div:first-child { color: var(--warn); }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+    .cal-cell {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 8px; min-height: 70px; cursor: pointer; user-select: none;
+      display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+      transition: 0.15s;
+    }
+    .cal-cell:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .cal-cell.empty-cell { background: transparent; border-color: transparent; cursor: default; pointer-events: none; }
+    .cal-cell.sun { border-color: rgba(245,158,11,0.35); }
+    .cal-cell.st-P { background: rgba(34,197,94,0.18); border-color: var(--success); }
+    .cal-cell.st-A { background: rgba(239,68,68,0.2); border-color: var(--danger); }
+    .cal-cell.st-OFF { background: rgba(59,130,246,0.2); border-color: var(--accent); }
+    .cal-day-num { font-size: 15px; font-weight: 700; }
+    .cal-status { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .cal-cell.st-P .cal-status { background: var(--success); color: #fff; }
+    .cal-cell.st-A .cal-status { background: var(--danger); color: #fff; }
+    .cal-cell.st-OFF .cal-status { background: var(--accent); color: #fff; }
 
     /* Buttons */
     .btn {
@@ -130,7 +156,6 @@
       padding: 18px; margin-bottom: 20px;
     }
     .card h3 { font-size: 15px; margin-bottom: 14px; color: var(--text); }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px; }
     .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 10px; }
 
@@ -142,16 +167,6 @@
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
     input[readonly] { opacity: 0.85; cursor: not-allowed; }
     .form-row { display: flex; gap: 10px; align-items: center; }
-
-    /* Attendance Buttons */
-    .att-btns { display: flex; gap: 6px; flex-wrap: wrap; }
-    .att-btn {
-      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--card-2); color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    .att-btn.active-P { background: var(--success); border-color: var(--success); color: #fff; }
-    .att-btn.active-A { background: var(--danger); border-color: var(--danger); color: #fff; }
-    .att-btn.active-OFF { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     /* Lists & Tables */
     .toolbar {
@@ -190,6 +205,12 @@
       justify-content: space-between; margin-top: 10px; font-size: 13px;
     }
 
+    .toast {
+      display: none; position: fixed; bottom: 24px; right: 24px; background: var(--success);
+      color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4); z-index: 2000;
+    }
+
     .empty {
       text-align: center; padding: 30px; color: var(--muted);
       background: var(--card); border: 1px dashed var(--border); border-radius: 12px;
@@ -203,9 +224,12 @@
       .sidebar-foot { flex-direction: row; }
       .main { padding: 16px; }
       .stats, .stats-3 { grid-template-columns: repeat(2, 1fr); }
-      .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr; }
+      .grid-4, .grid-5 { grid-template-columns: 1fr; }
       .form-row { flex-direction: column; align-items: stretch; }
       .list-item { flex-direction: column; align-items: flex-start; }
+      .cal-cell { min-height: 54px; padding: 6px 4px; }
+      .cal-day-num { font-size: 13px; }
+      .cal-status { font-size: 9px; padding: 2px 4px; }
     }
   </style>
 </head>
@@ -215,7 +239,8 @@
   <div id="lockScreen">
     <div class="lock-box">
       <div class="lock-logo">
-        <img src="01_Primary_Stacked.png" alt="BLUEIN BLACK" />
+        <img src="01_Primary_Stacked.png" alt="BLUEIN BLACK" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+        <div class="logo-fallback" style="display:none;">BLUEIN BLACK</div>
       </div>
       <p>BB OPS • Attendance • Salary • TR Billing</p>
       <input type="password" id="passInput" placeholder="••••" autofocus />
@@ -232,7 +257,8 @@
         <div>
           <div class="brand">
             <div class="logo-wrap">
-              <img src="01_Primary_Stacked.png" alt="BLUEIN BLACK" />
+              <img src="01_Primary_Stacked.png" alt="BLUEIN BLACK" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+              <div class="logo-fallback" style="display:none;">BLUEIN BLACK</div>
             </div>
             <span>BB OPS • blueinblack.in</span>
           </div>
@@ -256,9 +282,9 @@
       <!-- FULL-WIDTH CONTENT AREA -->
       <main class="main">
 
-        <!-- ==================== 1. ATTENDANCE ==================== -->
+        <!-- ==================== 1. CALENDAR ATTENDANCE ==================== -->
         <div id="sec-attendance" class="section active">
-          <div class="page-title">Daily Staff Attendance (26 Working Days / Sunday Paid Off)</div>
+          <div class="page-title">Staff Calendar Attendance (26 Working Days / Sunday Paid Off)</div>
 
           <div class="card">
             <h3>+ Add Staff (Save Once for Attendance &amp; Salary)</h3>
@@ -271,25 +297,36 @@
             </div>
           </div>
 
+          <!-- Staff Calendar Selector & Grid -->
           <div class="card">
-            <div class="toolbar" style="margin-bottom:14px;">
+            <div class="toolbar" style="margin-bottom:12px;">
               <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                <h3 style="margin:0;">Mark Attendance for Date:</h3>
-                <input type="date" id="attDate" style="width:auto;" onchange="renderAttendance()" />
-                <span id="attDayLabel" class="badge b-blue"></span>
+                <h3 style="margin:0;">Select Staff Calendar:</h3>
+                <input type="month" id="attCalMonth" style="width:auto;" onchange="renderAttCalendar(); renderAttSummary();" />
               </div>
               <div class="item-actions">
-                <button class="btn-ghost btn-sm btn-success" onclick="markAllAtt('P')">All Present</button>
-                <button class="btn-ghost btn-sm" onclick="markAllAtt('OFF')">All Paid Off (Sunday)</button>
+                <button class="btn-ghost btn-sm" onclick="markSundaysOff()">Mark All Sundays Paid Off</button>
+                <button class="btn-ghost btn-sm btn-success" onclick="markUnmarkedPresent()">Mark Remaining Present</button>
               </div>
             </div>
-            <div class="item-list" id="attList"></div>
+
+            <!-- Staff Pills -->
+            <div class="sub-tabs" id="attStaffPills" style="margin-bottom:14px;"></div>
+
+            <!-- Selected Staff Live Summary -->
+            <div id="calStaffSummary" style="display:none; margin-bottom:14px;" class="sal-preview">
+              <div>Tap any date to toggle: <span class="badge b-green">P = Present</span> &nbsp;<span class="badge b-red">A = Absent</span> &nbsp;<span class="badge b-blue">OFF = Paid Off</span></div>
+              <div id="calStaffCounts"></div>
+            </div>
+
+            <!-- Calendar Grid -->
+            <div id="calContainer"></div>
           </div>
 
+          <!-- Monthly Summary Table for All Staff -->
           <div class="card" style="padding:0; overflow:hidden;">
-            <div style="padding:14px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-              <h3 style="margin:0;">Monthly Attendance Summary</h3>
-              <input type="month" id="attSumMonth" style="width:auto;" onchange="renderAttSummary()" />
+            <div style="padding:14px 16px;">
+              <h3 style="margin:0;">All Staff Monthly Summary</h3>
             </div>
             <div class="table-wrap">
               <table>
@@ -312,24 +349,24 @@
 
         <!-- ==================== 2. STAFF SALARY & SLIP ==================== -->
         <div id="sec-salary" class="section">
-          <div class="page-title">Staff Salary &amp; Salary Slip</div>
+          <div class="page-title">Staff Salary &amp; Monthly Slip</div>
           <div class="stats">
-            <div class="stat-card"><div class="label">Total Entries</div><div class="value" id="salCount">0</div></div>
+            <div class="stat-card"><div class="label">Saved Monthly Records</div><div class="value" id="salCount">0</div></div>
             <div class="stat-card"><div class="label">Total Net Payable</div><div class="value" id="salNet" style="color:var(--accent)">₹0</div></div>
             <div class="stat-card"><div class="label">Total Paid</div><div class="value" id="salPaid" style="color:var(--success)">₹0</div></div>
             <div class="stat-card"><div class="label">Pending Clear</div><div class="value" id="salPending" style="color:var(--warn)">₹0</div></div>
           </div>
 
           <div class="card">
-            <h3>Calculate Salary (Auto-synced from Attendance)</h3>
+            <h3>Daily Save / Update Monthly Salary (Private — Does Not Send to Staff)</h3>
             <div class="grid-5">
               <div>
                 <label class="field-lbl">Select Staff</label>
-                <select id="sStaffSelect" onchange="calcSalaryPreview()"></select>
+                <select id="sStaffSelect" onchange="loadExistingSalaryForMonth()"></select>
               </div>
               <div>
                 <label class="field-lbl">Month</label>
-                <input type="month" id="sMonth" onchange="calcSalaryPreview()" />
+                <input type="month" id="sMonth" onchange="loadExistingSalaryForMonth()" />
               </div>
               <div>
                 <label class="field-lbl">Basic Salary (₹)</label>
@@ -340,7 +377,7 @@
                 <input type="number" id="sAbsentDays" readonly />
               </div>
               <div>
-                <label class="field-lbl">Advance Taken (₹)</label>
+                <label class="field-lbl">Total Advance Taken (₹)</label>
                 <input type="number" id="sAdvance" value="0" oninput="calcSalaryPreview()" placeholder="0" />
               </div>
             </div>
@@ -349,12 +386,12 @@
               <div>Present: <strong id="pvPresent">0</strong> days &nbsp;|&nbsp; Paid Off: <strong id="pvOff">0</strong> days &nbsp;|&nbsp; Absent: <strong id="pvAbsent" style="color:var(--danger)">0</strong> days</div>
               <div>Leave Cut (Basic ÷ 26): <strong id="pvCut" style="color:var(--danger)">₹0</strong></div>
               <div style="font-size:16px;">Net Payable: <strong id="pvNet" style="color:var(--success)">₹0</strong></div>
-              <button class="btn" onclick="saveSalaryEntry()">Save Salary Entry</button>
+              <button class="btn" onclick="saveSalaryEntry()">Save / Update Salary</button>
             </div>
           </div>
 
           <div class="toolbar">
-            <div style="font-size:13px;color:var(--muted);">Click <strong>WhatsApp</strong> to send directly to staff or <strong>Print Slip</strong> for PDF.</div>
+            <div style="font-size:13px;color:var(--muted);">Saved records stay private here. Use <strong>WhatsApp</strong> or <strong>Print Slip</strong> only when you want to send the monthly slip.</div>
             <input type="text" class="search-box" id="salSearch" placeholder="Search staff or month..." oninput="renderSalaries()" />
           </div>
 
@@ -370,7 +407,7 @@
                     <th>Advance</th>
                     <th>Net Salary</th>
                     <th>Status</th>
-                    <th>Actions</th>
+                    <th>Actions (Send Only When Needed)</th>
                   </tr>
                 </thead>
                 <tbody id="salaryTable"></tbody>
@@ -383,7 +420,6 @@
         <div id="sec-trbilling" class="section">
           <div class="page-title">TR Billing &amp; Commission</div>
 
-          <!-- Provider Selector -->
           <div class="sub-tabs">
             <button class="sub-tab active" id="trProvSGSS" onclick="switchTrProvider('SGSS', this)">Speed &amp; Safe</button>
             <button class="sub-tab" id="trProvMARUTI" onclick="switchTrProvider('MARUTI', this)">Shree Maruti (PTA)</button>
@@ -391,7 +427,6 @@
 
           <!-- SPEED & SAFE PANEL -->
           <div id="trPanelSGSS">
-            <!-- Branch Selector -->
             <div class="sub-tabs" style="margin-bottom:16px;">
               <button class="branch-tab active" id="trBrF119" onclick="switchSgssBranch('F119', this)">Pathanamthitta (F119)</button>
               <button class="branch-tab" id="trBrF738" onclick="switchSgssBranch('F738', this)">Anappara (F738)</button>
@@ -407,22 +442,10 @@
             <div class="card">
               <h3 id="sgFormHeading">+ Add Entry — Speed &amp; Safe Pathanamthitta (F119)</h3>
               <div class="grid-4">
-                <div>
-                  <label class="field-lbl">Month</label>
-                  <input type="month" id="sgMonth" />
-                </div>
-                <div>
-                  <label class="field-lbl">Commission (₹)</label>
-                  <input type="number" id="sgComm" placeholder="0" />
-                </div>
-                <div>
-                  <label class="field-lbl">Monthly Invoice (₹)</label>
-                  <input type="number" id="sgInv" placeholder="0" />
-                </div>
-                <div>
-                  <label class="field-lbl">Transportation / Delivery Support (₹)</label>
-                  <input type="number" id="sgSup" placeholder="0" />
-                </div>
+                <div><label class="field-lbl">Month</label><input type="month" id="sgMonth" /></div>
+                <div><label class="field-lbl">Commission (₹)</label><input type="number" id="sgComm" placeholder="0" /></div>
+                <div><label class="field-lbl">Monthly Invoice (₹)</label><input type="number" id="sgInv" placeholder="0" /></div>
+                <div><label class="field-lbl">Transportation / Delivery Support (₹)</label><input type="number" id="sgSup" placeholder="0" /></div>
               </div>
               <div class="form-row">
                 <input type="text" id="sgNote" placeholder="Notes / Remarks (Optional)" />
@@ -462,21 +485,10 @@
             <div class="card">
               <h3>+ Add Entry — Shree Maruti PTA</h3>
               <div class="grid-4">
-                <div>
-                  <label class="field-lbl">Month</label>
-                  <input type="month" id="mrMonth" />
-                </div>
-                <div>
-                  <label class="field-lbl">Monthly Invoice (₹)</label>
-                  <input type="number" id="mrInv" placeholder="0" />
-                </div>
-                <div>
-                  <label class="field-lbl">Monthly Delivery Support (₹)</label>
-                  <input type="number" id="mrSup" placeholder="0" />
-                </div>
-                <div style="display:flex;align-items:flex-end;">
-                  <button class="btn btn-full" onclick="addMarutiEntry()">Save Entry</button>
-                </div>
+                <div><label class="field-lbl">Month</label><input type="month" id="mrMonth" /></div>
+                <div><label class="field-lbl">Monthly Invoice (₹)</label><input type="number" id="mrInv" placeholder="0" /></div>
+                <div><label class="field-lbl">Monthly Delivery Support (₹)</label><input type="number" id="mrSup" placeholder="0" /></div>
+                <div style="display:flex;align-items:flex-end;"><button class="btn btn-full" onclick="addMarutiEntry()">Save Entry</button></div>
               </div>
               <input type="text" id="mrNote" placeholder="Notes / Remarks (Optional)" />
             </div>
@@ -610,6 +622,8 @@
     </div>
   </div>
 
+  <div class="toast" id="toast">Saved!</div>
+
   <script>
     // ==========================================
     // EDIT YOUR PASSCODE HERE
@@ -636,13 +650,14 @@
     let tasks = JSON.parse(localStorage.getItem(KEYS.tasks) || "[]");
     let reminders = JSON.parse(localStorage.getItem(KEYS.reminders) || "[]");
     let petrols = JSON.parse(localStorage.getItem(KEYS.petrol) || "[]");
+
+    let selectedAttStaffId = staffList.length ? staffList[0].id : "";
     let taskFilter = "all";
     let currentSgssBranch = "F119";
 
     const todayStr = new Date().toISOString().split("T")[0];
     const thisMonth = todayStr.slice(0, 7);
-    document.getElementById("attDate").value = todayStr;
-    document.getElementById("attSumMonth").value = thisMonth;
+    document.getElementById("attCalMonth").value = thisMonth;
     document.getElementById("sMonth").value = thisMonth;
     document.getElementById("sgMonth").value = thisMonth;
     document.getElementById("mrMonth").value = thisMonth;
@@ -652,6 +667,13 @@
     document.getElementById("passInput").addEventListener("keydown", (e) => {
       if (e.key === "Enter") unlockApp();
     });
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 2000);
+    }
 
     function unlockApp() {
       if (document.getElementById("passInput").value.trim() === PASSCODE) {
@@ -681,7 +703,7 @@
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("sec-" + name).classList.add("active");
       btn.classList.add("active");
-      if (name === "salary") { populateStaffDropdown(); calcSalaryPreview(); }
+      if (name === "salary") { populateStaffDropdown(); loadExistingSalaryForMonth(); }
     }
 
     function esc(str) {
@@ -712,10 +734,10 @@
     }
 
     function renderAll() {
-      renderAttendance();
+      renderAttCalendar();
       renderAttSummary();
       populateStaffDropdown();
-      calcSalaryPreview();
+      loadExistingSalaryForMonth();
       renderSalaries();
       renderTrBilling();
       renderTasks();
@@ -723,10 +745,13 @@
       renderPetrol();
     }
 
-    // ==================== 1. STAFF & ATTENDANCE ====================
+    // ==================== 1. STAFF & CALENDAR ATTENDANCE ====================
     function saveStaff() {
       localStorage.setItem(KEYS.staff, JSON.stringify(staffList));
-      renderAttendance();
+      if (!staffList.some(s => s.id === selectedAttStaffId)) {
+        selectedAttStaffId = staffList.length ? staffList[0].id : "";
+      }
+      renderAttCalendar();
       renderAttSummary();
       populateStaffDropdown();
     }
@@ -735,18 +760,21 @@
       const name = document.getElementById("stfName").value.trim();
       const basic = Number(document.getElementById("stfBasic").value) || 0;
       if (!name || !basic) return alert("Enter staff name and monthly basic salary.");
-      staffList.push({
+      const newStf = {
         id: "stf_" + Date.now(),
         name,
         role: document.getElementById("stfRole").value.trim() || "Staff",
         phone: formatPhone(document.getElementById("stfPhone").value),
         basic
-      });
+      };
+      staffList.push(newStf);
+      selectedAttStaffId = newStf.id;
       document.getElementById("stfName").value = "";
       document.getElementById("stfRole").value = "";
       document.getElementById("stfPhone").value = "";
       document.getElementById("stfBasic").value = "";
       saveStaff();
+      showToast("Staff added!");
     }
 
     function deleteStaff(id) {
@@ -755,24 +783,62 @@
       saveStaff();
     }
 
-    function setAtt(staffId, status) {
-      const date = document.getElementById("attDate").value || todayStr;
-      if (!attData[date]) attData[date] = {};
-      attData[date][staffId] = status;
+    function selectAttStaff(id) {
+      selectedAttStaffId = id;
+      renderAttCalendar();
+    }
+
+    function cycleDayAtt(dateStr) {
+      if (!selectedAttStaffId) return;
+      if (!attData[dateStr]) attData[dateStr] = {};
+      const cur = attData[dateStr][selectedAttStaffId] || "";
+      const next = cur === "" ? "P" : cur === "P" ? "A" : cur === "A" ? "OFF" : "";
+      if (next) attData[dateStr][selectedAttStaffId] = next;
+      else delete attData[dateStr][selectedAttStaffId];
       localStorage.setItem(KEYS.att, JSON.stringify(attData));
-      renderAttendance();
+      renderAttCalendar();
       renderAttSummary();
       calcSalaryPreview();
     }
 
-    function markAllAtt(status) {
-      const date = document.getElementById("attDate").value || todayStr;
-      if (!attData[date]) attData[date] = {};
-      staffList.forEach(s => { attData[date][s.id] = status; });
+    function markSundaysOff() {
+      if (!selectedAttStaffId) return alert("Select a staff member first.");
+      const m = document.getElementById("attCalMonth").value || thisMonth;
+      const [y, mo] = m.split("-").map(Number);
+      const daysInMonth = new Date(y, mo, 0).getDate();
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dt = new Date(y, mo - 1, d);
+        if (dt.getDay() === 0) {
+          const ds = `${m}-${String(d).padStart(2, "0")}`;
+          if (!attData[ds]) attData[ds] = {};
+          attData[ds][selectedAttStaffId] = "OFF";
+        }
+      }
       localStorage.setItem(KEYS.att, JSON.stringify(attData));
-      renderAttendance();
+      renderAttCalendar();
       renderAttSummary();
       calcSalaryPreview();
+      showToast("All Sundays marked Paid Off!");
+    }
+
+    function markUnmarkedPresent() {
+      if (!selectedAttStaffId) return alert("Select a staff member first.");
+      const m = document.getElementById("attCalMonth").value || thisMonth;
+      const [y, mo] = m.split("-").map(Number);
+      const daysInMonth = new Date(y, mo, 0).getDate();
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dt = new Date(y, mo - 1, d);
+        const ds = `${m}-${String(d).padStart(2, "0")}`;
+        if (!attData[ds]) attData[ds] = {};
+        if (!attData[ds][selectedAttStaffId]) {
+          attData[ds][selectedAttStaffId] = dt.getDay() === 0 ? "OFF" : "P";
+        }
+      }
+      localStorage.setItem(KEYS.att, JSON.stringify(attData));
+      renderAttCalendar();
+      renderAttSummary();
+      calcSalaryPreview();
+      showToast("Remaining days marked Present!");
     }
 
     function getMonthStats(staffId, monthStr) {
@@ -788,40 +854,61 @@
       return { present, absent, off };
     }
 
-    function renderAttendance() {
-      const date = document.getElementById("attDate").value || todayStr;
-      const dayName = new Date(date + "T00:00:00").toLocaleDateString("en-IN", { weekday: "long" });
-      const lbl = document.getElementById("attDayLabel");
-      lbl.textContent = dayName + (dayName === "Sunday" ? " (Paid Off)" : "");
-      lbl.className = "badge " + (dayName === "Sunday" ? "b-warn" : "b-blue");
+    function renderAttCalendar() {
+      const pills = document.getElementById("attStaffPills");
+      const calCont = document.getElementById("calContainer");
+      const sumBox = document.getElementById("calStaffSummary");
 
-      const el = document.getElementById("attList");
       if (!staffList.length) {
-        el.innerHTML = `<div class="empty">Add your staff above first to mark daily attendance.</div>`;
+        pills.innerHTML = "";
+        sumBox.style.display = "none";
+        calCont.innerHTML = `<div class="empty">Add your staff above first to open their monthly calendar.</div>`;
         return;
       }
 
-      const dayRec = attData[date] || {};
-      el.innerHTML = staffList.map(s => {
-        const cur = dayRec[s.id] || "";
-        return `
-          <div class="list-item">
-            <div>
-              <div class="item-title">${esc(s.name)}</div>
-              <div class="item-meta"><span>${esc(s.role)}</span> • <span>Basic: ₹${s.basic}</span></div>
-            </div>
-            <div class="att-btns">
-              <button class="att-btn ${cur==='P'?'active-P':''}" onclick="setAtt('${s.id}','P')">Present</button>
-              <button class="att-btn ${cur==='A'?'active-A':''}" onclick="setAtt('${s.id}','A')">Absent</button>
-              <button class="att-btn ${cur==='OFF'?'active-OFF':''}" onclick="setAtt('${s.id}','OFF')">Paid Off (Sunday)</button>
-            </div>
+      if (!staffList.some(s => s.id === selectedAttStaffId)) selectedAttStaffId = staffList[0].id;
+
+      pills.innerHTML = staffList.map(s => `
+        <button class="sub-tab ${s.id === selectedAttStaffId ? 'active' : ''}" onclick="selectAttStaff('${s.id}')">
+          ${esc(s.name)} <span style="font-size:11px;opacity:0.8;">(${esc(s.role)})</span>
+        </button>
+      `).join("");
+
+      const m = document.getElementById("attCalMonth").value || thisMonth;
+      const [y, mo] = m.split("-").map(Number);
+      const firstDay = new Date(y, mo - 1, 1).getDay();
+      const daysInMonth = new Date(y, mo, 0).getDate();
+      const stf = staffList.find(s => s.id === selectedAttStaffId);
+      const st = getMonthStats(selectedAttStaffId, m);
+      const cut = Math.round((stf.basic / 26) * st.absent);
+
+      sumBox.style.display = "flex";
+      document.getElementById("calStaffCounts").innerHTML =
+        `Present: <strong style="color:var(--success)">${st.present}</strong> &nbsp;|&nbsp; Absent: <strong style="color:var(--danger)">${st.absent}</strong> &nbsp;|&nbsp; Paid Off: <strong style="color:var(--accent)">${st.off}</strong> &nbsp;|&nbsp; Est. Cut: <strong style="color:var(--danger)">-₹${cut}</strong>`;
+
+      let html = `<div class="cal-weekdays"><div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div></div><div class="cal-grid">`;
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="cal-cell empty-cell"></div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ds = `${m}-${String(d).padStart(2, "0")}`;
+        const isSun = new Date(y, mo - 1, d).getDay() === 0;
+        const val = (attData[ds] && attData[ds][selectedAttStaffId]) || "";
+        const stClass = val ? `st-${val}` : "";
+        const label = val === "P" ? "PRESENT" : val === "A" ? "ABSENT" : val === "OFF" ? "PAID OFF" : (isSun ? "Sun" : "-");
+        html += `
+          <div class="cal-cell ${isSun ? 'sun' : ''} ${stClass}" onclick="cycleDayAtt('${ds}')">
+            <div class="cal-day-num">${d}</div>
+            <div class="cal-status">${label}</div>
           </div>
         `;
-      }).join("");
+      }
+      html += `</div>`;
+      calCont.innerHTML = html;
     }
 
     function renderAttSummary() {
-      const m = document.getElementById("attSumMonth").value || thisMonth;
+      const m = document.getElementById("attCalMonth").value || thisMonth;
       const tb = document.getElementById("attSummaryTable");
       if (!staffList.length) {
         tb.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">No staff added yet.</td></tr>`;
@@ -856,18 +943,28 @@
       if (prev && staffList.some(s => s.id === prev)) sel.value = prev;
     }
 
+    function loadExistingSalaryForMonth() {
+      const stfId = document.getElementById("sStaffSelect").value;
+      const month = document.getElementById("sMonth").value || thisMonth;
+      const stf = staffList.find(s => s.id === stfId);
+      const existing = salaries.find(x => x.staffId === stfId && x.month === month);
+
+      if (existing) {
+        document.getElementById("sBasic").value = existing.basic;
+        document.getElementById("sAdvance").value = existing.advance;
+      } else if (stf) {
+        document.getElementById("sBasic").value = stf.basic;
+        document.getElementById("sAdvance").value = 0;
+      }
+      calcSalaryPreview();
+    }
+
     function calcSalaryPreview() {
       const stfId = document.getElementById("sStaffSelect").value;
       const month = document.getElementById("sMonth").value || thisMonth;
       const stf = staffList.find(s => s.id === stfId);
 
-      const basicInput = document.getElementById("sBasic");
-      if (stf && (!basicInput.dataset.lastId || basicInput.dataset.lastId !== stfId)) {
-        basicInput.value = stf.basic;
-        basicInput.dataset.lastId = stfId;
-      }
-
-      const basic = Number(basicInput.value) || 0;
+      const basic = Number(document.getElementById("sBasic").value) || 0;
       const adv = Number(document.getElementById("sAdvance").value) || 0;
       const st = stf ? getMonthStats(stf.id, month) : { present: 0, absent: 0, off: 0 };
 
@@ -894,28 +991,26 @@
       const leaveCut = Math.round((basic / 26) * st.absent);
       const net = Math.max(0, basic - leaveCut - advance);
 
-      salaries.unshift({
-        id: Date.now(),
-        staffId: stf.id,
-        name: stf.name,
-        role: stf.role,
-        phone: stf.phone || "",
-        month,
-        basic,
-        presentDays: st.present,
-        absentDays: st.absent,
-        offDays: st.off,
-        leaveCut,
-        advance,
-        net,
-        paid: false,
-        paidDate: ""
-      });
+      const idx = salaries.findIndex(x => x.staffId === stf.id && x.month === month);
+      if (idx >= 0) {
+        salaries[idx] = {
+          ...salaries[idx],
+          name: stf.name, role: stf.role, phone: stf.phone || "",
+          basic, presentDays: st.present, absentDays: st.absent, offDays: st.off,
+          leaveCut, advance, net
+        };
+        showToast("Monthly salary updated (Private)!");
+      } else {
+        salaries.unshift({
+          id: Date.now(), staffId: stf.id, name: stf.name, role: stf.role, phone: stf.phone || "",
+          month, basic, presentDays: st.present, absentDays: st.absent, offDays: st.off,
+          leaveCut, advance, net, paid: false, paidDate: ""
+        });
+        showToast("Monthly salary saved (Private)!");
+      }
 
-      document.getElementById("sAdvance").value = "0";
       localStorage.setItem(KEYS.salaries, JSON.stringify(salaries));
       renderSalaries();
-      calcSalaryPreview();
     }
 
     function toggleSalaryPaid(id) {
@@ -939,7 +1034,7 @@
       if (!s) return;
       const msg =
 `*BB HOLDING — BLUEIN BLACK*
-*Official Salary Slip (${s.month})*
+*Official Monthly Salary Slip (${s.month})*
 
 Staff: *${s.name}* (${s.role})
 Basic Salary (26 Days): ₹${s.basic}
@@ -965,7 +1060,8 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
           .box { border: 2px solid #111; border-radius: 8px; padding: 24px; max-width: 620px; margin: auto; }
           .head { text-align: center; border-bottom: 2px solid #111; padding-bottom: 14px; margin-bottom: 18px; }
           .head img { height: 58px; object-fit: contain; margin-bottom: 6px; }
-          .head p { margin: 2px 0 0; font-size: 13px; color: #444; }
+          .head h1 { margin: 0; font-size: 22px; }
+          .head p { margin: 4px 0 0; font-size: 13px; color: #444; }
           .meta { display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 14px; }
           table { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
           th, td { border: 1px solid #ccc; padding: 10px; font-size: 14px; }
@@ -978,8 +1074,9 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
         </style></head><body>
         <div class="box">
           <div class="head">
-            <img src="${LOGO_FILE}" alt="BLUEIN BLACK" />
-            <p><strong>BB HOLDING</strong> • Pathanamthitta, Kerala • Official Salary Slip</p>
+            <img src="${LOGO_FILE}" alt="BLUEIN BLACK" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+            <h1 style="display:none;">BLUEIN BLACK</h1>
+            <p><strong>BB HOLDING</strong> • Pathanamthitta, Kerala • Official Monthly Salary Slip</p>
           </div>
           <div class="meta">
             <div><strong>Employee:</strong> ${esc(s.name)}<br><strong>Role:</strong> ${esc(s.role)}</div>
@@ -1016,7 +1113,7 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
       const list = salaries.filter(s => !q || s.name.toLowerCase().includes(q) || s.month.includes(q));
       const tb = document.getElementById("salaryTable");
       if (!list.length) {
-        tb.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No salary records yet.</td></tr>`;
+        tb.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No salary records saved yet. Click "Save / Update Salary" above.</td></tr>`;
         return;
       }
 
@@ -1074,16 +1171,10 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
       if (!commission && !invoice && !support) return alert("Enter at least one amount.");
 
       trBilling.unshift({
-        id: Date.now(),
-        provider: "SGSS",
-        branch: currentSgssBranch,
+        id: Date.now(), provider: "SGSS", branch: currentSgssBranch,
         branchLabel: currentSgssBranch === "F119" ? "Pathanamthitta (F119)" : "Anappara (F738)",
-        month,
-        commission,
-        invoice,
-        support,
-        note: document.getElementById("sgNote").value.trim(),
-        cleared: false
+        month, commission, invoice, support,
+        note: document.getElementById("sgNote").value.trim(), cleared: false
       });
 
       document.getElementById("sgComm").value = "";
@@ -1091,6 +1182,7 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
       document.getElementById("sgSup").value = "";
       document.getElementById("sgNote").value = "";
       saveTrBilling();
+      showToast("TR Billing entry saved!");
     }
 
     function addMarutiEntry() {
@@ -1100,22 +1192,16 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
       if (!invoice && !support) return alert("Enter Monthly Invoice or Delivery Support amount.");
 
       trBilling.unshift({
-        id: Date.now(),
-        provider: "MARUTI",
-        branch: "PTA",
-        branchLabel: "Shree Maruti PTA",
-        month,
-        commission: 0,
-        invoice,
-        support,
-        note: document.getElementById("mrNote").value.trim(),
-        cleared: false
+        id: Date.now(), provider: "MARUTI", branch: "PTA", branchLabel: "Shree Maruti PTA",
+        month, commission: 0, invoice, support,
+        note: document.getElementById("mrNote").value.trim(), cleared: false
       });
 
       document.getElementById("mrInv").value = "";
       document.getElementById("mrSup").value = "";
       document.getElementById("mrNote").value = "";
       saveTrBilling();
+      showToast("Shree Maruti entry saved!");
     }
 
     function toggleTrClear(id) {
@@ -1131,7 +1217,6 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
     }
 
     function renderTrBilling() {
-      // Speed & Safe filtered by selected branch
       const sgList = trBilling.filter(x => x.provider === "SGSS" && x.branch === currentSgssBranch);
       document.getElementById("sgTotComm").textContent = "₹" + sgList.reduce((a, x) => a + x.commission, 0).toLocaleString("en-IN");
       document.getElementById("sgTotInv").textContent = "₹" + sgList.reduce((a, x) => a + x.invoice, 0).toLocaleString("en-IN");
@@ -1139,10 +1224,9 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
       document.getElementById("sgCount").textContent = sgList.length;
 
       const sgTb = document.getElementById("sgssTable");
-      if (!sgList.length) {
-        sgTb.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No entries for ${currentSgssBranch} yet.</td></tr>`;
-      } else {
-        sgTb.innerHTML = sgList.map(x => `
+      sgTb.innerHTML = !sgList.length
+        ? `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No entries for ${currentSgssBranch} yet.</td></tr>`
+        : sgList.map(x => `
           <tr>
             <td><strong>${esc(x.month)}</strong></td>
             <td><span class="badge b-blue">${esc(x.branchLabel)}</span></td>
@@ -1159,19 +1243,16 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
             </td>
           </tr>
         `).join("");
-      }
 
-      // Shree Maruti PTA
       const mrList = trBilling.filter(x => x.provider === "MARUTI");
       document.getElementById("mrTotInv").textContent = "₹" + mrList.reduce((a, x) => a + x.invoice, 0).toLocaleString("en-IN");
       document.getElementById("mrTotSup").textContent = "₹" + mrList.reduce((a, x) => a + x.support, 0).toLocaleString("en-IN");
       document.getElementById("mrCount").textContent = mrList.length;
 
       const mrTb = document.getElementById("marutiTable");
-      if (!mrList.length) {
-        mrTb.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">No Shree Maruti PTA entries yet.</td></tr>`;
-      } else {
-        mrTb.innerHTML = mrList.map(x => `
+      mrTb.innerHTML = !mrList.length
+        ? `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">No Shree Maruti PTA entries yet.</td></tr>`
+        : mrList.map(x => `
           <tr>
             <td><strong>${esc(x.month)}</strong></td>
             <td><span class="badge b-blue">Shree Maruti PTA</span></td>
@@ -1187,7 +1268,6 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
             </td>
           </tr>
         `).join("");
-      }
     }
 
     // ==================== 4. TASKS ====================
@@ -1197,17 +1277,16 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
       const title = document.getElementById("tTitle").value.trim();
       if (!title) return alert("Enter task.");
       tasks.unshift({
-        id: Date.now(),
-        title,
+        id: Date.now(), title,
         staff: document.getElementById("tStaff").value.trim() || "-",
         due: document.getElementById("tDue").value || todayStr,
-        note: document.getElementById("tNote").value.trim(),
-        done: false
+        note: document.getElementById("tNote").value.trim(), done: false
       });
       document.getElementById("tTitle").value = "";
       document.getElementById("tStaff").value = "";
       document.getElementById("tNote").value = "";
       saveTasks();
+      showToast("Task added!");
     }
 
     function toggleTask(id) { tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t); saveTasks(); }
@@ -1255,17 +1334,16 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
       const title = document.getElementById("rTitle").value.trim();
       if (!title) return alert("Enter reminder.");
       reminders.unshift({
-        id: Date.now(),
-        title,
+        id: Date.now(), title,
         date: document.getElementById("rDate").value || todayStr,
         time: document.getElementById("rTime").value || "",
-        note: document.getElementById("rNote").value.trim(),
-        done: false
+        note: document.getElementById("rNote").value.trim(), done: false
       });
       document.getElementById("rTitle").value = "";
       document.getElementById("rTime").value = "";
       document.getElementById("rNote").value = "";
       saveReminders();
+      showToast("Reminder saved!");
     }
 
     function toggleReminder(id) { reminders = reminders.map(r => r.id === id ? { ...r, done: !r.done } : r); saveReminders(); }
@@ -1320,8 +1398,7 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
       const route = document.getElementById("pRoute").value.trim();
       if (!staff || !amount) return alert("Enter staff name and allowance amount.");
       petrols.unshift({
-        id: Date.now(),
-        date: document.getElementById("pDate").value || todayStr,
+        id: Date.now(), date: document.getElementById("pDate").value || todayStr,
         staff, route: route || "-", amount, paid
       });
       document.getElementById("pStaff").value = "";
@@ -1329,6 +1406,7 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
       document.getElementById("pPaid").value = "";
       document.getElementById("pRoute").value = "";
       savePetrol();
+      showToast("Petrol entry saved!");
     }
 
     function clearPetrolBalance(id) { petrols = petrols.map(p => p.id === id ? { ...p, paid: p.amount } : p); savePetrol(); }

@@ -403,7 +403,7 @@
           </div>
 
           <div class="toolbar">
-            <div style="font-size:13px;color:var(--muted);">Saved records stay private. Use <strong>WhatsApp</strong> or <strong>Print Slip</strong> only when you want to send the monthly slip.</div>
+            <div style="font-size:13px;color:var(--muted);">Saved records stay private. Use <strong>WhatsApp API</strong> or <strong>Print Slip</strong> only when you want to send the monthly slip.</div>
             <input type="text" class="search-box" id="salSearch" placeholder="Search staff or month..." oninput="renderSalaries()" />
           </div>
 
@@ -644,6 +644,7 @@
     // ==========================================
 
     const LOGO_FILE = "01_Primary_Stacked.png";
+    const BB_CONNECT_ORIGIN = "https://bb-ai-connect.blueinblack2025.workers.dev";
     const SESSION_KEY = "bb_staff_auth";
     const KEYS = {
       staff: "bb_ops_staff_v1",
@@ -658,7 +659,7 @@
 
     let staffList = JSON.parse(localStorage.getItem(KEYS.staff) || "[]");
     let attData = JSON.parse(localStorage.getItem(KEYS.att) || "{}");
-    let advancesData = JSON.parse(localStorage.getItem(KEYS.advances) || "{}"); // { staffId: { opening: 0, entries: [] } }
+    let advancesData = JSON.parse(localStorage.getItem(KEYS.advances) || "{}");
     let salaries = JSON.parse(localStorage.getItem(KEYS.salaries) || "[]");
     let trBilling = JSON.parse(localStorage.getItem(KEYS.trBilling) || "[]");
     let tasks = JSON.parse(localStorage.getItem(KEYS.tasks) || "[]");
@@ -668,6 +669,8 @@
     let openAttStaffId = staffList.length ? staffList[0].id : "";
     let taskFilter = "all";
     let currentSgssBranch = "F119";
+    let salaryPopup = null;
+    let salaryPacket = null;
 
     const todayStr = new Date().toISOString().split("T")[0];
     const thisMonth = todayStr.slice(0, 7);
@@ -683,11 +686,22 @@
       if (e.key === "Enter") unlockApp();
     });
 
+    // Listen for BB Connect Direct WhatsApp API handshake
+    window.addEventListener("message", (e) => {
+      if (!salaryPopup || e.origin !== BB_CONNECT_ORIGIN || e.source !== salaryPopup) return;
+      if (e.data?.type === "bb-ready" && salaryPacket) {
+        salaryPopup.postMessage(salaryPacket, BB_CONNECT_ORIGIN);
+      }
+      if (e.data?.type === "bb-salary-sent") {
+        showToast("Salary slip sent via WhatsApp API!");
+      }
+    });
+
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.style.display = "block";
-      setTimeout(() => { t.style.display = "none"; }, 2000);
+      setTimeout(() => { t.style.display = "none"; }, 2200);
     }
 
     function unlockApp() {
@@ -794,13 +808,12 @@
       saveStaff();
     }
 
-    // Automatic Sunday Paid Off unless manually changed
     function getDayStatus(staffId, dateStr) {
       if (attData[dateStr] && attData[dateStr][staffId] !== undefined) {
         return attData[dateStr][staffId];
       }
       const dt = new Date(dateStr + "T00:00:00");
-      if (dt.getDay() === 0) return "OFF"; // Auto Sunday Paid Off
+      if (dt.getDay() === 0) return "OFF";
       return "";
     }
 
@@ -823,7 +836,6 @@
       renderAttStaffList();
     }
 
-    // Cycle: Green (P) -> Blue (OFF/PO) -> Red (A) -> Clear
     function cycleDayAtt(staffId, dateStr) {
       if (!attData[dateStr]) attData[dateStr] = {};
       const cur = getDayStatus(staffId, dateStr);
@@ -1102,10 +1114,15 @@
       }
     }
 
+    // Direct WhatsApp API via BB Connect Worker
     function shareSalaryWA(id) {
       const s = salaries.find(x => x.id === id);
       if (!s) return;
-      const msg =
+      const phone = formatPhone(s.phone);
+      if (!/^91[6-9]\d{9}$/.test(phone)) {
+        return alert("Staff WhatsApp number missing or invalid. Please add a 10-digit mobile number.");
+      }
+      const text =
 `*BB HOLDING — BLUEIN BLACK*
 *Official Monthly Salary Slip (${s.month})*
 
@@ -1119,7 +1136,9 @@ Total Advance: -₹${s.advance}
 *Net Payable: ₹${s.net}*
 Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
 
-      openWhatsAppSmart(s.phone, msg);
+      salaryPacket = { type: "bb-salary", phone, staff: s.name, text };
+      salaryPopup = window.open(BB_CONNECT_ORIGIN + "/app/?salary", "_blank");
+      if (!salaryPopup) alert("Allow pop-ups for this site to send via BB Connect.");
     }
 
     function printSalarySlip(id) {
@@ -1202,7 +1221,7 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
           <td>
             <div class="item-actions">
               <button class="btn-ghost btn-sm btn-success" onclick="toggleSalaryPaid(${s.id})">${s.paid ? 'Undo' : 'Clear'}</button>
-              <button class="btn-ghost btn-sm btn-success" onclick="shareSalaryWA(${s.id})">WhatsApp</button>
+              <button class="btn-ghost btn-sm btn-success" onclick="shareSalaryWA(${s.id})">WhatsApp API</button>
               <button class="btn btn-sm" onclick="printSalarySlip(${s.id})">Print Slip</button>
               <button class="btn-ghost btn-sm btn-danger" onclick="deleteSalary(${s.id})">Del</button>
             </div>

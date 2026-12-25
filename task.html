@@ -80,10 +80,9 @@
       display: flex; flex-direction: column; gap: 8px;
     }
 
-    /* Main Content Full Width */
+    /* Main Content */
     .main { flex: 1; padding: 24px 28px 60px; width: 100%; overflow-x: hidden; }
     .page-title { font-size: 22px; font-weight: 700; margin-bottom: 18px; }
-
     .section { display: none; }
     .section.active { display: block; }
 
@@ -100,28 +99,26 @@
     }
     .branch-tab.active { background: var(--success); border-color: var(--success); color: #fff; }
 
-    /* Calendar Grid (Compact) */
-    .cal-box { max-width: 330px; }
-    .cal-weekdays {
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 6px;
-      text-align: center; font-size: 11px; font-weight: 700; color: var(--muted);
+    /* Neat Numbered Date Strip (1..31) */
+    .att-drawer {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; margin-top: 10px;
     }
-    .cal-weekdays div:first-child { color: var(--warn); }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
-    .cal-cell {
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 7px;
-      height: 40px; cursor: pointer; user-select: none;
-      display: flex; flex-direction: column; justify-content: center; align-items: center;
+    .date-strip {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+    }
+    .day-pill {
+      width: 38px; height: 42px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); cursor: pointer; user-select: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
       line-height: 1.1; transition: 0.12s;
     }
-    .cal-cell:hover { border-color: var(--accent); }
-    .cal-cell.empty-cell { background: transparent; border-color: transparent; pointer-events: none; }
-    .cal-cell.sun { border-color: rgba(245,158,11,0.4); }
-    .cal-cell.st-P { background: var(--success); border-color: var(--success); color: #fff; }
-    .cal-cell.st-OFF { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .cal-cell.st-A { background: var(--danger); border-color: var(--danger); color: #fff; }
-    .cal-day-num { font-size: 13px; font-weight: 700; }
-    .cal-status { font-size: 9px; font-weight: 700; opacity: 0.9; margin-top: 1px; }
+    .day-pill:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .day-pill.st-P { background: var(--success); border-color: var(--success); color: #fff; }
+    .day-pill.st-OFF { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .day-pill.st-A { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .day-pill .d-num { font-size: 13px; font-weight: 700; }
+    .day-pill .d-st { font-size: 9px; font-weight: 700; opacity: 0.92; margin-top: 1px; }
 
     /* Buttons */
     .btn {
@@ -154,6 +151,7 @@
       padding: 18px; margin-bottom: 20px;
     }
     .card h3 { font-size: 15px; margin-bottom: 14px; color: var(--text); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px; }
     .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 10px; }
 
@@ -165,6 +163,14 @@
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
     input[readonly] { opacity: 0.85; cursor: not-allowed; }
     .form-row { display: flex; gap: 10px; align-items: center; }
+
+    /* Advance Highlight Box */
+    .adv-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 16px; margin-bottom: 14px;
+    }
+    .adv-total-num { font-size: 22px; font-weight: 800; color: var(--warn); }
 
     /* Lists & Tables */
     .toolbar {
@@ -222,7 +228,7 @@
       .sidebar-foot { flex-direction: row; }
       .main { padding: 16px; }
       .stats, .stats-3 { grid-template-columns: repeat(2, 1fr); }
-      .grid-4, .grid-5 { grid-template-columns: 1fr; }
+      .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr; }
       .form-row { flex-direction: column; align-items: stretch; }
       .list-item { flex-direction: column; align-items: flex-start; }
     }
@@ -277,9 +283,9 @@
       <!-- FULL-WIDTH CONTENT AREA -->
       <main class="main">
 
-        <!-- ==================== 1. CALENDAR ATTENDANCE ==================== -->
+        <!-- ==================== 1. NEAT ATTENDANCE (AUTO SUNDAY PO) ==================== -->
         <div id="sec-attendance" class="section active">
-          <div class="page-title">Staff Calendar Attendance (26 Working Days / Sunday Paid Off)</div>
+          <div class="page-title">Staff Attendance (26 Working Days • Sundays Auto Paid Off)</div>
 
           <div class="card">
             <h3>+ Add Staff (Save Once for Attendance &amp; Salary)</h3>
@@ -292,59 +298,21 @@
             </div>
           </div>
 
-          <!-- Staff Calendar Selector & Grid -->
-          <div class="card">
-            <div class="toolbar" style="margin-bottom:12px;">
-              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                <h3 style="margin:0;">Select Staff Calendar:</h3>
-                <input type="month" id="attCalMonth" style="width:auto;" onchange="renderAttCalendar(); renderAttSummary();" />
-              </div>
-              <div class="item-actions">
-                <button class="btn-ghost btn-sm" onclick="markSundaysOff()">Mark All Sundays Paid Off</button>
-                <button class="btn-ghost btn-sm btn-success" onclick="markUnmarkedPresent()">Mark Remaining Present</button>
-              </div>
-            </div>
-
-            <!-- Staff Pills -->
-            <div class="sub-tabs" id="attStaffPills" style="margin-bottom:14px;"></div>
-
-            <!-- Selected Staff Live Summary -->
-            <div id="calStaffSummary" style="display:none; margin-bottom:14px;" class="sal-preview">
-              <div>Tap date: <span class="badge b-green">P = Present</span> &nbsp;<span class="badge b-blue">PO = Paid Off</span> &nbsp;<span class="badge b-red">A = Absent</span></div>
-              <div id="calStaffCounts"></div>
-            </div>
-
-            <!-- Compact Calendar Grid -->
-            <div id="calContainer"></div>
-          </div>
-
-          <!-- Monthly Summary Table for All Staff -->
-          <div class="card" style="padding:0; overflow:hidden;">
-            <div style="padding:14px 16px;">
-              <h3 style="margin:0;">All Staff Monthly Summary</h3>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Staff</th>
-                    <th>Basic Salary</th>
-                    <th>Present</th>
-                    <th>Absent (Cut)</th>
-                    <th>Paid Off (No Cut)</th>
-                    <th>Est. Leave Cut (Basic ÷ 26)</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody id="attSummaryTable"></tbody>
-              </table>
+          <div class="toolbar">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <strong style="font-size:14px;">Month:</strong>
+              <input type="month" id="attCalMonth" style="width:auto;" onchange="renderAttStaffList()" />
+              <span style="font-size:12px;color:var(--muted);">Click <strong>Attendance</strong> next to any staff to open 1–31 dates.</span>
             </div>
           </div>
+
+          <!-- Staff List with Expandable Neat 1-31 Strip -->
+          <div class="item-list" id="attStaffContainer"></div>
         </div>
 
-        <!-- ==================== 2. STAFF SALARY & SLIP ==================== -->
+        <!-- ==================== 2. STAFF SALARY & DAILY ADVANCE ==================== -->
         <div id="sec-salary" class="section">
-          <div class="page-title">Staff Salary &amp; Monthly Slip</div>
+          <div class="page-title">Staff Salary, Daily Advance &amp; Monthly Slip</div>
           <div class="stats">
             <div class="stat-card"><div class="label">Saved Monthly Records</div><div class="value" id="salCount">0</div></div>
             <div class="stat-card"><div class="label">Total Net Payable</div><div class="value" id="salNet" style="color:var(--accent)">₹0</div></div>
@@ -352,41 +320,90 @@
             <div class="stat-card"><div class="label">Pending Clear</div><div class="value" id="salPending" style="color:var(--warn)">₹0</div></div>
           </div>
 
+          <!-- Select Staff & Month -->
           <div class="card">
-            <h3>Daily Save / Update Monthly Salary (Private — Does Not Send to Staff)</h3>
-            <div class="grid-5">
+            <h3>1. Select Staff &amp; Month</h3>
+            <div class="grid-4">
               <div>
                 <label class="field-lbl">Select Staff</label>
-                <select id="sStaffSelect" onchange="loadExistingSalaryForMonth()"></select>
+                <select id="sStaffSelect" onchange="onSalaryStaffChange()"></select>
               </div>
               <div>
                 <label class="field-lbl">Month</label>
-                <input type="month" id="sMonth" onchange="loadExistingSalaryForMonth()" />
+                <input type="month" id="sMonth" onchange="onSalaryStaffChange()" />
               </div>
               <div>
                 <label class="field-lbl">Basic Salary (₹)</label>
                 <input type="number" id="sBasic" oninput="calcSalaryPreview()" placeholder="Auto from Staff" />
               </div>
               <div>
-                <label class="field-lbl">Absent Days (Auto)</label>
+                <label class="field-lbl">Absent Days (Auto from Attendance)</label>
                 <input type="number" id="sAbsentDays" readonly />
-              </div>
-              <div>
-                <label class="field-lbl">Total Advance Taken (₹)</label>
-                <input type="number" id="sAdvance" value="0" oninput="calcSalaryPreview()" placeholder="0" />
               </div>
             </div>
 
-            <div class="sal-preview">
-              <div>Present: <strong id="pvPresent">0</strong> days &nbsp;|&nbsp; Paid Off: <strong id="pvOff">0</strong> days &nbsp;|&nbsp; Absent: <strong id="pvAbsent" style="color:var(--danger)">0</strong> days</div>
-              <div>Leave Cut (Basic ÷ 26): <strong id="pvCut" style="color:var(--danger)">₹0</strong></div>
+            <!-- DAILY ADVANCE TRACKER -->
+            <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+              <div class="adv-header">
+                <div>
+                  <div style="font-size:12px;color:var(--muted);">Total Outstanding Advance (Opening + Daily Advances)</div>
+                  <div class="adv-total-num" id="advTotalDisplay">₹0</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;">
+                  <div>
+                    <label class="field-lbl">Previous / Opening Advance (₹)</label>
+                    <input type="number" id="advOpening" style="width:160px;" placeholder="e.g., 4500" onchange="saveOpeningAdvance()" />
+                  </div>
+                  <button class="btn-ghost btn-sm" style="height:38px;" onclick="saveOpeningAdvance()">Update Opening</button>
+                </div>
+              </div>
+
+              <!-- Add Daily Advance Row -->
+              <div class="grid-4">
+                <div>
+                  <label class="field-lbl">Advance Date</label>
+                  <input type="date" id="advDate" />
+                </div>
+                <div>
+                  <label class="field-lbl">Purpose</label>
+                  <input type="text" id="advPurpose" placeholder="e.g., Personal, Medical, Home" />
+                </div>
+                <div>
+                  <label class="field-lbl">Advance Amount (₹)</label>
+                  <input type="number" id="advAmount" placeholder="e.g., 100" />
+                </div>
+                <div style="display:flex;align-items:flex-end;">
+                  <button class="btn btn-full" onclick="addDailyAdvance()">+ Add Advance</button>
+                </div>
+              </div>
+
+              <!-- Daily Advance History Mini-Table -->
+              <div class="table-wrap" id="advListWrap" style="margin-top:10px; max-height:190px; overflow-y:auto; border:1px solid var(--border); border-radius:9px;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Purpose</th>
+                      <th>Amount (₹)</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="advTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Final Salary Preview & Private Save -->
+            <div class="sal-preview" style="margin-top:16px;">
+              <div>Present: <strong id="pvPresent">0</strong> | Paid Off: <strong id="pvOff">0</strong> | Absent: <strong id="pvAbsent" style="color:var(--danger)">0</strong></div>
+              <div>Leave Cut: <strong id="pvCut" style="color:var(--danger)">₹0</strong> &nbsp;|&nbsp; Total Advance: <strong id="pvAdv" style="color:var(--warn)">₹0</strong></div>
               <div style="font-size:16px;">Net Payable: <strong id="pvNet" style="color:var(--success)">₹0</strong></div>
-              <button class="btn" onclick="saveSalaryEntry()">Save / Update Salary</button>
+              <button class="btn" onclick="saveSalaryEntry()">Save / Update Salary (Private)</button>
             </div>
           </div>
 
           <div class="toolbar">
-            <div style="font-size:13px;color:var(--muted);">Saved records stay private here. Use <strong>WhatsApp</strong> or <strong>Print Slip</strong> only when you want to send the monthly slip.</div>
+            <div style="font-size:13px;color:var(--muted);">Saved records stay private. Use <strong>WhatsApp</strong> or <strong>Print Slip</strong> only when you want to send the monthly slip.</div>
             <input type="text" class="search-box" id="salSearch" placeholder="Search staff or month..." oninput="renderSalaries()" />
           </div>
 
@@ -399,10 +416,10 @@
                     <th>Basic</th>
                     <th>Absent Days</th>
                     <th>Leave Cut</th>
-                    <th>Advance</th>
+                    <th>Total Advance</th>
                     <th>Net Salary</th>
                     <th>Status</th>
-                    <th>Actions (Send Only When Needed)</th>
+                    <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody id="salaryTable"></tbody>
@@ -623,7 +640,7 @@
     // ==========================================
     // EDIT YOUR PASSCODE HERE
     // ==========================================
-    const PASSCODE = "3445";
+    const PASSCODE = "1234";
     // ==========================================
 
     const LOGO_FILE = "01_Primary_Stacked.png";
@@ -631,6 +648,7 @@
     const KEYS = {
       staff: "bb_ops_staff_v1",
       att: "bb_ops_att_v1",
+      advances: "bb_ops_advances_v1",
       salaries: "bb_ops_salaries_v1",
       trBilling: "bb_ops_trbilling_v1",
       tasks: "bb_ops_tasks_v1",
@@ -640,13 +658,14 @@
 
     let staffList = JSON.parse(localStorage.getItem(KEYS.staff) || "[]");
     let attData = JSON.parse(localStorage.getItem(KEYS.att) || "{}");
+    let advancesData = JSON.parse(localStorage.getItem(KEYS.advances) || "{}"); // { staffId: { opening: 0, entries: [] } }
     let salaries = JSON.parse(localStorage.getItem(KEYS.salaries) || "[]");
     let trBilling = JSON.parse(localStorage.getItem(KEYS.trBilling) || "[]");
     let tasks = JSON.parse(localStorage.getItem(KEYS.tasks) || "[]");
     let reminders = JSON.parse(localStorage.getItem(KEYS.reminders) || "[]");
     let petrols = JSON.parse(localStorage.getItem(KEYS.petrol) || "[]");
 
-    let selectedAttStaffId = staffList.length ? staffList[0].id : "";
+    let openAttStaffId = staffList.length ? staffList[0].id : "";
     let taskFilter = "all";
     let currentSgssBranch = "F119";
 
@@ -654,6 +673,7 @@
     const thisMonth = todayStr.slice(0, 7);
     document.getElementById("attCalMonth").value = thisMonth;
     document.getElementById("sMonth").value = thisMonth;
+    document.getElementById("advDate").value = todayStr;
     document.getElementById("sgMonth").value = thisMonth;
     document.getElementById("mrMonth").value = thisMonth;
     document.getElementById("rDate").value = todayStr;
@@ -698,7 +718,7 @@
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("sec-" + name).classList.add("active");
       btn.classList.add("active");
-      if (name === "salary") { populateStaffDropdown(); loadExistingSalaryForMonth(); }
+      if (name === "salary") { populateStaffDropdown(); onSalaryStaffChange(); }
     }
 
     function esc(str) {
@@ -729,10 +749,9 @@
     }
 
     function renderAll() {
-      renderAttCalendar();
-      renderAttSummary();
+      renderAttStaffList();
       populateStaffDropdown();
-      loadExistingSalaryForMonth();
+      onSalaryStaffChange();
       renderSalaries();
       renderTrBilling();
       renderTasks();
@@ -740,14 +759,10 @@
       renderPetrol();
     }
 
-    // ==================== 1. STAFF & COMPACT CALENDAR ATTENDANCE ====================
+    // ==================== 1. NEAT ATTENDANCE (AUTO SUNDAY PAID OFF) ====================
     function saveStaff() {
       localStorage.setItem(KEYS.staff, JSON.stringify(staffList));
-      if (!staffList.some(s => s.id === selectedAttStaffId)) {
-        selectedAttStaffId = staffList.length ? staffList[0].id : "";
-      }
-      renderAttCalendar();
-      renderAttSummary();
+      renderAttStaffList();
       populateStaffDropdown();
     }
 
@@ -763,7 +778,7 @@
         basic
       };
       staffList.push(newStf);
-      selectedAttStaffId = newStf.id;
+      openAttStaffId = newStf.id;
       document.getElementById("stfName").value = "";
       document.getElementById("stfRole").value = "";
       document.getElementById("stfPhone").value = "";
@@ -775,159 +790,148 @@
     function deleteStaff(id) {
       if (!confirm("Remove this staff from list?")) return;
       staffList = staffList.filter(s => s.id !== id);
+      if (openAttStaffId === id) openAttStaffId = "";
       saveStaff();
     }
 
-    function selectAttStaff(id) {
-      selectedAttStaffId = id;
-      renderAttCalendar();
+    // Automatic Sunday Paid Off unless manually changed
+    function getDayStatus(staffId, dateStr) {
+      if (attData[dateStr] && attData[dateStr][staffId] !== undefined) {
+        return attData[dateStr][staffId];
+      }
+      const dt = new Date(dateStr + "T00:00:00");
+      if (dt.getDay() === 0) return "OFF"; // Auto Sunday Paid Off
+      return "";
+    }
+
+    function getMonthStats(staffId, monthStr) {
+      const [y, mo] = monthStr.split("-").map(Number);
+      const daysInMonth = new Date(y, mo, 0).getDate();
+      let present = 0, absent = 0, off = 0;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ds = `${monthStr}-${String(d).padStart(2, "0")}`;
+        const st = getDayStatus(staffId, ds);
+        if (st === "P") present++;
+        else if (st === "A") absent++;
+        else if (st === "OFF") off++;
+      }
+      return { present, absent, off };
+    }
+
+    function toggleStaffAttDrawer(id) {
+      openAttStaffId = openAttStaffId === id ? "" : id;
+      renderAttStaffList();
     }
 
     // Cycle: Green (P) -> Blue (OFF/PO) -> Red (A) -> Clear
-    function cycleDayAtt(dateStr) {
-      if (!selectedAttStaffId) return;
+    function cycleDayAtt(staffId, dateStr) {
       if (!attData[dateStr]) attData[dateStr] = {};
-      const cur = attData[dateStr][selectedAttStaffId] || "";
+      const cur = getDayStatus(staffId, dateStr);
       const next = cur === "" ? "P" : cur === "P" ? "OFF" : cur === "OFF" ? "A" : "";
-      if (next) attData[dateStr][selectedAttStaffId] = next;
-      else delete attData[dateStr][selectedAttStaffId];
+      attData[dateStr][staffId] = next;
       localStorage.setItem(KEYS.att, JSON.stringify(attData));
-      renderAttCalendar();
-      renderAttSummary();
+      renderAttStaffList();
       calcSalaryPreview();
     }
 
-    function markSundaysOff() {
-      if (!selectedAttStaffId) return alert("Select a staff member first.");
+    function markAllRemainingPresent(staffId) {
       const m = document.getElementById("attCalMonth").value || thisMonth;
       const [y, mo] = m.split("-").map(Number);
       const daysInMonth = new Date(y, mo, 0).getDate();
       for (let d = 1; d <= daysInMonth; d++) {
-        const dt = new Date(y, mo - 1, d);
-        if (dt.getDay() === 0) {
-          const ds = `${m}-${String(d).padStart(2, "0")}`;
-          if (!attData[ds]) attData[ds] = {};
-          attData[ds][selectedAttStaffId] = "OFF";
-        }
-      }
-      localStorage.setItem(KEYS.att, JSON.stringify(attData));
-      renderAttCalendar();
-      renderAttSummary();
-      calcSalaryPreview();
-      showToast("All Sundays marked Paid Off!");
-    }
-
-    function markUnmarkedPresent() {
-      if (!selectedAttStaffId) return alert("Select a staff member first.");
-      const m = document.getElementById("attCalMonth").value || thisMonth;
-      const [y, mo] = m.split("-").map(Number);
-      const daysInMonth = new Date(y, mo, 0).getDate();
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dt = new Date(y, mo - 1, d);
         const ds = `${m}-${String(d).padStart(2, "0")}`;
-        if (!attData[ds]) attData[ds] = {};
-        if (!attData[ds][selectedAttStaffId]) {
-          attData[ds][selectedAttStaffId] = dt.getDay() === 0 ? "OFF" : "P";
+        const cur = getDayStatus(staffId, ds);
+        if (!cur) {
+          if (!attData[ds]) attData[ds] = {};
+          attData[ds][staffId] = "P";
         }
       }
       localStorage.setItem(KEYS.att, JSON.stringify(attData));
-      renderAttCalendar();
-      renderAttSummary();
+      renderAttStaffList();
       calcSalaryPreview();
       showToast("Remaining days marked Present!");
     }
 
-    function getMonthStats(staffId, monthStr) {
-      let present = 0, absent = 0, off = 0;
-      Object.keys(attData).forEach(d => {
-        if (d.startsWith(monthStr)) {
-          const st = attData[d][staffId];
-          if (st === "P") present++;
-          else if (st === "A") absent++;
-          else if (st === "OFF") off++;
-        }
-      });
-      return { present, absent, off };
-    }
-
-    function renderAttCalendar() {
-      const pills = document.getElementById("attStaffPills");
-      const calCont = document.getElementById("calContainer");
-      const sumBox = document.getElementById("calStaffSummary");
-
-      if (!staffList.length) {
-        pills.innerHTML = "";
-        sumBox.style.display = "none";
-        calCont.innerHTML = `<div class="empty">Add your staff above first to open their monthly calendar.</div>`;
-        return;
-      }
-
-      if (!staffList.some(s => s.id === selectedAttStaffId)) selectedAttStaffId = staffList[0].id;
-
-      pills.innerHTML = staffList.map(s => `
-        <button class="sub-tab ${s.id === selectedAttStaffId ? 'active' : ''}" onclick="selectAttStaff('${s.id}')">
-          ${esc(s.name)} <span style="font-size:11px;opacity:0.8;">(${esc(s.role)})</span>
-        </button>
-      `).join("");
-
+    function renderAttStaffList() {
       const m = document.getElementById("attCalMonth").value || thisMonth;
       const [y, mo] = m.split("-").map(Number);
-      const firstDay = new Date(y, mo - 1, 1).getDay();
       const daysInMonth = new Date(y, mo, 0).getDate();
-      const stf = staffList.find(s => s.id === selectedAttStaffId);
-      const st = getMonthStats(selectedAttStaffId, m);
-      const cut = Math.round((stf.basic / 26) * st.absent);
+      const cont = document.getElementById("attStaffContainer");
 
-      sumBox.style.display = "flex";
-      document.getElementById("calStaffCounts").innerHTML =
-        `Present: <strong style="color:var(--success)">${st.present}</strong> &nbsp;|&nbsp; Paid Off: <strong style="color:var(--accent)">${st.off}</strong> &nbsp;|&nbsp; Absent: <strong style="color:var(--danger)">${st.absent}</strong> &nbsp;|&nbsp; Est. Cut: <strong style="color:var(--danger)">-₹${cut}</strong>`;
-
-      let html = `<div class="cal-box"><div class="cal-weekdays"><div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div></div><div class="cal-grid">`;
-      for (let i = 0; i < firstDay; i++) {
-        html += `<div class="cal-cell empty-cell"></div>`;
-      }
-      for (let d = 1; d <= daysInMonth; d++) {
-        const ds = `${m}-${String(d).padStart(2, "0")}`;
-        const isSun = new Date(y, mo - 1, d).getDay() === 0;
-        const val = (attData[ds] && attData[ds][selectedAttStaffId]) || "";
-        const stClass = val ? `st-${val}` : "";
-        const label = val === "P" ? "P" : val === "OFF" ? "PO" : val === "A" ? "A" : "";
-        html += `
-          <div class="cal-cell ${isSun ? 'sun' : ''} ${stClass}" onclick="cycleDayAtt('${ds}')">
-            <div class="cal-day-num">${d}</div>
-            ${label ? `<div class="cal-status">${label}</div>` : ""}
-          </div>
-        `;
-      }
-      html += `</div></div>`;
-      calCont.innerHTML = html;
-    }
-
-    function renderAttSummary() {
-      const m = document.getElementById("attCalMonth").value || thisMonth;
-      const tb = document.getElementById("attSummaryTable");
       if (!staffList.length) {
-        tb.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">No staff added yet.</td></tr>`;
+        cont.innerHTML = `<div class="empty">Add your staff above first to mark attendance.</div>`;
         return;
       }
-      tb.innerHTML = staffList.map(s => {
+
+      cont.innerHTML = staffList.map(s => {
         const st = getMonthStats(s.id, m);
         const cut = Math.round((s.basic / 26) * st.absent);
+        const isOpen = openAttStaffId === s.id;
+
+        let drawerHtml = "";
+        if (isOpen) {
+          let pills = "";
+          for (let d = 1; d <= daysInMonth; d++) {
+            const ds = `${m}-${String(d).padStart(2, "0")}`;
+            const val = getDayStatus(s.id, ds);
+            const stClass = val ? `st-${val}` : "";
+            const lbl = val === "P" ? "P" : val === "OFF" ? "PO" : val === "A" ? "A" : "";
+            pills += `
+              <div class="day-pill ${stClass}" onclick="cycleDayAtt('${s.id}','${ds}')">
+                <span class="d-num">${d}</span>
+                ${lbl ? `<span class="d-st">${lbl}</span>` : ""}
+              </div>
+            `;
+          }
+          drawerHtml = `
+            <div class="att-drawer">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <div style="font-size:12px;color:var(--muted);">
+                  Tap date: <span class="badge b-green">P</span> <span class="badge b-blue">PO (Sun Auto)</span> <span class="badge b-red">A</span>
+                </div>
+                <button class="btn-ghost btn-sm btn-success" onclick="markAllRemainingPresent('${s.id}')">Mark Remaining Present</button>
+              </div>
+              <div class="date-strip">${pills}</div>
+            </div>
+          `;
+        }
+
         return `
-          <tr>
-            <td><strong>${esc(s.name)}</strong><br><span style="font-size:11px;color:var(--muted);">${esc(s.role)}</span></td>
-            <td>₹${s.basic}</td>
-            <td style="color:var(--success);font-weight:600;">${st.present}</td>
-            <td style="color:var(--danger);font-weight:600;">${st.absent}</td>
-            <td style="color:var(--accent);font-weight:600;">${st.off}</td>
-            <td style="color:var(--danger);">-₹${cut}</td>
-            <td><button class="btn-ghost btn-sm btn-danger" onclick="deleteStaff('${s.id}')">Remove</button></td>
-          </tr>
+          <div class="card" style="margin-bottom:0; padding:14px 16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <div>
+                <div style="font-size:16px;font-weight:700;">${esc(s.name)} <span style="font-size:12px;color:var(--muted);font-weight:400;">(${esc(s.role)} • Basic: ₹${s.basic})</span></div>
+                <div class="item-meta" style="margin-top:4px;">
+                  <span>Present: <strong style="color:var(--success)">${st.present}</strong></span>
+                  <span>Paid Off: <strong style="color:var(--accent)">${st.off}</strong></span>
+                  <span>Absent: <strong style="color:var(--danger)">${st.absent}</strong></span>
+                  <span>Est. Cut: <strong style="color:var(--danger)">-₹${cut}</strong></span>
+                </div>
+              </div>
+              <div class="item-actions">
+                <button class="btn btn-sm" onclick="toggleStaffAttDrawer('${s.id}')">${isOpen ? 'Hide Attendance' : 'Attendance (1–31)'}</button>
+                <button class="btn-ghost btn-sm btn-danger" onclick="deleteStaff('${s.id}')">Remove</button>
+              </div>
+            </div>
+            ${drawerHtml}
+          </div>
         `;
       }).join("");
     }
 
-    // ==================== 2. STAFF SALARY & SLIP ====================
+    // ==================== 2. STAFF SALARY & DAILY ADVANCE ====================
+    function getStaffAdvanceRecord(staffId) {
+      if (!advancesData[staffId]) advancesData[staffId] = { opening: 0, entries: [] };
+      return advancesData[staffId];
+    }
+
+    function getStaffTotalAdvance(staffId) {
+      if (!staffId) return 0;
+      const rec = getStaffAdvanceRecord(staffId);
+      const sumEntries = rec.entries.reduce((a, e) => a + (Number(e.amount) || 0), 0);
+      return (Number(rec.opening) || 0) + sumEntries;
+    }
+
     function populateStaffDropdown() {
       const sel = document.getElementById("sStaffSelect");
       const prev = sel.value;
@@ -939,7 +943,7 @@
       if (prev && staffList.some(s => s.id === prev)) sel.value = prev;
     }
 
-    function loadExistingSalaryForMonth() {
+    function onSalaryStaffChange() {
       const stfId = document.getElementById("sStaffSelect").value;
       const month = document.getElementById("sMonth").value || thisMonth;
       const stf = staffList.find(s => s.id === stfId);
@@ -947,12 +951,84 @@
 
       if (existing) {
         document.getElementById("sBasic").value = existing.basic;
-        document.getElementById("sAdvance").value = existing.advance;
       } else if (stf) {
         document.getElementById("sBasic").value = stf.basic;
-        document.getElementById("sAdvance").value = 0;
       }
+      renderAdvanceSection();
       calcSalaryPreview();
+    }
+
+    function saveOpeningAdvance() {
+      const stfId = document.getElementById("sStaffSelect").value;
+      if (!stfId) return alert("Select a staff member first.");
+      const rec = getStaffAdvanceRecord(stfId);
+      rec.opening = Number(document.getElementById("advOpening").value) || 0;
+      localStorage.setItem(KEYS.advances, JSON.stringify(advancesData));
+      renderAdvanceSection();
+      calcSalaryPreview();
+      showToast("Opening advance updated!");
+    }
+
+    function addDailyAdvance() {
+      const stfId = document.getElementById("sStaffSelect").value;
+      if (!stfId) return alert("Select a staff member first.");
+      const amount = Number(document.getElementById("advAmount").value) || 0;
+      if (!amount) return alert("Enter advance amount.");
+
+      const rec = getStaffAdvanceRecord(stfId);
+      rec.entries.unshift({
+        id: Date.now(),
+        date: document.getElementById("advDate").value || todayStr,
+        purpose: document.getElementById("advPurpose").value.trim() || "Advance",
+        amount
+      });
+      localStorage.setItem(KEYS.advances, JSON.stringify(advancesData));
+
+      document.getElementById("advPurpose").value = "";
+      document.getElementById("advAmount").value = "";
+      renderAdvanceSection();
+      calcSalaryPreview();
+      showToast("Advance added!");
+    }
+
+    function deleteDailyAdvance(entryId) {
+      const stfId = document.getElementById("sStaffSelect").value;
+      if (!stfId || !confirm("Delete this advance entry?")) return;
+      const rec = getStaffAdvanceRecord(stfId);
+      rec.entries = rec.entries.filter(e => e.id !== entryId);
+      localStorage.setItem(KEYS.advances, JSON.stringify(advancesData));
+      renderAdvanceSection();
+      calcSalaryPreview();
+    }
+
+    function renderAdvanceSection() {
+      const stfId = document.getElementById("sStaffSelect").value;
+      const tb = document.getElementById("advTableBody");
+      if (!stfId) {
+        document.getElementById("advTotalDisplay").textContent = "₹0";
+        document.getElementById("advOpening").value = 0;
+        tb.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:14px;">Select a staff member.</td></tr>`;
+        return;
+      }
+
+      const rec = getStaffAdvanceRecord(stfId);
+      const total = getStaffTotalAdvance(stfId);
+      document.getElementById("advOpening").value = rec.opening || 0;
+      document.getElementById("advTotalDisplay").textContent = "₹" + total.toLocaleString("en-IN");
+
+      if (!rec.entries.length) {
+        tb.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:14px;">No daily advance entries yet.</td></tr>`;
+        return;
+      }
+
+      tb.innerHTML = rec.entries.map(e => `
+        <tr>
+          <td>${esc(e.date)}</td>
+          <td>${esc(e.purpose)}</td>
+          <td style="color:var(--warn);font-weight:600;">₹${Number(e.amount).toLocaleString("en-IN")}</td>
+          <td><button class="btn-ghost btn-sm btn-danger" onclick="deleteDailyAdvance(${e.id})">Del</button></td>
+        </tr>
+      `).join("");
     }
 
     function calcSalaryPreview() {
@@ -961,7 +1037,7 @@
       const stf = staffList.find(s => s.id === stfId);
 
       const basic = Number(document.getElementById("sBasic").value) || 0;
-      const adv = Number(document.getElementById("sAdvance").value) || 0;
+      const adv = getStaffTotalAdvance(stfId);
       const st = stf ? getMonthStats(stf.id, month) : { present: 0, absent: 0, off: 0 };
 
       const cut = Math.round((basic / 26) * st.absent);
@@ -972,6 +1048,7 @@
       document.getElementById("pvOff").textContent = st.off;
       document.getElementById("pvAbsent").textContent = st.absent;
       document.getElementById("pvCut").textContent = "₹" + cut.toLocaleString("en-IN");
+      document.getElementById("pvAdv").textContent = "₹" + adv.toLocaleString("en-IN");
       document.getElementById("pvNet").textContent = "₹" + net.toLocaleString("en-IN");
     }
 
@@ -982,7 +1059,7 @@
 
       const month = document.getElementById("sMonth").value || thisMonth;
       const basic = Number(document.getElementById("sBasic").value) || stf.basic;
-      const advance = Number(document.getElementById("sAdvance").value) || 0;
+      const advance = getStaffTotalAdvance(stf.id);
       const st = getMonthStats(stf.id, month);
       const leaveCut = Math.round((basic / 26) * st.absent);
       const net = Math.max(0, basic - leaveCut - advance);
@@ -1037,7 +1114,7 @@ Basic Salary (26 Days): ₹${s.basic}
 Present: ${s.presentDays} days | Paid Off: ${s.offDays} days
 Absent: ${s.absentDays} days
 Leave Deduction: -₹${s.leaveCut}
-Advance Taken: -₹${s.advance}
+Total Advance: -₹${s.advance}
 ------------------------
 *Net Payable: ₹${s.net}*
 Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
@@ -1083,7 +1160,7 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
             <tr><td>Basic Salary (26 Working Days)</td><td class="right">₹${s.basic}</td></tr>
             <tr><td>Attendance Summary</td><td class="right">Present: ${s.presentDays} | Paid Off: ${s.offDays} | Absent: ${s.absentDays}</td></tr>
             <tr><td>Leave Deduction (${s.absentDays} Absent Days)</td><td class="right">- ₹${s.leaveCut}</td></tr>
-            <tr><td>Salary Advance (-)</td><td class="right">- ₹${s.advance}</td></tr>
+            <tr><td>Total Salary Advance (-)</td><td class="right">- ₹${s.advance}</td></tr>
             <tr class="total"><td>Net Payable Salary</td><td class="right">₹${s.net}</td></tr>
           </table>
           <div class="foot">
@@ -1109,7 +1186,7 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
       const list = salaries.filter(s => !q || s.name.toLowerCase().includes(q) || s.month.includes(q));
       const tb = document.getElementById("salaryTable");
       if (!list.length) {
-        tb.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No salary records saved yet. Click "Save / Update Salary" above.</td></tr>`;
+        tb.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No salary records saved yet.</td></tr>`;
         return;
       }
 
@@ -1446,7 +1523,7 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
 
     // ==================== BACKUP & RESTORE ====================
     function exportAll() {
-      const data = { staffList, attData, salaries, trBilling, tasks, reminders, petrols };
+      const data = { staffList, attData, advancesData, salaries, trBilling, tasks, reminders, petrols };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -1463,6 +1540,7 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
           const d = JSON.parse(reader.result);
           if (Array.isArray(d.staffList)) staffList = d.staffList;
           if (d.attData) attData = d.attData;
+          if (d.advancesData) advancesData = d.advancesData;
           if (Array.isArray(d.salaries)) salaries = d.salaries;
           if (Array.isArray(d.trBilling)) trBilling = d.trBilling;
           if (Array.isArray(d.tasks)) tasks = d.tasks;
@@ -1470,6 +1548,7 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
           if (Array.isArray(d.petrols)) petrols = d.petrols;
           localStorage.setItem(KEYS.staff, JSON.stringify(staffList));
           localStorage.setItem(KEYS.att, JSON.stringify(attData));
+          localStorage.setItem(KEYS.advances, JSON.stringify(advancesData));
           localStorage.setItem(KEYS.salaries, JSON.stringify(salaries));
           localStorage.setItem(KEYS.trBilling, JSON.stringify(trBilling));
           localStorage.setItem(KEYS.tasks, JSON.stringify(tasks));

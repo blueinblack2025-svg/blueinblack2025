@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BB OPS — Tasks, Salary &amp; Petrol</title>
+  <title>BB OPS — Operations Manager</title>
   <style>
     :root {
       --bg: #0b0f19;
+      --sidebar: #0f1523;
       --card: #131a2a;
       --card-2: #1a2338;
       --border: #26324d;
@@ -32,142 +33,160 @@
       padding: 32px 24px; width: 100%; max-width: 360px; text-align: center;
       box-shadow: 0 20px 40px rgba(0,0,0,0.4);
     }
-    .lock-box h1 { font-size: 22px; margin-bottom: 6px; letter-spacing: 0.5px; }
+    .lock-box h1 { font-size: 22px; margin-bottom: 6px; }
     .lock-box p { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
     .lock-box input {
-      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
+      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--card-2); color: var(--text); font-size: 18px; text-align: center;
       letter-spacing: 6px; outline: none; margin-bottom: 14px;
     }
-    .lock-box input:focus { border-color: var(--accent); }
     .lock-error { color: var(--danger); font-size: 13px; margin-top: 10px; min-height: 18px; }
+
+    /* Full-Screen App Layout */
+    #app { display: none; min-height: 100vh; width: 100%; }
+    .layout { display: flex; min-height: 100vh; width: 100%; }
+
+    /* Left Sidebar */
+    .sidebar {
+      width: 250px; min-width: 250px; background: var(--sidebar);
+      border-right: 1px solid var(--border); padding: 20px 14px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: sticky; top: 0; height: 100vh;
+    }
+    .brand { padding: 4px 8px 18px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+    .brand h2 { font-size: 20px; color: #fff; letter-spacing: 0.5px; }
+    .brand span { font-size: 12px; color: var(--muted); display: block; margin-top: 3px; }
+
+    .nav-list { display: flex; flex-direction: column; gap: 6px; }
+    .nav-btn {
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      padding: 12px 14px; border-radius: 10px; font-size: 14px; font-weight: 600;
+      cursor: pointer; text-align: left; transition: 0.15s; width: 100%;
+    }
+    .nav-btn:hover { background: var(--card); color: var(--text); }
+    .nav-btn.active { background: var(--accent); color: #fff; }
+
+    .sidebar-foot {
+      border-top: 1px solid var(--border); padding-top: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+
+    /* Main Content Full Width */
+    .main { flex: 1; padding: 24px 28px 60px; width: 100%; overflow-x: hidden; }
+    .page-title { font-size: 22px; font-weight: 700; margin-bottom: 18px; }
+
+    .section { display: none; }
+    .section.active { display: block; }
 
     /* Buttons */
     .btn {
-      background: var(--accent); color: #fff; border: none; border-radius: 10px;
-      padding: 10px 16px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;
+      background: var(--accent); color: #fff; border: none; border-radius: 9px;
+      padding: 10px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
     .btn:hover { background: var(--accent-hover); }
     .btn-full { width: 100%; }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
     .btn-ghost {
       background: transparent; border: 1px solid var(--border); color: var(--muted);
-      padding: 8px 12px; font-size: 13px; border-radius: 8px; cursor: pointer;
+      padding: 8px 12px; font-size: 13px; border-radius: 8px; cursor: pointer; text-align: center;
     }
     .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
     .btn-danger { background: rgba(239,68,68,0.15); color: var(--danger); border: 1px solid rgba(239,68,68,0.3); }
     .btn-danger:hover { background: var(--danger); color: #fff; }
     .btn-success { background: rgba(34,197,94,0.15); color: var(--success); border: 1px solid rgba(34,197,94,0.3); }
     .btn-success:hover { background: var(--success); color: #fff; }
-
-    /* Main App */
-    #app { display: none; max-width: 1040px; margin: 0 auto; padding: 20px 16px 60px; }
-
-    header {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
-    }
-    .brand h2 { font-size: 20px; }
-    .brand span { font-size: 12px; color: var(--muted); }
-    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    /* Main Module Navigation */
-    .main-nav {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px;
-    }
-    .nav-btn {
-      background: var(--card); border: 1px solid var(--border); color: var(--muted);
-      padding: 12px 10px; border-radius: 10px; font-size: 13px; font-weight: 600;
-      cursor: pointer; text-align: center; transition: 0.2s;
-    }
-    .nav-btn.active {
-      background: var(--accent); border-color: var(--accent); color: #fff;
-    }
-
-    .section { display: none; }
-    .section.active { display: block; }
+    .btn-warn { background: rgba(245,158,11,0.15); color: var(--warn); border: 1px solid rgba(245,158,11,0.3); }
+    .btn-warn:hover { background: var(--warn); color: #111; }
 
     /* Stats */
-    .stats {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px;
-    }
-    .stat-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
-    }
-    .stat-card .label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-    .stat-card .value { font-size: 22px; font-weight: 700; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .stat-card .label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .stat-card .value { font-size: 24px; font-weight: 700; }
 
     /* Cards & Forms */
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; margin-bottom: 18px;
+      padding: 18px; margin-bottom: 20px;
     }
-    .card h3 { font-size: 15px; margin-bottom: 12px; color: var(--text); }
+    .card h3 { font-size: 15px; margin-bottom: 14px; color: var(--text); }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px; }
     .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 10px; }
 
+    label.field-lbl { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
     input, select, textarea {
       width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border);
       background: var(--card-2); color: var(--text); font-size: 13px; outline: none;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-    textarea { resize: vertical; min-height: 40px; height: 40px; }
+    input[readonly] { opacity: 0.85; cursor: not-allowed; }
     .form-row { display: flex; gap: 10px; align-items: center; }
 
-    /* Filters */
+    /* Attendance Buttons */
+    .att-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .att-btn {
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .att-btn.active-P { background: var(--success); border-color: var(--success); color: #fff; }
+    .att-btn.active-A { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .att-btn.active-OFF { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Lists & Tables */
     .toolbar {
       display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
       align-items: center; margin-bottom: 14px;
     }
-    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-    .tab {
-      background: var(--card); border: 1px solid var(--border); color: var(--muted);
-      padding: 7px 12px; border-radius: 8px; font-size: 12px; cursor: pointer;
-    }
-    .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
-    .search-box { max-width: 240px; }
-
-    /* Lists */
+    .search-box { max-width: 280px; }
     .item-list { display: flex; flex-direction: column; gap: 10px; }
     .list-item {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .list-item.done { opacity: 0.6; }
     .list-item.done .item-title { text-decoration: line-through; color: var(--muted); }
     .item-left { display: flex; gap: 12px; align-items: flex-start; flex: 1; }
     .item-check { width: 18px; height: 18px; margin-top: 2px; cursor: pointer; accent-color: var(--success); }
-    .item-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
-    .item-note { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-    .item-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--muted); align-items: center; }
+    .item-title { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+    .item-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted); align-items: center; }
     .item-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
-    .badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
     .b-red { background: rgba(239,68,68,0.15); color: #f87171; }
     .b-warn { background: rgba(245,158,11,0.15); color: #fbbf24; }
     .b-green { background: rgba(34,197,94,0.15); color: #4ade80; }
     .b-blue { background: rgba(59,130,246,0.15); color: #60a5fa; }
 
-    /* Table */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); }
     th { color: var(--muted); font-weight: 600; background: var(--card-2); }
     tr:hover td { background: rgba(255,255,255,0.02); }
 
+    .sal-preview {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center;
+      justify-content: space-between; margin-top: 10px; font-size: 13px;
+    }
+
     .empty {
-      text-align: center; padding: 32px 16px; color: var(--muted);
+      text-align: center; padding: 30px; color: var(--muted);
       background: var(--card); border: 1px dashed var(--border); border-radius: 12px;
     }
 
-    @media (max-width: 760px) {
-      .main-nav, .stats { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 900px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; min-width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--border); }
+      .nav-list { flex-direction: row; flex-wrap: wrap; }
+      .nav-btn { width: auto; flex: 1; text-align: center; padding: 10px 8px; font-size: 12px; }
+      .sidebar-foot { flex-direction: row; }
+      .main { padding: 16px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
       .grid-2, .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr; }
       .form-row { flex-direction: column; align-items: stretch; }
-      .list-item { flex-direction: column; }
-      .search-box { max-width: 100%; }
+      .list-item { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -177,200 +196,273 @@
   <div id="lockScreen">
     <div class="lock-box">
       <h1>BB OPS</h1>
-      <p>Tasks • Reminders • Salary • Petrol</p>
+      <p>Tasks • Attendance • Salary • Petrol</p>
       <input type="password" id="passInput" placeholder="••••" autofocus />
       <button class="btn btn-full" onclick="unlockApp()">Unlock</button>
       <div class="lock-error" id="lockError"></div>
     </div>
   </div>
 
-  <!-- MAIN APP -->
+  <!-- MAIN FULL-SCREEN APP -->
   <div id="app">
-    <header>
-      <div class="brand">
-        <h2>BB OPS — Operations Manager</h2>
-        <span>BB HOLDING • blueinblack.in/task</span>
-      </div>
-      <div class="header-actions">
-        <button class="btn-ghost" onclick="exportAll()">Backup All (JSON)</button>
-        <button class="btn-ghost" onclick="document.getElementById('importFile').click()">Restore</button>
-        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importAll(event)" />
-        <button class="btn-ghost" onclick="lockApp()">Lock</button>
-      </div>
-    </header>
-
-    <!-- 4 MODULE TABS -->
-    <div class="main-nav">
-      <button class="nav-btn active" onclick="switchTab('tasks', this)">&#9989; Tasks</button>
-      <button class="nav-btn" onclick="switchTab('reminders', this)">&#128276; Reminders</button>
-      <button class="nav-btn" onclick="switchTab('salary', this)">&#128176; Staff Salary &amp; Slip</button>
-      <button class="nav-btn" onclick="switchTab('petrol', this)">&#9981; Petrol Allowance</button>
-    </div>
-
-    <!-- ==================== 1. TASKS ==================== -->
-    <div id="sec-tasks" class="section active">
-      <div class="stats">
-        <div class="stat-card"><div class="label">Total Tasks</div><div class="value" id="stTotal">0</div></div>
-        <div class="stat-card"><div class="label">Pending</div><div class="value" id="stPending" style="color:var(--warn)">0</div></div>
-        <div class="stat-card"><div class="label">Completed</div><div class="value" id="stDone" style="color:var(--success)">0</div></div>
-        <div class="stat-card"><div class="label">High Priority</div><div class="value" id="stHigh" style="color:var(--danger)">0</div></div>
-      </div>
-
-      <div class="card">
-        <h3>+ Add New Task</h3>
-        <div class="grid-4">
-          <input type="text" id="tTitle" placeholder="Task title (e.g., DTF Print Order)" />
-          <input type="text" id="tStaff" placeholder="Assigned to (Staff)" />
-          <select id="tPriority">
-            <option value="high">High Priority</option>
-            <option value="medium" selected>Medium Priority</option>
-            <option value="low">Low Priority</option>
-          </select>
-          <input type="date" id="tDue" />
+    <div class="layout">
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar">
+        <div>
+          <div class="brand">
+            <h2>BB OPS</h2>
+            <span>BB HOLDING • blueinblack.in</span>
+          </div>
+          <div class="nav-list">
+            <button class="nav-btn active" onclick="switchTab('attendance', this)">&#128197; Attendance</button>
+            <button class="nav-btn" onclick="switchTab('salary', this)">&#128176; Staff Salary &amp; Slip</button>
+            <button class="nav-btn" onclick="switchTab('tasks', this)">&#9989; Tasks</button>
+            <button class="nav-btn" onclick="switchTab('reminders', this)">&#128276; Reminders</button>
+            <button class="nav-btn" onclick="switchTab('petrol', this)">&#9981; Petrol Allowance</button>
+          </div>
         </div>
-        <div class="form-row">
-          <textarea id="tNote" placeholder="Notes / details (optional)"></textarea>
-          <button class="btn" style="white-space:nowrap;" onclick="addTask()">Add Task</button>
+        <div class="sidebar-foot">
+          <button class="btn-ghost" onclick="exportAll()">Backup All (JSON)</button>
+          <button class="btn-ghost" onclick="document.getElementById('importFile').click()">Restore Backup</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importAll(event)" />
+          <button class="btn-ghost btn-danger" onclick="lockApp()">Lock App</button>
         </div>
-      </div>
+      </aside>
 
-      <div class="toolbar">
-        <div class="tabs">
-          <button class="tab active" onclick="setTaskFilter('all', this)">All</button>
-          <button class="tab" onclick="setTaskFilter('pending', this)">Pending</button>
-          <button class="tab" onclick="setTaskFilter('done', this)">Completed</button>
+      <!-- FULL-WIDTH CONTENT AREA -->
+      <main class="main">
+
+        <!-- ==================== 1. ATTENDANCE ==================== -->
+        <div id="sec-attendance" class="section active">
+          <div class="page-title">Daily Staff Attendance (26 Working Days / Sunday Paid Off)</div>
+
+          <!-- Add Staff Master -->
+          <div class="card">
+            <h3>+ Add Staff (Save Once for Attendance &amp; Salary)</h3>
+            <div class="grid-5">
+              <input type="text" id="stfName" placeholder="Staff Name" />
+              <input type="text" id="stfRole" placeholder="Role (e.g., Delivery / Print)" />
+              <input type="text" id="stfPhone" placeholder="WhatsApp No (e.g., 919876543210)" />
+              <input type="number" id="stfBasic" placeholder="Monthly Basic Salary (₹)" />
+              <button class="btn" onclick="addStaff()">Add Staff</button>
+            </div>
+          </div>
+
+          <!-- Mark Daily Attendance -->
+          <div class="card">
+            <div class="toolbar" style="margin-bottom:14px;">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <h3 style="margin:0;">Mark Attendance for Date:</h3>
+                <input type="date" id="attDate" style="width:auto;" onchange="renderAttendance()" />
+                <span id="attDayLabel" class="badge b-blue"></span>
+              </div>
+              <div class="item-actions">
+                <button class="btn-ghost btn-sm btn-success" onclick="markAllAtt('P')">All Present</button>
+                <button class="btn-ghost btn-sm" onclick="markAllAtt('OFF')">All Paid Off (Sunday)</button>
+              </div>
+            </div>
+            <div class="item-list" id="attList"></div>
+          </div>
+
+          <!-- Monthly Summary -->
+          <div class="card" style="padding:0; overflow:hidden;">
+            <div style="padding:14px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <h3 style="margin:0;">Monthly Attendance Summary</h3>
+              <input type="month" id="attSumMonth" style="width:auto;" onchange="renderAttSummary()" />
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Staff</th>
+                    <th>Basic Salary</th>
+                    <th>Present</th>
+                    <th>Absent (Cut)</th>
+                    <th>Paid Off (No Cut)</th>
+                    <th>Est. Leave Cut (Basic ÷ 26)</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="attSummaryTable"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
-        <input type="text" class="search-box" id="taskSearch" placeholder="Search task or staff..." oninput="renderTasks()" />
-      </div>
-      <div class="item-list" id="taskList"></div>
-    </div>
 
-    <!-- ==================== 2. REMINDERS ==================== -->
-    <div id="sec-reminders" class="section">
-      <div class="stats">
-        <div class="stat-card"><div class="label">Total Reminders</div><div class="value" id="rmTotal">0</div></div>
-        <div class="stat-card"><div class="label">Overdue</div><div class="value" id="rmOverdue" style="color:var(--danger)">0</div></div>
-        <div class="stat-card"><div class="label">Due Today</div><div class="value" id="rmToday" style="color:var(--warn)">0</div></div>
-        <div class="stat-card"><div class="label">Completed</div><div class="value" id="rmDone" style="color:var(--success)">0</div></div>
-      </div>
+        <!-- ==================== 2. STAFF SALARY & SLIP ==================== -->
+        <div id="sec-salary" class="section">
+          <div class="page-title">Staff Salary &amp; Salary Slip</div>
+          <div class="stats">
+            <div class="stat-card"><div class="label">Total Entries</div><div class="value" id="salCount">0</div></div>
+            <div class="stat-card"><div class="label">Total Net Payable</div><div class="value" id="salNet" style="color:var(--accent)">₹0</div></div>
+            <div class="stat-card"><div class="label">Total Paid</div><div class="value" id="salPaid" style="color:var(--success)">₹0</div></div>
+            <div class="stat-card"><div class="label">Pending Clear</div><div class="value" id="salPending" style="color:var(--warn)">₹0</div></div>
+          </div>
 
-      <div class="card">
-        <h3>+ Add Reminder</h3>
-        <div class="grid-4">
-          <input type="text" id="rTitle" placeholder="Reminder (e.g., Shop Rent, Bill Payment)" />
-          <input type="date" id="rDate" />
-          <input type="time" id="rTime" />
-          <select id="rCat">
-            <option value="Payment">Payment / Bill</option>
-            <option value="Follow-up">Customer Follow-up</option>
-            <option value="Stock">Stock / Order</option>
-            <option value="General">General</option>
-          </select>
+          <div class="card">
+            <h3>Calculate Salary (Auto-synced from Attendance)</h3>
+            <div class="grid-5">
+              <div>
+                <label class="field-lbl">Select Staff</label>
+                <select id="sStaffSelect" onchange="calcSalaryPreview()"></select>
+              </div>
+              <div>
+                <label class="field-lbl">Month</label>
+                <input type="month" id="sMonth" onchange="calcSalaryPreview()" />
+              </div>
+              <div>
+                <label class="field-lbl">Basic Salary (₹)</label>
+                <input type="number" id="sBasic" oninput="calcSalaryPreview()" placeholder="Auto from Staff" />
+              </div>
+              <div>
+                <label class="field-lbl">Absent Days (Auto)</label>
+                <input type="number" id="sAbsentDays" readonly />
+              </div>
+              <div>
+                <label class="field-lbl">Advance Taken (₹)</label>
+                <input type="number" id="sAdvance" value="0" oninput="calcSalaryPreview()" placeholder="0" />
+              </div>
+            </div>
+
+            <div class="sal-preview">
+              <div>Present: <strong id="pvPresent">0</strong> days &nbsp;|&nbsp; Paid Off: <strong id="pvOff">0</strong> days &nbsp;|&nbsp; Absent: <strong id="pvAbsent" style="color:var(--danger)">0</strong> days</div>
+              <div>Leave Cut (Basic ÷ 26): <strong id="pvCut" style="color:var(--danger)">₹0</strong></div>
+              <div style="font-size:16px;">Net Payable: <strong id="pvNet" style="color:var(--success)">₹0</strong></div>
+              <button class="btn" onclick="saveSalaryEntry()">Save Salary Entry</button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div style="font-size:13px;color:var(--muted);">Use <strong>WhatsApp</strong> to share salary details or <strong>Print Slip</strong> for PDF.</div>
+            <input type="text" class="search-box" id="salSearch" placeholder="Search staff or month..." oninput="renderSalaries()" />
+          </div>
+
+          <div class="card" style="padding:0; overflow:hidden;">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Staff &amp; Month</th>
+                    <th>Basic</th>
+                    <th>Absent Days</th>
+                    <th>Leave Cut</th>
+                    <th>Advance</th>
+                    <th>Net Salary</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="salaryTable"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
-        <div class="form-row">
-          <input type="text" id="rNote" placeholder="Extra note (optional)" />
-          <button class="btn" style="white-space:nowrap;" onclick="addReminder()">Add Reminder</button>
+
+        <!-- ==================== 3. TASKS (SIMPLIFIED) ==================== -->
+        <div id="sec-tasks" class="section">
+          <div class="page-title">Daily Tasks</div>
+          <div class="stats">
+            <div class="stat-card"><div class="label">Total Tasks</div><div class="value" id="stTotal">0</div></div>
+            <div class="stat-card"><div class="label">Pending</div><div class="value" id="stPending" style="color:var(--warn)">0</div></div>
+            <div class="stat-card"><div class="label">Completed</div><div class="value" id="stDone" style="color:var(--success)">0</div></div>
+            <div class="stat-card"><div class="label">Today's Tasks</div><div class="value" id="stToday" style="color:var(--accent)">0</div></div>
+          </div>
+
+          <div class="card">
+            <h3>+ Add New Task</h3>
+            <div class="grid-4">
+              <input type="text" id="tTitle" placeholder="What needs to be done?" />
+              <input type="text" id="tStaff" placeholder="Staff Name (Optional)" />
+              <input type="date" id="tDue" />
+              <button class="btn" onclick="addTask()">Add Task</button>
+            </div>
+            <input type="text" id="tNote" placeholder="Extra details / notes (Optional)" />
+          </div>
+
+          <div class="toolbar">
+            <div class="item-actions">
+              <button class="btn-ghost btn-sm" onclick="setTaskFilter('all')">All</button>
+              <button class="btn-ghost btn-sm" onclick="setTaskFilter('pending')">Pending</button>
+              <button class="btn-ghost btn-sm" onclick="setTaskFilter('done')">Completed</button>
+            </div>
+            <input type="text" class="search-box" id="taskSearch" placeholder="Search task..." oninput="renderTasks()" />
+          </div>
+          <div class="item-list" id="taskList"></div>
         </div>
-      </div>
-      <div class="item-list" id="reminderList"></div>
-    </div>
 
-    <!-- ==================== 3. STAFF SALARY & SLIP ==================== -->
-    <div id="sec-salary" class="section">
-      <div class="stats">
-        <div class="stat-card"><div class="label">Total Entries</div><div class="value" id="salCount">0</div></div>
-        <div class="stat-card"><div class="label">Total Net Payable</div><div class="value" id="salNet" style="color:var(--accent)">₹0</div></div>
-        <div class="stat-card"><div class="label">Total Paid</div><div class="value" id="salPaid" style="color:var(--success)">₹0</div></div>
-        <div class="stat-card"><div class="label">Pending Clear</div><div class="value" id="salPending" style="color:var(--warn)">₹0</div></div>
-      </div>
+        <!-- ==================== 4. REMINDERS ==================== -->
+        <div id="sec-reminders" class="section">
+          <div class="page-title">Reminders</div>
+          <div class="stats">
+            <div class="stat-card"><div class="label">Total</div><div class="value" id="rmTotal">0</div></div>
+            <div class="stat-card"><div class="label">Overdue</div><div class="value" id="rmOverdue" style="color:var(--danger)">0</div></div>
+            <div class="stat-card"><div class="label">Due Today</div><div class="value" id="rmToday" style="color:var(--warn)">0</div></div>
+            <div class="stat-card"><div class="label">Completed</div><div class="value" id="rmDone" style="color:var(--success)">0</div></div>
+          </div>
 
-      <div class="card">
-        <h3>+ Add / Calculate Staff Salary</h3>
-        <div class="grid-4">
-          <input type="text" id="sName" placeholder="Staff Name" />
-          <input type="text" id="sRole" placeholder="Designation (e.g., Delivery / Print)" />
-          <input type="month" id="sMonth" />
-          <input type="number" id="sBasic" placeholder="Basic Salary (₹)" />
+          <div class="card">
+            <h3>+ Add Reminder</h3>
+            <div class="grid-4">
+              <input type="text" id="rTitle" placeholder="Reminder (e.g., Shop Rent, Bill Payment)" />
+              <input type="date" id="rDate" />
+              <input type="time" id="rTime" />
+              <button class="btn" onclick="addReminder()">Add Reminder</button>
+            </div>
+            <input type="text" id="rNote" placeholder="Note (Optional)" />
+          </div>
+          <div class="item-list" id="reminderList"></div>
         </div>
-        <div class="grid-4">
-          <input type="number" id="sBonus" placeholder="Bonus / OT (₹)" />
-          <input type="number" id="sAdvance" placeholder="Advance Taken (₹)" />
-          <input type="number" id="sLeave" placeholder="Leave Cut (₹)" />
-          <button class="btn" onclick="addSalary()">Save Salary Entry</button>
+
+        <!-- ==================== 5. DAILY PETROL ALLOWANCE ==================== -->
+        <div id="sec-petrol" class="section">
+          <div class="page-title">Daily Petrol Allowance</div>
+          <div class="stats">
+            <div class="stat-card"><div class="label">Total Entries</div><div class="value" id="ptCount">0</div></div>
+            <div class="stat-card"><div class="label">Total Allowance</div><div class="value" id="ptTotal" style="color:var(--accent)">₹0</div></div>
+            <div class="stat-card"><div class="label">Total Paid</div><div class="value" id="ptPaid" style="color:var(--success)">₹0</div></div>
+            <div class="stat-card"><div class="label">Balance Due</div><div class="value" id="ptBal" style="color:var(--danger)">₹0</div></div>
+          </div>
+
+          <div class="card">
+            <h3>+ Add Petrol Entry</h3>
+            <div class="grid-4">
+              <input type="date" id="pDate" />
+              <input type="text" id="pStaff" placeholder="Staff Name" />
+              <input type="number" id="pAmount" placeholder="Allowance Amount (₹)" />
+              <input type="number" id="pPaid" placeholder="Paid Amount (₹)" />
+            </div>
+            <div class="form-row">
+              <input type="text" id="pRoute" placeholder="Route Details (e.g., Pathanamthitta -> Adoor -> Kozhencherry)" />
+              <button class="btn" style="white-space:nowrap;" onclick="addPetrol()">Save Entry</button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div style="font-size:13px;color:var(--muted);">Daily route, allowance, paid amount &amp; balance.</div>
+            <input type="text" class="search-box" id="petrolSearch" placeholder="Search staff or route..." oninput="renderPetrol()" />
+          </div>
+
+          <div class="card" style="padding:0; overflow:hidden;">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Staff</th>
+                    <th>Route Details</th>
+                    <th>Allowance (₹)</th>
+                    <th>Paid (₹)</th>
+                    <th>Balance (₹)</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="petrolTable"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div class="toolbar">
-        <div style="font-size:13px;color:var(--muted);">Click <strong>Print Slip</strong> to save PDF or send on WhatsApp.</div>
-        <input type="text" class="search-box" id="salSearch" placeholder="Search staff or month..." oninput="renderSalaries()" />
-      </div>
-
-      <div class="card" style="padding:0; overflow:hidden;">
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Staff &amp; Month</th>
-                <th>Basic</th>
-                <th>+Bonus/OT</th>
-                <th>-Adv / Leave</th>
-                <th>Net Salary</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="salaryTable"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== 4. DAILY PETROL ALLOWANCE ==================== -->
-    <div id="sec-petrol" class="section">
-      <div class="stats">
-        <div class="stat-card"><div class="label">Total Entries</div><div class="value" id="ptCount">0</div></div>
-        <div class="stat-card"><div class="label">Total Allowance</div><div class="value" id="ptTotal" style="color:var(--accent)">₹0</div></div>
-        <div class="stat-card"><div class="label">Total Paid</div><div class="value" id="ptPaid" style="color:var(--success)">₹0</div></div>
-        <div class="stat-card"><div class="label">Balance Due</div><div class="value" id="ptBal" style="color:var(--danger)">₹0</div></div>
-      </div>
-
-      <div class="card">
-        <h3>+ Add Daily Petrol Allowance</h3>
-        <div class="grid-4">
-          <input type="date" id="pDate" />
-          <input type="text" id="pStaff" placeholder="Staff Name" />
-          <input type="number" id="pAmount" placeholder="Allowance Amount (₹)" />
-          <input type="number" id="pPaid" placeholder="Paid Amount (₹)" />
-        </div>
-        <div class="form-row">
-          <input type="text" id="pRoute" placeholder="Route Details (e.g., Pathanamthitta -> Adoor -> Kozhencherry)" />
-          <button class="btn" style="white-space:nowrap;" onclick="addPetrol()">Save Entry</button>
-        </div>
-      </div>
-
-      <div class="toolbar">
-        <div style="font-size:13px;color:var(--muted);">Track daily route, allowance amount, paid amount &amp; balance.</div>
-        <input type="text" class="search-box" id="petrolSearch" placeholder="Search staff, route or date..." oninput="renderPetrol()" />
-      </div>
-
-      <div class="card" style="padding:0; overflow:hidden;">
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Staff</th>
-                <th>Route Details</th>
-                <th>Allowance (₹)</th>
-                <th>Paid (₹)</th>
-                <th>Balance (₹)</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="petrolTable"></tbody>
-          </table>
-        </div>
-      </div>
+      </main>
     </div>
   </div>
 
@@ -381,35 +473,38 @@
     const PASSCODE = "3445";
     // ==========================================
 
-    // Uses same session key as BB OPS so it stays unlocked if opened from BB OPS
     const SESSION_KEY = "bb_staff_auth";
-
     const KEYS = {
+      staff: "bb_ops_staff_v1",
+      att: "bb_ops_att_v1",
+      salaries: "bb_ops_salaries_v1",
       tasks: "bb_ops_tasks_v1",
       reminders: "bb_ops_reminders_v1",
-      salaries: "bb_ops_salaries_v1",
       petrol: "bb_ops_petrol_v1"
     };
 
+    let staffList = JSON.parse(localStorage.getItem(KEYS.staff) || "[]");
+    let attData = JSON.parse(localStorage.getItem(KEYS.att) || "{}");
+    let salaries = JSON.parse(localStorage.getItem(KEYS.salaries) || "[]");
     let tasks = JSON.parse(localStorage.getItem(KEYS.tasks) || "[]");
     let reminders = JSON.parse(localStorage.getItem(KEYS.reminders) || "[]");
-    let salaries = JSON.parse(localStorage.getItem(KEYS.salaries) || "[]");
     let petrols = JSON.parse(localStorage.getItem(KEYS.petrol) || "[]");
     let taskFilter = "all";
 
-    // Default dates
     const todayStr = new Date().toISOString().split("T")[0];
-    document.getElementById("pDate").value = todayStr;
+    const thisMonth = todayStr.slice(0, 7);
+    document.getElementById("attDate").value = todayStr;
+    document.getElementById("attSumMonth").value = thisMonth;
+    document.getElementById("sMonth").value = thisMonth;
     document.getElementById("rDate").value = todayStr;
-    document.getElementById("sMonth").value = todayStr.slice(0, 7);
+    document.getElementById("pDate").value = todayStr;
 
     document.getElementById("passInput").addEventListener("keydown", (e) => {
       if (e.key === "Enter") unlockApp();
     });
 
     function unlockApp() {
-      const val = document.getElementById("passInput").value.trim();
-      if (val === PASSCODE) {
+      if (document.getElementById("passInput").value.trim() === PASSCODE) {
         sessionStorage.setItem(SESSION_KEY, "1");
         showApp();
       } else {
@@ -423,7 +518,6 @@
       document.getElementById("app").style.display = "none";
       document.getElementById("lockScreen").style.display = "flex";
       document.getElementById("passInput").value = "";
-      document.getElementById("lockError").textContent = "";
     }
 
     function showApp() {
@@ -437,6 +531,7 @@
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("sec-" + name).classList.add("active");
       btn.classList.add("active");
+      if (name === "salary") { populateStaffDropdown(); calcSalaryPreview(); }
     }
 
     function esc(str) {
@@ -446,189 +541,249 @@
     }
 
     function renderAll() {
+      renderAttendance();
+      renderAttSummary();
+      populateStaffDropdown();
+      calcSalaryPreview();
+      renderSalaries();
       renderTasks();
       renderReminders();
-      renderSalaries();
       renderPetrol();
     }
 
-    // ==================== 1. TASKS ====================
-    function saveTasks() { localStorage.setItem(KEYS.tasks, JSON.stringify(tasks)); renderTasks(); }
+    // ==================== 1. STAFF & ATTENDANCE ====================
+    function saveStaff() {
+      localStorage.setItem(KEYS.staff, JSON.stringify(staffList));
+      renderAttendance();
+      renderAttSummary();
+      populateStaffDropdown();
+    }
 
-    function addTask() {
-      const title = document.getElementById("tTitle").value.trim();
-      if (!title) return alert("Enter a task title.");
-      tasks.unshift({
-        id: Date.now(),
-        title,
-        staff: document.getElementById("tStaff").value.trim() || "Unassigned",
-        priority: document.getElementById("tPriority").value,
-        due: document.getElementById("tDue").value || "",
-        note: document.getElementById("tNote").value.trim(),
-        done: false,
-        createdAt: new Date().toLocaleDateString("en-IN")
+    function addStaff() {
+      const name = document.getElementById("stfName").value.trim();
+      const basic = Number(document.getElementById("stfBasic").value) || 0;
+      if (!name || !basic) return alert("Enter staff name and monthly basic salary.");
+      staffList.push({
+        id: "stf_" + Date.now(),
+        name,
+        role: document.getElementById("stfRole").value.trim() || "Staff",
+        phone: document.getElementById("stfPhone").value.replace(/\D/g, ""),
+        basic
       });
-      document.getElementById("tTitle").value = "";
-      document.getElementById("tStaff").value = "";
-      document.getElementById("tDue").value = "";
-      document.getElementById("tNote").value = "";
-      saveTasks();
+      document.getElementById("stfName").value = "";
+      document.getElementById("stfRole").value = "";
+      document.getElementById("stfPhone").value = "";
+      document.getElementById("stfBasic").value = "";
+      saveStaff();
     }
 
-    function toggleTask(id) { tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t); saveTasks(); }
-    function deleteTask(id) { if (confirm("Delete task?")) { tasks = tasks.filter(t => t.id !== id); saveTasks(); } }
-    function setTaskFilter(f, btn) {
-      taskFilter = f;
-      document.querySelectorAll("#sec-tasks .tab").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderTasks();
+    function deleteStaff(id) {
+      if (!confirm("Remove this staff from list?")) return;
+      staffList = staffList.filter(s => s.id !== id);
+      saveStaff();
     }
 
-    function renderTasks() {
-      const q = document.getElementById("taskSearch").value.toLowerCase().trim();
-      document.getElementById("stTotal").textContent = tasks.length;
-      document.getElementById("stPending").textContent = tasks.filter(t => !t.done).length;
-      document.getElementById("stDone").textContent = tasks.filter(t => t.done).length;
-      document.getElementById("stHigh").textContent = tasks.filter(t => !t.done && t.priority === "high").length;
+    function setAtt(staffId, status) {
+      const date = document.getElementById("attDate").value || todayStr;
+      if (!attData[date]) attData[date] = {};
+      attData[date][staffId] = status;
+      localStorage.setItem(KEYS.att, JSON.stringify(attData));
+      renderAttendance();
+      renderAttSummary();
+      calcSalaryPreview();
+    }
 
-      const list = tasks.filter(t => {
-        if (taskFilter === "pending" && t.done) return false;
-        if (taskFilter === "done" && !t.done) return false;
-        if (q && !(t.title.toLowerCase().includes(q) || t.staff.toLowerCase().includes(q) || t.note.toLowerCase().includes(q))) return false;
-        return true;
+    function markAllAtt(status) {
+      const date = document.getElementById("attDate").value || todayStr;
+      if (!attData[date]) attData[date] = {};
+      staffList.forEach(s => { attData[date][s.id] = status; });
+      localStorage.setItem(KEYS.att, JSON.stringify(attData));
+      renderAttendance();
+      renderAttSummary();
+      calcSalaryPreview();
+    }
+
+    function getMonthStats(staffId, monthStr) {
+      let present = 0, absent = 0, off = 0;
+      Object.keys(attData).forEach(d => {
+        if (d.startsWith(monthStr)) {
+          const st = attData[d][staffId];
+          if (st === "P") present++;
+          else if (st === "A") absent++;
+          else if (st === "OFF") off++;
+        }
       });
-
-      const el = document.getElementById("taskList");
-      if (!list.length) { el.innerHTML = `<div class="empty">No tasks found.</div>`; return; }
-      el.innerHTML = list.map(t => `
-        <div class="list-item ${t.done ? "done" : ""}">
-          <div class="item-left">
-            <input type="checkbox" class="item-check" ${t.done ? "checked" : ""} onchange="toggleTask(${t.id})" />
-            <div>
-              <div class="item-title">${esc(t.title)}</div>
-              ${t.note ? `<div class="item-note">${esc(t.note)}</div>` : ""}
-              <div class="item-meta">
-                <span class="badge ${t.priority==='high'?'b-red':t.priority==='medium'?'b-warn':'b-green'}">${t.priority.toUpperCase()}</span>
-                <span>Staff: <strong>${esc(t.staff)}</strong></span>
-                ${t.due ? `<span>Due: <strong>${esc(t.due)}</strong></span>` : ""}
-                <span>Added: ${esc(t.createdAt)}</span>
-              </div>
-            </div>
-          </div>
-          <button class="btn-ghost btn-sm btn-danger" onclick="deleteTask(${t.id})">Delete</button>
-        </div>
-      `).join("");
+      return { present, absent, off };
     }
 
-    // ==================== 2. REMINDERS ====================
-    function saveReminders() { localStorage.setItem(KEYS.reminders, JSON.stringify(reminders)); renderReminders(); }
+    function renderAttendance() {
+      const date = document.getElementById("attDate").value || todayStr;
+      const dayName = new Date(date + "T00:00:00").toLocaleDateString("en-IN", { weekday: "long" });
+      const lbl = document.getElementById("attDayLabel");
+      lbl.textContent = dayName + (dayName === "Sunday" ? " (Paid Off)" : "");
+      lbl.className = "badge " + (dayName === "Sunday" ? "b-warn" : "b-blue");
 
-    function addReminder() {
-      const title = document.getElementById("rTitle").value.trim();
-      if (!title) return alert("Enter reminder title.");
-      reminders.unshift({
-        id: Date.now(),
-        title,
-        date: document.getElementById("rDate").value || todayStr,
-        time: document.getElementById("rTime").value || "",
-        cat: document.getElementById("rCat").value,
-        note: document.getElementById("rNote").value.trim(),
-        done: false
-      });
-      document.getElementById("rTitle").value = "";
-      document.getElementById("rTime").value = "";
-      document.getElementById("rNote").value = "";
-      saveReminders();
-    }
+      const el = document.getElementById("attList");
+      if (!staffList.length) {
+        el.innerHTML = `<div class="empty">Add your staff above first to mark daily attendance.</div>`;
+        return;
+      }
 
-    function toggleReminder(id) { reminders = reminders.map(r => r.id === id ? { ...r, done: !r.done } : r); saveReminders(); }
-    function deleteReminder(id) { if (confirm("Delete reminder?")) { reminders = reminders.filter(r => r.id !== id); saveReminders(); } }
-
-    function shareReminderWA(id) {
-      const r = reminders.find(x => x.id === id);
-      if (!r) return;
-      const msg = `*BB OPS Reminder*\nTitle: ${r.title}\nDate: ${r.date} ${r.time}\nCategory: ${r.cat}${r.note ? "\nNote: " + r.note : ""}`;
-      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
-    }
-
-    function renderReminders() {
-      document.getElementById("rmTotal").textContent = reminders.length;
-      document.getElementById("rmOverdue").textContent = reminders.filter(r => !r.done && r.date < todayStr).length;
-      document.getElementById("rmToday").textContent = reminders.filter(r => !r.done && r.date === todayStr).length;
-      document.getElementById("rmDone").textContent = reminders.filter(r => r.done).length;
-
-      const el = document.getElementById("reminderList");
-      if (!reminders.length) { el.innerHTML = `<div class="empty">No reminders yet.</div>`; return; }
-
-      const sorted = [...reminders].sort((a, b) => (a.done - b.done) || a.date.localeCompare(b.date));
-      el.innerHTML = sorted.map(r => {
-        let statusBadge = `<span class="badge b-blue">UPCOMING</span>`;
-        if (r.done) statusBadge = `<span class="badge b-green">DONE</span>`;
-        else if (r.date < todayStr) statusBadge = `<span class="badge b-red">OVERDUE</span>`;
-        else if (r.date === todayStr) statusBadge = `<span class="badge b-warn">TODAY</span>`;
+      const dayRec = attData[date] || {};
+      el.innerHTML = staffList.map(s => {
+        const cur = dayRec[s.id] || "";
         return `
-          <div class="list-item ${r.done ? "done" : ""}">
-            <div class="item-left">
-              <input type="checkbox" class="item-check" ${r.done ? "checked" : ""} onchange="toggleReminder(${r.id})" />
-              <div>
-                <div class="item-title">${esc(r.title)}</div>
-                ${r.note ? `<div class="item-note">${esc(r.note)}</div>` : ""}
-                <div class="item-meta">
-                  ${statusBadge}
-                  <span class="badge b-blue">${esc(r.cat)}</span>
-                  <span>Date: <strong>${esc(r.date)} ${esc(r.time)}</strong></span>
-                </div>
-              </div>
+          <div class="list-item">
+            <div>
+              <div class="item-title">${esc(s.name)}</div>
+              <div class="item-meta"><span>${esc(s.role)}</span> • <span>Basic: ₹${s.basic}</span></div>
             </div>
-            <div class="item-actions">
-              <button class="btn-ghost btn-sm btn-success" onclick="shareReminderWA(${r.id})">WhatsApp</button>
-              <button class="btn-ghost btn-sm btn-danger" onclick="deleteReminder(${r.id})">Delete</button>
+            <div class="att-btns">
+              <button class="att-btn ${cur==='P'?'active-P':''}" onclick="setAtt('${s.id}','P')">Present</button>
+              <button class="att-btn ${cur==='A'?'active-A':''}" onclick="setAtt('${s.id}','A')">Absent</button>
+              <button class="att-btn ${cur==='OFF'?'active-OFF':''}" onclick="setAtt('${s.id}','OFF')">Paid Off (Sunday)</button>
             </div>
           </div>
         `;
       }).join("");
     }
 
-    // ==================== 3. STAFF SALARY & SLIP ====================
-    function saveSalaries() { localStorage.setItem(KEYS.salaries, JSON.stringify(salaries)); renderSalaries(); }
+    function renderAttSummary() {
+      const m = document.getElementById("attSumMonth").value || thisMonth;
+      const tb = document.getElementById("attSummaryTable");
+      if (!staffList.length) {
+        tb.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">No staff added yet.</td></tr>`;
+        return;
+      }
+      tb.innerHTML = staffList.map(s => {
+        const st = getMonthStats(s.id, m);
+        const cut = Math.round((s.basic / 26) * st.absent);
+        return `
+          <tr>
+            <td><strong>${esc(s.name)}</strong><br><span style="font-size:11px;color:var(--muted);">${esc(s.role)}</span></td>
+            <td>₹${s.basic}</td>
+            <td style="color:var(--success);font-weight:600;">${st.present}</td>
+            <td style="color:var(--danger);font-weight:600;">${st.absent}</td>
+            <td style="color:var(--accent);font-weight:600;">${st.off}</td>
+            <td style="color:var(--danger);">-₹${cut}</td>
+            <td><button class="btn-ghost btn-sm btn-danger" onclick="deleteStaff('${s.id}')">Remove</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
 
-    function addSalary() {
-      const name = document.getElementById("sName").value.trim();
-      const basic = Number(document.getElementById("sBasic").value) || 0;
-      if (!name || !basic) return alert("Enter staff name and basic salary.");
+    // ==================== 2. STAFF SALARY & SLIP ====================
+    function populateStaffDropdown() {
+      const sel = document.getElementById("sStaffSelect");
+      const prev = sel.value;
+      if (!staffList.length) {
+        sel.innerHTML = `<option value="">-- Add Staff in Attendance First --</option>`;
+        return;
+      }
+      sel.innerHTML = staffList.map(s => `<option value="${s.id}">${esc(s.name)} (${esc(s.role)})</option>`).join("");
+      if (prev && staffList.some(s => s.id === prev)) sel.value = prev;
+    }
 
-      const bonus = Number(document.getElementById("sBonus").value) || 0;
+    function calcSalaryPreview() {
+      const stfId = document.getElementById("sStaffSelect").value;
+      const month = document.getElementById("sMonth").value || thisMonth;
+      const stf = staffList.find(s => s.id === stfId);
+
+      const basicInput = document.getElementById("sBasic");
+      if (stf && (!basicInput.dataset.lastId || basicInput.dataset.lastId !== stfId)) {
+        basicInput.value = stf.basic;
+        basicInput.dataset.lastId = stfId;
+      }
+
+      const basic = Number(basicInput.value) || 0;
+      const adv = Number(document.getElementById("sAdvance").value) || 0;
+      const st = stf ? getMonthStats(stf.id, month) : { present: 0, absent: 0, off: 0 };
+
+      const cut = Math.round((basic / 26) * st.absent);
+      const net = Math.max(0, basic - cut - adv);
+
+      document.getElementById("sAbsentDays").value = st.absent;
+      document.getElementById("pvPresent").textContent = st.present;
+      document.getElementById("pvOff").textContent = st.off;
+      document.getElementById("pvAbsent").textContent = st.absent;
+      document.getElementById("pvCut").textContent = "₹" + cut.toLocaleString("en-IN");
+      document.getElementById("pvNet").textContent = "₹" + net.toLocaleString("en-IN");
+    }
+
+    function saveSalaryEntry() {
+      const stfId = document.getElementById("sStaffSelect").value;
+      const stf = staffList.find(s => s.id === stfId);
+      if (!stf) return alert("Please add and select a staff member first.");
+
+      const month = document.getElementById("sMonth").value || thisMonth;
+      const basic = Number(document.getElementById("sBasic").value) || stf.basic;
       const advance = Number(document.getElementById("sAdvance").value) || 0;
-      const leave = Number(document.getElementById("sLeave").value) || 0;
-      const net = basic + bonus - advance - leave;
+      const st = getMonthStats(stf.id, month);
+      const leaveCut = Math.round((basic / 26) * st.absent);
+      const net = Math.max(0, basic - leaveCut - advance);
 
       salaries.unshift({
         id: Date.now(),
-        name,
-        role: document.getElementById("sRole").value.trim() || "Staff",
-        month: document.getElementById("sMonth").value || todayStr.slice(0, 7),
-        basic, bonus, advance, leave, net,
+        staffId: stf.id,
+        name: stf.name,
+        role: stf.role,
+        phone: stf.phone || "",
+        month,
+        basic,
+        presentDays: st.present,
+        absentDays: st.absent,
+        offDays: st.off,
+        leaveCut,
+        advance,
+        net,
         paid: false,
         paidDate: ""
       });
 
-      document.getElementById("sName").value = "";
-      document.getElementById("sRole").value = "";
-      document.getElementById("sBasic").value = "";
-      document.getElementById("sBonus").value = "";
-      document.getElementById("sAdvance").value = "";
-      document.getElementById("sLeave").value = "";
-      saveSalaries();
+      document.getElementById("sAdvance").value = "0";
+      localStorage.setItem(KEYS.salaries, JSON.stringify(salaries));
+      renderSalaries();
+      calcSalaryPreview();
     }
 
     function toggleSalaryPaid(id) {
       salaries = salaries.map(s => s.id === id ? {
         ...s, paid: !s.paid, paidDate: !s.paid ? new Date().toLocaleDateString("en-IN") : ""
       } : s);
-      saveSalaries();
+      localStorage.setItem(KEYS.salaries, JSON.stringify(salaries));
+      renderSalaries();
     }
 
-    function deleteSalary(id) { if (confirm("Delete salary entry?")) { salaries = salaries.filter(s => s.id !== id); saveSalaries(); } }
+    function deleteSalary(id) {
+      if (confirm("Delete salary entry?")) {
+        salaries = salaries.filter(s => s.id !== id);
+        localStorage.setItem(KEYS.salaries, JSON.stringify(salaries));
+        renderSalaries();
+      }
+    }
+
+    function shareSalaryWA(id) {
+      const s = salaries.find(x => x.id === id);
+      if (!s) return;
+      const msg =
+`*BB HOLDING — BLUEIN BLACK*
+*Salary Slip (${s.month})*
+
+Staff: *${s.name}* (${s.role})
+Basic Salary (26 Days): ₹${s.basic}
+Present: ${s.presentDays} days | Paid Off: ${s.offDays} days
+Absent: ${s.absentDays} days
+Leave Deduction: -₹${s.leaveCut}
+Advance Taken: -₹${s.advance}
+------------------------
+*Net Payable: ₹${s.net}*
+Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
+
+      const url = s.phone
+        ? `https://wa.me/${s.phone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
 
     function printSalarySlip(id) {
       const s = salaries.find(x => x.id === id);
@@ -640,16 +795,16 @@
           body { font-family: Arial, sans-serif; padding: 30px; color: #111; }
           .box { border: 2px solid #111; border-radius: 8px; padding: 24px; max-width: 600px; margin: auto; }
           .head { text-align: center; border-bottom: 2px solid #111; padding-bottom: 12px; margin-bottom: 18px; }
-          .head h1 { margin: 0; font-size: 22px; letter-spacing: 1px; }
+          .head h1 { margin: 0; font-size: 22px; }
           .head p { margin: 4px 0 0; font-size: 13px; color: #444; }
-          .meta { display: flex; justify-content: space-between; margin-bottom: 18px; font-size: 14px; }
+          .meta { display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 14px; }
           table { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
           th, td { border: 1px solid #ccc; padding: 10px; font-size: 14px; }
           th { background: #f3f4f6; text-align: left; }
           .right { text-align: right; }
           .total { font-weight: bold; font-size: 16px; background: #e5e7eb; }
           .foot { display: flex; justify-content: space-between; margin-top: 40px; font-size: 13px; }
-          .print-btn { display: block; margin: 20px auto 0; padding: 10px 24px; background: #111; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
+          .print-btn { display: block; margin: 20px auto 0; padding: 10px 24px; background: #111; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
           @media print { .print-btn { display: none; } }
         </style></head><body>
         <div class="box">
@@ -662,12 +817,12 @@
             <div class="right"><strong>Month:</strong> ${esc(s.month)}<br><strong>Status:</strong> ${s.paid ? "PAID (" + esc(s.paidDate) + ")" : "PENDING"}</div>
           </div>
           <table>
-            <tr><th>Description</th><th class="right">Amount (₹)</th></tr>
-            <tr><td>Basic Salary</td><td class="right">₹${s.basic.toLocaleString("en-IN")}</td></tr>
-            <tr><td>Bonus / Overtime (+)</td><td class="right">₹${s.bonus.toLocaleString("en-IN")}</td></tr>
-            <tr><td>Salary Advance (-)</td><td class="right">- ₹${s.advance.toLocaleString("en-IN")}</td></tr>
-            <tr><td>Leave Deduction (-)</td><td class="right">- ₹${s.leave.toLocaleString("en-IN")}</td></tr>
-            <tr class="total"><td>Net Payable Salary</td><td class="right">₹${s.net.toLocaleString("en-IN")}</td></tr>
+            <tr><th>Description</th><th class="right">Details / Amount</th></tr>
+            <tr><td>Basic Salary (26 Working Days)</td><td class="right">₹${s.basic}</td></tr>
+            <tr><td>Attendance Summary</td><td class="right">Present: ${s.presentDays} | Paid Off: ${s.offDays} | Absent: ${s.absentDays}</td></tr>
+            <tr><td>Leave Deduction (${s.absentDays} Absent Days)</td><td class="right">- ₹${s.leaveCut}</td></tr>
+            <tr><td>Salary Advance (-)</td><td class="right">- ₹${s.advance}</td></tr>
+            <tr class="total"><td>Net Payable Salary</td><td class="right">₹${s.net}</td></tr>
           </table>
           <div class="foot">
             <div>______________________<br>Employee Signature</div>
@@ -689,21 +844,26 @@
       document.getElementById("salPaid").textContent = "₹" + totalPaid.toLocaleString("en-IN");
       document.getElementById("salPending").textContent = "₹" + (totalNet - totalPaid).toLocaleString("en-IN");
 
-      const list = salaries.filter(s => !q || s.name.toLowerCase().includes(q) || s.month.includes(q) || s.role.toLowerCase().includes(q));
+      const list = salaries.filter(s => !q || s.name.toLowerCase().includes(q) || s.month.includes(q));
       const tb = document.getElementById("salaryTable");
-      if (!list.length) { tb.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">No salary records yet.</td></tr>`; return; }
+      if (!list.length) {
+        tb.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No salary records yet.</td></tr>`;
+        return;
+      }
 
       tb.innerHTML = list.map(s => `
         <tr>
           <td><strong>${esc(s.name)}</strong><br><span style="font-size:11px;color:var(--muted);">${esc(s.role)} • ${esc(s.month)}</span></td>
           <td>₹${s.basic}</td>
-          <td style="color:var(--success)">+₹${s.bonus}</td>
-          <td style="color:var(--danger)">-₹${s.advance + s.leave}</td>
+          <td style="color:var(--danger);font-weight:600;">${s.absentDays} days</td>
+          <td style="color:var(--danger);">-₹${s.leaveCut}</td>
+          <td style="color:var(--warn);">-₹${s.advance}</td>
           <td><strong>₹${s.net}</strong></td>
           <td><span class="badge ${s.paid ? 'b-green' : 'b-warn'}">${s.paid ? 'PAID' : 'PENDING'}</span></td>
           <td>
             <div class="item-actions">
               <button class="btn-ghost btn-sm btn-success" onclick="toggleSalaryPaid(${s.id})">${s.paid ? 'Undo' : 'Clear'}</button>
+              <button class="btn-ghost btn-sm btn-success" onclick="shareSalaryWA(${s.id})">WhatsApp</button>
               <button class="btn btn-sm" onclick="printSalarySlip(${s.id})">Print Slip</button>
               <button class="btn-ghost btn-sm btn-danger" onclick="deleteSalary(${s.id})">Del</button>
             </div>
@@ -712,7 +872,127 @@
       `).join("");
     }
 
-    // ==================== 4. DAILY PETROL ALLOWANCE ====================
+    // ==================== 3. TASKS (SIMPLIFIED) ====================
+    function saveTasks() { localStorage.setItem(KEYS.tasks, JSON.stringify(tasks)); renderTasks(); }
+
+    function addTask() {
+      const title = document.getElementById("tTitle").value.trim();
+      if (!title) return alert("Enter task.");
+      tasks.unshift({
+        id: Date.now(),
+        title,
+        staff: document.getElementById("tStaff").value.trim() || "-",
+        due: document.getElementById("tDue").value || todayStr,
+        note: document.getElementById("tNote").value.trim(),
+        done: false
+      });
+      document.getElementById("tTitle").value = "";
+      document.getElementById("tStaff").value = "";
+      document.getElementById("tNote").value = "";
+      saveTasks();
+    }
+
+    function toggleTask(id) { tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t); saveTasks(); }
+    function deleteTask(id) { if (confirm("Delete task?")) { tasks = tasks.filter(t => t.id !== id); saveTasks(); } }
+    function setTaskFilter(f) { taskFilter = f; renderTasks(); }
+
+    function renderTasks() {
+      const q = document.getElementById("taskSearch").value.toLowerCase().trim();
+      document.getElementById("stTotal").textContent = tasks.length;
+      document.getElementById("stPending").textContent = tasks.filter(t => !t.done).length;
+      document.getElementById("stDone").textContent = tasks.filter(t => t.done).length;
+      document.getElementById("stToday").textContent = tasks.filter(t => !t.done && t.due === todayStr).length;
+
+      const list = tasks.filter(t => {
+        if (taskFilter === "pending" && t.done) return false;
+        if (taskFilter === "done" && !t.done) return false;
+        if (q && !(t.title.toLowerCase().includes(q) || (t.staff || "").toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      const el = document.getElementById("taskList");
+      if (!list.length) { el.innerHTML = `<div class="empty">No tasks found.</div>`; return; }
+      el.innerHTML = list.map(t => `
+        <div class="list-item ${t.done ? "done" : ""}">
+          <div class="item-left">
+            <input type="checkbox" class="item-check" ${t.done ? "checked" : ""} onchange="toggleTask(${t.id})" />
+            <div>
+              <div class="item-title">${esc(t.title)}</div>
+              <div class="item-meta">
+                <span>Staff: <strong>${esc(t.staff)}</strong></span>
+                <span>Date: <strong>${esc(t.due)}</strong></span>
+                ${t.note ? `<span>Note: ${esc(t.note)}</span>` : ""}
+              </div>
+            </div>
+          </div>
+          <button class="btn-ghost btn-sm btn-danger" onclick="deleteTask(${t.id})">Delete</button>
+        </div>
+      `).join("");
+    }
+
+    // ==================== 4. REMINDERS ====================
+    function saveReminders() { localStorage.setItem(KEYS.reminders, JSON.stringify(reminders)); renderReminders(); }
+
+    function addReminder() {
+      const title = document.getElementById("rTitle").value.trim();
+      if (!title) return alert("Enter reminder.");
+      reminders.unshift({
+        id: Date.now(),
+        title,
+        date: document.getElementById("rDate").value || todayStr,
+        time: document.getElementById("rTime").value || "",
+        note: document.getElementById("rNote").value.trim(),
+        done: false
+      });
+      document.getElementById("rTitle").value = "";
+      document.getElementById("rTime").value = "";
+      document.getElementById("rNote").value = "";
+      saveReminders();
+    }
+
+    function toggleReminder(id) { reminders = reminders.map(r => r.id === id ? { ...r, done: !r.done } : r); saveReminders(); }
+    function deleteReminder(id) { if (confirm("Delete reminder?")) { reminders = reminders.filter(r => r.id !== id); saveReminders(); } }
+    function shareReminderWA(id) {
+      const r = reminders.find(x => x.id === id);
+      if (!r) return;
+      const msg = `*BB OPS Reminder*\n${r.title}\nDate: ${r.date} ${r.time}${r.note ? "\nNote: " + r.note : ""}`;
+      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+    }
+
+    function renderReminders() {
+      document.getElementById("rmTotal").textContent = reminders.length;
+      document.getElementById("rmOverdue").textContent = reminders.filter(r => !r.done && r.date < todayStr).length;
+      document.getElementById("rmToday").textContent = reminders.filter(r => !r.done && r.date === todayStr).length;
+      document.getElementById("rmDone").textContent = reminders.filter(r => r.done).length;
+
+      const el = document.getElementById("reminderList");
+      if (!reminders.length) { el.innerHTML = `<div class="empty">No reminders yet.</div>`; return; }
+
+      const sorted = [...reminders].sort((a, b) => (a.done - b.done) || a.date.localeCompare(b.date));
+      el.innerHTML = sorted.map(r => {
+        let badge = `<span class="badge b-blue">UPCOMING</span>`;
+        if (r.done) badge = `<span class="badge b-green">DONE</span>`;
+        else if (r.date < todayStr) badge = `<span class="badge b-red">OVERDUE</span>`;
+        else if (r.date === todayStr) badge = `<span class="badge b-warn">TODAY</span>`;
+        return `
+          <div class="list-item ${r.done ? "done" : ""}">
+            <div class="item-left">
+              <input type="checkbox" class="item-check" ${r.done ? "checked" : ""} onchange="toggleReminder(${r.id})" />
+              <div>
+                <div class="item-title">${esc(r.title)}</div>
+                <div class="item-meta">${badge} <span>${esc(r.date)} ${esc(r.time)}</span> ${r.note ? `<span>• ${esc(r.note)}</span>` : ""}</div>
+              </div>
+            </div>
+            <div class="item-actions">
+              <button class="btn-ghost btn-sm btn-success" onclick="shareReminderWA(${r.id})">WhatsApp</button>
+              <button class="btn-ghost btn-sm btn-danger" onclick="deleteReminder(${r.id})">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==================== 5. PETROL ALLOWANCE ====================
     function savePetrol() { localStorage.setItem(KEYS.petrol, JSON.stringify(petrols)); renderPetrol(); }
 
     function addPetrol() {
@@ -721,16 +1001,11 @@
       const paid = Number(document.getElementById("pPaid").value) || 0;
       const route = document.getElementById("pRoute").value.trim();
       if (!staff || !amount) return alert("Enter staff name and allowance amount.");
-
       petrols.unshift({
         id: Date.now(),
         date: document.getElementById("pDate").value || todayStr,
-        staff,
-        route: route || "-",
-        amount,
-        paid
+        staff, route: route || "-", amount, paid
       });
-
       document.getElementById("pStaff").value = "";
       document.getElementById("pAmount").value = "";
       document.getElementById("pPaid").value = "";
@@ -738,11 +1013,7 @@
       savePetrol();
     }
 
-    function clearPetrolBalance(id) {
-      petrols = petrols.map(p => p.id === id ? { ...p, paid: p.amount } : p);
-      savePetrol();
-    }
-
+    function clearPetrolBalance(id) { petrols = petrols.map(p => p.id === id ? { ...p, paid: p.amount } : p); savePetrol(); }
     function deletePetrol(id) { if (confirm("Delete petrol entry?")) { petrols = petrols.filter(p => p.id !== id); savePetrol(); } }
 
     function renderPetrol() {
@@ -756,8 +1027,10 @@
 
       const list = petrols.filter(p => !q || p.staff.toLowerCase().includes(q) || p.route.toLowerCase().includes(q) || p.date.includes(q));
       const tb = document.getElementById("petrolTable");
-      if (!list.length) { tb.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">No petrol allowance entries yet.</td></tr>`; return; }
-
+      if (!list.length) {
+        tb.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">No petrol entries yet.</td></tr>`;
+        return;
+      }
       tb.innerHTML = list.map(p => {
         const bal = p.amount - p.paid;
         return `
@@ -779,9 +1052,9 @@
       }).join("");
     }
 
-    // ==================== BACKUP & RESTORE ALL ====================
+    // ==================== BACKUP & RESTORE ====================
     function exportAll() {
-      const data = { tasks, reminders, salaries, petrols };
+      const data = { staffList, attData, salaries, tasks, reminders, petrols };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -796,16 +1069,20 @@
       reader.onload = () => {
         try {
           const d = JSON.parse(reader.result);
+          if (Array.isArray(d.staffList)) staffList = d.staffList;
+          if (d.attData) attData = d.attData;
+          if (Array.isArray(d.salaries)) salaries = d.salaries;
           if (Array.isArray(d.tasks)) tasks = d.tasks;
           if (Array.isArray(d.reminders)) reminders = d.reminders;
-          if (Array.isArray(d.salaries)) salaries = d.salaries;
           if (Array.isArray(d.petrols)) petrols = d.petrols;
+          localStorage.setItem(KEYS.staff, JSON.stringify(staffList));
+          localStorage.setItem(KEYS.att, JSON.stringify(attData));
+          localStorage.setItem(KEYS.salaries, JSON.stringify(salaries));
           localStorage.setItem(KEYS.tasks, JSON.stringify(tasks));
           localStorage.setItem(KEYS.reminders, JSON.stringify(reminders));
-          localStorage.setItem(KEYS.salaries, JSON.stringify(salaries));
           localStorage.setItem(KEYS.petrol, JSON.stringify(petrols));
           renderAll();
-          alert("All data restored successfully!");
+          alert("All data restored!");
         } catch {
           alert("Invalid backup file.");
         }

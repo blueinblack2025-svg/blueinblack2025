@@ -33,7 +33,11 @@
       padding: 32px 24px; width: 100%; max-width: 360px; text-align: center;
       box-shadow: 0 20px 40px rgba(0,0,0,0.4);
     }
-    .lock-box h1 { font-size: 22px; margin-bottom: 6px; }
+    .lock-logo {
+      background: #ffffff; border-radius: 10px; padding: 10px 14px;
+      display: inline-block; margin-bottom: 14px;
+    }
+    .lock-logo img { height: 50px; display: block; object-fit: contain; }
     .lock-box p { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
     .lock-box input {
       width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border);
@@ -48,26 +52,30 @@
 
     /* Left Sidebar */
     .sidebar {
-      width: 250px; min-width: 250px; background: var(--sidebar);
-      border-right: 1px solid var(--border); padding: 20px 14px;
+      width: 255px; min-width: 255px; background: var(--sidebar);
+      border-right: 1px solid var(--border); padding: 18px 14px;
       display: flex; flex-direction: column; justify-content: space-between;
-      position: sticky; top: 0; height: 100vh;
+      position: sticky; top: 0; height: 100vh; overflow-y: auto;
     }
-    .brand { padding: 4px 8px 18px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
-    .brand h2 { font-size: 20px; color: #fff; letter-spacing: 0.5px; }
-    .brand span { font-size: 12px; color: var(--muted); display: block; margin-top: 3px; }
+    .brand { padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px; text-align: center; }
+    .logo-wrap {
+      background: #ffffff; border-radius: 10px; padding: 8px 12px;
+      margin-bottom: 8px; display: flex; justify-content: center; align-items: center;
+    }
+    .logo-wrap img { max-width: 100%; height: 46px; object-fit: contain; display: block; }
+    .brand span { font-size: 12px; color: var(--muted); display: block; }
 
     .nav-list { display: flex; flex-direction: column; gap: 6px; }
     .nav-btn {
       background: transparent; border: 1px solid transparent; color: var(--muted);
-      padding: 12px 14px; border-radius: 10px; font-size: 14px; font-weight: 600;
+      padding: 11px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 600;
       cursor: pointer; text-align: left; transition: 0.15s; width: 100%;
     }
     .nav-btn:hover { background: var(--card); color: var(--text); }
     .nav-btn.active { background: var(--accent); color: #fff; }
 
     .sidebar-foot {
-      border-top: 1px solid var(--border); padding-top: 14px;
+      border-top: 1px solid var(--border); padding-top: 14px; margin-top: 14px;
       display: flex; flex-direction: column; gap: 8px;
     }
 
@@ -77,6 +85,19 @@
 
     .section { display: none; }
     .section.active { display: block; }
+
+    /* Sub-tabs (TR Billing Providers & Branches) */
+    .sub-tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .sub-tab {
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .sub-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .branch-tab {
+      background: var(--card-2); border: 1px solid var(--border); color: var(--muted);
+      padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .branch-tab.active { background: var(--success); border-color: var(--success); color: #fff; }
 
     /* Buttons */
     .btn {
@@ -95,11 +116,10 @@
     .btn-danger:hover { background: var(--danger); color: #fff; }
     .btn-success { background: rgba(34,197,94,0.15); color: var(--success); border: 1px solid rgba(34,197,94,0.3); }
     .btn-success:hover { background: var(--success); color: #fff; }
-    .btn-warn { background: rgba(245,158,11,0.15); color: var(--warn); border: 1px solid rgba(245,158,11,0.3); }
-    .btn-warn:hover { background: var(--warn); color: #111; }
 
     /* Stats */
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+    .stats-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
     .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
     .stat-card .label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
     .stat-card .value { font-size: 24px; font-weight: 700; }
@@ -110,7 +130,6 @@
       padding: 18px; margin-bottom: 20px;
     }
     .card h3 { font-size: 15px; margin-bottom: 14px; color: var(--text); }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px; }
     .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 10px; }
@@ -183,8 +202,8 @@
       .nav-btn { width: auto; flex: 1; text-align: center; padding: 10px 8px; font-size: 12px; }
       .sidebar-foot { flex-direction: row; }
       .main { padding: 16px; }
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .grid-2, .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr; }
+      .stats, .stats-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr; }
       .form-row { flex-direction: column; align-items: stretch; }
       .list-item { flex-direction: column; align-items: flex-start; }
     }
@@ -195,8 +214,10 @@
   <!-- PASSCODE LOCK SCREEN -->
   <div id="lockScreen">
     <div class="lock-box">
-      <h1>BB OPS</h1>
-      <p>Tasks • Attendance • Salary • Petrol</p>
+      <div class="lock-logo">
+        <img src="01_Primary_Stacked.png" alt="BLUEIN BLACK" />
+      </div>
+      <p>BB OPS • Attendance • Salary • TR Billing</p>
       <input type="password" id="passInput" placeholder="••••" autofocus />
       <button class="btn btn-full" onclick="unlockApp()">Unlock</button>
       <div class="lock-error" id="lockError"></div>
@@ -210,12 +231,15 @@
       <aside class="sidebar">
         <div>
           <div class="brand">
-            <h2>BB OPS</h2>
-            <span>BB HOLDING • blueinblack.in</span>
+            <div class="logo-wrap">
+              <img src="01_Primary_Stacked.png" alt="BLUEIN BLACK" />
+            </div>
+            <span>BB OPS • blueinblack.in</span>
           </div>
           <div class="nav-list">
             <button class="nav-btn active" onclick="switchTab('attendance', this)">&#128197; Attendance</button>
             <button class="nav-btn" onclick="switchTab('salary', this)">&#128176; Staff Salary &amp; Slip</button>
+            <button class="nav-btn" onclick="switchTab('trbilling', this)">&#128179; TR Billing &amp; Commission</button>
             <button class="nav-btn" onclick="switchTab('tasks', this)">&#9989; Tasks</button>
             <button class="nav-btn" onclick="switchTab('reminders', this)">&#128276; Reminders</button>
             <button class="nav-btn" onclick="switchTab('petrol', this)">&#9981; Petrol Allowance</button>
@@ -236,19 +260,17 @@
         <div id="sec-attendance" class="section active">
           <div class="page-title">Daily Staff Attendance (26 Working Days / Sunday Paid Off)</div>
 
-          <!-- Add Staff Master -->
           <div class="card">
             <h3>+ Add Staff (Save Once for Attendance &amp; Salary)</h3>
             <div class="grid-5">
               <input type="text" id="stfName" placeholder="Staff Name" />
               <input type="text" id="stfRole" placeholder="Role (e.g., Delivery / Print)" />
-              <input type="text" id="stfPhone" placeholder="WhatsApp No (e.g., 919876543210)" />
+              <input type="text" id="stfPhone" placeholder="10-digit WhatsApp No." />
               <input type="number" id="stfBasic" placeholder="Monthly Basic Salary (₹)" />
               <button class="btn" onclick="addStaff()">Add Staff</button>
             </div>
           </div>
 
-          <!-- Mark Daily Attendance -->
           <div class="card">
             <div class="toolbar" style="margin-bottom:14px;">
               <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -264,7 +286,6 @@
             <div class="item-list" id="attList"></div>
           </div>
 
-          <!-- Monthly Summary -->
           <div class="card" style="padding:0; overflow:hidden;">
             <div style="padding:14px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
               <h3 style="margin:0;">Monthly Attendance Summary</h3>
@@ -333,7 +354,7 @@
           </div>
 
           <div class="toolbar">
-            <div style="font-size:13px;color:var(--muted);">Use <strong>WhatsApp</strong> to share salary details or <strong>Print Slip</strong> for PDF.</div>
+            <div style="font-size:13px;color:var(--muted);">Click <strong>WhatsApp</strong> to send directly to staff or <strong>Print Slip</strong> for PDF.</div>
             <input type="text" class="search-box" id="salSearch" placeholder="Search staff or month..." oninput="renderSalaries()" />
           </div>
 
@@ -358,7 +379,130 @@
           </div>
         </div>
 
-        <!-- ==================== 3. TASKS (SIMPLIFIED) ==================== -->
+        <!-- ==================== 3. TR BILLING & COMMISSION ==================== -->
+        <div id="sec-trbilling" class="section">
+          <div class="page-title">TR Billing &amp; Commission</div>
+
+          <!-- Provider Selector -->
+          <div class="sub-tabs">
+            <button class="sub-tab active" id="trProvSGSS" onclick="switchTrProvider('SGSS', this)">Speed &amp; Safe</button>
+            <button class="sub-tab" id="trProvMARUTI" onclick="switchTrProvider('MARUTI', this)">Shree Maruti (PTA)</button>
+          </div>
+
+          <!-- SPEED & SAFE PANEL -->
+          <div id="trPanelSGSS">
+            <!-- Branch Selector -->
+            <div class="sub-tabs" style="margin-bottom:16px;">
+              <button class="branch-tab active" id="trBrF119" onclick="switchSgssBranch('F119', this)">Pathanamthitta (F119)</button>
+              <button class="branch-tab" id="trBrF738" onclick="switchSgssBranch('F738', this)">Anappara (F738)</button>
+            </div>
+
+            <div class="stats">
+              <div class="stat-card"><div class="label">Total Commission</div><div class="value" id="sgTotComm" style="color:var(--success)">₹0</div></div>
+              <div class="stat-card"><div class="label">Total Monthly Invoice</div><div class="value" id="sgTotInv" style="color:var(--accent)">₹0</div></div>
+              <div class="stat-card"><div class="label">Total Delivery / Trans. Support</div><div class="value" id="sgTotSup" style="color:var(--warn)">₹0</div></div>
+              <div class="stat-card"><div class="label">Entries</div><div class="value" id="sgCount">0</div></div>
+            </div>
+
+            <div class="card">
+              <h3 id="sgFormHeading">+ Add Entry — Speed &amp; Safe Pathanamthitta (F119)</h3>
+              <div class="grid-4">
+                <div>
+                  <label class="field-lbl">Month</label>
+                  <input type="month" id="sgMonth" />
+                </div>
+                <div>
+                  <label class="field-lbl">Commission (₹)</label>
+                  <input type="number" id="sgComm" placeholder="0" />
+                </div>
+                <div>
+                  <label class="field-lbl">Monthly Invoice (₹)</label>
+                  <input type="number" id="sgInv" placeholder="0" />
+                </div>
+                <div>
+                  <label class="field-lbl">Transportation / Delivery Support (₹)</label>
+                  <input type="number" id="sgSup" placeholder="0" />
+                </div>
+              </div>
+              <div class="form-row">
+                <input type="text" id="sgNote" placeholder="Notes / Remarks (Optional)" />
+                <button class="btn" style="white-space:nowrap;" onclick="addSgssEntry()">Save Entry</button>
+              </div>
+            </div>
+
+            <div class="card" style="padding:0; overflow:hidden;">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Month</th>
+                      <th>Branch</th>
+                      <th>Commission (₹)</th>
+                      <th>Monthly Invoice (₹)</th>
+                      <th>Trans. / Delivery Support (₹)</th>
+                      <th>Note</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sgssTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- SHREE MARUTI PANEL -->
+          <div id="trPanelMARUTI" style="display:none;">
+            <div class="stats-3">
+              <div class="stat-card"><div class="label">Total Monthly Invoice</div><div class="value" id="mrTotInv" style="color:var(--accent)">₹0</div></div>
+              <div class="stat-card"><div class="label">Total Monthly Delivery Support</div><div class="value" id="mrTotSup" style="color:var(--success)">₹0</div></div>
+              <div class="stat-card"><div class="label">Entries (Shree Maruti PTA)</div><div class="value" id="mrCount">0</div></div>
+            </div>
+
+            <div class="card">
+              <h3>+ Add Entry — Shree Maruti PTA</h3>
+              <div class="grid-4">
+                <div>
+                  <label class="field-lbl">Month</label>
+                  <input type="month" id="mrMonth" />
+                </div>
+                <div>
+                  <label class="field-lbl">Monthly Invoice (₹)</label>
+                  <input type="number" id="mrInv" placeholder="0" />
+                </div>
+                <div>
+                  <label class="field-lbl">Monthly Delivery Support (₹)</label>
+                  <input type="number" id="mrSup" placeholder="0" />
+                </div>
+                <div style="display:flex;align-items:flex-end;">
+                  <button class="btn btn-full" onclick="addMarutiEntry()">Save Entry</button>
+                </div>
+              </div>
+              <input type="text" id="mrNote" placeholder="Notes / Remarks (Optional)" />
+            </div>
+
+            <div class="card" style="padding:0; overflow:hidden;">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Month</th>
+                      <th>Branch</th>
+                      <th>Monthly Invoice (₹)</th>
+                      <th>Monthly Delivery Support (₹)</th>
+                      <th>Note</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="marutiTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== 4. TASKS ==================== -->
         <div id="sec-tasks" class="section">
           <div class="page-title">Daily Tasks</div>
           <div class="stats">
@@ -390,7 +534,7 @@
           <div class="item-list" id="taskList"></div>
         </div>
 
-        <!-- ==================== 4. REMINDERS ==================== -->
+        <!-- ==================== 5. REMINDERS ==================== -->
         <div id="sec-reminders" class="section">
           <div class="page-title">Reminders</div>
           <div class="stats">
@@ -413,7 +557,7 @@
           <div class="item-list" id="reminderList"></div>
         </div>
 
-        <!-- ==================== 5. DAILY PETROL ALLOWANCE ==================== -->
+        <!-- ==================== 6. PETROL ALLOWANCE ==================== -->
         <div id="sec-petrol" class="section">
           <div class="page-title">Daily Petrol Allowance</div>
           <div class="stats">
@@ -470,14 +614,16 @@
     // ==========================================
     // EDIT YOUR PASSCODE HERE
     // ==========================================
-    const PASSCODE = "3445";
+    const PASSCODE = "1234";
     // ==========================================
 
+    const LOGO_FILE = "01_Primary_Stacked.png";
     const SESSION_KEY = "bb_staff_auth";
     const KEYS = {
       staff: "bb_ops_staff_v1",
       att: "bb_ops_att_v1",
       salaries: "bb_ops_salaries_v1",
+      trBilling: "bb_ops_trbilling_v1",
       tasks: "bb_ops_tasks_v1",
       reminders: "bb_ops_reminders_v1",
       petrol: "bb_ops_petrol_v1"
@@ -486,16 +632,20 @@
     let staffList = JSON.parse(localStorage.getItem(KEYS.staff) || "[]");
     let attData = JSON.parse(localStorage.getItem(KEYS.att) || "{}");
     let salaries = JSON.parse(localStorage.getItem(KEYS.salaries) || "[]");
+    let trBilling = JSON.parse(localStorage.getItem(KEYS.trBilling) || "[]");
     let tasks = JSON.parse(localStorage.getItem(KEYS.tasks) || "[]");
     let reminders = JSON.parse(localStorage.getItem(KEYS.reminders) || "[]");
     let petrols = JSON.parse(localStorage.getItem(KEYS.petrol) || "[]");
     let taskFilter = "all";
+    let currentSgssBranch = "F119";
 
     const todayStr = new Date().toISOString().split("T")[0];
     const thisMonth = todayStr.slice(0, 7);
     document.getElementById("attDate").value = todayStr;
     document.getElementById("attSumMonth").value = thisMonth;
     document.getElementById("sMonth").value = thisMonth;
+    document.getElementById("sgMonth").value = thisMonth;
+    document.getElementById("mrMonth").value = thisMonth;
     document.getElementById("rDate").value = todayStr;
     document.getElementById("pDate").value = todayStr;
 
@@ -540,12 +690,34 @@
       }[m]));
     }
 
+    function formatPhone(raw) {
+      let digits = String(raw || "").replace(/\D/g, "");
+      if (digits.length === 10) digits = "91" + digits;
+      return digits;
+    }
+
+    function openWhatsAppSmart(rawPhone, msg) {
+      const phone = formatPhone(rawPhone);
+      const text = encodeURIComponent(msg);
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (isMobile) {
+        window.location.href = phone ? `whatsapp://send?phone=${phone}&text=${text}` : `whatsapp://send?text=${text}`;
+      } else {
+        const url = phone
+          ? `https://web.whatsapp.com/send?phone=${phone}&text=${text}`
+          : `https://web.whatsapp.com/send?text=${text}`;
+        const waWin = window.open(url, "blueinblack_wa");
+        if (waWin) waWin.focus();
+      }
+    }
+
     function renderAll() {
       renderAttendance();
       renderAttSummary();
       populateStaffDropdown();
       calcSalaryPreview();
       renderSalaries();
+      renderTrBilling();
       renderTasks();
       renderReminders();
       renderPetrol();
@@ -567,7 +739,7 @@
         id: "stf_" + Date.now(),
         name,
         role: document.getElementById("stfRole").value.trim() || "Staff",
-        phone: document.getElementById("stfPhone").value.replace(/\D/g, ""),
+        phone: formatPhone(document.getElementById("stfPhone").value),
         basic
       });
       document.getElementById("stfName").value = "";
@@ -767,7 +939,7 @@
       if (!s) return;
       const msg =
 `*BB HOLDING — BLUEIN BLACK*
-*Salary Slip (${s.month})*
+*Official Salary Slip (${s.month})*
 
 Staff: *${s.name}* (${s.role})
 Basic Salary (26 Days): ₹${s.basic}
@@ -779,38 +951,35 @@ Advance Taken: -₹${s.advance}
 *Net Payable: ₹${s.net}*
 Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
 
-      const url = s.phone
-        ? `https://wa.me/${s.phone}?text=${encodeURIComponent(msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank");
+      openWhatsAppSmart(s.phone, msg);
     }
 
     function printSalarySlip(id) {
       const s = salaries.find(x => x.id === id);
       if (!s) return;
-      const w = window.open("", "_blank", "width=700,height=650");
+      const w = window.open("", "_blank", "width=720,height=700");
       w.document.write(`
         <html><head><title>Salary Slip - ${esc(s.name)}</title>
         <style>
           body { font-family: Arial, sans-serif; padding: 30px; color: #111; }
-          .box { border: 2px solid #111; border-radius: 8px; padding: 24px; max-width: 600px; margin: auto; }
-          .head { text-align: center; border-bottom: 2px solid #111; padding-bottom: 12px; margin-bottom: 18px; }
-          .head h1 { margin: 0; font-size: 22px; }
-          .head p { margin: 4px 0 0; font-size: 13px; color: #444; }
+          .box { border: 2px solid #111; border-radius: 8px; padding: 24px; max-width: 620px; margin: auto; }
+          .head { text-align: center; border-bottom: 2px solid #111; padding-bottom: 14px; margin-bottom: 18px; }
+          .head img { height: 58px; object-fit: contain; margin-bottom: 6px; }
+          .head p { margin: 2px 0 0; font-size: 13px; color: #444; }
           .meta { display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 14px; }
           table { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
           th, td { border: 1px solid #ccc; padding: 10px; font-size: 14px; }
           th { background: #f3f4f6; text-align: left; }
           .right { text-align: right; }
           .total { font-weight: bold; font-size: 16px; background: #e5e7eb; }
-          .foot { display: flex; justify-content: space-between; margin-top: 40px; font-size: 13px; }
-          .print-btn { display: block; margin: 20px auto 0; padding: 10px 24px; background: #111; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+          .foot { display: flex; justify-content: space-between; margin-top: 44px; font-size: 13px; }
+          .print-btn { display: block; margin: 20px auto 0; padding: 10px 24px; background: #111; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
           @media print { .print-btn { display: none; } }
         </style></head><body>
         <div class="box">
           <div class="head">
-            <h1>BB HOLDING — BLUEIN BLACK</h1>
-            <p>Pathanamthitta, Kerala • Official Salary Slip</p>
+            <img src="${LOGO_FILE}" alt="BLUEIN BLACK" />
+            <p><strong>BB HOLDING</strong> • Pathanamthitta, Kerala • Official Salary Slip</p>
           </div>
           <div class="meta">
             <div><strong>Employee:</strong> ${esc(s.name)}<br><strong>Role:</strong> ${esc(s.role)}</div>
@@ -872,7 +1041,156 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
       `).join("");
     }
 
-    // ==================== 3. TASKS (SIMPLIFIED) ====================
+    // ==================== 3. TR BILLING & COMMISSION ====================
+    function switchTrProvider(prov, btn) {
+      document.getElementById("trProvSGSS").classList.remove("active");
+      document.getElementById("trProvMARUTI").classList.remove("active");
+      btn.classList.add("active");
+      document.getElementById("trPanelSGSS").style.display = prov === "SGSS" ? "block" : "none";
+      document.getElementById("trPanelMARUTI").style.display = prov === "MARUTI" ? "block" : "none";
+      renderTrBilling();
+    }
+
+    function switchSgssBranch(br, btn) {
+      currentSgssBranch = br;
+      document.getElementById("trBrF119").classList.remove("active");
+      document.getElementById("trBrF738").classList.remove("active");
+      btn.classList.add("active");
+      const label = br === "F119" ? "Pathanamthitta (F119)" : "Anappara (F738)";
+      document.getElementById("sgFormHeading").textContent = "+ Add Entry — Speed & Safe " + label;
+      renderTrBilling();
+    }
+
+    function saveTrBilling() {
+      localStorage.setItem(KEYS.trBilling, JSON.stringify(trBilling));
+      renderTrBilling();
+    }
+
+    function addSgssEntry() {
+      const month = document.getElementById("sgMonth").value || thisMonth;
+      const commission = Number(document.getElementById("sgComm").value) || 0;
+      const invoice = Number(document.getElementById("sgInv").value) || 0;
+      const support = Number(document.getElementById("sgSup").value) || 0;
+      if (!commission && !invoice && !support) return alert("Enter at least one amount.");
+
+      trBilling.unshift({
+        id: Date.now(),
+        provider: "SGSS",
+        branch: currentSgssBranch,
+        branchLabel: currentSgssBranch === "F119" ? "Pathanamthitta (F119)" : "Anappara (F738)",
+        month,
+        commission,
+        invoice,
+        support,
+        note: document.getElementById("sgNote").value.trim(),
+        cleared: false
+      });
+
+      document.getElementById("sgComm").value = "";
+      document.getElementById("sgInv").value = "";
+      document.getElementById("sgSup").value = "";
+      document.getElementById("sgNote").value = "";
+      saveTrBilling();
+    }
+
+    function addMarutiEntry() {
+      const month = document.getElementById("mrMonth").value || thisMonth;
+      const invoice = Number(document.getElementById("mrInv").value) || 0;
+      const support = Number(document.getElementById("mrSup").value) || 0;
+      if (!invoice && !support) return alert("Enter Monthly Invoice or Delivery Support amount.");
+
+      trBilling.unshift({
+        id: Date.now(),
+        provider: "MARUTI",
+        branch: "PTA",
+        branchLabel: "Shree Maruti PTA",
+        month,
+        commission: 0,
+        invoice,
+        support,
+        note: document.getElementById("mrNote").value.trim(),
+        cleared: false
+      });
+
+      document.getElementById("mrInv").value = "";
+      document.getElementById("mrSup").value = "";
+      document.getElementById("mrNote").value = "";
+      saveTrBilling();
+    }
+
+    function toggleTrClear(id) {
+      trBilling = trBilling.map(x => x.id === id ? { ...x, cleared: !x.cleared } : x);
+      saveTrBilling();
+    }
+
+    function deleteTrEntry(id) {
+      if (confirm("Delete this TR Billing entry?")) {
+        trBilling = trBilling.filter(x => x.id !== id);
+        saveTrBilling();
+      }
+    }
+
+    function renderTrBilling() {
+      // Speed & Safe filtered by selected branch
+      const sgList = trBilling.filter(x => x.provider === "SGSS" && x.branch === currentSgssBranch);
+      document.getElementById("sgTotComm").textContent = "₹" + sgList.reduce((a, x) => a + x.commission, 0).toLocaleString("en-IN");
+      document.getElementById("sgTotInv").textContent = "₹" + sgList.reduce((a, x) => a + x.invoice, 0).toLocaleString("en-IN");
+      document.getElementById("sgTotSup").textContent = "₹" + sgList.reduce((a, x) => a + x.support, 0).toLocaleString("en-IN");
+      document.getElementById("sgCount").textContent = sgList.length;
+
+      const sgTb = document.getElementById("sgssTable");
+      if (!sgList.length) {
+        sgTb.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No entries for ${currentSgssBranch} yet.</td></tr>`;
+      } else {
+        sgTb.innerHTML = sgList.map(x => `
+          <tr>
+            <td><strong>${esc(x.month)}</strong></td>
+            <td><span class="badge b-blue">${esc(x.branchLabel)}</span></td>
+            <td style="color:var(--success);font-weight:600;">₹${x.commission.toLocaleString("en-IN")}</td>
+            <td style="color:var(--accent);font-weight:600;">₹${x.invoice.toLocaleString("en-IN")}</td>
+            <td style="color:var(--warn);font-weight:600;">₹${x.support.toLocaleString("en-IN")}</td>
+            <td>${esc(x.note || "-")}</td>
+            <td><span class="badge ${x.cleared ? 'b-green' : 'b-warn'}">${x.cleared ? 'CLEARED' : 'PENDING'}</span></td>
+            <td>
+              <div class="item-actions">
+                <button class="btn-ghost btn-sm btn-success" onclick="toggleTrClear(${x.id})">${x.cleared ? 'Undo' : 'Clear'}</button>
+                <button class="btn-ghost btn-sm btn-danger" onclick="deleteTrEntry(${x.id})">Del</button>
+              </div>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      // Shree Maruti PTA
+      const mrList = trBilling.filter(x => x.provider === "MARUTI");
+      document.getElementById("mrTotInv").textContent = "₹" + mrList.reduce((a, x) => a + x.invoice, 0).toLocaleString("en-IN");
+      document.getElementById("mrTotSup").textContent = "₹" + mrList.reduce((a, x) => a + x.support, 0).toLocaleString("en-IN");
+      document.getElementById("mrCount").textContent = mrList.length;
+
+      const mrTb = document.getElementById("marutiTable");
+      if (!mrList.length) {
+        mrTb.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">No Shree Maruti PTA entries yet.</td></tr>`;
+      } else {
+        mrTb.innerHTML = mrList.map(x => `
+          <tr>
+            <td><strong>${esc(x.month)}</strong></td>
+            <td><span class="badge b-blue">Shree Maruti PTA</span></td>
+            <td style="color:var(--accent);font-weight:600;">₹${x.invoice.toLocaleString("en-IN")}</td>
+            <td style="color:var(--success);font-weight:600;">₹${x.support.toLocaleString("en-IN")}</td>
+            <td>${esc(x.note || "-")}</td>
+            <td><span class="badge ${x.cleared ? 'b-green' : 'b-warn'}">${x.cleared ? 'CLEARED' : 'PENDING'}</span></td>
+            <td>
+              <div class="item-actions">
+                <button class="btn-ghost btn-sm btn-success" onclick="toggleTrClear(${x.id})">${x.cleared ? 'Undo' : 'Clear'}</button>
+                <button class="btn-ghost btn-sm btn-danger" onclick="deleteTrEntry(${x.id})">Del</button>
+              </div>
+            </td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    // ==================== 4. TASKS ====================
     function saveTasks() { localStorage.setItem(KEYS.tasks, JSON.stringify(tasks)); renderTasks(); }
 
     function addTask() {
@@ -930,7 +1248,7 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
       `).join("");
     }
 
-    // ==================== 4. REMINDERS ====================
+    // ==================== 5. REMINDERS ====================
     function saveReminders() { localStorage.setItem(KEYS.reminders, JSON.stringify(reminders)); renderReminders(); }
 
     function addReminder() {
@@ -956,7 +1274,7 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
       const r = reminders.find(x => x.id === id);
       if (!r) return;
       const msg = `*BB OPS Reminder*\n${r.title}\nDate: ${r.date} ${r.time}${r.note ? "\nNote: " + r.note : ""}`;
-      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+      openWhatsAppSmart("", msg);
     }
 
     function renderReminders() {
@@ -992,7 +1310,7 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
       }).join("");
     }
 
-    // ==================== 5. PETROL ALLOWANCE ====================
+    // ==================== 6. PETROL ALLOWANCE ====================
     function savePetrol() { localStorage.setItem(KEYS.petrol, JSON.stringify(petrols)); renderPetrol(); }
 
     function addPetrol() {
@@ -1054,7 +1372,7 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
 
     // ==================== BACKUP & RESTORE ====================
     function exportAll() {
-      const data = { staffList, attData, salaries, tasks, reminders, petrols };
+      const data = { staffList, attData, salaries, trBilling, tasks, reminders, petrols };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -1072,12 +1390,14 @@ Status: ${s.paid ? "PAID (" + s.paidDate + ")" : "PENDING"}`;
           if (Array.isArray(d.staffList)) staffList = d.staffList;
           if (d.attData) attData = d.attData;
           if (Array.isArray(d.salaries)) salaries = d.salaries;
+          if (Array.isArray(d.trBilling)) trBilling = d.trBilling;
           if (Array.isArray(d.tasks)) tasks = d.tasks;
           if (Array.isArray(d.reminders)) reminders = d.reminders;
           if (Array.isArray(d.petrols)) petrols = d.petrols;
           localStorage.setItem(KEYS.staff, JSON.stringify(staffList));
           localStorage.setItem(KEYS.att, JSON.stringify(attData));
           localStorage.setItem(KEYS.salaries, JSON.stringify(salaries));
+          localStorage.setItem(KEYS.trBilling, JSON.stringify(trBilling));
           localStorage.setItem(KEYS.tasks, JSON.stringify(tasks));
           localStorage.setItem(KEYS.reminders, JSON.stringify(reminders));
           localStorage.setItem(KEYS.petrol, JSON.stringify(petrols));

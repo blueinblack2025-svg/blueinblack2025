@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BB OPS — Task Manager</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --card-2: #1a2338;
+      --border: #26324d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --warn: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* Lock Screen */
+    #lockScreen {
+      position: fixed; inset: 0; background: var(--bg);
+      display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px;
+    }
+    .lock-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 32px 24px; width: 100%; max-width: 360px; text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .lock-box h1 { font-size: 22px; margin-bottom: 6px; letter-spacing: 0.5px; }
+    .lock-box p { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+    .lock-box input {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--text); font-size: 18px; text-align: center;
+      letter-spacing: 6px; outline: none; margin-bottom: 14px;
+    }
+    .lock-box input:focus { border-color: var(--accent); }
+    .lock-error { color: var(--danger); font-size: 13px; margin-top: 10px; min-height: 18px; }
+
+    /* Buttons */
+    .btn {
+      background: var(--accent); color: #fff; border: none; border-radius: 10px;
+      padding: 11px 16px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-full { width: 100%; }
+    .btn-ghost {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      padding: 8px 12px; font-size: 13px; border-radius: 8px; cursor: pointer;
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+    .btn-danger { background: rgba(239,68,68,0.15); color: var(--danger); border: 1px solid rgba(239,68,68,0.3); }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+
+    /* Main App */
+    #app { display: none; max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
+
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .brand h2 { font-size: 20px; }
+    .brand span { font-size: 12px; color: var(--muted); }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Stats */
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px;
+    }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .stat-card .label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .stat-card .value { font-size: 24px; font-weight: 700; }
+
+    /* Form */
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; margin-bottom: 20px;
+    }
+    .card h3 { font-size: 15px; margin-bottom: 14px; color: var(--text); }
+    .form-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 10px; margin-bottom: 10px;
+    }
+    .form-grid input, .form-grid select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--text); font-size: 14px; outline: none;
+    }
+    .form-grid input:focus, .form-grid select:focus, textarea:focus { border-color: var(--accent); }
+    .form-bottom { display: flex; gap: 10px; align-items: center; }
+    textarea { resize: vertical; min-height: 42px; height: 42px; }
+
+    /* Filters */
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
+      align-items: center; margin-bottom: 16px;
+    }
+    .tabs { display: flex; gap: 6px; }
+    .tab {
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      padding: 7px 14px; border-radius: 8px; font-size: 13px; cursor: pointer;
+    }
+    .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    .search-box {
+      padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 13px; min-width: 220px; outline: none;
+    }
+
+    /* Task List */
+    .task-list { display: flex; flex-direction: column; gap: 10px; }
+    .task-item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    }
+    .task-item.done { opacity: 0.6; }
+    .task-item.done .task-title { text-decoration: line-through; color: var(--muted); }
+    .task-left { display: flex; gap: 12px; align-items: flex-start; flex: 1; }
+    .task-check { width: 18px; height: 18px; margin-top: 3px; cursor: pointer; accent-color: var(--success); }
+    .task-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .task-note { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .task-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--muted); }
+    .badge {
+      padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    }
+    .p-high { background: rgba(239,68,68,0.15); color: #f87171; }
+    .p-medium { background: rgba(245,158,11,0.15); color: #fbbf24; }
+    .p-low { background: rgba(34,197,94,0.15); color: #4ade80; }
+    .empty {
+      text-align: center; padding: 40px 20px; color: var(--muted);
+      background: var(--card); border: 1px dashed var(--border); border-radius: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-bottom { flex-direction: column; align-items: stretch; }
+      .search-box { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PASSCODE LOCK SCREEN -->
+  <div id="lockScreen">
+    <div class="lock-box">
+      <h1>BB OPS</h1>
+      <p>Task Manager — Enter Passcode</p>
+      <input type="password" id="passInput" placeholder="••••" autofocus />
+      <button class="btn btn-full" onclick="unlockApp()">Unlock</button>
+      <div class="lock-error" id="lockError"></div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app">
+    <header>
+      <div class="brand">
+        <h2>BB OPS — Task Manager</h2>
+        <span>blueinblack.in/task</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn-ghost" onclick="exportTasks()">Backup JSON</button>
+        <button class="btn-ghost" onclick="document.getElementById('importFile').click()">Restore</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importTasks(event)" />
+        <button class="btn-ghost" onclick="lockApp()">Lock</button>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat-card"><div class="label">Total Tasks</div><div class="value" id="stTotal">0</div></div>
+      <div class="stat-card"><div class="label">Pending</div><div class="value" id="stPending" style="color:var(--warn)">0</div></div>
+      <div class="stat-card"><div class="label">Completed</div><div class="value" id="stDone" style="color:var(--success)">0</div></div>
+      <div class="stat-card"><div class="label">High Priority</div><div class="value" id="stHigh" style="color:var(--danger)">0</div></div>
+    </div>
+
+    <div class="card">
+      <h3>+ Add New Task</h3>
+      <div class="form-grid">
+        <input type="text" id="tTitle" placeholder="Task title (e.g., DTF Print Order #104)" />
+        <input type="text" id="tStaff" placeholder="Assigned to (Staff)" />
+        <select id="tPriority">
+          <option value="high">High Priority</option>
+          <option value="medium" selected>Medium Priority</option>
+          <option value="low">Low Priority</option>
+        </select>
+        <input type="date" id="tDue" />
+      </div>
+      <div class="form-bottom">
+        <textarea id="tNote" placeholder="Notes / details (optional)"></textarea>
+        <button class="btn" style="white-space:nowrap;" onclick="addTask()">Add Task</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="tab active" onclick="setFilter('all', this)">All</button>
+        <button class="tab" onclick="setFilter('pending', this)">Pending</button>
+        <button class="tab" onclick="setFilter('done', this)">Completed</button>
+      </div>
+      <input type="text" class="search-box" id="searchInput" placeholder="Search task or staff..." oninput="renderTasks()" />
+    </div>
+
+    <div class="task-list" id="taskList"></div>
+  </div>
+
+  <script>
+    // ==========================================
+    // EDIT YOUR PASSCODE HERE
+    // ==========================================
+    const PASSCODE = "3445";
+    // ==========================================
+
+    const STORAGE_KEY = "bb_ops_tasks_v1";
+    const SESSION_KEY = "bb_ops_unlocked";
+    let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let currentFilter = "all";
+
+    // Enter key support on passcode
+    document.getElementById("passInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlockApp();
+    });
+
+    function unlockApp() {
+      const val = document.getElementById("passInput").value.trim();
+      if (val === PASSCODE) {
+        sessionStorage.setItem(SESSION_KEY, "1");
+        showApp();
+      } else {
+        document.getElementById("lockError").textContent = "Wrong passcode. Try again.";
+        document.getElementById("passInput").value = "";
+      }
+    }
+
+    function lockApp() {
+      sessionStorage.removeItem(SESSION_KEY);
+      document.getElementById("app").style.display = "none";
+      document.getElementById("lockScreen").style.display = "flex";
+      document.getElementById("passInput").value = "";
+      document.getElementById("lockError").textContent = "";
+    }
+
+    function showApp() {
+      document.getElementById("lockScreen").style.display = "none";
+      document.getElementById("app").style.display = "block";
+      renderTasks();
+    }
+
+    function saveTasks() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+      renderTasks();
+    }
+
+    function addTask() {
+      const title = document.getElementById("tTitle").value.trim();
+      if (!title) return alert("Please enter a task title.");
+
+      const task = {
+        id: Date.now(),
+        title,
+        staff: document.getElementById("tStaff").value.trim() || "Unassigned",
+        priority: document.getElementById("tPriority").value,
+        due: document.getElementById("tDue").value || "",
+        note: document.getElementById("tNote").value.trim(),
+        done: false,
+        createdAt: new Date().toLocaleDateString("en-IN")
+      };
+
+      tasks.unshift(task);
+      document.getElementById("tTitle").value = "";
+      document.getElementById("tStaff").value = "";
+      document.getElementById("tDue").value = "";
+      document.getElementById("tNote").value = "";
+      saveTasks();
+    }
+
+    function toggleTask(id) {
+      tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
+      saveTasks();
+    }
+
+    function deleteTask(id) {
+      if (!confirm("Delete this task?")) return;
+      tasks = tasks.filter(t => t.id !== id);
+      saveTasks();
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll(".tab").forEach(el => el.classList.remove("active"));
+      btn.classList.add("active");
+      renderTasks();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function renderTasks() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+
+      // Update stats
+      document.getElementById("stTotal").textContent = tasks.length;
+      document.getElementById("stPending").textContent = tasks.filter(t => !t.done).length;
+      document.getElementById("stDone").textContent = tasks.filter(t => t.done).length;
+      document.getElementById("stHigh").textContent = tasks.filter(t => !t.done && t.priority === "high").length;
+
+      const filtered = tasks.filter(t => {
+        if (currentFilter === "pending" && t.done) return false;
+        if (currentFilter === "done" && !t.done) return false;
+        if (q && !(t.title.toLowerCase().includes(q) || t.staff.toLowerCase().includes(q) || t.note.toLowerCase().includes(q))) {
+          return false;
+        }
+        return true;
+      });
+
+      const list = document.getElementById("taskList");
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty">No tasks found.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(t => `
+        <div class="task-item ${t.done ? "done" : ""}">
+          <div class="task-left">
+            <input type="checkbox" class="task-check" ${t.done ? "checked" : ""} onchange="toggleTask(${t.id})" />
+            <div>
+              <div class="task-title">${escapeHtml(t.title)}</div>
+              ${t.note ? `<div class="task-note">${escapeHtml(t.note)}</div>` : ""}
+              <div class="task-meta">
+                <span class="badge p-${t.priority}">${t.priority.toUpperCase()}</span>
+                <span>Staff: <strong>${escapeHtml(t.staff)}</strong></span>
+                ${t.due ? `<span>Due: <strong>${escapeHtml(t.due)}</strong></span>` : ""}
+                <span>Added: ${escapeHtml(t.createdAt)}</span>
+              </div>
+            </div>
+          </div>
+          <button class="btn-ghost btn-danger" onclick="deleteTask(${t.id})">Delete</button>
+        </div>
+      `).join("");
+    }
+
+    function exportTasks() {
+      const blob = new Blob([JSON.stringify(tasks, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "bb-ops-tasks-backup.json";
+      a.click();
+    }
+
+    function importTasks(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data)) {
+            tasks = data;
+            saveTasks();
+            alert("Tasks restored successfully!");
+          }
+        } catch {
+          alert("Invalid backup file.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    if (sessionStorage.getItem(SESSION_KEY) === "1") {
+      showApp();
+    }
+  </script>
+</body>
+</html>

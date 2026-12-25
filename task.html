@@ -100,30 +100,28 @@
     }
     .branch-tab.active { background: var(--success); border-color: var(--success); color: #fff; }
 
-    /* Calendar Grid */
+    /* Calendar Grid (Compact) */
+    .cal-box { max-width: 330px; }
     .cal-weekdays {
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 8px;
-      text-align: center; font-size: 12px; font-weight: 700; color: var(--muted);
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 6px;
+      text-align: center; font-size: 11px; font-weight: 700; color: var(--muted);
     }
     .cal-weekdays div:first-child { color: var(--warn); }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
     .cal-cell {
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 8px; min-height: 70px; cursor: pointer; user-select: none;
-      display: flex; flex-direction: column; justify-content: space-between; align-items: center;
-      transition: 0.15s;
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 7px;
+      height: 40px; cursor: pointer; user-select: none;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      line-height: 1.1; transition: 0.12s;
     }
-    .cal-cell:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .cal-cell.empty-cell { background: transparent; border-color: transparent; cursor: default; pointer-events: none; }
-    .cal-cell.sun { border-color: rgba(245,158,11,0.35); }
-    .cal-cell.st-P { background: rgba(34,197,94,0.18); border-color: var(--success); }
-    .cal-cell.st-A { background: rgba(239,68,68,0.2); border-color: var(--danger); }
-    .cal-cell.st-OFF { background: rgba(59,130,246,0.2); border-color: var(--accent); }
-    .cal-day-num { font-size: 15px; font-weight: 700; }
-    .cal-status { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
-    .cal-cell.st-P .cal-status { background: var(--success); color: #fff; }
-    .cal-cell.st-A .cal-status { background: var(--danger); color: #fff; }
-    .cal-cell.st-OFF .cal-status { background: var(--accent); color: #fff; }
+    .cal-cell:hover { border-color: var(--accent); }
+    .cal-cell.empty-cell { background: transparent; border-color: transparent; pointer-events: none; }
+    .cal-cell.sun { border-color: rgba(245,158,11,0.4); }
+    .cal-cell.st-P { background: var(--success); border-color: var(--success); color: #fff; }
+    .cal-cell.st-OFF { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .cal-cell.st-A { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .cal-day-num { font-size: 13px; font-weight: 700; }
+    .cal-status { font-size: 9px; font-weight: 700; opacity: 0.9; margin-top: 1px; }
 
     /* Buttons */
     .btn {
@@ -227,9 +225,6 @@
       .grid-4, .grid-5 { grid-template-columns: 1fr; }
       .form-row { flex-direction: column; align-items: stretch; }
       .list-item { flex-direction: column; align-items: flex-start; }
-      .cal-cell { min-height: 54px; padding: 6px 4px; }
-      .cal-day-num { font-size: 13px; }
-      .cal-status { font-size: 9px; padding: 2px 4px; }
     }
   </style>
 </head>
@@ -315,11 +310,11 @@
 
             <!-- Selected Staff Live Summary -->
             <div id="calStaffSummary" style="display:none; margin-bottom:14px;" class="sal-preview">
-              <div>Tap any date to toggle: <span class="badge b-green">P = Present</span> &nbsp;<span class="badge b-red">A = Absent</span> &nbsp;<span class="badge b-blue">OFF = Paid Off</span></div>
+              <div>Tap date: <span class="badge b-green">P = Present</span> &nbsp;<span class="badge b-blue">PO = Paid Off</span> &nbsp;<span class="badge b-red">A = Absent</span></div>
               <div id="calStaffCounts"></div>
             </div>
 
-            <!-- Calendar Grid -->
+            <!-- Compact Calendar Grid -->
             <div id="calContainer"></div>
           </div>
 
@@ -745,7 +740,7 @@
       renderPetrol();
     }
 
-    // ==================== 1. STAFF & CALENDAR ATTENDANCE ====================
+    // ==================== 1. STAFF & COMPACT CALENDAR ATTENDANCE ====================
     function saveStaff() {
       localStorage.setItem(KEYS.staff, JSON.stringify(staffList));
       if (!staffList.some(s => s.id === selectedAttStaffId)) {
@@ -788,11 +783,12 @@
       renderAttCalendar();
     }
 
+    // Cycle: Green (P) -> Blue (OFF/PO) -> Red (A) -> Clear
     function cycleDayAtt(dateStr) {
       if (!selectedAttStaffId) return;
       if (!attData[dateStr]) attData[dateStr] = {};
       const cur = attData[dateStr][selectedAttStaffId] || "";
-      const next = cur === "" ? "P" : cur === "P" ? "A" : cur === "A" ? "OFF" : "";
+      const next = cur === "" ? "P" : cur === "P" ? "OFF" : cur === "OFF" ? "A" : "";
       if (next) attData[dateStr][selectedAttStaffId] = next;
       else delete attData[dateStr][selectedAttStaffId];
       localStorage.setItem(KEYS.att, JSON.stringify(attData));
@@ -884,9 +880,9 @@
 
       sumBox.style.display = "flex";
       document.getElementById("calStaffCounts").innerHTML =
-        `Present: <strong style="color:var(--success)">${st.present}</strong> &nbsp;|&nbsp; Absent: <strong style="color:var(--danger)">${st.absent}</strong> &nbsp;|&nbsp; Paid Off: <strong style="color:var(--accent)">${st.off}</strong> &nbsp;|&nbsp; Est. Cut: <strong style="color:var(--danger)">-₹${cut}</strong>`;
+        `Present: <strong style="color:var(--success)">${st.present}</strong> &nbsp;|&nbsp; Paid Off: <strong style="color:var(--accent)">${st.off}</strong> &nbsp;|&nbsp; Absent: <strong style="color:var(--danger)">${st.absent}</strong> &nbsp;|&nbsp; Est. Cut: <strong style="color:var(--danger)">-₹${cut}</strong>`;
 
-      let html = `<div class="cal-weekdays"><div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div></div><div class="cal-grid">`;
+      let html = `<div class="cal-box"><div class="cal-weekdays"><div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div></div><div class="cal-grid">`;
       for (let i = 0; i < firstDay; i++) {
         html += `<div class="cal-cell empty-cell"></div>`;
       }
@@ -895,15 +891,15 @@
         const isSun = new Date(y, mo - 1, d).getDay() === 0;
         const val = (attData[ds] && attData[ds][selectedAttStaffId]) || "";
         const stClass = val ? `st-${val}` : "";
-        const label = val === "P" ? "PRESENT" : val === "A" ? "ABSENT" : val === "OFF" ? "PAID OFF" : (isSun ? "Sun" : "-");
+        const label = val === "P" ? "P" : val === "OFF" ? "PO" : val === "A" ? "A" : "";
         html += `
           <div class="cal-cell ${isSun ? 'sun' : ''} ${stClass}" onclick="cycleDayAtt('${ds}')">
             <div class="cal-day-num">${d}</div>
-            <div class="cal-status">${label}</div>
+            ${label ? `<div class="cal-status">${label}</div>` : ""}
           </div>
         `;
       }
-      html += `</div>`;
+      html += `</div></div>`;
       calCont.innerHTML = html;
     }
 

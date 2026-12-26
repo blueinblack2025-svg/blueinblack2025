@@ -599,13 +599,13 @@
 <label>Allowance (₹)<input type="number" min="0.01" step="0.01" id="pAmount"></label>
 <label>Paid (₹)<input type="number" min="0" step="0.01" id="pPaid" placeholder="0.00"></label>
 </div>
-<div class="form-row"><input id="pRemark" placeholder="Remarks (optional)" maxlength="500"><button class="btn" id="fuelSave" onclick="addPetrol()">Save Entry</button><button class="btn-ghost" style="display:none" id="fuelCancel" onclick="editFuel()">Cancel</button></div>
+<div class="form-row"><input id="pRemark" placeholder="Remarks (optional)" maxlength="500"><input id="pRef" type="text" maxlength="100" placeholder="UPI Transaction / Reference ID (optional)" aria-label="UPI Transaction / Reference ID" autocomplete="off"><button class="btn" id="fuelSave" onclick="addPetrol()">Save Entry</button><button class="btn-ghost" style="display:none" id="fuelCancel" onclick="editFuel()">Cancel</button></div>
 </div>
 <div class="card"><div class="grid-4">
 <label>From<input type="date" id="fuelFrom" onchange="renderPetrol()"></label>
 <label>To<input type="date" id="fuelTo" onchange="renderPetrol()"></label>
 <label>Staff<select id="fuelPerson" onchange="renderPetrol()"></select></label>
-<label>Search<input id="petrolSearch" placeholder="Name or remarks" oninput="renderPetrol()"></label></div>
+<label>Search<input id="petrolSearch" placeholder="Name, remarks or UPI ID" oninput="renderPetrol()"></label></div>
 <div class="item-actions" style="flex-wrap:wrap">
 <button class="btn-ghost btn-sm" onclick="fuelRange(0)">This month</button>
 <button class="btn-ghost btn-sm" onclick="fuelRange(-1)">Previous month</button>
@@ -620,7 +620,7 @@
                   <tr>
                     <th>Date</th>
                     <th>Staff</th>
-                    <th>Remarks</th>
+                    <th>Remarks</th><th>UPI Reference ID</th>
                     <th>Allowance (₹)</th>
                     <th>Paid (₹)</th>
                     <th>Balance (₹)</th>
@@ -1672,7 +1672,7 @@ async function salaryPDF(id,share){
 const fe=id=>document.getElementById(id),fv=id=>fe(id).value.trim(),fm=v=>Number(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}),fp=v=>Math.round(Number(v||0)*100),fr=p=>p.remarks??p.route??'',fd=d=>d.split('-').reverse().join('/')
 function editFuel(i){
  const p=petrols[i];fuelEditing=p||null
- for(const [k,v] of Object.entries({pStaff:p?.staff,pDate:p?.date??todayStr,pPaid:p?.paid,pAmount:p?.amount,pRemark:p?fr(p):''}))fe(k).value=v??''
+ for(const [k,v] of Object.entries({pStaff:p?.staff,pDate:p?.date??todayStr,pPaid:p?.paid,pAmount:p?.amount,pRef:p?.upiRef,pRemark:p?fr(p):''}))fe(k).value=v??''
  fe('fuelHeading').textContent=p?'Edit petrol entry':'+ Add Petrol Entry'
  fe('fuelSave').textContent=p?'Update Entry':'Save Entry'
  fe('fuelCancel').style.display=p?'inline-block':'none'
@@ -1687,7 +1687,7 @@ function addPetrol(){
  if(!staff||!date||!Number.isSafeInteger(amount)||amount<=0||paid<0||paid>amount||!fe('pAmount').checkValidity()||!fe('pPaid').checkValidity())return alert('Enter date, staff and a positive allowance. Paid must be between zero and allowance.')
  const old=fuelEditing
  if(old&&!petrols.includes(old))return alert('Reopen this entry before editing.')
- const item={...(old||{id:Date.now()}),staff,date,amount:amount/100,paid:paid/100,remarks:fv('pRemark')}
+ const item={...(old||{id:Date.now()}),staff,date,amount:amount/100,paid:paid/100,upiRef:fv('pRef'),remarks:fv('pRemark')}
  delete item.route
  if(fuelCommit(old?petrols.map(p=>p===old?item:p):[item,...petrols])){
  editFuel();showToast(fuelReport().items.includes(item)?'Saved':'Saved outside current filters')
@@ -1706,10 +1706,10 @@ function fuelRange(n){
 }
 function fuelReport(){
  const from=fv('fuelFrom'),to=fv('fuelTo'),name=fv('fuelPerson'),q=fv('petrolSearch').toLowerCase()
- const items=petrols.filter(p=>(!from||p.date>=from)&&(!to||p.date<=to)&&(!name||p.staff.trim().toLowerCase()===name)&&[p.staff,fr(p),p.date].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date))
+ const items=petrols.filter(p=>(!from||p.date>=from)&&(!to||p.date<=to)&&(!name||p.staff.trim().toLowerCase()===name)&&[p.staff,fr(p),p.upiRef,p.date].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date))
  const total=items.reduce((a,p)=>a+fp(p.amount),0),paid=items.reduce((a,p)=>a+fp(p.paid),0)
- const rows=items.map(p=>[fd(p.date),String(p.staff),String(fr(p)),fp(p.amount)/100,fp(p.paid)/100,(fp(p.amount)-fp(p.paid))/100])
- return {items,rows,head:['Date','Staff','Remarks','Allowance','Paid','Balance'],sums:[total/100,paid/100,(total-paid)/100],invalid:from&&to&&from>to,period:(from?fd(from):'Start')+' – '+(to?fd(to):'Latest')+'   /   '+(name?fe('fuelPerson').selectedOptions[0].text:'All staff')+'   /   '+rows.length+' entries'+(q?'   /   Search: '+q:''),file:'BB-Petrol-'+(from||'Start')+'-'+(to||'Latest')}
+ const rows=items.map(p=>[fd(p.date),String(p.staff),String(fr(p)),String(p.upiRef??""),fp(p.amount)/100,fp(p.paid)/100,(fp(p.amount)-fp(p.paid))/100])
+ return {items,rows,head:['Date','Staff','Remarks','UPI Reference ID','Allowance','Paid','Balance'],sums:[total/100,paid/100,(total-paid)/100],invalid:from&&to&&from>to,period:(from?fd(from):'Start')+' – '+(to?fd(to):'Latest')+'   /   '+(name?fe('fuelPerson').selectedOptions[0].text:'All staff')+'   /   '+rows.length+' entries'+(q?'   /   Search: '+q:''),file:'BB-Petrol-'+(from||'Start')+'-'+(to||'Latest')}
 }
 function renderPetrol(){
  const names=new Map()
@@ -1724,8 +1724,8 @@ function renderPetrol(){
  ;['ptTotal','ptPaid','ptBal'].forEach((k,i)=>fe(k).textContent='₹'+fm(r.sums[i]))
  fe('petrolTable').innerHTML=r.rows.map((row,i)=>{
  const j=petrols.indexOf(r.items[i])
- return '<tr>'+row.map((v,k)=>'<td style="white-space:normal;overflow-wrap:anywhere">'+(k<3?esc(v||'—'):'₹'+fm(v))+'</td>').join('')+'<td><div class="item-actions"><button class="btn btn-sm" onclick="editFuel('+j+')">Edit</button>'+(row[5]>0?'<button class="btn-ghost btn-sm btn-success" onclick="fuelAction('+j+',false)">Mark Paid</button>':'<span class="badge b-green">CLEARED</span>')+'<button class="btn-ghost btn-sm btn-danger" onclick="fuelAction('+j+',true)">Del</button></div></td></tr>'
- }).join('')||'<tr><td colspan="7" style="text-align:center;padding:24px">No matching entries</td></tr>'
+ return '<tr>'+row.map((v,k)=>'<td style="white-space:normal;overflow-wrap:anywhere">'+(k<4?esc(v||'—'):'₹'+fm(v))+'</td>').join('')+'<td><div class="item-actions"><button class="btn btn-sm" onclick="editFuel('+j+')">Edit</button>'+(row[6]>0?'<button class="btn-ghost btn-sm btn-success" onclick="fuelAction('+j+',false)">Mark Paid</button>':'<span class="badge b-green">CLEARED</span>')+'<button class="btn-ghost btn-sm btn-danger" onclick="fuelAction('+j+',true)">Del</button></div></td></tr>'
+ }).join('')||'<tr><td colspan="8" style="text-align:center;padding:24px">No matching entries</td></tr>'
 }
 async function fuelExport(ext,btn){
  const r=fuelReport()
@@ -1734,18 +1734,18 @@ async function fuelExport(ext,btn){
  try{
  if(ext==='pdf')return bbFile(new File([fuelPDF(r)],r.file+'.pdf',{type:'application/pdf'}))
  const wb=new ExcelJS.Workbook(),w=wb.addWorksheet('Petrol allowance',{views:[{state:'frozen',ySplit:3,showGridLines:false}],pageSetup:{orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:'1:3'}})
- ;[17,25,52,19,18,18].forEach((v,i)=>w.getColumn(i+1).width=v)
+ ;[17,25,45,31,19,18,18].forEach((v,i)=>w.getColumn(i+1).width=v)
  function line(values,bg,ink,bold,height){
  const row=w.addRow(values);row.height=height
- row.eachCell((c,i)=>{c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+bg}};c.font={bold,color:{argb:'FF'+ink},name:'Calibri',size:11};c.alignment={vertical:'middle',wrapText:true,horizontal:i>3?'right':'left',indent:1};if(i>3)c.numFmt='"₹"#,##0.00'})
+ row.eachCell((c,i)=>{c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+bg}};c.font={bold,color:{argb:'FF'+ink},name:'Calibri',size:11};c.alignment={vertical:'middle',wrapText:true,horizontal:i>4?'right':'left',indent:1};if(i>4)c.numFmt='"₹"#,##0.00'})
  return row
  }
- line(['BLUEIN BLACK    /    PETROL ALLOWANCE'],'102541','FFFFFF',true,32);w.mergeCells('A1:F1')
- line([r.period],'EDF3FA','164577',true,30);w.mergeCells('A2:F2')
+ line(['BLUEIN BLACK    /    PETROL ALLOWANCE'],'102541','FFFFFF',true,32);w.mergeCells('A1:G1')
+ line([r.period],'EDF3FA','164577',true,30);w.mergeCells('A2:G2')
  line(r.head,'245389','FFFFFF',true,26)
- r.rows.forEach((v,i)=>{const row=line(v,i%2?'EDF3FA':'FFFFFF','182E48',false,18*Math.max(2,Math.ceil(v[2].length/38),Math.ceil(v[1].length/17)));row.getCell(1).value=new Date(r.items[i].date+'T00:00:00Z');row.getCell(1).numFmt='dd/mm/yyyy'})
- w.autoFilter='A3:F'+(r.rows.length+3)
- line(['Total','','',...r.sums.map((v,i)=>({formula:'SUBTOTAL(109,'+'DEF'[i]+'4:'+'DEF'[i]+(r.rows.length+3)+')',result:v}))],'102541','FFFFFF',true,30)
+ r.rows.forEach((v,i)=>{const row=line(v,i%2?'EDF3FA':'FFFFFF','182E48',false,18*Math.max(2,Math.ceil(v[3].length/21),Math.ceil(v[2].length/32),Math.ceil(v[1].length/17)));row.getCell(1).value=new Date(r.items[i].date+'T00:00:00Z');row.getCell(1).numFmt='dd/mm/yyyy'})
+ w.autoFilter='A3:G'+(r.rows.length+3)
+ line(['Total','','','',...r.sums.map((v,i)=>({formula:'SUBTOTAL(109,'+'EFG'[i]+'4:'+'EFG'[i]+(r.rows.length+3)+')',result:v}))],'102541','FFFFFF',true,30)
  bbFile(new File([await wb.xlsx.writeBuffer()],r.file+'.xlsx',{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))
  }catch(e){alert('Report failed. '+e.message)}finally{btn.disabled=false}
 }
@@ -1757,13 +1757,13 @@ function fuelPDF(r){
  push('%PDF-1.4\n')
  function rect(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
  function txt(v,x,y,w,size=10,color='#142b46',bold=false,right=false){g.fillStyle=color;g.font=(bold?'bold ':'')+size+'px Arial,sans-serif';g.textAlign=right?'right':'left';g.fillText(v,x,y,w)}
- const xs=[32,103,199,407,484,563],width=[64,90,133,68,69,71],navy='#102540'
+ const xs=[32,96,167,263,433,497,562],width=[59,66,90,102,62,58,60],navy='#102540'
  function start(){
  rect(0,0,596,843,'white');rect(0,0,596,79,navy);rect(0,79,596,3,'#ffb72c')
  txt('BLUEIN BLACK',28,35,245,19,'white',true);txt('PETROL ALLOWANCE',566,35,260,14,'white',true,true)
  txt(r.period,28,61,540,10,'#d7e9ff')
- r.sums.forEach((v,i)=>{let x=26+183*i;rect(x,100,176,56,'#edf4fb');txt(r.head[i+3].toUpperCase(),x+10,119,145,9,'#41617e',true);txt('₹'+fm(v),x+10,143,154,15,navy,true)})
- rect(26,173,542,25,'#245389');r.head.forEach((v,i)=>txt(v,xs[i],189,width[i],10,'white',true,i>2));y=198
+ r.sums.forEach((v,i)=>{let x=26+183*i;rect(x,100,176,56,'#edf4fb');txt(r.head[i+4].toUpperCase(),x+10,119,145,9,'#41617e',true);txt('₹'+fm(v),x+10,143,154,15,navy,true)})
+ rect(26,173,542,25,'#245389');r.head.forEach((v,i)=>txt(v,xs[i],189,width[i],10,'white',true,i>3));y=198
  }
  function finish(){
  txt('BB OPS    /    All amounts in INR',26,819,335,9);txt('Page '+(pages.length+1),568,819,110,9,navy,true,true)
@@ -1777,7 +1777,7 @@ function fuelPDF(r){
  start()
  r.rows.forEach((row,j)=>{
  const cols=row.map((v,i)=>{
- if(i>2)return [fm(v)]
+ if(i>3)return [fm(v)]
  const lines=[];let s='';g.font='10px Arial,sans-serif'
  for(const ch of String(v||'—')){if(s&&g.measureText(s+ch).width>width[i]){lines.push(s);s=''}s+=ch}lines.push(s);return lines
  })
@@ -1787,7 +1787,7 @@ function fuelPDF(r){
  if(y+26>790){finish();start()}
  const h=14+(l===0?6:0)+(l===lines-1?6:0)
  rect(26,y,542,h,j%2?'#eef4fa':'#fafbfc')
- cols.forEach((a,i)=>txt(a[l]||'',xs[i],y+(l===0?16:10),width[i],10,navy,false,i>2));y+=h
+ cols.forEach((a,i)=>txt(a[l]||'',xs[i],y+(l===0?16:10),width[i],10,navy,false,i>3));y+=h
  }
  })
  finish();obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.join(' ')+'] >>')

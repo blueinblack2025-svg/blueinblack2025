@@ -203,12 +203,12 @@ if (!res.ok) throw new Error("HTTP " + res.status);
 const json = await res.json();
 if (!json || json.ok === false) throw new Error("Not found");
 const payload = json.data || json.result || json;
-if (payload && typeof payload === "object") return payload;
+if(payload && typeof payload==='object'){return {bbCarrier:partnerKey,rows:payload}}
 throw new Error("Empty payload");
 }
 
 async function fetchLiveData(modeKey, awb, hasExplicitPartner) {
-const cacheKey = `BIB_TRK_${modeKey}_${awb}`;
+const cacheKey = `BIB_TRK_SS2_${modeKey}_${awb}`;
 const cached = getSessionCache(cacheKey);
 if (cached) return cached;
 
@@ -381,6 +381,27 @@ rows?.[0]?.location ||
 return cleanText(fallback || "-");
 }
 
+function ssPrivate(v){
+ return String(v??'').replace(/\s*\(\s*(?:\+?91[ -]?)?(?:[0-9][ -]?){7,12}\s*\)/g,'').replace(/(?:^|\s)(?:(?:mob(?:ile)?|tel|phone|contact)\s*[:.-]?\s*)?(?:\+?91[ -]?)?0?(?:\d[ -]?){10,11}(?!\d)/gi,' ').replace(/\s+/g,' ').trim()
+}
+function ssBranch(value){
+ const name=ssPrivate(value).replace(/\s*[-–]\s*Franchisee$/i,' Branch').replace(/-Hub$/i,' Hub').replace(/^(.+?)\s*\(\s*\1\s*\)$/i,'$1').trim()
+ return /^(?:-|null|undefined|0)$/i.test(name)?'':name
+}
+function ssEvent(r){
+ const src=ssBranch(r.source||r.from),dst=ssBranch(r.dest||r.destination),local=ssBranch(r.location)
+ const status=ssPrivate(r.status||r.category||'').replace(/_/g,' ').replace(/\s*[-–]\s*$/,'')
+ const detail=[status,r.remarks,r.subcategory,r.drsno,r.drs].map(ssPrivate).join(' ')
+ const match=detail.match(/\b(DRS\/[\w./-]+)(?:\s*\(([^)]+)\))?/i)
+ const drs=match?.[1]||ssPrivate(r.drsno||r.drs),agent=ssPrivate(r.deliveryboyname||r.deliveredBy||r.deliveredby||match?.[2])
+ const delivered=/^delivered\b/i.test(status),out=/^(out for delivery|ofd)\b/i.test(status),arr=/^arrived\b/i.test(status),sent=/^dispatched\b/i.test(status)
+ const title=delivered?'Delivered':out?'Out for Delivery':arr?'Arrived':sent?'Dispatched':status||'Update'
+ const branch=arr?dst||local:delivered||out||sent?src||local:local||src||dst
+ const place=sent?[src||local,dst].filter(Boolean).join(src||local?' → ':''):branch
+ const date=r.processdate||r.createdAt||r.date||r.statusTimestamp||r.time||''
+ const raw=String(date)+(r.time&&!String(date).includes(':')?' '+r.time:'')
+ return {status:title,source:src,dest:dst,branch,place:sent&&!src&&!local&&dst?'To '+dst:place,agent,drs,date:formatIstDateTime(raw),stamp:Date.parse(raw.replace(' ','T')),ss:true}
+}
 function resolveRowPhone(r, kvData, live, params) {
 const bc = extractPhoneFromAny(r?.branchcontact || r?.branch_contact);
 if (bc) return bc;
@@ -450,13 +471,17 @@ const isIntl = modeKey === "intl";
 const isIndiaPost = modeKey === "indiapost";
 const brandName = isIntl ? INTL_BRAND : DOMESTIC_BRAND;
 
-const live = await fetchLiveData(modeKey, awb, Boolean(rawPartner));
+const packet=await fetchLiveData(modeKey, awb, Boolean(rawPartner))
+const live=packet?.rows
+const sg=packet?.bbCarrier==='speedandsafe'
 const dlvData = live?.Data || null;
 const dlvShipment = live?.ShipmentData?.[0]?.Shipment || {};
 const kvData = (live && !Array.isArray(live) && !live.orderInformation && !Array.isArray(live.statuses) && !live.ShipmentData && !live.Data) ? live : null;
 const orderInfo = live?.orderInformation || {};
 const liveRows = extractScanRows(live);
 const firstRow = liveRows[0] || (kvData || {});
+const ssRows=sg?liveRows.map(ssEvent):[]
+if(ssRows.every(x=>Number.isFinite(x.stamp)))ssRows.sort((a,b)=>b.stamp-a.stamp)
 const parsedRoute = parseConsignmentRoute(firstRow.consignmentno || kvData?.bookingDetails || "");
 
 const rawBookingDetails =
@@ -599,7 +624,7 @@ orderInfo?.createdAt ||
 const statusDisplay = buildRowStatusText(firstRow, latestStatusRaw);
 const urlScans = parseUrlScans(params.get("scans") || params.get("history") || "", fromLocation, franchiseeAddress, statusDisplay, fallbackDate, "");
 
-const displayRows = urlScans.length
+const displayRows = ssRows.length ? ssRows : urlScans.length
 ? urlScans
 : (liveRows.length
 ? liveRows.map(r => {
@@ -635,7 +660,7 @@ date: fallbackDate
 
 if(seq!==revision)return;
 const label=liveRows.length||urlScans.length?lastUpdationRow.status:statusDisplay;
-const stage=String(urlScans.length?label:firstRow.status||firstRow.category||latestStatusRaw).replace(/_/g,' ').toLowerCase();
+const stage=String(ssRows.length||urlScans.length?label:firstRow.status||firstRow.category||latestStatusRaw).replace(/_/g,' ').toLowerCase();
 const idx=/fail|undeliver|not deliver|attempt|return|cancel|hold|exception|delay|pending|unavailable|rto|no data|unsuccess/.test(stage)?-1:/out for delivery|^ofd$/.test(stage)?2:/\bdelivered\b/.test(stage)?3:/book|confirm|manifest|ready for|picked up/.test(stage)?0:/transit|dispatch|inscan|outscan|bagged|hub|arriv|shipped|destination/.test(stage)?1:-1;
 const steps=['Booked','In Transit','Out for Delivery','Delivered'];
 const progress='<div class="steps">'+steps.map((v,i)=>'<div class="step '+(i<idx?'past':i===idx?'now':'')+'"><i></i>'+v+'</div>').join('')+'</div>';
@@ -648,6 +673,10 @@ let prev='';
 const journey=displayRows.map(r=>{
  const [day,time]=parts(r.date);
  const heading=prev===day?'':'<h3>'+esc(day==='-'?'Shipment update':day)+'</h3>';prev=day;
+ if(r.ss){
+ const more=[r.agent?'Delivered by '+r.agent:'',r.drs?'DRS reference · '+r.drs:''].filter(Boolean)
+ return heading+'<article><b>'+esc(r.status)+'</b><div>'+esc([time,r.place||'Branch not reported'].filter(Boolean).join(' · '))+'</div>'+more.map(v=>'<div>'+esc(v)+'</div>').join('')+'</article>'
+ }
  const loc=[time,r.dest&&r.dest!=='-'?r.dest:r.source].filter(v=>v&&v!=='-').join(' · ');
  return heading+'<article><b>'+esc(r.status)+'</b><div>'+esc(loc)+'</div></article>';
 }).join('');
@@ -697,6 +726,8 @@ function field(k,v){
     esc(!v||v==='-'?'—':v)+
     '</dd></div>';
 }
+const recent=ssRows[0]
+const summarySS=recent?'<div style="margin-top:12px;font-size:16px;overflow-wrap:anywhere"><b>Latest update · '+esc(recent.place||'Branch not reported')+'</b><br>'+esc(parts(recent.date).filter(Boolean).join(' · '))+'</div>':''
 sheet.innerHTML=`
 <div class="hero ${idx===3?'finished':idx<0?'waiting':''}">
 <div class="line"><div><span class="pill">${esc(label)}</span><div class="ticket"><span>AWB</span>${esc(awb)}<button id="copyCurrent"><svg width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="6" width="10" height="10" rx="2"/><path d="M3 12H2V2H12V3"/></svg>Copy</button></div></div>
@@ -707,14 +738,16 @@ sheet.innerHTML=`
 <path d="M82 29H99L114 46V59H82Z" fill="white" stroke="#050b18" stroke-width="3" stroke-linejoin="round"/>
 <path d="M89 34H97L107 46H89Z M18 56H117V62H18Z" fill="#050b18"/>
 <path d="M40 38H62M54 30L62 38L54 46" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<g fill="white" stroke="#050b18" stroke-width="5"><circle cx="39" cy="61" r="7"/><circle cx="97" cy="61" r="7"/></g></svg></div>${valid?progress:''}</div>
+<g fill="white" stroke="#050b18" stroke-width="5"><circle cx="39" cy="61" r="7"/><circle cx="97" cy="61" r="7"/></g></svg></div>${summarySS}${valid?progress:''}</div>
 ${valid?`<div class="grid">
 <section><h2>Shipment Journey</h2>${journey}</section>
 <section><h2>Shipment Details</h2><dl>
 ${field('Booked on',parts(bookDate)[0])}${field('Receiver',consigneeName==='Receiver'?'':consigneeName)}
-${field('From',fromLocation)}${field('To',franchiseeAddress)}
+${field('From',sg?ssBranch(fromLocation):fromLocation)}${field(sg?'Booked destination':'To',sg?ssBranch(franchiseeAddress):franchiseeAddress)}
+${recent&&idx===3?field('Delivery branch',recent.branch||'Not reported'):''}
+${recent?.agent?field('Delivered by',recent.agent):''}${recent?.drs?field('DRS reference',recent.drs):''}
 ${field('Delivery date',delDay)}${field('Delivery time',delTime)}
-</dl><details><summary>More shipment details</summary><dl>${field('Sender',consignorName)}${field('Booking',bookingDetails)}${field('Quantity',qtyVal)}${field('Type',docTypeVal)}${field('Mode',travelModeVal)}</dl></details></section></div>`:`<section>${billingReceiver?'<b>Receiver · '+esc(billingReceiver)+'</b><br>':''}No tracking updates available. Check the AWB number and courier, or try again later.</section>`}
+</dl><details><summary>More shipment details</summary><dl>${field('Sender',consignorName)}${field('Booking',sg?ssPrivate(bookingDetails):bookingDetails)}${field('Quantity',qtyVal)}${field('Type',docTypeVal)}${field('Mode',travelModeVal)}${sg&&firstRow.chargedweight!=null?field('Weight',firstRow.chargedweight):''}</dl></details></section></div>`:`<section>${billingReceiver?'<b>Receiver · '+esc(billingReceiver)+'</b><br>':''}No tracking updates available. Check the AWB number and courier, or try again later.</section>`}
 `;
 const copy=document.getElementById('copyCurrent');
 if(inputEl.value.trim()===awb){

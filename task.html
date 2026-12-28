@@ -1442,7 +1442,7 @@ async function salaryPDF(id,share){
     }
 
     function switchSgssBranch(br, btn) {
-      if(br!==currentSgssBranch)cmReset(); currentSgssBranch = br;
+      if(br!==currentSgssBranch){cmFields[currentSgssBranch]={draft:cmDraft};cmDraft=cmFields[br]?.draft||null;ce('sgComm').readOnly=!!cmDraft;for(const id of ['sgComm','sgInv','sgSup','sgNote','sgMonth']){cmFields[currentSgssBranch]??={};cmFields[currentSgssBranch][id]=ce(id).value;ce(id).value=cmFields[br]?.[id]??(id==='sgMonth'?thisMonth:'')}} currentSgssBranch = br;
       document.getElementById("trBrF119").classList.remove("active");
       document.getElementById("trBrF738").classList.remove("active");
       btn.classList.add("active");
@@ -1938,11 +1938,12 @@ function fuelPDF(r){
 <dialog id="cm">
 <header><div style="margin-right:auto"><small id="cmWho"></small><h2>Commission sheet</h2></div>
 <button onclick="cmExport('xlsx')">Excel</button><button onclick="cmExport('pdf')">PDF</button><button onclick="cmExport('png')">Image · PNG</button><button onclick="cmClose()">Close</button></header>
-<div class="cmbar"><span id="cmRule">Total − 18% GST → deduct 2% TDS on balance → apply commission rate</span><button style="margin-left:auto" onclick="cmRow()">+ Customer</button><button id="cmSave" onclick="cmSaveList()">Save customers</button></div>
+<div class="cmbar"><label style="font-weight:600">Commission month <input type="month" id="cmPeriod" style="width:185px;margin-left:6px"></label><span id="cmRule">Total − 18% GST → deduct 2% TDS on balance → apply commission rate</span><button style="margin-left:auto" onclick="cmRow()">+ Customer</button><button id="cmSave" onclick="cmSaveList()">Save customers</button></div>
 <div style="max-height:48vh;overflow:auto"><table><thead><tr id="cmHead"></tr></thead><tbody id="cmRows"></tbody><tfoot id="cmFoot"></tfoot></table></div>
 <footer><small id="cmHint"></small><span id="cmTotal"></span><button id="cmApply" onclick="cmApply()">Apply commission</button></footer></dialog>
 <script>
 const ce=id=>document.getElementById(id)
+const cmFields={}
 const cmHeads=['Sl #','Company / Customer','Total ₹','GST 18%','TDS 2%','Net ₹','Rate','Commission ₹']
 let cmDraft=null,cmEntry=null,cmMonth,cmBranch
 const cmFmt=p=>(p/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})
@@ -1951,6 +1952,7 @@ function cmSaveList(){
  const book=cmBook(),items=[],seen=new Set()
  for(const tr of ce('cmRows').rows){
  const name=tr.cells[1].firstChild.value.trim(),rate=+tr.querySelector('select').value
+ if(!name&&!rate&&!tr.cells[2].firstChild.value.trim())continue
  if(!name||!rate||seen.has(name.toLowerCase())){alert('Use unique names and select a rate for each customer.');return false}
  items.push({name,rate});seen.add(name.toLowerCase())
  }
@@ -1968,7 +1970,17 @@ function cmOpenSheet(id){
  cmMonth=cmEntry?.month||ce('sgMonth').value
  if(!cmMonth)return alert('Select month first')
  cmBranch=cmEntry?.branch||currentSgssBranch
- ce('cmWho').textContent='SPEED & SAFE   /   '+(cmBranch==='F119'?'Pathanamthitta · F119':'Anappara · F738')+'   /   '+cmMonth
+ const period=ce('cmPeriod')
+ period.value=cmMonth
+ period.disabled=!!cmEntry
+ period.onchange=()=>{
+ if(!/^\d{4}-\d{2}$/.test(period.value)){period.value=cmMonth;return}
+ if(cmMonth!==period.value&&Array.from(ce('cmRows').rows).some(r=>r.cells[2].firstChild.value)&&!confirm('Move the amounts on this sheet to the selected month?')){period.value=cmMonth;return}
+ cmMonth=period.value
+ cmCaption()
+ }
+ function cmCaption(){ce('cmWho').textContent='SPEED & SAFE   /   '+(cmBranch==='F119'?'Pathanamthitta · F119':'Anappara · F738')+'   /   '+new Date(cmMonth+'-01T12:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'})}
+ cmCaption()
  ce('cmHead').innerHTML=cmHeads.map(v=>'<th>'+v+'</th>').join('')+'<th></th>'
  ce('cmRows').replaceChildren()
  ce('cmApply').textContent=id?'Update entry':'Apply commission'
@@ -1976,7 +1988,11 @@ function cmOpenSheet(id){
  ce('cm').showModal()
  ce('cmSave').hidden=!!id
  const rows=cmEntry?cmEntry.customers:(cmDraft||cmBook()[cmBranch])
- if(rows?.length){rows.forEach(r=>cmRow(r,true));cmRead();ce('cmRows').rows[0].cells[2].firstChild.focus()}else cmRow()
+ for(let i=0;i<Math.max(20,rows?.length||0);i++)cmRow(rows?.[i]||{},true)
+ cmRead()
+ const first=ce('cmRows').rows[0]
+ first.cells[first.cells[1].firstChild.value?2:1].firstChild.focus()
+ ce('cmRows').closest('div').scrollTop=0
 }
 function cmClose(){ce('cm').close()}
 function cmRow(r={},quiet=false){
@@ -1985,7 +2001,7 @@ function cmRow(r={},quiet=false){
  tr.cells[1].firstChild.value=r.name||''
  tr.cells[2].firstChild.value=r.amount||''
  tr.querySelector('select').value=r.rate||''
- tr.querySelector('button').onclick=()=>{tr.remove();cmRead()}
+ tr.querySelector('button').onclick=()=>{tr.remove();if(ce('cmRows').rows.length<20)cmRow({},true);cmRead()}
  tr.cells[2].firstChild.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();tr.nextElementSibling?.cells[2].firstChild.focus()}}
  tr.oninput=()=>cmRead()
  if(quiet)return
@@ -2003,7 +2019,7 @@ function cmRead(strict=false){
  const values=[i+1,name,gross,gst,tds,net,rate,commission]
  c[0].textContent=i+1
  for(const j of [2,3,4,5,7]){sum[j]+=values[j];if(j!==2)c[j].textContent=cmFmt(values[j])}
- if(!amount)return
+ if(!amount){for(const j of [3,4,5,7])c[j].textContent="—";return}
  values[0]=rows.length+1
  if(!name||!valid||!rate)bad ||= i+1
  rows.push({name,amount,rate,values})
@@ -2021,6 +2037,7 @@ function cmApply(){
  Object.assign(cmEntry,{commission,customers});saveTrBilling()
  }else{
  if(!cmSaveList())return
+ ce('sgMonth').value=cmMonth
  cmDraft=Array.from(ce('cmRows').rows,tr=>({name:tr.cells[1].firstChild.value.trim(),amount:tr.cells[2].firstChild.value.trim(),rate:+tr.querySelector('select').value}));ce('sgComm').value=commission.toFixed(2);ce('sgComm').readOnly=true
  }
  cmClose()

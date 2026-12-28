@@ -1462,35 +1462,65 @@ async function salaryPDF(id,share){
       renderTrBilling();
     }
 
-    function sgEditMonth(index){
- const entry=trBilling[index]
- if(!entry||entry.provider!=='SGSS'||!['F119','F738'].includes(entry.branch))return
- const before=JSON.stringify(trBilling)
+    function sgEditMonth(index,openSheet=false){
+ const entry=trBilling[index],before=JSON.stringify(trBilling)
+ if(entry?.provider!=='SGSS')return
+ let customers=entry.customers,base=entry.sheetBase??entry.commission
  const d=document.createElement('dialog')
- d.style.cssText='margin:auto;width:min(420px,94vw);padding:24px;background:#131e32;color:white;border:1px solid #415575;border-radius:16px'
- d.innerHTML='<form><h2>Edit month</h2><p style="margin:14px 0;color:#afcffc"></p><label>New month<input type="month" required style="margin:8px 0 16px"></label><small style="display:block;margin-bottom:20px">Only the month of this entry will change.</small><div style="display:flex;justify-content:flex-end;gap:10px"><button type="button" class="btn-ghost">Cancel</button><button class="btn" type="submit">Save changes</button></div></form>'
- d.querySelector('p').textContent=entry.branchLabel+' · '+entry.month+' · '+sgMoney(sgNet(entry))
- const input=d.querySelector('input')
- input.value=entry.month
- d.querySelector('button').onclick=()=>d.close()
- d.onclose=()=>d.remove()
- d.querySelector('form').onsubmit=ev=>{
- ev.preventDefault()
- const month=input.value
- if(!/^\d{4}-(0[1-9]|1[012])$/.test(month))return alert('Select a valid month.')
- if(month===entry.month)return d.close()
- if(JSON.stringify(trBilling)!==before||JSON.stringify(JSON.parse(localStorage.getItem(KEYS.trBilling)||'[]'))!==before)return alert('Entries changed. Reload before editing.')
- if(trBilling.some(x=>x.provider==='SGSS'&&x.branch===entry.branch&&x.month===month)&&!confirm('This branch already has an entry for '+month+'. Keep both entries and include both in the total?'))return
- const next=trBilling.slice()
- next[index]={...entry,month}
- try{localStorage.setItem(KEYS.trBilling,JSON.stringify(next))}catch{return alert('Could not save. No changes made.')}
- trBilling=next
- document.getElementById('sgReportMonth').value=month
- renderTrBilling()
- d.close()
- showToast('Month updated · '+month)
+ d.style.cssText='margin:auto;width:min(590px,96vw);padding:24px;background:#131e32;color:white;border:1px solid #415575;border-radius:16px;max-height:93vh;overflow:auto'
+ d.innerHTML=`<form style="display:grid;gap:16px"><h2>Edit entry · Speed & Safe</h2>
+ <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+ <label>Branch<select name="branch"><option value="F119">Pathanamthitta (F119)</option><option value="F738">Anappara (F738)</option></select></label>
+ <label>Month<input required type="month" name="month"></label>
+ <label>Commission (₹)<input required type="number" step=".01" name="commission"></label>
+ <label>Status<select name="status"><option value="0">Pending</option><option value="1">Cleared</option></select></label>
+ <label>Monthly invoice (₹)<input required type="number" step=".01" name="invoice"></label>
+ <label>Transportation (₹)<input required type="number" step=".01" name="support"></label></div>
+ <button class="btn-ghost" type="button" id="editSheet"></button><small style="color:#ffcf84"></small>
+ <label>Notes / Remarks<textarea name="note" rows="2"></textarea></label>
+ <strong style="color:#57e7bb;font-size:20px"></strong>
+ <div style="display:flex;justify-content:flex-end;gap:10px"><button type="button" class="btn-ghost" id="editCancel">Cancel</button><button class="btn" type="submit">Save changes</button></div></form>`
+ const f=d.querySelector('form'),v=f.elements
+ for(const k of ['branch','month','commission','invoice','support','note'])v[k].value=entry[k]??''
+ v.status.value=entry.cleared?'1':'0'
+ const amounts=()=>({commission:+v.commission.value,invoice:+v.invoice.value,support:+v.support.value})
+ const label=()=>v.branch.selectedOptions[0].text
+ const manual=()=>customers?.length&&+v.commission.value!==+base
+ function refresh(){
+ v.editSheet.textContent=label()+' · '+(customers?.length?'Edit sheet':'Create sheet')
+ d.querySelector('small').textContent=manual()?'Manual commission differs from the saved sheet. Applying the sheet replaces the manual amount.':customers?.length?'Sheet changes are saved with this entry only.':'No customer breakdown saved. Your commission stays unchanged until you apply a sheet.'
+ d.querySelector('strong').textContent='Final income   '+sgMoney(sgNet(amounts()))
  }
- document.body.append(d);d.showModal()
+ f.oninput=refresh
+ v.editSheet.onclick=()=>{
+ if(!v.month.reportValidity())return
+ cmOpenSheet({branch:v.branch.value,month:v.month.value,customers:customers?.length?customers:cmBook()[v.branch.value],accept:(rows,total)=>{
+ customers=rows;base=total;v.commission.value=total.toFixed(2);refresh()
+ }})
+ }
+ v.editCancel.onclick=()=>d.close()
+ d.onclose=()=>d.remove()
+ f.onsubmit=e=>{
+ e.preventDefault()
+ const branch=v.branch.value,month=v.month.value
+ if(!/^\d{4}-(0[1-9]|1[012])$/.test(month))return alert('Select month')
+ if((branch!==entry.branch||month!==entry.month)&&trBilling.some(x=>x!==entry&&x.provider==='SGSS'&&x.branch===branch&&x.month===month)&&!confirm('Another entry exists for this branch and month. Keep both?'))return
+ if(branch!==entry.branch&&customers?.length&&!confirm('Move this entry and its customer sheet to '+label()+'?'))return
+ if(manual()&&!confirm('Use the manual commission for income and keep the original sheet separately?'))return
+ const next=trBilling.slice()
+ next[index]={...entry,...amounts(),branch,branchLabel:label(),month,customers,note:v.note.value,cleared:v.status.value==='1'}
+ if(manual())next[index].sheetBase=base
+ else delete next[index].sheetBase
+ try{
+ if(JSON.stringify(trBilling)!==before||JSON.stringify(JSON.parse(localStorage.getItem(KEYS.trBilling)||'[]'))!==before)return alert('Entries changed. Reload before editing.')
+ localStorage.setItem(KEYS.trBilling,JSON.stringify(next))
+ }catch{return alert('Could not save. Check browser storage.')}
+ trBilling=next
+ if(ce('sgReportMonth').value)ce('sgReportMonth').value=month
+ renderTrBilling();d.close();showToast('Entry updated')
+ }
+ document.body.append(d);refresh();d.showModal()
+ if(openSheet)v.editSheet.click()
 }
 function sgSummary(){
  const month=document.getElementById('sgReportMonth').value
@@ -1588,7 +1618,7 @@ function addSgssEntry() {if(['sgComm','sgInv','sgSup'].some(id=>{const f=documen
           <tr>
             <td><strong>${esc(x.month)}</strong></td>
             <td><span class="badge b-blue">${esc(x.branchLabel)}</span></td>
-            <td style="color:var(--success);font-weight:600;">₹${x.commission.toLocaleString("en-IN")}${x.customers?.length?` <button class="btn-ghost btn-sm" onclick="cmOpenSheet(${Number(x.id)})">Sheet</button>`:""}</td>
+            <td style="color:var(--success);font-weight:600;">₹${x.commission.toLocaleString("en-IN")} <button class="btn-ghost btn-sm" onclick="sgEditMonth(${trBilling.indexOf(x)},true)">Sheet</button>${x.sheetBase!=null?" · Manual":""}</td>
             <td style="color:var(--accent);font-weight:600;">₹${x.invoice.toLocaleString("en-IN")}</td>
             <td style="color:var(--warn);font-weight:600;">₹${x.support.toLocaleString("en-IN")}</td><td style="font-weight:700;color:${sgNet(x)<0?'#ff8585':'#43dca5'}">${sgMoney(sgNet(x))}</td>
             <td>${esc(x.note || "-")}</td>
@@ -2031,7 +2061,7 @@ function cmReset(){
 }
 ce('sgMonth').addEventListener('change',cmReset);ce('sgMonth').addEventListener('change',sgPreview)
 function cmOpenSheet(id){
- cmEntry=id?trBilling.find(x=>x.id===id):null
+ cmEntry=id?.accept?id:id?trBilling.find(x=>x.id===id):null
  cmMonth=cmEntry?.month||ce('sgMonth').value
  if(!cmMonth)return alert('Select month first')
  cmBranch=cmEntry?.branch||currentSgssBranch
@@ -2050,6 +2080,7 @@ function cmOpenSheet(id){
  ce('cmRows').replaceChildren()
  ce('cmApply').textContent=id?'Update entry':'Apply commission'
  ce('cmHint').textContent=id?'Changes update this saved entry.':'Leave unused amounts blank. Apply, then Save Entry.'
+ if(cmEntry?.accept){ce('cmApply').textContent='Apply to edit';ce('cmHint').textContent='Apply here, then Save changes in Edit entry.'}
  ce('cm').showModal()
  ce('cmSave').hidden=!!id
  const rows=cmEntry?cmEntry.customers:(cmDraft||cmBook()[cmBranch])
@@ -2102,7 +2133,7 @@ function cmRead(strict=false){
 function cmApply(){
  const d=cmRead(true);if(!d)return
  const customers=d.rows.map(({name,amount,rate})=>({name,amount,rate})),commission=d.sum[7]/100
- if(cmEntry){
+ if(cmEntry?.accept){cmEntry.accept(customers,commission);cmClose();return} if(cmEntry){
  if(cmEntry.cleared&&!confirm('Update commission on this cleared entry?'))return
  Object.assign(cmEntry,{commission,customers});saveTrBilling()
  }else{

@@ -4637,5 +4637,17 @@ document.querySelectorAll('[data-story]').forEach(b=>b.onclick=()=>{const n=Numb
     display: none !important;
   }
 </style>
-</body>
+<script id="obReturn">
+function obReturnHome(){
+ if(location.hash==='#bb-ops'&&typeof window.openOperationFolder==='function'){
+ history.replaceState(history.state,'',location.pathname+location.search)
+ window.openOperationFolder()
+ }
+}
+window.addEventListener('pageshow',obReturnHome)
+window.addEventListener('hashchange',obReturnHome)
+document.addEventListener('click',e=>{
+ if(e.target.closest('#opFolderGrid a[href]')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey)history.replaceState(history.state,'','#bb-ops')
+},true)
+</script></body>
 </html>

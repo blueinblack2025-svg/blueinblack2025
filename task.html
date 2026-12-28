@@ -455,7 +455,7 @@
               <h3 id="sgFormHeading">+ Add Entry — Speed &amp; Safe Pathanamthitta (F119)</h3>
               <div class="grid-4">
                 <div><label class="field-lbl">Month</label><input type="month" id="sgMonth" /></div>
-                <div><label class="field-lbl">Commission (₹)</label><input type="number" id="sgComm" placeholder="0" /></div>
+                <div><label class="field-lbl">Commission (₹) <button type="button" id="cmOpen" onclick="cmOpenSheet()">Open sheet ↗</button></label><input type="number" id="sgComm" placeholder="0" /></div>
                 <div><label class="field-lbl">Monthly Invoice (₹)</label><input type="number" id="sgInv" placeholder="0" /></div>
                 <div><label class="field-lbl">Transportation / Delivery Support (₹)</label><input type="number" id="sgSup" placeholder="0" /></div>
               </div>
@@ -1442,7 +1442,7 @@ async function salaryPDF(id,share){
     }
 
     function switchSgssBranch(br, btn) {
-      currentSgssBranch = br;
+      if(br!==currentSgssBranch)cmReset(); currentSgssBranch = br;
       document.getElementById("trBrF119").classList.remove("active");
       document.getElementById("trBrF738").classList.remove("active");
       btn.classList.add("active");
@@ -1466,11 +1466,11 @@ async function salaryPDF(id,share){
       trBilling.unshift({
         id: Date.now(), provider: "SGSS", branch: currentSgssBranch,
         branchLabel: currentSgssBranch === "F119" ? "Pathanamthitta (F119)" : "Anappara (F738)",
-        month, commission, invoice, support,
+        month, commission, customers:cmDraft, invoice, support,
         note: document.getElementById("sgNote").value.trim(), cleared: false
       });
 
-      document.getElementById("sgComm").value = "";
+      cmReset();document.getElementById("sgComm").value = "";
       document.getElementById("sgInv").value = "";
       document.getElementById("sgSup").value = "";
       document.getElementById("sgNote").value = "";
@@ -1523,7 +1523,7 @@ async function salaryPDF(id,share){
           <tr>
             <td><strong>${esc(x.month)}</strong></td>
             <td><span class="badge b-blue">${esc(x.branchLabel)}</span></td>
-            <td style="color:var(--success);font-weight:600;">₹${x.commission.toLocaleString("en-IN")}</td>
+            <td style="color:var(--success);font-weight:600;">₹${x.commission.toLocaleString("en-IN")}${x.customers?.length?` <button class="btn-ghost btn-sm" onclick="cmOpenSheet(${Number(x.id)})">Sheet</button>`:""}</td>
             <td style="color:var(--accent);font-weight:600;">₹${x.invoice.toLocaleString("en-IN")}</td>
             <td style="color:var(--warn);font-weight:600;">₹${x.support.toLocaleString("en-IN")}</td>
             <td>${esc(x.note || "-")}</td>
@@ -1873,7 +1873,7 @@ function fuelPDF(r){
 }
 // ==================== BACKUP & RESTORE ====================
     function exportAll() {
-      const data = { staffList, attData, advancesData, salaries, trBilling, tasks, reminders, petrols };
+      const data = { staffList, attData, advancesData, salaries, trBilling, tasks, reminders, petrols, commissionCustomers:cmBook() };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -1893,6 +1893,7 @@ function fuelPDF(r){
           if (d.advancesData) advancesData = d.advancesData;
           if (Array.isArray(d.salaries)) salaries = d.salaries;
           if (Array.isArray(d.trBilling)) trBilling = d.trBilling;
+          if(d.commissionCustomers) localStorage.setItem('bb_comm_customers', JSON.stringify(d.commissionCustomers));
           if (Array.isArray(d.tasks)) tasks = d.tasks;
           if (Array.isArray(d.reminders)) reminders = d.reminders;
           if (Array.isArray(d.petrols)) petrols = d.petrols;
@@ -1917,5 +1918,188 @@ function fuelPDF(r){
       showApp();
     }
   </script>
-</body>
-</html>
+<style>
+#cm{width:min(1260px,97vw);padding:0;border:1px solid #365071;border-radius:18px;color:#f3f7ff;background:#121b2b;max-height:92dvh;font:15px system-ui}
+#cm::backdrop{background:#020812bf}
+#cm header,#cm footer,#cm .cmbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 20px}
+#cm header{background:#192841;position:static}#cm small{color:#9fc1f2}#cm button,#cmOpen{background:#233655;color:white;border:1px solid #395781;padding:9px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+#cmOpen{float:right;padding:1px 8px;color:#9ac8ff;font-size:12px}
+#cm button:hover,#cm #cmApply{background:#246ce4}
+#cm table{width:100%;min-width:970px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#cm th,#cm td{padding:10px;text-align:right;white-space:nowrap;border:1px solid #2c3d55}
+#cm th{background:#203351;position:sticky;top:0;color:#c9ddfa}
+#cm :is(th,td):nth-child(2){text-align:left}
+#cm input,#cm select{padding:9px;background:#0c1526;color:white;width:100%;min-width:88px}
+#cm td:nth-child(2) input{min-width:190px}
+#cm td:nth-child(3) input{width:135px;text-align:right}
+#cm td:nth-child(8),#cmTotal{color:#61e3b1;font-weight:700}
+#cm footer{border-top:1px solid #364663}#cmTotal{font-size:22px;margin-left:auto}
+</style>
+<dialog id="cm">
+<header><div style="margin-right:auto"><small id="cmWho"></small><h2>Commission sheet</h2></div>
+<button onclick="cmExport('xlsx')">Excel</button><button onclick="cmExport('pdf')">PDF</button><button onclick="cmExport('png')">Image · PNG</button><button onclick="cmClose()">Close</button></header>
+<div class="cmbar"><span id="cmRule">Total − 18% GST → deduct 2% TDS on balance → apply commission rate</span><button style="margin-left:auto" onclick="cmRow()">+ Customer</button><button id="cmSave" onclick="cmSaveList()">Save customers</button></div>
+<div style="max-height:48vh;overflow:auto"><table><thead><tr id="cmHead"></tr></thead><tbody id="cmRows"></tbody><tfoot id="cmFoot"></tfoot></table></div>
+<footer><small id="cmHint"></small><span id="cmTotal"></span><button id="cmApply" onclick="cmApply()">Apply commission</button></footer></dialog>
+<script>
+const ce=id=>document.getElementById(id)
+const cmHeads=['Sl #','Company / Customer','Total ₹','GST 18%','TDS 2%','Net ₹','Rate','Commission ₹']
+let cmDraft=null,cmEntry=null,cmMonth,cmBranch
+const cmFmt=p=>(p/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})
+const cmBook=()=>JSON.parse(localStorage.getItem('bb_comm_customers')||'{}')
+function cmSaveList(){
+ const book=cmBook(),items=[],seen=new Set()
+ for(const tr of ce('cmRows').rows){
+ const name=tr.cells[1].firstChild.value.trim(),rate=+tr.querySelector('select').value
+ if(!name||!rate||seen.has(name.toLowerCase())){alert('Use unique names and select a rate for each customer.');return false}
+ items.push({name,rate});seen.add(name.toLowerCase())
+ }
+ if((book[cmBranch]||[]).some(x=>!seen.has(x.name.toLowerCase()))&&!confirm('Replace the saved customer list for '+cmBranch+'? Previous entries stay unchanged.'))return false
+ book[cmBranch]=items;localStorage.setItem('bb_comm_customers',JSON.stringify(book))
+ ce('cmHint').textContent=items.length+' customers saved · '+cmBranch
+ return true
+}
+function cmReset(){
+ if(cmDraft){ce('sgComm').value='';ce('sgComm').readOnly=false;cmDraft=null}
+}
+ce('sgMonth').addEventListener('change',cmReset)
+function cmOpenSheet(id){
+ cmEntry=id?trBilling.find(x=>x.id===id):null
+ cmMonth=cmEntry?.month||ce('sgMonth').value
+ if(!cmMonth)return alert('Select month first')
+ cmBranch=cmEntry?.branch||currentSgssBranch
+ ce('cmWho').textContent='SPEED & SAFE   /   '+(cmBranch==='F119'?'Pathanamthitta · F119':'Anappara · F738')+'   /   '+cmMonth
+ ce('cmHead').innerHTML=cmHeads.map(v=>'<th>'+v+'</th>').join('')+'<th></th>'
+ ce('cmRows').replaceChildren()
+ ce('cmApply').textContent=id?'Update entry':'Apply commission'
+ ce('cmHint').textContent=id?'Changes update this saved entry.':'Leave unused amounts blank. Apply, then Save Entry.'
+ ce('cm').showModal()
+ ce('cmSave').hidden=!!id
+ const rows=cmEntry?cmEntry.customers:(cmDraft||cmBook()[cmBranch])
+ if(rows?.length){rows.forEach(r=>cmRow(r,true));cmRead();ce('cmRows').rows[0].cells[2].firstChild.focus()}else cmRow()
+}
+function cmClose(){ce('cm').close()}
+function cmRow(r={},quiet=false){
+ const tr=ce('cmRows').insertRow()
+ tr.innerHTML='<td></td><td><input aria-label="Customer" maxlength="85" placeholder="Customer name"></td><td><input aria-label="Total" inputmode="decimal" placeholder="0.00"></td><td></td><td></td><td></td><td><select aria-label="Commission rate"><option value="">Select</option>'+[25,30,50].map(n=>'<option value="'+n+'">'+n+'%</option>').join('')+'</select></td><td></td><td><button aria-label="Remove customer">×</button></td>'
+ tr.cells[1].firstChild.value=r.name||''
+ tr.cells[2].firstChild.value=r.amount||''
+ tr.querySelector('select').value=r.rate||''
+ tr.querySelector('button').onclick=()=>{tr.remove();cmRead()}
+ tr.cells[2].firstChild.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();tr.nextElementSibling?.cells[2].firstChild.focus()}}
+ tr.oninput=()=>cmRead()
+ if(quiet)return
+ cmRead()
+ if(!r.name)tr.cells[1].firstChild.focus()
+}
+function cmRead(strict=false){
+ const rows=[],sum=[0,0,0,0,0,0,0,0]
+ let bad=0
+ Array.from(ce('cmRows').rows).forEach((tr,i)=>{
+ const c=tr.cells,name=c[1].firstChild.value.trim(),amount=c[2].firstChild.value.trim(),rate=+tr.querySelector('select').value
+ const valid=/^\d{1,10}(\.\d{1,2})?$/.test(amount)&&Number(amount)>0
+ const gross=valid?Math.round(+amount*100):0
+ const gst=Math.round(gross*18/100),tds=Math.round((gross-gst)*2/100),net=gross-tds-gst,commission=Math.round(net*rate/100)
+ const values=[i+1,name,gross,gst,tds,net,rate,commission]
+ c[0].textContent=i+1
+ for(const j of [2,3,4,5,7]){sum[j]+=values[j];if(j!==2)c[j].textContent=cmFmt(values[j])}
+ if(!amount)return
+ values[0]=rows.length+1
+ if(!name||!valid||!rate)bad ||= i+1
+ rows.push({name,amount,rate,values})
+ })
+ ce('cmTotal').textContent='₹'+cmFmt(sum[7])
+ ce('cmFoot').innerHTML='<tr>'+['','Total',...sum.slice(2).map((v,i)=>i===4?'':cmFmt(v)),''].map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+ if(strict&&(bad||!rows.length)){alert('Row '+(bad||1)+' — enter a customer, positive amount (up to 2 decimals) and rate.');return}
+ return {rows,sum}
+}
+function cmApply(){
+ const d=cmRead(true);if(!d)return
+ const customers=d.rows.map(({name,amount,rate})=>({name,amount,rate})),commission=d.sum[7]/100
+ if(cmEntry){
+ if(cmEntry.cleared&&!confirm('Update commission on this cleared entry?'))return
+ Object.assign(cmEntry,{commission,customers});saveTrBilling()
+ }else{
+ if(!cmSaveList())return
+ cmDraft=Array.from(ce('cmRows').rows,tr=>({name:tr.cells[1].firstChild.value.trim(),amount:tr.cells[2].firstChild.value.trim(),rate:+tr.querySelector('select').value}));ce('sgComm').value=commission.toFixed(2);ce('sgComm').readOnly=true
+ }
+ cmClose()
+}
+async function cmExport(ext){
+ const d=cmRead(true);if(!d)return
+ const name='BB-Commission-'+cmBranch+'-'+cmMonth+'.'+ext,title=ce('cmWho').textContent
+ try{
+ if(ext==='xlsx'){
+ const wb=new ExcelJS.Workbook(),w=wb.addWorksheet('Commission',{views:[{state:'frozen',ySplit:4}],pageSetup:{orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}})
+ w.columns=[8,38,18,17,17,18,12,21].map(width=>({width}))
+ function band(row,color){
+ row.height=26;row.eachCell({includeEmpty:true},c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:color}};c.alignment={vertical:'middle'}})
+ }
+ for(const v of ['BLUEIN BLACK    /    Commission statement',title,ce('cmRule').textContent]){
+ const row=w.addRow([v]);w.mergeCells(row.number,1,row.number,8);band(row,'FF132844')
+ }
+ band(w.addRow(cmHeads),'FF2257A6')
+ const f=(formula,v)=>({formula,result:v/100})
+ for(const {values:v} of d.rows){
+ const k=w.rowCount+1
+ w.addRow([v[0],v[1],v[2]/100,f('ROUND(C'+k+'*18%,2)',v[3]),f('ROUND((C'+k+'-D'+k+')*2%,2)',v[4]),f('ROUND(C'+k+'-D'+k+'-E'+k+',2)',v[5]),v[6]/100,f('ROUND(F'+k+'*G'+k+',2)',v[7])])
+ w.getRow(k).height=35;w.getCell('B'+k).alignment={wrapText:true,vertical:'middle'}
+ }
+ const end=w.rowCount
+ band(w.addRow(['','Total',...Array.from('CDEFGH',(l,i)=>l==='G'?'':f('SUM('+l+'5:'+l+end+')',d.sum[i+2]))]),'FF08765F')
+ for(let k=5;k<=end+1;k++)for(const l of 'CDEFGH')w.getCell(l+k).numFmt=l==='G'?'0%':'#,##0.00'
+ bbFile(new File([await wb.xlsx.writeBuffer()],name));return
+ }
+ const file=cmReport(d,title,ext)
+ bbFile(new File([file],name,{type:file.type}))
+ }catch(e){alert('Export failed. '+e.message)}
+}
+function cmReport(d,title,ext){
+
+ const c=document.createElement('canvas');c.width=1488;c.height=2105;const g=c.getContext('2d');g.scale(2.5,2.5)
+ const parts=[],offset=[0],pages=[];let n=0,y=0
+ function push(v){if(typeof v==='string')v=new TextEncoder().encode(v);parts.push(v);n+=v.length}
+ function obj(i,s){offset[i]=n;push(i+' 0 obj\n'+s+'\nendobj\n')}
+ push('%PDF-1.4\n')
+ function rect(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
+ function txt(v,x,y,w,size=10,color='#142b46',bold=false,right=false){g.fillStyle=color;g.font=(bold?'bold ':'')+size+'px Arial,sans-serif';g.textAlign=right?'right':'left';g.fillText(v,x,y,w)}
+ const xs=[32,96,167,263,433,497,562],width=[59,66,90,102,62,58,60],navy='#102540'
+ function finish(){
+ txt('BB OPS    /    All amounts in INR',26,819,335,9);txt('Page '+(pages.length+1),568,819,110,9,navy,true,true)
+ const jpeg=Uint8Array.from(atob(c.toDataURL('image/jpeg',.94).split(',')[1]),v=>v.charCodeAt(0))
+ const i=3+pages.length*3;pages.push(i+' 0 R')
+ obj(i,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /I '+(i+2)+' 0 R >> >> /Contents '+(i+1)+' 0 R >>')
+ const draw='q 595 0 0 842 0 0 cm /I Do Q\n'
+ obj(i+1,'<< /Length '+draw.length+' >>\nstream\n'+draw+'endstream')
+ offset[i+2]=n;push((i+2)+' 0 obj\n<< /Type /XObject /Subtype /Image /ColorSpace /DeviceRGB /BitsPerComponent 8 /Width '+c.width+' /Height '+c.height+' /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n');push(jpeg);push('\nendstream\nendobj\n')
+ }
+
+ const png=ext==='png',height=png?205+26*d.rows.length:842
+ if(height>12000)throw Error('Use PDF for a report this long.')
+ c.height=Math.ceil(height*2.5);g.scale(2.5,2.5)
+ function line(v,y,bg,fg,bold){
+ rect(18,y,559,26,bg)
+ v.forEach((x,i)=>txt(x,[23,49,252,318,379,448,492,571][i],y+16,[20,130,66,60,55,63,38,73][i],9,fg,bold,i>1))
+ }
+ function top(){
+ rect(0,0,596,height,'white');rect(0,0,596,86,navy)
+ txt('BLUEIN BLACK     /     COMMISSION STATEMENT',23,32,540,16,'white',true)
+ txt(title,23,59,540,11,'#bcd9ff')
+ txt(ce('cmRule').textContent,23,105,540,10)
+ line(cmHeads,116,'#2257A6','white',true);y=142
+ }
+ top()
+ d.rows.forEach(({values:v},i)=>{
+ if(!png&&y+52>800){finish();top()}
+ line(v.map((x,j)=>j<2?x:j===6?x+'%':cmFmt(x)),y,i%2?'#eef4fb':'#fafbfc',navy,false);y+=26
+ })
+ line(['','Total',...d.sum.slice(2).map((x,i)=>i===4?'':cmFmt(x))],y,'#08765F','white',true)
+ if(png)return new Blob([Uint8Array.from(atob(c.toDataURL().split(',')[1]),v=>v.charCodeAt(0))],{type:'image/png'})
+ finish();obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.join(' ')+'] >>')
+ const startxref=n
+ push('xref\n0 '+offset.length+'\n0000000000 65535 f \n'+offset.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Root 1 0 R /Size '+offset.length+' >>\nstartxref\n'+startxref+'\n%%EOF\n')
+ return new Blob(parts,{type:'application/pdf'})
+}
+
+</script>
+</body></html>

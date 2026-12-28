@@ -448,10 +448,14 @@
               <div class="stat-card"><div class="label">Total Commission</div><div class="value" id="sgTotComm" style="color:var(--success)">₹0</div></div>
               <div class="stat-card"><div class="label">Total Monthly Invoice</div><div class="value" id="sgTotInv" style="color:var(--accent)">₹0</div></div>
               <div class="stat-card"><div class="label">Total Delivery / Trans. Support</div><div class="value" id="sgTotSup" style="color:var(--warn)">₹0</div></div>
-              <div class="stat-card"><div class="label">Entries</div><div class="value" id="sgCount">0</div></div>
+              <div class="stat-card"><div class="label">Final Income · All months</div><div class="value" id="sgNetTotal"></div><small>Entries · <span id="sgCount">0</span></small></div>
             </div>
 
-            <div class="card">
+            <div class="card" id="sgCombined">
+<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px"><strong style="font-size:18px;margin-right:auto">Branch summary · Speed &amp; Safe</strong><label>Month <input type="month" style="width:180px" id="sgReportMonth" oninput="sgSummary()"></label><button class="btn-ghost btn-sm" onclick="document.getElementById('sgReportMonth').value='';sgSummary()">All months</button></div>
+<div class="table-wrap"><table style="min-width:775px;text-align:right"><thead><tr><th style="text-align:left">Branch</th><th>Commission</th><th>− Monthly Invoice</th><th>+ Transportation</th><th>Final Income</th></tr></thead><tbody id="sgCombinedBody"></tbody></table></div>
+<small id="sgScope" style="color:var(--muted)"></small></div>
+<div class="card">
               <h3 id="sgFormHeading">+ Add Entry — Speed &amp; Safe Pathanamthitta (F119)</h3>
               <div class="grid-4">
                 <div><label class="field-lbl">Month</label><input type="month" id="sgMonth" /></div>
@@ -460,6 +464,8 @@
                 <div><label class="field-lbl">Transportation / Delivery Support (₹)</label><input type="number" id="sgSup" placeholder="0" /></div>
               </div>
               <div class="form-row">
+                <div style="display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;background:#102a2c;border:1px solid #215451;padding:12px 16px;border-radius:10px;flex:1 1 100%;width:100%"><strong>Final Income</strong><small style="color:#b2cdd4">Commission − Monthly Invoice + Transportation Allowance</small><output id="sgFinal" style="margin-left:auto;font-size:22px;font-weight:750" aria-live="polite"></output></div>
+              </div><div class="form-row">
                 <input type="text" id="sgNote" placeholder="Notes / Remarks (Optional)" />
                 <button class="btn" style="white-space:nowrap;" onclick="addSgssEntry()">Save Entry</button>
               </div>
@@ -475,7 +481,7 @@
                       <th>Commission (₹)</th>
                       <th>Monthly Invoice (₹)</th>
                       <th>Trans. / Delivery Support (₹)</th>
-                      <th>Note</th>
+                      <th>Final Income (₹)</th><th>Note</th>
                       <th>Status</th>
                       <th>Actions</th>
                     </tr>
@@ -1456,7 +1462,37 @@ async function salaryPDF(id,share){
       renderTrBilling();
     }
 
-    function addSgssEntry() {
+    function sgSummary(){
+ const month=document.getElementById('sgReportMonth').value
+ const entries=trBilling.filter(x=>x.provider==='SGSS'&&['F119','F738'].includes(x.branch)&&(!month||month===x.month))
+ document.getElementById('sgCombinedBody').innerHTML=[['F119','Pathanamthitta · F119'],['F738','Anappara · F738'],['','Combined total']].map(([br,label])=>{
+ const list=entries.filter(x=>!br||x.branch===br)
+ const sums=['commission','invoice','support'].map(k=>list.reduce((n,x)=>n+Math.round((Number(x[k])||0)*100),0))
+ sums.push(list.reduce((n,x)=>n+sgNet(x),0))
+ return '<tr style="'+(br?'':'background:#183456;font-weight:700')+'"><td style="text-align:left">'+label+'</td>'+sums.map((n,i)=>'<td style="text-align:right;white-space:nowrap;'+(i===3?'font-weight:750;color:'+(n<0?'#ff8585':'#52e4af'):'')+'">'+sgMoney(n)+'</td>').join('')+'</tr>'
+ }).join('')
+ document.getElementById('sgScope').textContent=(month?new Date(month+'-01T12:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'}):'All months')+' · '+entries.length+' saved entries · Includes pending and cleared'
+}
+document.getElementById('sgReportMonth').value=document.getElementById('sgMonth').value
+document.getElementById('sgMonth').addEventListener('change',sgFollowMonth)
+function sgFollowMonth(){document.getElementById('sgReportMonth').value=document.getElementById('sgMonth').value;sgSummary()}
+function sgNet(row){
+ const paisa=v=>Math.round((Number(v)||0)*100)
+ return paisa(row.commission)-paisa(row.invoice)+paisa(row.support)
+}
+function sgMoney(p){return (p<0?'−':'')+'₹'+(Math.abs(p)/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function sgPaint(id,p){
+ const el=document.getElementById(id)
+ el.textContent=sgMoney(p)
+ el.style.color=p<0?'#ff8585':'#43dca5'
+}
+function sgPreview(){
+ const v=id=>document.getElementById(id).value
+ sgPaint('sgFinal',sgNet({commission:v('sgComm'),invoice:v('sgInv'),support:v('sgSup')}))
+}
+for(const id of ['sgComm','sgInv','sgSup'])document.getElementById(id).addEventListener('input',sgPreview)
+sgPreview()
+function addSgssEntry() {if(['sgComm','sgInv','sgSup'].some(id=>{const f=document.getElementById(id);return f.validity.badInput||Math.abs(Number(f.value)*100-Math.round(Number(f.value)*100))>0.00001}))return alert('Enter valid rupee amounts with up to two decimal places.')
       const month = document.getElementById("sgMonth").value || thisMonth;
       const commission = Number(document.getElementById("sgComm").value) || 0;
       const invoice = Number(document.getElementById("sgInv").value) || 0;
@@ -1475,7 +1511,7 @@ async function salaryPDF(id,share){
       document.getElementById("sgSup").value = "";
       document.getElementById("sgNote").value = "";
       saveTrBilling();
-      showToast("TR Billing entry saved!");
+      sgFollowMonth();showToast("TR Billing entry saved!");
     }
 
     function addMarutiEntry() {
@@ -1514,18 +1550,18 @@ async function salaryPDF(id,share){
       document.getElementById("sgTotComm").textContent = "₹" + sgList.reduce((a, x) => a + x.commission, 0).toLocaleString("en-IN");
       document.getElementById("sgTotInv").textContent = "₹" + sgList.reduce((a, x) => a + x.invoice, 0).toLocaleString("en-IN");
       document.getElementById("sgTotSup").textContent = "₹" + sgList.reduce((a, x) => a + x.support, 0).toLocaleString("en-IN");
-      document.getElementById("sgCount").textContent = sgList.length;
+      document.getElementById("sgCount").textContent = sgList.length;sgSummary();sgPaint('sgNetTotal',sgList.reduce((p,r)=>p+sgNet(r),0));sgPreview();
 
       const sgTb = document.getElementById("sgssTable");
       sgTb.innerHTML = !sgList.length
-        ? `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No entries for ${currentSgssBranch} yet.</td></tr>`
+        ? `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px;">No entries for ${currentSgssBranch} yet.</td></tr>`
         : sgList.map(x => `
           <tr>
             <td><strong>${esc(x.month)}</strong></td>
             <td><span class="badge b-blue">${esc(x.branchLabel)}</span></td>
             <td style="color:var(--success);font-weight:600;">₹${x.commission.toLocaleString("en-IN")}${x.customers?.length?` <button class="btn-ghost btn-sm" onclick="cmOpenSheet(${Number(x.id)})">Sheet</button>`:""}</td>
             <td style="color:var(--accent);font-weight:600;">₹${x.invoice.toLocaleString("en-IN")}</td>
-            <td style="color:var(--warn);font-weight:600;">₹${x.support.toLocaleString("en-IN")}</td>
+            <td style="color:var(--warn);font-weight:600;">₹${x.support.toLocaleString("en-IN")}</td><td style="font-weight:700;color:${sgNet(x)<0?'#ff8585':'#43dca5'}">${sgMoney(sgNet(x))}</td>
             <td>${esc(x.note || "-")}</td>
             <td><span class="badge ${x.cleared ? 'b-green' : 'b-warn'}">${x.cleared ? 'CLEARED' : 'PENDING'}</span></td>
             <td>
@@ -1964,7 +2000,7 @@ function cmSaveList(){
 function cmReset(){
  if(cmDraft){ce('sgComm').value='';ce('sgComm').readOnly=false;cmDraft=null}
 }
-ce('sgMonth').addEventListener('change',cmReset)
+ce('sgMonth').addEventListener('change',cmReset);ce('sgMonth').addEventListener('change',sgPreview)
 function cmOpenSheet(id){
  cmEntry=id?trBilling.find(x=>x.id===id):null
  cmMonth=cmEntry?.month||ce('sgMonth').value
@@ -2043,7 +2079,7 @@ function cmApply(){
  }else{
  if(!cmSaveList())return
  ce('sgMonth').value=cmMonth
- cmDraft=Array.from(ce('cmRows').rows,tr=>({name:tr.cells[1].firstChild.value.trim(),amount:tr.cells[2].firstChild.value.trim(),rate:+tr.querySelector('select').value}));ce('sgComm').value=commission.toFixed(2);ce('sgComm').readOnly=true
+ cmDraft=Array.from(ce('cmRows').rows,tr=>({name:tr.cells[1].firstChild.value.trim(),amount:tr.cells[2].firstChild.value.trim(),rate:+tr.querySelector('select').value}));ce('sgComm').value=commission.toFixed(2);ce('sgComm').readOnly=true;sgPreview();sgFollowMonth()
  }
  cmClose()
 }

@@ -1462,7 +1462,37 @@ async function salaryPDF(id,share){
       renderTrBilling();
     }
 
-    function sgSummary(){
+    function sgEditMonth(index){
+ const entry=trBilling[index]
+ if(!entry||entry.provider!=='SGSS'||entry.branch!==currentSgssBranch)return
+ const before=JSON.stringify(trBilling)
+ const d=document.createElement('dialog')
+ d.style.cssText='margin:auto;width:min(420px,94vw);padding:24px;background:#131e32;color:white;border:1px solid #415575;border-radius:16px'
+ d.innerHTML='<form><h2>Edit month</h2><p style="margin:14px 0;color:#afcffc"></p><label>New month<input type="month" required style="margin:8px 0 16px"></label><small style="display:block;margin-bottom:20px">Only the month of this entry will change.</small><div style="display:flex;justify-content:flex-end;gap:10px"><button type="button" class="btn-ghost">Cancel</button><button class="btn" type="submit">Save changes</button></div></form>'
+ d.querySelector('p').textContent=entry.branchLabel+' · '+entry.month+' · '+sgMoney(sgNet(entry))
+ const input=d.querySelector('input')
+ input.value=entry.month
+ d.querySelector('button').onclick=()=>d.close()
+ d.onclose=()=>d.remove()
+ d.querySelector('form').onsubmit=ev=>{
+ ev.preventDefault()
+ const month=input.value
+ if(!/^\d{4}-(0[1-9]|1[012])$/.test(month))return alert('Select a valid month.')
+ if(month===entry.month)return d.close()
+ if(JSON.stringify(trBilling)!==before||JSON.stringify(JSON.parse(localStorage.getItem(KEYS.trBilling)||'[]'))!==before)return alert('Entries changed. Reload before editing.')
+ if(trBilling.some(x=>x.provider==='SGSS'&&x.branch===entry.branch&&x.month===month)&&!confirm('This branch already has an entry for '+month+'. Keep both entries and include both in the total?'))return
+ const next=trBilling.slice()
+ next[index]={...entry,month}
+ try{localStorage.setItem(KEYS.trBilling,JSON.stringify(next))}catch{return alert('Could not save. No changes made.')}
+ trBilling=next
+ document.getElementById('sgReportMonth').value=month
+ renderTrBilling()
+ d.close()
+ showToast('Month updated · '+month)
+ }
+ document.body.append(d);d.showModal()
+}
+function sgSummary(){
  const month=document.getElementById('sgReportMonth').value
  const entries=trBilling.filter(x=>x.provider==='SGSS'&&['F119','F738'].includes(x.branch)&&(!month||month===x.month))
  document.getElementById('sgCombinedBody').innerHTML=[['F119','Pathanamthitta · F119'],['F738','Anappara · F738'],['','Combined total']].map(([br,label])=>{
@@ -1566,7 +1596,7 @@ function addSgssEntry() {if(['sgComm','sgInv','sgSup'].some(id=>{const f=documen
             <td><span class="badge ${x.cleared ? 'b-green' : 'b-warn'}">${x.cleared ? 'CLEARED' : 'PENDING'}</span></td>
             <td>
               <div class="item-actions">
-                <button class="btn-ghost btn-sm btn-success" onclick="toggleTrClear(${x.id})">${x.cleared ? 'Undo' : 'Clear'}</button>
+                <button class="btn-ghost btn-sm" onclick="sgEditMonth(${trBilling.indexOf(x)})">Edit</button> <button class="btn-ghost btn-sm btn-success" onclick="toggleTrClear(${x.id})">${x.cleared ? 'Undo' : 'Clear'}</button>
                 <button class="btn-ghost btn-sm btn-danger" onclick="deleteTrEntry(${x.id})">Del</button>
               </div>
             </td>

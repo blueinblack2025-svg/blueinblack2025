@@ -2012,8 +2012,13 @@ function cmRead(strict=false){
  const rows=[],sum=[0,0,0,0,0,0,0,0]
  let bad=0
  Array.from(ce('cmRows').rows).forEach((tr,i)=>{
- const c=tr.cells,name=c[1].firstChild.value.trim(),amount=c[2].firstChild.value.trim(),rate=+tr.querySelector('select').value
- const valid=/^\d{1,10}(\.\d{1,2})?$/.test(amount)&&Number(amount)>0
+ const c=tr.cells,name=c[1].firstChild.value.trim(),field=c[2].firstChild,raw=field.value.trim(),rate=+tr.querySelector('select').value
+ const numeric=raw.replace(/^₹\s*/,'')
+ const amount=numeric.replace(/,/g,'')
+ const valid=/^(?:\d+|\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3})(?:\.\d{1,2})?$/.test(numeric)&&amount.split('.')[0].length<=10&&Number(amount)>0
+ field.style.outline=raw&&!valid?'2px solid #fa7373':''
+ field.title=raw&&!valid?'Use 1890 or 1,890.00':''
+ if(raw&&!valid){bad ||= i+1;c[0].textContent=i+1;for(const j of [3,4,5,7])c[j].textContent=j===3?'Invalid':'—';return}
  const gross=valid?Math.round(+amount*100):0
  const gst=Math.round(gross*18/100),tds=Math.round((gross-gst)*2/100),net=gross-tds-gst,commission=Math.round(net*rate/100)
  const values=[i+1,name,gross,gst,tds,net,rate,commission]

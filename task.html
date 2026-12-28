@@ -439,24 +439,24 @@
 
           <!-- SPEED & SAFE PANEL -->
           <div id="trPanelSGSS">
-            <div class="sub-tabs" style="margin-bottom:16px;">
+            <div class="card" id="sgCombined">
+<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px"><strong style="font-size:18px;margin-right:auto">Pathanamthitta + Anappara</strong><label>Month <input type="month" style="width:180px" id="sgReportMonth" oninput="renderTrBilling()"></label><button class="btn-ghost btn-sm" onclick="document.getElementById('sgReportMonth').value='';renderTrBilling()">All months</button></div>
+<div class="stats">
+              <div class="stat-card"><div class="label">Total Commission</div><div class="value" id="sgTotComm" style="color:var(--success)">₹0</div></div>
+              <div class="stat-card"><div class="label">Total Monthly Invoice</div><div class="value" id="sgTotInv" style="color:var(--accent)">₹0</div></div>
+              <div class="stat-card"><div class="label">Total Transportation</div><div class="value" id="sgTotSup" style="color:var(--warn)">₹0</div></div>
+              <div class="stat-card"><div class="label">Final Income</div><div class="value" id="sgNetTotal"></div><small>Entries · <span id="sgCount">0</span></small></div>
+            </div>
+
+            <div class="table-wrap"><table style="min-width:775px;text-align:right"><thead><tr><th style="text-align:left">Branch</th><th>Commission</th><th>− Monthly Invoice</th><th>+ Transportation</th><th>Final Income</th></tr></thead><tbody id="sgCombinedBody"></tbody></table></div>
+<small id="sgScope" style="color:var(--muted)"></small></div>
+<div class="card">
+              <h3 id="sgFormHeading">+ Add Entry — Speed &amp; Safe Pathanamthitta (F119)</h3><div id="sgUnified" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><strong>Entry branch</strong><div class="sub-tabs" style="margin-bottom:16px;">
               <button class="branch-tab active" id="trBrF119" onclick="switchSgssBranch('F119', this)">Pathanamthitta (F119)</button>
               <button class="branch-tab" id="trBrF738" onclick="switchSgssBranch('F738', this)">Anappara (F738)</button>
             </div>
 
-            <div class="stats">
-              <div class="stat-card"><div class="label">Total Commission</div><div class="value" id="sgTotComm" style="color:var(--success)">₹0</div></div>
-              <div class="stat-card"><div class="label">Total Monthly Invoice</div><div class="value" id="sgTotInv" style="color:var(--accent)">₹0</div></div>
-              <div class="stat-card"><div class="label">Total Delivery / Trans. Support</div><div class="value" id="sgTotSup" style="color:var(--warn)">₹0</div></div>
-              <div class="stat-card"><div class="label">Final Income · All months</div><div class="value" id="sgNetTotal"></div><small>Entries · <span id="sgCount">0</span></small></div>
             </div>
-
-            <div class="card" id="sgCombined">
-<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px"><strong style="font-size:18px;margin-right:auto">Branch summary · Speed &amp; Safe</strong><label>Month <input type="month" style="width:180px" id="sgReportMonth" oninput="sgSummary()"></label><button class="btn-ghost btn-sm" onclick="document.getElementById('sgReportMonth').value='';sgSummary()">All months</button></div>
-<div class="table-wrap"><table style="min-width:775px;text-align:right"><thead><tr><th style="text-align:left">Branch</th><th>Commission</th><th>− Monthly Invoice</th><th>+ Transportation</th><th>Final Income</th></tr></thead><tbody id="sgCombinedBody"></tbody></table></div>
-<small id="sgScope" style="color:var(--muted)"></small></div>
-<div class="card">
-              <h3 id="sgFormHeading">+ Add Entry — Speed &amp; Safe Pathanamthitta (F119)</h3>
               <div class="grid-4">
                 <div><label class="field-lbl">Month</label><input type="month" id="sgMonth" /></div>
                 <div><label class="field-lbl">Commission (₹) <button type="button" id="cmOpen" onclick="cmOpenSheet()">Open sheet ↗</button></label><input type="number" id="sgComm" placeholder="0" /></div>
@@ -1464,7 +1464,7 @@ async function salaryPDF(id,share){
 
     function sgEditMonth(index){
  const entry=trBilling[index]
- if(!entry||entry.provider!=='SGSS'||entry.branch!==currentSgssBranch)return
+ if(!entry||entry.provider!=='SGSS'||!['F119','F738'].includes(entry.branch))return
  const before=JSON.stringify(trBilling)
  const d=document.createElement('dialog')
  d.style.cssText='margin:auto;width:min(420px,94vw);padding:24px;background:#131e32;color:white;border:1px solid #415575;border-radius:16px'
@@ -1503,9 +1503,9 @@ function sgSummary(){
  }).join('')
  document.getElementById('sgScope').textContent=(month?new Date(month+'-01T12:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'}):'All months')+' · '+entries.length+' saved entries · Includes pending and cleared'
 }
-document.getElementById('sgReportMonth').value=document.getElementById('sgMonth').value
+document.getElementById('sgReportMonth').value=''
 document.getElementById('sgMonth').addEventListener('change',sgFollowMonth)
-function sgFollowMonth(){document.getElementById('sgReportMonth').value=document.getElementById('sgMonth').value;sgSummary()}
+function sgFollowMonth(){document.getElementById('sgReportMonth').value=document.getElementById('sgMonth').value;renderTrBilling()}
 function sgNet(row){
  const paisa=v=>Math.round((Number(v)||0)*100)
  return paisa(row.commission)-paisa(row.invoice)+paisa(row.support)
@@ -1576,15 +1576,14 @@ function addSgssEntry() {if(['sgComm','sgInv','sgSup'].some(id=>{const f=documen
     }
 
     function renderTrBilling() {
-      const sgList = trBilling.filter(x => x.provider === "SGSS" && x.branch === currentSgssBranch);
-      document.getElementById("sgTotComm").textContent = "₹" + sgList.reduce((a, x) => a + x.commission, 0).toLocaleString("en-IN");
-      document.getElementById("sgTotInv").textContent = "₹" + sgList.reduce((a, x) => a + x.invoice, 0).toLocaleString("en-IN");
-      document.getElementById("sgTotSup").textContent = "₹" + sgList.reduce((a, x) => a + x.support, 0).toLocaleString("en-IN");
-      document.getElementById("sgCount").textContent = sgList.length;sgSummary();sgPaint('sgNetTotal',sgList.reduce((p,r)=>p+sgNet(r),0));sgPreview();
+      const period=document.getElementById('sgReportMonth').value
+ const sgList=trBilling.filter(x=>x.provider==='SGSS'&&['F119','F738'].includes(x.branch)&&(!period||period===x.month)).sort((a,b)=>b.month.localeCompare(a.month)||a.branch.localeCompare(b.branch))
+ for(const [id,key] of [['sgTotComm','commission'],['sgTotInv','invoice'],['sgTotSup','support']])document.getElementById(id).textContent=sgMoney(sgList.reduce((sum,x)=>sum+Math.round((Number(x[key])||0)*100),0))
+ document.getElementById("sgCount").textContent = sgList.length;sgSummary();sgPaint('sgNetTotal',sgList.reduce((p,r)=>p+sgNet(r),0));sgPreview();
 
       const sgTb = document.getElementById("sgssTable");
       sgTb.innerHTML = !sgList.length
-        ? `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px;">No entries for ${currentSgssBranch} yet.</td></tr>`
+        ? `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px;">No entries for this period.</td></tr>`
         : sgList.map(x => `
           <tr>
             <td><strong>${esc(x.month)}</strong></td>

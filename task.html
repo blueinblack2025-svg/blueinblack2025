@@ -310,7 +310,7 @@
 #obForm label{display:grid;gap:6px;font-size:14px}#obForm summary{cursor:pointer;color:#abceff;font-weight:bold}
 @media(max-width:800px){.obGrid{grid-template-columns:1fr}#obBar{gap:6px;font-size:13px}#obBar button{padding:8px}}
 </style>
-<details class="card" id="bbCloud"><summary style="cursor:pointer">Live sync · <span id="cStatus">Off</span></summary><p>Encrypted · 50 versions + 30 daily copies · Open one tab. Checks for updates every 15 seconds. Connect each session. Download JSON before switching devices.</p><input id="cKey" type="password" placeholder="Recovery key" autocomplete="off"><button class="btn" id="cOn">Connect</button> <button class="btn-ghost" id="cOff">Disconnect</button><div hidden id="cHistory"><select id="cList"></select><button class="btn" id="cGet">Download JSON</button> <button class="btn-ghost" id="cPull">Use latest cloud</button> <button class="btn-ghost" id="cReplace">Publish local copy</button></div></details><div id="obBar"><button class="btn-ghost" onclick="obBack()">← Back</button><button class="btn-ghost" onclick="obGo('owner')">Dashboard</button><a href="/#bb-ops">Main Operations ↗</a></div>
+<details class="card" id="bbCloud"><summary style="cursor:pointer">Live sync · <span id="cStatus">Off</span></summary><p>Encrypted · 50 versions + 30 daily copies · Open one tab. Checks for updates every 15 seconds. Auto-connect after unlock on trusted browsers. Download JSON before switching devices.</p><input id="cKey" type="password" placeholder="Recovery key" autocomplete="off"><label style="display:flex;align-items:center;gap:9px;margin:12px 0"><input type="checkbox" id="rememberBB" style="width:18px;height:18px">Remember this browser · Private devices only</label><button class="btn" id="cOn">Connect</button> <button class="btn-ghost" id="cOff">Disconnect &amp; forget</button> <small id="trustBB" role="status"></small><div hidden id="cHistory"><select id="cList"></select><button class="btn" id="cGet">Download JSON</button> <button class="btn-ghost" id="cPull">Use latest cloud</button> <button class="btn-ghost" id="cReplace">Publish local copy</button></div></details><div id="obBar"><button class="btn-ghost" onclick="obBack()">← Back</button><button class="btn-ghost" onclick="obGo('owner')">Dashboard</button><a href="/#bb-ops">Main Operations ↗</a></div>
 <div id="sec-owner" class="section active">
 <div id="obTop"><h2>Owner Dashboard</h2><input type="month" aria-label="Report month" id="obMonth" onchange="obRender()"></div>
 <div id="obView"></div>
@@ -847,7 +847,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       document.getElementById("passInput").value = "";
     }
 
-    function showApp() {
+    function showApp() { setTimeout(()=>window.bbAutoStart?.(),0);
  const n=history.state?.obTab
  const target=Array.from(document.querySelectorAll('.nav-btn')).find(el=>el.getAttribute('onclick').includes("'"+n+"'"))
  if(target)switchTab(n,target,true)
@@ -2336,6 +2336,33 @@ function apply(s){
 }
 function pause(message){active=false;msg(message)}
 function file(s,id){bbFile(new File([s],'BB-OPS-'+id+'.json',{type:'application/json'}))}
+function vault(op='get',value){
+ return new Promise((resolve,reject)=>{
+ const r=indexedDB.open('BB-OPS-private-sync',1)
+ r.onupgradeneeded=()=>r.result.createObjectStore('session')
+ r.onerror=()=>reject(r.error)
+ r.onsuccess=()=>{
+ const db=r.result
+ try{
+ const tx=db.transaction('session',op==='get'?'readonly':'readwrite')
+ const store=tx.objectStore('session')
+ const req=op==='put'?store.put(value,'current'):store[op]('current')
+ tx.oncomplete=()=>resolve(req.result)
+ tx.onabort=()=>reject(tx.error)
+ }catch(e){reject(e)}finally{db.close()}
+ }
+ })
+}
+const deviceAAD=bytes('BB-OPS device auth v1')
+function trusted(on){
+ el('rememberBB').checked=on
+ el('trustBB').textContent=on?'Auto-connect enabled':''
+}
+window.bbAutoStart=()=>{
+ if(el('app').style.display==='block'&&!active&&!external)run('auto')
+}
+setTimeout(window.bbAutoStart,0)
+window.addEventListener('online',()=>{if(el('rememberBB').checked&&!active&&el('cStatus').textContent.includes('fetch'))window.bbAutoStart()})
 async function run(mode){
  if(busy||external)return
  if(mode==='tick'&&!active)return
@@ -2343,13 +2370,27 @@ async function run(mode){
  const valid=()=>g===generation&&!external
  busy=true
  try{
+ const automatic=mode==='auto'
+ let saveDevice=false
+ if(automatic)mode='connect'
  if(mode==='connect'){
  active=false;el('cHistory').hidden=true
- const secret=el('cKey').value.trim()
+ const secret=automatic?'':el('cKey').value.trim()
+ if(!secret){
+ const saved=await vault()
+ if(!valid())return
+ if(!saved){if(automatic)return;throw Error('Enter your recovery key')}
+ trusted(true)
+ const opened=await crypto.subtle.decrypt({name:'AES-GCM',iv:saved.iv,additionalData:deviceAAD},saved.key,saved.auth)
+ if(!valid())return
+ token=new TextDecoder().decode(opened);key=saved.key
+ }else{
+ saveDevice=el('rememberBB').checked
  if(!/^[a-f0-9]{64}$/.test(secret))throw Error('Enter your recovery key')
  token=await hex('ops-auth:'+secret)
  key=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',bytes('ops-data:'+secret)),'AES-GCM',false,['encrypt','decrypt'])
  el('cKey').value=''
+ }
  msg('Connecting…')
  }
  if(!key||!valid())return
@@ -2372,7 +2413,7 @@ async function run(mode){
  if(s!==snapshot())return pause('Local changes during sync · Reconnect')
  if(remote===s){last=s;base=top}
  else if(!top){
- if(empty(s)||mode!=='connect'||!confirm('Start a new encrypted cloud database from this device?'))return pause('Empty cloud · Connect from your primary computer first')
+ if(automatic||empty(s)||mode!=='connect'||!confirm('Start a new encrypted cloud database from this device?'))return pause('Empty cloud · Connect from your primary computer first')
  base=0;last=''
  }else{
  const checkpoint=JSON.parse(localStorage.getItem(mark)||'{}')
@@ -2405,12 +2446,28 @@ async function run(mode){
  const hash=await hex(last)
  if(!valid())return
  localStorage.setItem(mark,JSON.stringify({id:base,hash}))
+ if(saveDevice){
+ try{
+ const iv=crypto.getRandomValues(new Uint8Array(12))
+ const auth=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:deviceAAD},key,bytes(token))
+ if(!valid())return
+ await vault('put',{iv,auth,key})
+ if(!valid())return
+ trusted(true)
+ }catch{trusted(false);el('trustBB').textContent='Browser storage unavailable. Connect manually next time.'}
+ }
  active=true
  msg(snapshot()===last?'Synced #'+base+' · '+new Date().toLocaleTimeString('en-IN'):'Saving…')
  }catch(e){if(valid())pause('Paused · '+e.message+' · Reconnect')}finally{busy=false}
 }
 el('cOn').onclick=()=>run('connect')
-el('cOff').onclick=stop
+async function forgetBB(){
+ stop();trusted(false)
+ try{await vault('delete');msg('Off · Browser forgotten')}
+ catch{msg('Could not remove saved access · Retry Disconnect & forget')}
+}
+el('cOff').onclick=forgetBB
+el('rememberBB').onchange=()=>{if(!el('rememberBB').checked)forgetBB();else el('trustBB').textContent='Enter recovery key and press Connect to save.'}
 el('cGet').onclick=()=>run('download')
 el('cPull').onclick=()=>run('pull')
 el('cReplace').onclick=()=>run('push')

@@ -563,8 +563,10 @@
           <div class="page-title">Reminders</div>
 <div style="padding:18px;background:#151f32;border:1px solid #294165;border-radius:14px;margin-bottom:18px">
 <strong>WhatsApp · Owner 8891888040</strong>
-<p>Enter your reminder key once per session. Meta charges may apply.</p>
-<input id="opsKey" type="password" autocomplete="off" placeholder="Reminder key" style="max-width:300px">
+<details><summary>Device setup · one-time approval</summary>
+<p>Copy this browser ID to Cloudflare → bb-ops-reminders → DEVICE_ID. Only approve your own browser. Meta charges may apply.</p>
+<input readonly onclick="this.select()" id="opsDevice">
+<button class="btn-ghost" onclick="if(confirm('Disconnect this browser? Scheduled messages will continue.')){localStorage.removeItem('bbWAdevice2');localStorage.removeItem('bbWAauto2');location.reload()}">Forget device</button></details>
 <button class="btn-ghost" onclick="bbWA('list')">Connect / Refresh</button>
 <p id="opsStatus" role="status">Disconnected</p>
 <div id="opsQueue" style="max-height:190px;overflow:auto"></div>
@@ -797,7 +799,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
 
     function lockApp() {
- bbKeyWA='';document.getElementById('opsKey').value='';document.getElementById('opsQueue').replaceChildren();document.getElementById('opsSend').checked=false;document.getElementById('opsStatus').textContent='Disconnected'
+ bbKeyWA='';document.getElementById('opsDevice').value='';waEpoch++;document.getElementById('opsQueue').replaceChildren();document.getElementById('opsSend').checked=false;document.getElementById('opsStatus').textContent='Disconnected'
       sessionStorage.removeItem(SESSION_KEY);
       document.getElementById("app").style.display = "none";
       document.getElementById("lockScreen").style.display = "flex";
@@ -805,6 +807,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
 
     function showApp() {
+ setTimeout(waStart,0)
       document.getElementById("lockScreen").style.display = "none";
       document.getElementById("app").style.display = "block";
       renderAll();
@@ -1618,16 +1621,31 @@ async function salaryPDF(id,share){
     }
 
     // ==================== 5. REMINDERS ====================
-    let bbKeyWA=''
+    let bbKeyWA='',waEpoch=0
+async function waStart(){
+ const epoch=waEpoch
+ if(document.getElementById('lockScreen').style.display!=='none')return
+ const hex=bytes=>Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('')
+ let key=localStorage.getItem('bbWAdevice2')
+ if(!key){key=hex(crypto.getRandomValues(new Uint8Array(32)));localStorage.setItem('bbWAdevice2',key)}
+ const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key))
+ if(epoch!==waEpoch)return
+ document.getElementById('opsDevice').value=hex(new Uint8Array(hash))
+ const auto=document.getElementById('opsSend')
+ auto.checked=localStorage.getItem('bbWAauto2')==='1'
+ auto.onchange=()=>localStorage.setItem('bbWAauto2',auto.checked?'1':'0')
+ bbWA('list',{silent:true})
+}
 async function bbWA(action,r={}){
  const el=id=>document.getElementById(id)
  try{
- const key=el('opsKey').value.trim()||bbKeyWA
- el('opsKey').value=''
- if(!key)throw Error('Enter the reminder key and press Connect.')
+ const epoch=waEpoch
+ const key=localStorage.getItem('bbWAdevice2')
+ if(!key||el('lockScreen').style.display!=='none')return false
  const due=Date.parse(r.date+'T'+r.time+'+05:30')
  const res=await fetch('https://bb-ops-reminders.blueinblack2025.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({action,id:r.id,title:r.title,due})})
  const data=await res.json()
+ if(epoch!==waEpoch)return false
  if(!res.ok)throw Error(data.error||'Connection failed')
  bbKeyWA=key
  if(action==='list'){
@@ -1650,7 +1668,7 @@ async function bbWA(action,r={}){
  await bbWA('list')
  }
  return true
- }catch(err){el('opsStatus').textContent='Check queue · '+err.message;alert('WhatsApp status unconfirmed. '+err.message+' Refresh queue before leaving.');return false}
+ }catch(err){el('opsStatus').textContent='Check queue · '+err.message;if(!r.silent)alert('WhatsApp status unconfirmed. '+err.message+' Refresh queue before leaving.');return false}
 }
 
 function saveReminders() { localStorage.setItem(KEYS.reminders, JSON.stringify(reminders)); renderReminders(); }

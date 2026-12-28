@@ -233,7 +233,19 @@
       .list-item { flex-direction: column; align-items: flex-start; }
     }
   </style>
-</head>
+<style id="bbAlign9">
+#sgCombined .table-wrap{border:1px solid #30405a;border-radius:10px;overflow-x:auto}
+#sgCombined table{width:100%;min-width:850px!important;border-collapse:collapse;table-layout:auto;font-variant-numeric:tabular-nums}
+#sgCombined table :is(th,td){text-align:right;padding:15px 17px;white-space:nowrap;vertical-align:middle;border-right:1px solid #2c3b52;font-size:15px}
+#sgCombined table :is(th,td):first-child{text-align:left;width:24%;font-weight:600}
+#sgCombined table :is(th,td):last-child{border-right:none}
+#sgCombined table th{color:#becfe6;font-size:14px;background:#1c2940}
+#sgCombined table tbody tr:last-child td{border-top:2px solid #44638a;border-bottom:0;font-weight:700}
+#sgScope{display:block;margin-top:12px;font-size:13px}
+#trPanelSGSS table:has(#sgssTable) :is(td,th):nth-child(n+3):nth-child(-n+6){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#sgssTable td:nth-child(3) button{display:block;margin:5px 0 0 auto}
+@media(max-width:850px){#sgCombined table :is(th,td){font-size:13px;padding:12px 10px}#sgCombined table{min-width:735px!important}#sgCombined table :is(th,td):first-child{position:sticky;left:0;background:#182337;box-shadow:1px 0 #374966}#sgCombined tbody tr:last-child td:first-child{background:#183456}}
+</style></head>
 <body>
 
   <!-- PASSCODE LOCK SCREEN -->

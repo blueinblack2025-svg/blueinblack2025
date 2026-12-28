@@ -310,7 +310,7 @@
 #obForm label{display:grid;gap:6px;font-size:14px}#obForm summary{cursor:pointer;color:#abceff;font-weight:bold}
 @media(max-width:800px){.obGrid{grid-template-columns:1fr}#obBar{gap:6px;font-size:13px}#obBar button{padding:8px}}
 </style>
-<div id="obBar"><button class="btn-ghost" onclick="obBack()">← Back</button><button class="btn-ghost" onclick="obGo('owner')">Dashboard</button><a href="/#bb-ops">Main Operations ↗</a></div>
+<details class="card" id="bbCloud"><summary style="cursor:pointer">Live sync · <span id="cStatus">Off</span></summary><p>Encrypted · 50 versions + 30 daily copies · Open one tab. Checks for updates every 15 seconds. Connect each session. Download JSON before switching devices.</p><input id="cKey" type="password" placeholder="Recovery key" autocomplete="off"><button class="btn" id="cOn">Connect</button> <button class="btn-ghost" id="cOff">Disconnect</button><div hidden id="cHistory"><select id="cList"></select><button class="btn" id="cGet">Download JSON</button> <button class="btn-ghost" id="cPull">Use latest cloud</button> <button class="btn-ghost" id="cReplace">Publish local copy</button></div></details><div id="obBar"><button class="btn-ghost" onclick="obBack()">← Back</button><button class="btn-ghost" onclick="obGo('owner')">Dashboard</button><a href="/#bb-ops">Main Operations ↗</a></div>
 <div id="sec-owner" class="section active">
 <div id="obTop"><h2>Owner Dashboard</h2><input type="month" aria-label="Report month" id="obMonth" onchange="obRender()"></div>
 <div id="obView"></div>
@@ -839,7 +839,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       }
     }
 
-    function lockApp() {
+    function lockApp() { window.bbCloudStop?.();
  bbKeyWA='';document.getElementById('opsDevice').value='';waEpoch++;document.getElementById('opsQueue').replaceChildren();document.getElementById('opsSend').checked=false;document.getElementById('opsStatus').textContent='Disconnected'
       sessionStorage.removeItem(SESSION_KEY);
       document.getElementById("app").style.display = "none";
@@ -2050,7 +2050,7 @@ function fuelPDF(r){
       a.click();
     }
 
-    function importAll(e) {
+    function importAll(e) { window.bbCloudStop?.();
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -2294,4 +2294,134 @@ function cmReport(d,title,ext){
 }
 
 </script>
-</body></html>
+<script>;(()=>{
+const url='https://bb-ops-backup.blueinblack2025.workers.dev/'
+const el=id=>document.getElementById(id), msg=s=>el('cStatus').textContent=s
+const keys={staffList:KEYS.staff,attData:KEYS.att,advancesData:KEYS.advances,salaries:KEYS.salaries,trBilling:KEYS.trBilling,tasks:KEYS.tasks,reminders:KEYS.reminders,petrols:KEYS.petrol,ownerMonths:'bb_owner_v1',commissionCustomers:'bb_comm_customers'}
+const arrays=['staffList','salaries','trBilling','tasks','reminders','petrols']
+const snapshot=()=>JSON.stringify(Object.fromEntries(Object.entries(keys).map(([k,v])=>[k,JSON.parse(localStorage.getItem(v)||(arrays.includes(k)?'[]':'{}'))])))
+const bytes=s=>new TextEncoder().encode(s)
+let token,key,busy=false,active=false,base=0,last='',generation=0
+const hex=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes(s))),v=>v.toString(16).padStart(2,'0')).join('')
+async function api(path='',body){
+ const r=await fetch(url+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:body&&JSON.stringify(body),signal:AbortSignal.timeout(20000)})
+ if(!r.ok)throw Error(({401:'Check recovery key',409:'Conflict — download both copies before comparing',503:'Check DB and BACKUP_TOKEN'})[r.status]||'Cloud error '+r.status)
+ return r.json()
+}
+async function encode(s){
+ const iv=crypto.getRandomValues(new Uint8Array(12)),data=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes(s)))
+ let out=String.fromCharCode(...iv)
+ for(let i=0;i<data.length;i+=8192)out+=String.fromCharCode(...data.subarray(i,i+8192))
+ return btoa(out)
+}
+async function read(id){
+ const r=await api('?id='+id),b=Uint8Array.from(atob(r.payload),x=>x.charCodeAt(0))
+ const s=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12)))
+ const o=JSON.parse(s)
+ for(const k of Object.keys(keys))if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k])!==arrays.includes(k))throw Error('Invalid backup')
+ return s
+}
+function stop(){generation++;active=false;key=token=null;el('cKey').value='';el('cHistory').hidden=true;msg('Off · Connect after unlocking')}
+window.bbCloudStop=stop
+let dirty=false,external=false,seen=snapshot()
+const mark='bb_live_checkpoint'
+const empty=s=>Object.values(JSON.parse(s)).every(v=>!Object.keys(v).length)
+function apply(s){
+ const old=snapshot(),o=JSON.parse(s)
+ const write=data=>{for(const [k,v] of Object.entries(keys))localStorage.setItem(v,JSON.stringify(data[k]))}
+ try{write(o)}catch(e){write(JSON.parse(old));throw e}
+ ;({staffList,attData,advancesData,salaries,trBilling,tasks,reminders,petrols}=o)
+ seen=s
+ renderAll()
+}
+function pause(message){active=false;msg(message)}
+function file(s,id){bbFile(new File([s],'BB-OPS-'+id+'.json',{type:'application/json'}))}
+async function run(mode){
+ if(busy||external)return
+ if(mode==='tick'&&!active)return
+ const g=generation
+ const valid=()=>g===generation&&!external
+ busy=true
+ try{
+ if(mode==='connect'){
+ active=false;el('cHistory').hidden=true
+ const secret=el('cKey').value.trim()
+ if(!/^[a-f0-9]{64}$/.test(secret))throw Error('Enter your recovery key')
+ token=await hex('ops-auth:'+secret)
+ key=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',bytes('ops-data:'+secret)),'AES-GCM',false,['encrypt','decrypt'])
+ el('cKey').value=''
+ msg('Connecting…')
+ }
+ if(!key||!valid())return
+ if(mode==='download'){
+ const id=Number(el('cList').value),s=await read(id)
+ if(valid())file(s,id)
+ return
+ }
+ const list=await api()
+ if(!valid())return
+ const top=list.find(r=>r.id>0)?.id||0
+ const previous=el('cList').value
+ el('cList').replaceChildren(...list.map(r=>new Option((r.id<0?'Daily':'#'+r.id)+' · '+new Date(r.stamp).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})+' IST',r.id)))
+ if(list.some(r=>String(r.id)===previous))el('cList').value=previous
+ el('cHistory').hidden=!top
+ const s=snapshot()
+ if(mode==='connect'||mode==='pull'||mode==='push'||top!==base){
+ const remote=top?await read(top):null
+ if(!valid())return
+ if(s!==snapshot())return pause('Local changes during sync · Reconnect')
+ if(remote===s){last=s;base=top}
+ else if(!top){
+ if(empty(s)||mode!=='connect'||!confirm('Start a new encrypted cloud database from this device?'))return pause('Empty cloud · Connect from your primary computer first')
+ base=0;last=''
+ }else{
+ const checkpoint=JSON.parse(localStorage.getItem(mark)||'{}')
+ const known=checkpoint.hash===await hex(s)&&checkpoint.id<=top
+ if(!valid()||snapshot()!==s)return pause('Data changed · Reconnect')
+ if(mode==='push'&&base===top&&!empty(s)&&confirm('Replace the entire cloud copy with local records? No merge.')){
+ last=remote
+ }else if((mode==='pull'&&confirm('Replace local records with the latest cloud version? Save a local JSON first.'))||(mode==='connect'&&(known||empty(s)))||(mode==='tick'&&s===last&&top>base)){
+ if(dirty||document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea,select'))return pause('Finish editing, reload and reconnect for the latest cloud copy')
+ if(!empty(s)&&mode==='pull')file(s,'before-restore')
+ apply(remote);last=remote;base=top
+ }else{
+ base=top
+ return pause('Copies differ · Compare JSON files. Choose Use cloud or Publish local.')
+ }
+ }
+ }
+ const local=snapshot()
+ if(local!==last){
+ if(empty(local))throw Error('Empty upload blocked')
+ const payload=await encode(local)
+ if(!valid())return
+ if(payload.length>1500000)throw Error('Backup exceeds size limit')
+ const r=await api('',{base,payload})
+ if(!valid())return
+ if(await read(r.id)!==local)throw Error('Verification failed')
+ if(!valid())return
+ base=r.id;last=local;seen=local
+ }
+ const hash=await hex(last)
+ if(!valid())return
+ localStorage.setItem(mark,JSON.stringify({id:base,hash}))
+ active=true
+ msg(snapshot()===last?'Synced #'+base+' · '+new Date().toLocaleTimeString('en-IN'):'Saving…')
+ }catch(e){if(valid())pause('Paused · '+e.message+' · Reconnect')}finally{busy=false}
+}
+el('cOn').onclick=()=>run('connect')
+el('cOff').onclick=stop
+el('cGet').onclick=()=>run('download')
+el('cPull').onclick=()=>run('pull')
+el('cReplace').onclick=()=>run('push')
+window.addEventListener('storage',e=>{if(!e.key||Object.values(keys).includes(e.key)){external=true;stop();msg('Another tab changed data · Reload this page')}})
+document.addEventListener('input',e=>{if(!e.target.closest('#bbCloud')&&e.target.closest('#app'))dirty=true})
+setInterval(()=>{
+ if(!active||busy)return
+ const current=snapshot()
+ if(current!==seen){seen=current;dirty=false;msg('Saving…')}
+ if(current!==last)run('tick')
+},1500)
+setInterval(()=>{if(!document.hidden)run('tick')},15000)
+})()
+</script></body></html>

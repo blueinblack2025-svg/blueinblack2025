@@ -258,7 +258,7 @@
       <p>BB OPS • Attendance • Salary • TR Billing</p>
       <input type="password" id="passInput" placeholder="••••" autofocus />
       <button class="btn btn-full" onclick="unlockApp()">Unlock</button>
-      <div class="lock-error" id="lockError"></div>
+      <div class="lock-error" id="lockError"></div><a style="color:#adcfff" href="/#bb-ops">← Main Operations</a>
     </div>
   </div>
 
@@ -275,8 +275,8 @@
             </div>
             <span>BB OPS • blueinblack.in</span>
           </div>
-          <div class="nav-list">
-            <button class="nav-btn active" onclick="switchTab('attendance', this)">&#128197; Attendance</button>
+          <div class="nav-list"><button class="nav-btn active" onclick="switchTab('owner', this)">▦ Owner Dashboard</button>
+            <button class="nav-btn" onclick="switchTab('attendance', this)">&#128197; Attendance</button>
             <button class="nav-btn" onclick="switchTab('salary', this)">&#128176; Staff Salary &amp; Slip</button>
             <button class="nav-btn" onclick="switchTab('trbilling', this)">&#128179; TR Billing &amp; Commission</button>
             <button class="nav-btn" onclick="switchTab('tasks', this)">&#9989; Tasks</button>
@@ -296,7 +296,30 @@
       <main class="main">
 
         <!-- ==================== 1. NEAT ATTENDANCE (AUTO SUNDAY PO) ==================== -->
-        <div id="sec-attendance" class="section active">
+        <style>
+#obBar,#obTop,.obLine{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#obBar{margin-bottom:20px}#obBar a{margin-left:auto;color:#a7ceff;text-decoration:none;font-weight:600}
+#obTop,.obLine{justify-content:space-between}#obTop input{width:165px}
+#sec-owner{font-variant-numeric:tabular-nums}#sec-owner small{color:#aabbd2;line-height:1.6}
+.obGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.obGrid>article{border:1px solid #2c405e;background:#131e30;border-radius:14px;padding:20px;overflow-wrap:anywhere}
+.obLine{padding:10px 0;border-bottom:1px solid #28374c}.obLine:last-child{border:0}
+.obLine b{margin-left:auto}.obLine a{color:#a2c9ff}
+#obHero{background:linear-gradient(115deg,#123669,#162943);border-color:#325b92}
+#obHero strong{display:block;font-size:clamp(24px,3vw,36px);margin:7px 0 12px}
+#obForm label{display:grid;gap:6px;font-size:14px}#obForm summary{cursor:pointer;color:#abceff;font-weight:bold}
+@media(max-width:800px){.obGrid{grid-template-columns:1fr}#obBar{gap:6px;font-size:13px}#obBar button{padding:8px}}
+</style>
+<div id="obBar"><button class="btn-ghost" onclick="obBack()">← Back</button><button class="btn-ghost" onclick="obGo('owner')">Dashboard</button><a href="/#bb-ops">Main Operations ↗</a></div>
+<div id="sec-owner" class="section active">
+<div id="obTop"><h2>Owner Dashboard</h2><input type="month" aria-label="Report month" id="obMonth" onchange="obRender()"></div>
+<div id="obView"></div>
+<form id="obForm" class="card" onsubmit="obSave(event)"><details><summary>Monthly inputs · Printing, retail &amp; other balances</summary>
+<p style="margin-top:14px">Enter totals for the selected month. Exclude courier settlements, payroll and petrol already counted above. Outstanding balances do not change profit.</p>
+<div class="obGrid"><label>Other income ₹<input name="income" type="number" min="0" step=".01"></label><label>Other expenses ₹<input name="cost" type="number" min="0" step=".01"></label><label>Other receivables ₹<input name="due" type="number" min="0" step=".01"></label><label>Other payables ₹<input name="owed" type="number" min="0" step=".01"></label></div>
+<button class="btn">Save month</button></details></form>
+</div>
+<div id="sec-attendance" class="section">
           <div class="page-title">Staff Attendance (26 Working Days • Sundays Auto Paid Off)</div>
 
           <div class="card">
@@ -774,7 +797,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     let salaryPopup = null;
     let salaryPacket = null;
 
-    const todayStr = new Date().toISOString().split("T")[0];
+    const todayStr = obToday();
     const thisMonth = todayStr.slice(0, 7);
     document.getElementById("attCalMonth").value = thisMonth;
     document.getElementById("sMonth").value = thisMonth;
@@ -825,13 +848,64 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
 
     function showApp() {
+ const n=history.state?.obTab
+ const target=Array.from(document.querySelectorAll('.nav-btn')).find(el=>el.getAttribute('onclick').includes("'"+n+"'"))
+ if(target)switchTab(n,target,true)
+ else history.replaceState({obTab:'owner',obDepth:0},'',location.pathname+location.search)
+ 
  setTimeout(waStart,0)
       document.getElementById("lockScreen").style.display = "none";
       document.getElementById("app").style.display = "block";
       renderAll();
     }
 
-    function switchTab(name, btn) {
+    function obToday(){return new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Kolkata'})}
+function obGo(n){document.querySelector('.nav-btn[onclick*="'+n+'"]').click()}
+function obBack(){if(history.state?.obDepth)history.back();else if(document.querySelector('#sec-owner.active'))location.href='/#bb-ops';else obGo('owner')}
+function obSave(e){
+ e.preventDefault()
+ const m=document.getElementById('obMonth').value
+ if(!m)return
+ const key='bb_owner_v1',data=JSON.parse(localStorage.getItem(key)||'{}')
+ data[m]=Object.fromEntries(new FormData(e.target))
+ try{localStorage.setItem(key,JSON.stringify(data))}catch{return alert('Could not save monthly inputs')}
+ obRender();showToast('Month saved')
+}
+function obRender(){
+ const day=obToday(),m=document.getElementById('obMonth').value||day.slice(0,7)
+ document.getElementById('obMonth').value=m
+ const extra=JSON.parse(localStorage.getItem('bb_owner_v1')||'{}')[m]||{}
+ for(const k of ['income','cost','due','owed'])document.getElementById('obForm').elements[k].value=extra[k]??''
+ const p=v=>Math.round((Number(v)||0)*100),sum=(list,fn)=>list.reduce((n,r)=>n+fn(r),0)
+ const rows=trBilling.filter(r=>r.month===m),sal=salaries.filter(r=>r.month===m),fuel=petrols.filter(r=>r.date?.slice(0,7)===m)
+ const sg=rows.filter(r=>r.provider==='SGSS'),mr=rows.filter(r=>r.provider==='MARUTI')
+ const travel=sum(fuel,r=>p(r.amount)),salary=sum(sal,r=>Math.max(0,p(r.basic)-p(r.leaveCut)))
+ const net=sum(sg,sgNet)+sum(mr,sgNet),income=net+p(extra.income),cost=salary+travel+p(extra.cost)
+ const pending=rows.filter(x=>!x.cleared),due=sum(pending,x=>Math.max(0,sgNet(x)))+p(extra.due)
+ const owed=sum(pending,x=>Math.max(0,-sgNet(x)))+sum(sal.filter(x=>!x.paid),x=>p(x.net))+sum(fuel,x=>Math.max(0,p(x.amount)-p(x.paid)))+p(extra.owed)
+ const line=(l,v)=>'<div class="obLine"><span>'+l+'</span><b>'+v+'</b></div>',money=(l,v)=>line(l,sgMoney(v))
+ const link=(n,l)=>'<button class="btn-ghost btn-sm" onclick="obGo(\''+n+'\')">'+l+' ↗</button>'
+ const todo=[...tasks.map(x=>({...x,date:x.due,kind:'Task'})),...reminders.map(x=>({...x,kind:'Reminder'}))].filter(x=>!x.done&&x.date&&x.date<=day).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')))
+ const staff=staffList.map(s=>getDayStatus(s.id,day)),count=k=>staff.filter(x=>x===k).length
+ document.getElementById('obView').innerHTML=`<div class="obGrid"><article id="obHero"><small>${bbMonth(m).label} · Estimated profit</small><strong style="color:${income<cost?'#ffb1b1':'#76f2ca'}">${sgMoney(income-cost)}</strong>
+ ${money('Net income',income)+money('Expenses',cost)}
+ <small>Saved records only · Billing is not synced. Add missing figures below.</small></article>
+ <article><h3>Outstanding · ${bbMonth(m).label}</h3>${money('To receive',due)+money('To pay',owed)}<small>Pending courier entries, unpaid net salaries, petrol balances and manual balances for this month.</small></article>
+ <article><h3>Today · ${day} IST</h3>${line('Present',count('P'))+line('Absent',count('A'))+line('Off',count('OFF'))+line('Unmarked',count(''))}${link('attendance','Attendance')}</article>
+ <article><h3>Today & overdue · ${todo.length}</h3><div style="max-height:190px;overflow:auto;margin:10px 0">${todo.map(x=>line(esc(x.title),'<small>'+x.kind+' · '+(x.date===day?'Today':esc(x.date))+' '+esc(x.time)+'</small>')).join('')||'<small>No outstanding tasks or reminders due today.</small>'}</div>${link('tasks','Tasks')} ${link('reminders','Reminders')}</article>
+ <article><h3>Monthly income</h3>${money('Pathanamthitta · F119',sum(sg.filter(x=>x.branch==='F119'),sgNet))+money('Anappara · F738',sum(sg.filter(x=>x.branch==='F738'),sgNet))+money('Shree Maruti · Support − invoice',sum(mr,sgNet))+money('Other income',p(extra.income))}${link('trbilling','Commission')}</article>
+ <article><h3>Monthly expenses</h3>${money('Salaries after leave deductions',salary)+money('Petrol allowance',travel)+money('Other expenses',p(extra.cost))}<small>Salary advances are part of wages and counted once.</small><br>${link('salary','Salary')} ${link('petrol','Petrol')}</article></div>`
+}
+window.addEventListener('popstate',e=>{
+ const n=e.state?.obTab||'owner'
+ const btn=document.querySelector('.nav-btn[onclick*="'+n+'"]')
+ if(btn)switchTab(n,btn,true)
+})
+function switchTab(name, btn,back=false) {
+ if(!back&&!btn.classList.contains('active'))history.pushState({obTab:name,obDepth:(history.state?.obDepth||0)+1},'',location.pathname+location.search+'#'+name)
+ if(name==='owner')obRender()
+ window.scrollTo(0,0)
+ 
       document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("sec-" + name).classList.add("active");
@@ -866,7 +940,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       }
     }
 
-    function renderAll() {
+    function renderAll() { obRender();
       renderAttStaffList();
       populateStaffDropdown();
       onSalaryStaffChange();
@@ -1968,7 +2042,7 @@ function fuelPDF(r){
 }
 // ==================== BACKUP & RESTORE ====================
     function exportAll() {
-      const data = { staffList, attData, advancesData, salaries, trBilling, tasks, reminders, petrols, commissionCustomers:cmBook() };
+      const data = { staffList, attData, advancesData, salaries, trBilling, tasks, reminders, petrols, ownerMonths:JSON.parse(localStorage.getItem('bb_owner_v1')||'{}'),commissionCustomers:cmBook() };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -1991,7 +2065,7 @@ function fuelPDF(r){
           if(d.commissionCustomers) localStorage.setItem('bb_comm_customers', JSON.stringify(d.commissionCustomers));
           if (Array.isArray(d.tasks)) tasks = d.tasks;
           if (Array.isArray(d.reminders)) reminders = d.reminders;
-          if (Array.isArray(d.petrols)) petrols = d.petrols;
+          if(d.ownerMonths&&typeof d.ownerMonths==='object'&&!Array.isArray(d.ownerMonths))localStorage.setItem('bb_owner_v1',JSON.stringify(d.ownerMonths));if (Array.isArray(d.petrols)) petrols = d.petrols;
           localStorage.setItem(KEYS.staff, JSON.stringify(staffList));
           localStorage.setItem(KEYS.att, JSON.stringify(attData));
           localStorage.setItem(KEYS.advances, JSON.stringify(advancesData));

@@ -561,6 +561,16 @@
         <!-- ==================== 5. REMINDERS ==================== -->
         <div id="sec-reminders" class="section">
           <div class="page-title">Reminders</div>
+<div style="padding:18px;background:#151f32;border:1px solid #294165;border-radius:14px;margin-bottom:18px">
+<strong>WhatsApp · Owner 8891888040</strong>
+<p>Enter your reminder key once per session. Meta charges may apply.</p>
+<input id="opsKey" type="password" autocomplete="off" placeholder="Reminder key" style="max-width:300px">
+<button class="btn-ghost" onclick="bbWA('list')">Connect / Refresh</button>
+<p id="opsStatus" role="status">Disconnected</p>
+<div id="opsQueue" style="max-height:190px;overflow:auto"></div>
+<p>Accepted means Meta received the request. Check WhatsApp for delivery.</p>
+<label><input type="checkbox" style="width:auto" id="opsSend"> Automatically schedule new reminders · IST</label>
+</div>
           <div class="stats">
             <div class="stat-card"><div class="label">Total</div><div class="value" id="rmTotal">0</div></div>
             <div class="stat-card"><div class="label">Overdue</div><div class="value" id="rmOverdue" style="color:var(--danger)">0</div></div>
@@ -787,6 +797,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
 
     function lockApp() {
+ bbKeyWA='';document.getElementById('opsKey').value='';document.getElementById('opsQueue').replaceChildren();document.getElementById('opsSend').checked=false;document.getElementById('opsStatus').textContent='Disconnected'
       sessionStorage.removeItem(SESSION_KEY);
       document.getElementById("app").style.display = "none";
       document.getElementById("lockScreen").style.display = "flex";
@@ -1607,12 +1618,49 @@ async function salaryPDF(id,share){
     }
 
     // ==================== 5. REMINDERS ====================
-    function saveReminders() { localStorage.setItem(KEYS.reminders, JSON.stringify(reminders)); renderReminders(); }
+    let bbKeyWA=''
+async function bbWA(action,r={}){
+ const el=id=>document.getElementById(id)
+ try{
+ const key=el('opsKey').value.trim()||bbKeyWA
+ el('opsKey').value=''
+ if(!key)throw Error('Enter the reminder key and press Connect.')
+ const due=Date.parse(r.date+'T'+r.time+'+05:30')
+ const res=await fetch('https://bb-ops-reminders.blueinblack2025.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({action,id:r.id,title:r.title,due})})
+ const data=await res.json()
+ if(!res.ok)throw Error(data.error||'Connection failed')
+ bbKeyWA=key
+ if(action==='list'){
+ const list=el('opsQueue');list.replaceChildren()
+ for(const item of data){
+ const line=document.createElement('div')
+ line.style.cssText='padding:10px;border-bottom:1px solid #334155;overflow-wrap:anywhere'
+ line.textContent=new Date(item.due).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})+' IST · '+item.title+' · '+item.state+' '
+ if(item.state==='scheduled'){
+ const b=document.createElement('button');b.className='btn-ghost btn-sm';b.textContent='Cancel WhatsApp'
+ b.onclick=()=>bbWA('cancel',item);line.append(b)
+ }
+ list.append(line)
+ }
+ el('opsStatus').textContent='Connected · '+data.filter(x=>x.state==='scheduled').length+' scheduled'
+ }else{
+ if(action==='schedule'&&data.state!=='scheduled')throw Error('Already processed · '+data.state)
+ if(action==='cancel'&&!['missing','cancelled'].includes(data.state))alert('Cannot cancel · '+data.state)
+ showToast('WhatsApp · '+data.state)
+ await bbWA('list')
+ }
+ return true
+ }catch(err){el('opsStatus').textContent='Check queue · '+err.message;alert('WhatsApp status unconfirmed. '+err.message+' Refresh queue before leaving.');return false}
+}
+
+function saveReminders() { localStorage.setItem(KEYS.reminders, JSON.stringify(reminders)); renderReminders(); }
 
     function addReminder() {
       const title = document.getElementById("rTitle").value.trim();
       if (!title) return alert("Enter reminder.");
-      reminders.unshift({
+      const autoWA=document.getElementById('opsSend').checked
+ if(autoWA&&(!bbKeyWA||!document.getElementById('rTime').value||!document.getElementById('rDate').value))return alert('Connect first and set date and time.')
+ reminders.unshift({
         id: Date.now(), title,
         date: document.getElementById("rDate").value || todayStr,
         time: document.getElementById("rTime").value || "",
@@ -1623,10 +1671,19 @@ async function salaryPDF(id,share){
       document.getElementById("rNote").value = "";
       saveReminders();
       showToast("Reminder saved!");
+ if(autoWA)bbWA('schedule',reminders[0]);
     }
 
-    function toggleReminder(id) { reminders = reminders.map(r => r.id === id ? { ...r, done: !r.done } : r); saveReminders(); }
-    function deleteReminder(id) { if (confirm("Delete reminder?")) { reminders = reminders.filter(r => r.id !== id); saveReminders(); } }
+    async function toggleReminder(id) {
+ const row=reminders.find(r=>r.id===id)
+ if(!row.done&&!await bbStopWA(row)){renderReminders();return}
+ reminders = reminders.map(r => r.id === id ? { ...r, done: !r.done } : r); saveReminders(); }
+    async function bbStopWA(row){
+ if(!row.time)return true
+ if(!bbKeyWA)return confirm('WhatsApp disconnected. Any scheduled message will still be sent. Continue locally only?')
+ return bbWA('cancel',row)
+}
+async function deleteReminder(id) { if (confirm("Delete reminder?")&&await bbStopWA(reminders.find(r=>r.id===id))) { reminders = reminders.filter(r => r.id !== id); saveReminders(); } }
     function shareReminderWA(id) {
       const r = reminders.find(x => x.id === id);
       if (!r) return;
@@ -1659,7 +1716,8 @@ async function salaryPDF(id,share){
               </div>
             </div>
             <div class="item-actions">
-              <button class="btn-ghost btn-sm btn-success" onclick="shareReminderWA(${r.id})">WhatsApp</button>
+              ${r.time&&!r.done ? `<button class="btn-ghost btn-sm" onclick="bbWA('schedule',reminders.find(x=>x.id===${r.id}))">Schedule WA</button>` : ""}
+<button class="btn-ghost btn-sm btn-success" onclick="shareReminderWA(${r.id})">WhatsApp</button>
               <button class="btn-ghost btn-sm btn-danger" onclick="deleteReminder(${r.id})">Delete</button>
             </div>
           </div>

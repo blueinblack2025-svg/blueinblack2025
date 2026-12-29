@@ -314,6 +314,47 @@
 <div id="sec-owner" class="section active">
 <div id="obTop"><h2>Owner Dashboard</h2><input type="month" aria-label="Report month" id="obMonth" onchange="obRender()"></div>
 <div class="card" style="display:flex;align-items:center;flex-wrap:wrap;gap:12px"><b>Billing</b><button class="btn btn-sm" onclick="billingLink.refresh()">Connect / Refresh</button><button class="btn-ghost btn-sm" onclick="billingLink.stop()">Disconnect</button><small id="billStatus">Open Billing and keep both tabs open</small></div><div id="obView"></div>
+<style>
+#ledger summary{cursor:pointer;font-weight:700;padding:10px 0}
+#ledger .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:15px 0}
+#ledger label{flex:1;min-width:125px;font-size:14px;color:#b4c6e0}
+#ledger input,#ledger select{width:100%;margin-top:6px}
+#ledger small{display:block;color:#afc4e3;margin:9px 0}
+#ledger .scroll{overflow:auto;max-height:360px}
+#ledger table{width:100%;white-space:nowrap}
+#ledger th,#ledger td{text-align:left;padding:10px}
+#ledger .amt{text-align:right;font-variant-numeric:tabular-nums}
+#ledger strong{color:#66e2c0}
+#ledger details{border-top:1px solid #30415c;padding:6px 0}
+</style>
+<div class="card" id="ledger">
+<h3>Accounts · <span id="period"></span></h3>
+<small id="feed"></small>
+<details open><summary>Daily closing</summary>
+<form id="closeDay" class="tools">
+<label>Date<input type="date" id="finDate" required></label>
+<label>Opening cash ₹<input type="number" step=".01" min="0" required id="opening"></label>
+<label>Counted cash ₹<input type="number" step=".01" min="0" required id="actual"></label>
+<button class="btn">Save closing</button></form>
+<div id="cashView"></div>
+<small>All divisions. Only Cash affects the drawer. Bank / UPI combines payments where Billing does not distinguish them. Record missing drawer movements below.</small>
+<div id="historyCash"></div></details>
+<details><summary>Expenses &amp; other movements</summary>
+<small>Use the date above. Enter only missing items. Cash in/out adjusts the drawer without changing profit. Record salaries and petrol here only as cash out if needed.</small>
+<form class="tools" id="expenseForm">
+<label>Entry<select id="kind"><option>Expense</option><option>Cash in</option><option>Cash out</option></select></label>
+<label>Category<select id="cat"><option>Shop rent</option><option>Electricity</option><option>Internet</option><option>Printing material</option><option>Maintenance</option><option>Other</option></select></label>
+<label>Mode<select id="method"><option>Cash</option><option>UPI</option><option>Bank</option></select></label>
+<label>Amount ₹<input id="valueFin" type="number" min=".01" step=".01" required></label>
+<label>Note<input id="memo" maxlength="100"></label>
+<button class="btn" id="addFin">Add entry</button><button type="reset" class="btn-ghost">Cancel</button></form>
+<div id="itemsFin"></div></details>
+<details><summary>Billing expenses &amp; purchases</summary>
+<small>Cash payments already affect closing. Include each group in profit once, after checking payroll, petrol and manual costs. Include only purchases consumed this month. Correct Billing records in Billing.</small>
+<div id="review"></div></details>
+<details><summary>Monthly profit &amp; loss</summary><div id="profitFin"></div>
+<small>Estimate based on saved sales, settlements and included costs. Review inventory, taxes and missing expenses before finalising.</small>
+<button class="btn-ghost" id="reportFin">Print / Save PDF</button></details></div>
 <form id="obForm" class="card" onsubmit="obSave(event)"><details><summary>Monthly inputs · Printing, retail &amp; other balances</summary>
 <p style="margin-top:14px">Enter totals for the selected month. Exclude courier settlements, payroll and petrol already counted above. Outstanding balances do not change profit.</p>
 <div class="obGrid"><label>Other income ₹<input name="income" type="number" min="0" step=".01"></label><label>Other expenses ₹<input name="cost" type="number" min="0" step=".01"></label><label>Other receivables ₹<input name="due" type="number" min="0" step=".01"></label><label>Other payables ₹<input name="owed" type="number" min="0" step=".01"></label></div>
@@ -862,6 +903,97 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     function obToday(){return new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Kolkata'})}
 function obGo(n){document.querySelector('.nav-btn[onclick*="'+n+'"]').click()}
 function obBack(){if(history.state?.obDepth)history.back();else if(document.querySelector('#sec-owner.active'))location.href='/#bb-ops';else obGo('owner')}
+const accounts=(()=>{
+const $=id=>document.getElementById(id),key='bb_owner_v1',read=()=>JSON.parse(localStorage.getItem(key)||'{}')
+const date=$('finDate'),op=$('opening'),ac=$('actual'),form=$('expenseForm'),money=sgMoneySafe
+function sgMoneySafe(v){return sgMoney(v)}
+const cents=x=>Math.round(Number(x.value)*100),sum=a=>a.reduce((n,r)=>n+r.amount,0)
+const billId=r=>JSON.stringify([r.date,r.type,r.mode,r.category,r.amount])
+const included=(x,r)=>x.approved?.includes(billId(r))
+function costs(x){
+return [sum((x.entriesFin||[]).filter(r=>r.type==='Expense')),sum((x.sales?.flow||[]).filter(r=>['Expense','Purchase'].includes(r.type)&&included(x,r)))]
+}
+let month='',x={},edit=null,all=[],bills=[],local=[],expected,dirty=false
+function store(values){
+ const db=read()
+ if(JSON.stringify(db[month]||{})!==JSON.stringify(x))return alert('Month changed. Reload before saving.')
+ db[month]={...x,...values}
+ try{localStorage.setItem(key,JSON.stringify(db))}catch{return alert('Storage full. Save failed.')}
+ const fields=[...$('obForm').querySelectorAll('input')],draft=fields.map(f=>f.value)
+ obRender();fields.forEach((f,i)=>f.value=draft[i]);return true
+}
+function table(head,rows){
+ return '<div class="scroll"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td'+(typeof c==='number'?' class="amt">'+money(c):'>'+c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+}
+function flows(d,mode){
+ const a=all.filter(r=>r.date===d&&r.mode===mode),i=sum(a.filter(r=>['Receipt','Cash in'].includes(r.type))),o=sum(a)-i
+ return [i,o,i-o]
+}
+function cash(){
+ const d=date.value,rows=['Cash','UPI','Bank','Bank / UPI','Unknown'].map(k=>[k,...flows(d,k)])
+ expected=cents(op)+rows[0][3]
+ $('cashView').innerHTML=table(['Mode','In','Out','Net'],rows.filter((r,i)=>i<3||r[1]||r[2]))+'<div class="obLine">Expected cash <strong>'+money(expected)+'</strong> Difference <b>'+(ac.value?money(cents(ac)-expected):'—')+'</b></div>'
+}
+function load(){
+ const d=date.value,c=x.closes?.[d],prev=new Date(d+'T00:00:00Z')
+ prev.setUTCDate(prev.getUTCDate()-1)
+ const y=prev.toISOString().slice(0,10),last=read()[y.slice(0,7)]?.closes?.[y]
+ op.value=(c?.opening??last?.actual??0)/100;ac.value=c?c.actual/100:''
+ dirty=false;cash()
+}
+function draw(m,data,lines){
+ x=data;local=x.entriesFin||[]
+ const list=x.sales?.flow||[]
+ bills=list.filter(r=>['Expense','Purchase'].includes(r.type))
+ all=[...list,...local]
+ $('period').textContent=bbMonth(m).label
+ $('feed').textContent=x.sales?.flow?'Billing snapshot · '+bills.filter(r=>!included(x,r)).length+' expense groups excluded from profit':'Manual entries only · Connect updated Billing for daily totals'
+ if(month!==m){month=m;form.reset();date.min=m+'-01';date.max=m+'-'+new Date(+m.slice(0,4),+m.slice(5),0).getDate();date.value=obToday().startsWith(m)?obToday():date.min;dirty=false}
+ if(!dirty)load();else cash()
+ const btn=(a,i,label)=>'<button class="btn-ghost btn-sm" data-action="'+a+'" data-index="'+i+'">'+label+'</button>'
+ $('itemsFin').innerHTML=local.length?table(['Date','Entry','Category','Mode','Amount','Note',''],local.map((r,i)=>[esc(r.date),esc(r.type),esc(r.category),esc(r.mode),r.amount,esc(r.note),btn('edit',i,'Edit')+btn('remove',i,'Delete')])):'No manual entries'
+ $('review').innerHTML=bills.length?table(['Date','Type','Category','Mode','Amount','Profit'],bills.map((r,i)=>[esc(r.date),esc(r.type),esc(r.category),esc(r.mode),r.amount,btn('include',i,included(x,r)?'Included · remove':'Include')])):'No imported expenses'
+ const history=Object.entries(x.closes||{}).sort().reverse().map(([d,c])=>{const now=c.opening+flows(d,'Cash')[2];return [esc(d),c.opening,c.actual,c.actual-now,c.expected===now?'Saved':'Recheck closing']})
+ $('historyCash').innerHTML=history.length?table(['Date','Opening','Counted','Difference','Status'],history):''
+ $('profitFin').innerHTML=table(['Particulars','Amount ₹'],lines)
+}
+date.onchange=()=>{if(!date.value||!date.validity.valid)date.value=date.min;load()}
+op.oninput=ac.oninput=()=>{dirty=true;cash()}
+$('closeDay').onsubmit=e=>{
+ e.preventDefault();cash()
+ if(x.closes?.[date.value]&&!confirm('Replace this day’s saved closing?'))return
+ if(store({closes:{...x.closes,[date.value]:{opening:cents(op),actual:cents(ac),expected}}})){dirty=false;showToast('Closing saved')}
+}
+$('kind').onchange=()=>{$('method').disabled=$('cat').disabled=$('kind').value!=='Expense';if($('method').disabled)$('method').value='Cash'}
+form.onreset=()=>{edit=null;$('method').disabled=$('cat').disabled=false;$('addFin').textContent='Add entry'}
+form.onsubmit=e=>{
+ e.preventDefault();if(!date.reportValidity())return
+ const r={id:edit||crypto.randomUUID(),date:date.value,type:$('kind').value,category:$('cat').disabled?'—':$('cat').value,mode:$('method').value,amount:cents($('valueFin')),note:$('memo').value}
+ if(all.some(a=>a.id!==r.id&&a.date===r.date&&a.amount===r.amount&&a.mode===r.mode)&&!confirm('Similar amount already recorded. Save anyway?'))return
+ if(edit&&!local.some(a=>a.id===edit))return alert('Entry changed. Cancel and retry.')
+ if(store({entriesFin:edit?local.map(a=>a.id===edit?r:a):[...local,r]}))form.reset()
+}
+$('ledger').onclick=e=>{
+ const {action,index}=e.target.dataset,r=local[index]
+ if(action==='include'){
+ const id=billId(bills[index]),ids=new Set(x.approved||[])
+ if(ids.has(id))ids.delete(id);else ids.add(id)
+ store({approved:[...ids]})
+ }
+ if(action==='remove'&&confirm('Delete this entry?')){if(store({entriesFin:local.filter(a=>a.id!==r.id)}))form.reset()}
+ if(action==='edit'){
+ edit=r.id;date.value=r.date;load();$('kind').value=r.type;$('kind').onchange();$('cat').value=r.category==='—'?'Other':r.category;$('method').value=r.mode;$('valueFin').value=r.amount/100;$('memo').value=r.note;$('addFin').textContent='Update entry';$('valueFin').focus()
+ }
+}
+$('reportFin').onclick=()=>{
+ const w=window.open('','_blank');if(!w)return alert('Allow pop-ups for reports')
+ w.document.title='BLUEIN BLACK · '+month
+ w.document.body.innerHTML='<style>body{font:16px system-ui;margin:8%}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #aaa;text-align:left}td:last-child,th:last-child{text-align:right}tr:last-child{font-weight:bold}</style><h2>BLUEIN BLACK</h2><h3>Estimated profit & loss · '+esc(month)+'</h3>'+$('profitFin').innerHTML+'<p>Based on saved entries and included costs.</p>'
+ w.print()
+}
+return {draw,costs}
+})()
+
 const billingLink=(()=>{
 const origin='https://bb-billing-secure.blueinblack2025.workers.dev'
 let tab,id,timer
@@ -901,6 +1033,7 @@ addEventListener('message',e=>{
  if(!['printing','retail','logistics','other','tax','count'].every(k=>Number.isSafeInteger(r?.[k])))return stop('Check Billing login or approval · Saved totals retained')
  try{
  const old=JSON.parse(localStorage.getItem('bb_owner_v1')||'{}')[m]
+ if(old?.sales?.flow&&!r.flow)return stop('Update Billing Worker · retained previous totals')
  const next={...r,include:old?.sales?.include??!Number(old?.income)}
  if(JSON.stringify({...old?.sales,at:undefined})!==JSON.stringify(next))save(m,{...next,at:Date.now()})
  status('Checked '+m+' · '+new Date().toLocaleTimeString()+' · Every 60 seconds')
@@ -930,7 +1063,8 @@ function obRender(){
  const sg=rows.filter(r=>r.provider==='SGSS'),mr=rows.filter(r=>r.provider==='MARUTI')
  const travel=sum(fuel,r=>p(r.amount)),salary=sum(sal,r=>Math.max(0,p(r.basic)-p(r.leaveCut)))
  const b=extra.sales, sales=b?.include?b.printing+b.retail:0
- const net=sum(sg,sgNet)+sum(mr,sgNet),income=net+sales+p(extra.income),cost=salary+travel+p(extra.cost)
+ const [manualFin,billFin]=accounts.costs(extra)
+ const net=sum(sg,sgNet)+sum(mr,sgNet),income=net+sales+p(extra.income),cost=salary+travel+p(extra.cost)+manualFin+billFin
  const pending=rows.filter(x=>!x.cleared),due=sum(pending,x=>Math.max(0,sgNet(x)))+p(extra.due)
  const owed=sum(pending,x=>Math.max(0,-sgNet(x)))+sum(sal.filter(x=>!x.paid),x=>p(x.net))+sum(fuel,x=>Math.max(0,p(x.amount)-p(x.paid)))+p(extra.owed)
  const line=(l,v)=>'<div class="obLine"><span>'+l+'</span><b>'+v+'</b></div>',money=(l,v)=>line(l,sgMoney(v))
@@ -946,7 +1080,8 @@ function obRender(){
  <article><h3>Today · ${day} IST</h3>${line('Present',count('P'))+line('Absent',count('A'))+line('Off',count('OFF'))+line('Unmarked',count(''))}${link('attendance','Attendance')}</article>
  <article><h3>Today & overdue · ${todo.length}</h3><div style="max-height:190px;overflow:auto;margin:10px 0">${todo.map(x=>line(esc(x.title),'<small>'+x.kind+' · '+(x.date===day?'Today':esc(x.date))+' '+esc(x.time)+'</small>')).join('')||'<small>No outstanding tasks or reminders due today.</small>'}</div>${link('tasks','Tasks')} ${link('reminders','Reminders')}</article>
  <article><h3>Monthly income</h3>${money('Billing included · ex GST',sales)+money('Pathanamthitta · F119',sum(sg.filter(x=>x.branch==='F119'),sgNet))+money('Anappara · F738',sum(sg.filter(x=>x.branch==='F738'),sgNet))+money('Shree Maruti · Support − invoice',sum(mr,sgNet))+money('Other income',p(extra.income))}${link('trbilling','Commission')}</article>
- <article><h3>Monthly expenses</h3>${money('Salaries after leave deductions',salary)+money('Petrol allowance',travel)+money('Other expenses',p(extra.cost))}<small>Salary advances are part of wages and counted once.</small><br>${link('salary','Salary')} ${link('petrol','Petrol')}</article></div>`
+ <article><h3>Monthly expenses</h3>${money('Salaries after leave deductions',salary)+money('Petrol allowance',travel)+money('Manual entries',manualFin)+money('Billing expenses',billFin)+money('Other expenses',p(extra.cost))}<small>Salary advances are part of wages and counted once.</small><br>${link('salary','Salary')} ${link('petrol','Petrol')}</article></div>`
+ accounts.draw(m,extra,[['Printing & retail included',sales],['Courier settlements',net],['Other income',p(extra.income)],['Total income',income],['Payroll',salary],['Petrol',travel],['Other monthly costs',p(extra.cost)],['Manual expenses',manualFin],['Approved Billing costs',billFin],['Total expenses',cost],['Estimated profit / loss',income-cost]])
 }
 window.addEventListener('popstate',e=>{
  const n=e.state?.obTab||'owner'

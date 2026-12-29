@@ -313,7 +313,7 @@
 <details class="card" id="bbCloud"><summary style="cursor:pointer">Live sync · <span id="cStatus">Off</span></summary><p>Encrypted · 50 versions + 30 daily copies · Open one tab. Checks for updates every 15 seconds. Auto-connect after unlock on trusted browsers. Download JSON before switching devices.</p><input id="cKey" type="password" placeholder="Recovery key" autocomplete="off"><label style="display:flex;align-items:center;gap:9px;margin:12px 0"><input type="checkbox" id="rememberBB" style="width:18px;height:18px">Remember this browser · Private devices only</label><button class="btn" id="cOn">Connect</button> <button class="btn-ghost" id="cOff">Disconnect &amp; forget</button> <small id="trustBB" role="status"></small><div hidden id="cHistory"><select id="cList"></select><button class="btn" id="cGet">Download JSON</button> <button class="btn-ghost" id="cPull">Use latest cloud</button> <button class="btn-ghost" id="cReplace">Publish local copy</button></div></details><div id="obBar"><button class="btn-ghost" onclick="obBack()">← Back</button><button class="btn-ghost" onclick="obGo('owner')">Dashboard</button><a href="/#bb-ops">Main Operations ↗</a></div>
 <div id="sec-owner" class="section active">
 <div id="obTop"><h2>Owner Dashboard</h2><input type="month" aria-label="Report month" id="obMonth" onchange="obRender()"></div>
-<div id="obView"></div>
+<div class="card" style="display:flex;align-items:center;flex-wrap:wrap;gap:12px"><b>Billing</b><button class="btn btn-sm" onclick="billingLink.refresh()">Connect / Refresh</button><button class="btn-ghost btn-sm" onclick="billingLink.stop()">Disconnect</button><small id="billStatus">Open Billing and keep both tabs open</small></div><div id="obView"></div>
 <form id="obForm" class="card" onsubmit="obSave(event)"><details><summary>Monthly inputs · Printing, retail &amp; other balances</summary>
 <p style="margin-top:14px">Enter totals for the selected month. Exclude courier settlements, payroll and petrol already counted above. Outstanding balances do not change profit.</p>
 <div class="obGrid"><label>Other income ₹<input name="income" type="number" min="0" step=".01"></label><label>Other expenses ₹<input name="cost" type="number" min="0" step=".01"></label><label>Other receivables ₹<input name="due" type="number" min="0" step=".01"></label><label>Other payables ₹<input name="owed" type="number" min="0" step=".01"></label></div>
@@ -839,7 +839,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       }
     }
 
-    function lockApp() { window.bbCloudStop?.();
+    function lockApp() { billingLink.stop(); window.bbCloudStop?.();
  bbKeyWA='';document.getElementById('opsDevice').value='';waEpoch++;document.getElementById('opsQueue').replaceChildren();document.getElementById('opsSend').checked=false;document.getElementById('opsStatus').textContent='Disconnected'
       sessionStorage.removeItem(SESSION_KEY);
       document.getElementById("app").style.display = "none";
@@ -862,12 +862,61 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     function obToday(){return new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Kolkata'})}
 function obGo(n){document.querySelector('.nav-btn[onclick*="'+n+'"]').click()}
 function obBack(){if(history.state?.obDepth)history.back();else if(document.querySelector('#sec-owner.active'))location.href='/#bb-ops';else obGo('owner')}
+const billingLink=(()=>{
+const origin='https://bb-billing-secure.blueinblack2025.workers.dev'
+let tab,id,timer
+const el=k=>document.getElementById(k),status=t=>el('billStatus').textContent=t
+function stop(text='Disconnected'){tab=null;id=null;clearTimeout(timer);status(text)}
+function request(){
+ if(!tab||tab.closed)return stop()
+ if(el('app').style.display!=='block')return stop()
+ clearTimeout(timer)
+ id=crypto.randomUUID()
+ tab.postMessage({kind:'bbSales1',month:el('obMonth').value,id},origin)
+ timer=setTimeout(()=>{status('Waiting for Billing · Check login and Worker update');request()},22000)
+}
+function start(){
+ stop('Waiting for approval in Billing…')
+ tab=open(origin+'/classic','_blank')
+ if(!tab)return stop('Allow pop-ups and retry')
+ timer=setTimeout(request,1400)
+}
+function save(m,b){
+ const key='bb_owner_v1',db=JSON.parse(localStorage.getItem(key)||'{}')
+ db[m]={...db[m],sales:b}
+ localStorage.setItem(key,JSON.stringify(db))
+ const fields=[...el('obForm').querySelectorAll('input')],draft=fields.map(x=>x.value)
+ obRender();fields.forEach((x,i)=>x.value=draft[i])
+}
+function toggle(){
+ const m=el('obMonth').value,b=JSON.parse(localStorage.getItem('bb_owner_v1'))[m].sales
+ if(!b.include&&!confirm('Include printing and retail sales this month? Remove any matching manual income first.'))return
+ save(m,{...b,include:!b.include})
+}
+addEventListener('message',e=>{
+ const d=e.data,m=el('obMonth').value
+ if(!tab||e.source!==tab||e.origin!==origin||d?.kind!=='bbTotals1'||d.id!==id||d.month!==m)return
+ clearTimeout(timer);id=null
+ const r=d.result
+ if(!['printing','retail','logistics','other','tax','count'].every(k=>Number.isSafeInteger(r?.[k])))return stop('Check Billing login or approval · Saved totals retained')
+ try{
+ const old=JSON.parse(localStorage.getItem('bb_owner_v1')||'{}')[m]
+ const next={...r,include:old?.sales?.include??!Number(old?.income)}
+ if(JSON.stringify({...old?.sales,at:undefined})!==JSON.stringify(next))save(m,{...next,at:Date.now()})
+ status('Checked '+m+' · '+new Date().toLocaleTimeString()+' · Every 60 seconds')
+ timer=setTimeout(request,60000)
+ }catch{stop('Could not save totals')}
+})
+el('obMonth').addEventListener('change',()=>{if(tab){status('Checking month…');request()}})
+return {start,stop,toggle,refresh:()=>{if(tab)request();else start()}}
+})()
+
 function obSave(e){
  e.preventDefault()
  const m=document.getElementById('obMonth').value
  if(!m)return
  const key='bb_owner_v1',data=JSON.parse(localStorage.getItem(key)||'{}')
- data[m]=Object.fromEntries(new FormData(e.target))
+ data[m]={...data[m],...Object.fromEntries(new FormData(e.target))}
  try{localStorage.setItem(key,JSON.stringify(data))}catch{return alert('Could not save monthly inputs')}
  obRender();showToast('Month saved')
 }
@@ -880,7 +929,8 @@ function obRender(){
  const rows=trBilling.filter(r=>r.month===m),sal=salaries.filter(r=>r.month===m),fuel=petrols.filter(r=>r.date?.slice(0,7)===m)
  const sg=rows.filter(r=>r.provider==='SGSS'),mr=rows.filter(r=>r.provider==='MARUTI')
  const travel=sum(fuel,r=>p(r.amount)),salary=sum(sal,r=>Math.max(0,p(r.basic)-p(r.leaveCut)))
- const net=sum(sg,sgNet)+sum(mr,sgNet),income=net+p(extra.income),cost=salary+travel+p(extra.cost)
+ const b=extra.sales, sales=b?.include?b.printing+b.retail:0
+ const net=sum(sg,sgNet)+sum(mr,sgNet),income=net+sales+p(extra.income),cost=salary+travel+p(extra.cost)
  const pending=rows.filter(x=>!x.cleared),due=sum(pending,x=>Math.max(0,sgNet(x)))+p(extra.due)
  const owed=sum(pending,x=>Math.max(0,-sgNet(x)))+sum(sal.filter(x=>!x.paid),x=>p(x.net))+sum(fuel,x=>Math.max(0,p(x.amount)-p(x.paid)))+p(extra.owed)
  const line=(l,v)=>'<div class="obLine"><span>'+l+'</span><b>'+v+'</b></div>',money=(l,v)=>line(l,sgMoney(v))
@@ -889,11 +939,13 @@ function obRender(){
  const staff=staffList.map(s=>getDayStatus(s.id,day)),count=k=>staff.filter(x=>x===k).length
  document.getElementById('obView').innerHTML=`<div class="obGrid"><article id="obHero"><small>${bbMonth(m).label} · Estimated profit</small><strong style="color:${income<cost?'#ffb1b1':'#76f2ca'}">${sgMoney(income-cost)}</strong>
  ${money('Net income',income)+money('Expenses',cost)}
- <small>Saved records only · Billing is not synced. Add missing figures below.</small></article>
+ <small>Saved records only · ${b?.include?'Includes saved printing and retail sales before costs.':'Billing excluded.'}</small></article>
  <article><h3>Outstanding · ${bbMonth(m).label}</h3>${money('To receive',due)+money('To pay',owed)}<small>Pending courier entries, unpaid net salaries, petrol balances and manual balances for this month.</small></article>
+ <article><h3>Billing · ${bbMonth(m).label}</h3>${b?money('Printing',b.printing)+money('Mum and Kids World',b.retail)+money('Logistics · excluded',b.logistics)+money('Other · excluded',b.other)+money('GST · excluded',b.tax)+line('Active invoices',b.count)+'<small>Sales excluding GST · Last change '+new Date(b.at).toLocaleString('en-IN')+'</small>':'Connect Billing to load this month.'}</article>
+ <article><h3>Sales in estimated profit</h3>${money('Included this month',sales)}<p>Only printing and retail sales count here. Courier income comes from TR Billing. Exclude matching sales from manual income. Enter costs separately.</p>${b?'<button class="btn-ghost btn-sm" onclick="billingLink.toggle()">'+(b.include?'Exclude sales':'Include sales')+'</button>':''}</article>
  <article><h3>Today · ${day} IST</h3>${line('Present',count('P'))+line('Absent',count('A'))+line('Off',count('OFF'))+line('Unmarked',count(''))}${link('attendance','Attendance')}</article>
  <article><h3>Today & overdue · ${todo.length}</h3><div style="max-height:190px;overflow:auto;margin:10px 0">${todo.map(x=>line(esc(x.title),'<small>'+x.kind+' · '+(x.date===day?'Today':esc(x.date))+' '+esc(x.time)+'</small>')).join('')||'<small>No outstanding tasks or reminders due today.</small>'}</div>${link('tasks','Tasks')} ${link('reminders','Reminders')}</article>
- <article><h3>Monthly income</h3>${money('Pathanamthitta · F119',sum(sg.filter(x=>x.branch==='F119'),sgNet))+money('Anappara · F738',sum(sg.filter(x=>x.branch==='F738'),sgNet))+money('Shree Maruti · Support − invoice',sum(mr,sgNet))+money('Other income',p(extra.income))}${link('trbilling','Commission')}</article>
+ <article><h3>Monthly income</h3>${money('Billing included · ex GST',sales)+money('Pathanamthitta · F119',sum(sg.filter(x=>x.branch==='F119'),sgNet))+money('Anappara · F738',sum(sg.filter(x=>x.branch==='F738'),sgNet))+money('Shree Maruti · Support − invoice',sum(mr,sgNet))+money('Other income',p(extra.income))}${link('trbilling','Commission')}</article>
  <article><h3>Monthly expenses</h3>${money('Salaries after leave deductions',salary)+money('Petrol allowance',travel)+money('Other expenses',p(extra.cost))}<small>Salary advances are part of wages and counted once.</small><br>${link('salary','Salary')} ${link('petrol','Petrol')}</article></div>`
 }
 window.addEventListener('popstate',e=>{

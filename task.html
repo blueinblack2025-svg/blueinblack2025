@@ -275,7 +275,7 @@
             </div>
             <span>BB OPS • blueinblack.in</span>
           </div>
-          <div class="nav-list"><button class="nav-btn active" onclick="switchTab('owner', this)">▦ Owner Dashboard</button>
+          <div class="nav-list"><button class="nav-btn active" onclick="switchTab('owner', this)">▦ Owner Dashboard</button><button class="nav-btn" onclick="switchTab('accounts', this)">▤ Accounts</button>
             <button class="nav-btn" onclick="switchTab('attendance', this)">&#128197; Attendance</button>
             <button class="nav-btn" onclick="switchTab('salary', this)">&#128176; Staff Salary &amp; Slip</button>
             <button class="nav-btn" onclick="switchTab('trbilling', this)">&#128179; TR Billing &amp; Commission</button>
@@ -313,7 +313,8 @@
 <details class="card" id="bbCloud"><summary style="cursor:pointer">Live sync · <span id="cStatus">Off</span></summary><p>Encrypted · 50 versions + 30 daily copies · Open one tab. Checks for updates every 15 seconds. Auto-connect after unlock on trusted browsers. Download JSON before switching devices.</p><input id="cKey" type="password" placeholder="Recovery key" autocomplete="off"><label style="display:flex;align-items:center;gap:9px;margin:12px 0"><input type="checkbox" id="rememberBB" style="width:18px;height:18px">Remember this browser · Private devices only</label><button class="btn" id="cOn">Connect</button> <button class="btn-ghost" id="cOff">Disconnect &amp; forget</button> <small id="trustBB" role="status"></small><div hidden id="cHistory"><select id="cList"></select><button class="btn" id="cGet">Download JSON</button> <button class="btn-ghost" id="cPull">Use latest cloud</button> <button class="btn-ghost" id="cReplace">Publish local copy</button></div></details><div id="obBar"><button class="btn-ghost" onclick="obBack()">← Back</button><button class="btn-ghost" onclick="obGo('owner')">Dashboard</button><a href="/#bb-ops">Main Operations ↗</a></div>
 <div id="sec-owner" class="section active">
 <div id="obTop"><h2>Owner Dashboard</h2><input type="month" aria-label="Report month" id="obMonth" onchange="obRender()"></div>
-<div class="card" style="display:flex;align-items:center;flex-wrap:wrap;gap:12px"><b>Billing</b><button class="btn btn-sm" onclick="billingLink.refresh()">Connect / Refresh</button><button class="btn-ghost btn-sm" onclick="billingLink.stop()">Disconnect</button><small id="billStatus">Open Billing and keep both tabs open</small></div><div id="obView"></div>
+<div class="card" style="display:flex;align-items:center;flex-wrap:wrap;gap:12px"><b>Billing</b><button class="btn btn-sm" onclick="billingLink.refresh()">Connect / Refresh</button><button class="btn-ghost btn-sm" onclick="billingLink.stop()">Disconnect</button><small id="billStatus">Open Billing and keep both tabs open</small></div><div id="obView"></div></div>
+<div class="section" id="sec-accounts"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px"><h2 style="margin-right:auto">Accounts</h2><input style="width:185px" type="month" id="amonth" onchange="if(this.value){const m=document.getElementById('obMonth');m.value=this.value;m.dispatchEvent(new Event('change'))}"><button class="btn-ghost" onclick="billingLink.refresh()">Connect / Refresh</button></div><div id="accSales" class="obGrid"></div>
 <style>
 #ledger summary{cursor:pointer;font-weight:700;padding:10px 0}
 #ledger .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:15px 0}
@@ -330,9 +331,11 @@
 <div class="card" id="ledger">
 <h3>Accounts · <span id="period"></span></h3>
 <small id="feed"></small>
-<details open><summary>Daily closing</summary>
-<form id="closeDay" class="tools">
-<label>Date<input type="date" id="finDate" required></label>
+<style>#ledger .amt,#ledger th:has(+th:last-child){font-variant-numeric:tabular-nums}#ledger th{text-align:right}#ledger th:first-child{text-align:left}#ledger input[type=checkbox]{width:auto}#accSales{margin-bottom:18px}#ledger summary{color:#b6d5ff}#ledger details[open] summary{color:white}</style>
+<details><summary>Opening balances &amp; transfers</summary>
+<form class="tools" id="startFin"><label>First day cash ₹<input id="cashStart" type="number" min="0" step=".01" required></label><label>Opening bank ₹<input type="number" id="bankStart" step=".01" required></label><button class="btn">Save opening</button></form>
+<div id="balances"></div><small>Enter actual opening balances each month. Bank assumes all UPI receipts settle to this account. Check against your statement. Add transfers below.</small></details>
+<div class="tools"><label>Entry &amp; closing date<input type="date" id="finDate" required form="closeDay" style="max-width:215px;display:block"></label><small id="syncFin"></small></div><details open><summary>Daily closing</summary><form id="closeDay" class="tools">
 <label>Opening cash ₹<input type="number" step=".01" min="0" required id="opening"></label>
 <label>Counted cash ₹<input type="number" step=".01" min="0" required id="actual"></label>
 <button class="btn">Save closing</button></form>
@@ -342,14 +345,14 @@
 <details><summary>Expenses &amp; other movements</summary>
 <small>Use the date above. Enter only missing items. Cash in/out adjusts the drawer without changing profit. Record salaries and petrol here only as cash out if needed.</small>
 <form class="tools" id="expenseForm">
-<label>Entry<select id="kind"><option>Expense</option><option>Cash in</option><option>Cash out</option></select></label>
+<label>Entry<select id="kind"><option>Expense</option><option>Cash in</option><option>Cash out</option><option>Personal withdrawal</option><option>Cash to bank</option><option>Bank to cash</option></select></label>
 <label>Category<select id="cat"><option>Shop rent</option><option>Electricity</option><option>Internet</option><option>Printing material</option><option>Maintenance</option><option>Other</option></select></label>
 <label>Mode<select id="method"><option>Cash</option><option>UPI</option><option>Bank</option></select></label>
 <label>Amount ₹<input id="valueFin" type="number" min=".01" step=".01" required></label>
 <label>Note<input id="memo" maxlength="100"></label>
-<button class="btn" id="addFin">Add entry</button><button type="reset" class="btn-ghost">Cancel</button></form>
-<div id="itemsFin"></div></details>
-<details><summary>Billing expenses &amp; purchases</summary>
+<label><input type="checkbox" id="repeatFin"> Repeat monthly</label><button class="btn" id="addFin">Add entry</button><button type="reset" class="btn-ghost">Cancel</button></form>
+<small>Transfers and personal withdrawals do not change profit. Repeat monthly creates a template after the first payment.</small><div id="itemsFin"></div></details>
+<details><summary>Recurring expenses</summary><small>Record only once on the date selected above. Skip items already in Billing. Stop removes future reminders from this month until another saved schedule.</small><div id="planRows"></div></details><details><summary>Monthly comparison</summary><div id="comparison"></div></details><details><summary>Billing expenses &amp; purchases</summary>
 <small>Cash payments already affect closing. Include each group in profit once, after checking payroll, petrol and manual costs. Include only purchases consumed this month. Correct Billing records in Billing.</small>
 <div id="review"></div></details>
 <details><summary>Monthly profit &amp; loss</summary><div id="profitFin"></div>
@@ -925,6 +928,28 @@ function store(values){
 function table(head,rows){
  return '<div class="scroll"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td'+(typeof c==='number'?' class="amt">'+money(c):'>'+c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 }
+let plans=[]
+function extraView(){
+ const db=read(),prev=Object.keys(db).filter(k=>k<=month&&db[k]?.plans).sort().pop()
+ plans=db[prev]?.plans||[]
+ $('planRows').innerHTML=plans.length?table(['Monthly item','Mode','Amount','Action'],plans.map((r,i)=>[esc(r.note||r.category),esc(r.mode),r.amount,(local.some(a=>a.plan===r.id)?'Recorded':action('post',i,'Record payment'))+' '+action('end',i,'Stop')])):'Tick Repeat monthly when adding an expense.'
+ const base=x.startFin
+ if(!baseDirty){$('cashStart').value=base?base.cash/100:'';$('bankStart').value=base?base.bank/100:''}
+ const bank=sum(all.filter(a=>['Bank','UPI','Bank / UPI'].includes(a.mode)).map(r=>({amount:r.amount*(['Receipt','Cash in'].includes(r.type)?1:-1)})))
+ $('balances').innerHTML=table(['Monthly movement','Amount'],[['Bank + UPI net',bank],['Estimated bank incl. UPI',base?money(base.bank+bank):'Set opening'],['Personal withdrawals',sum(local.filter(a=>a.type==='Personal withdrawal'))],['Cash deposited',sum(local.filter(a=>a.type==='Cash to bank'))],['Cash withdrawn from bank',sum(local.filter(a=>a.type==='Bank to cash'))]])
+ const months=[...new Set([month,...Object.keys(db),...trBilling.map(a=>a.month),...salaries.map(a=>a.month),...petrols.map(a=>a.date?.slice(0,7))])].filter(k=>/^\d{4}-\d\d$/.test(k)&&k<=month).sort().reverse()
+ $('comparison').innerHTML=table(['Month','Income','Expenses','Estimated profit'],months.map(k=>{const [income,cost]=calcMonth(k,db[k]||{});return [k,income,cost,income-cost]}))
+}
+function action(a,i,label){return '<button class="btn-ghost btn-sm" data-action="'+a+'" data-index="'+i+'">'+label+'</button>'}
+let baseDirty=false
+$('startFin').oninput=()=>baseDirty=true
+$('startFin').onsubmit=e=>{
+ e.preventDefault()
+ const base={cash:cents($('cashStart')),bank:cents($('bankStart'))}
+ if(x.closes?.[month+'-01']&&x.closes[month+'-01'].opening!==base.cash)return alert('First day already closed. Correct its opening cash in Daily closing first.')
+ if(store({startFin:base})){baseDirty=false;showToast('Opening saved')}
+}
+
 function flows(d,mode){
  const a=all.filter(r=>r.date===d&&r.mode===mode),i=sum(a.filter(r=>['Receipt','Cash in'].includes(r.type))),o=sum(a)-i
  return [i,o,i-o]
@@ -938,18 +963,21 @@ function load(){
  const d=date.value,c=x.closes?.[d],prev=new Date(d+'T00:00:00Z')
  prev.setUTCDate(prev.getUTCDate()-1)
  const y=prev.toISOString().slice(0,10),last=read()[y.slice(0,7)]?.closes?.[y]
- op.value=(c?.opening??last?.actual??0)/100;ac.value=c?c.actual/100:''
+ const earlier=Object.keys(x.closes||{}).filter(k=>k<d).sort().pop()
+ const from=earlier?x.closes[earlier].actual:x.startFin?.cash??0
+ const movement=all.filter(r=>r.date<d&&(!earlier||r.date>earlier)&&r.mode==='Cash').reduce((n,r)=>n+(['Receipt','Cash in'].includes(r.type)?1:-1)*r.amount,0)
+ op.value=(c?.opening??(d===date.min?x.startFin?.cash:null)??last?.actual??(from+movement))/100;ac.value=c?c.actual/100:''
  dirty=false;cash()
 }
 function draw(m,data,lines){
  x=data;local=x.entriesFin||[]
  const list=x.sales?.flow||[]
  bills=list.filter(r=>['Expense','Purchase'].includes(r.type))
- all=[...list,...local]
+ all=[...list,...local.flatMap(r=>['Cash to bank','Bank to cash'].includes(r.type)?[{...r,type:'Payment'},{...r,type:'Receipt',mode:r.mode==='Bank'?'Cash':'Bank'}]:[r])]
  $('period').textContent=bbMonth(m).label
  $('feed').textContent=x.sales?.flow?'Billing snapshot · '+bills.filter(r=>!included(x,r)).length+' expense groups excluded from profit':'Manual entries only · Connect updated Billing for daily totals'
- if(month!==m){month=m;form.reset();date.min=m+'-01';date.max=m+'-'+new Date(+m.slice(0,4),+m.slice(5),0).getDate();date.value=obToday().startsWith(m)?obToday():date.min;dirty=false}
- if(!dirty)load();else cash()
+ if(month!==m){month=m;baseDirty=false;form.reset();date.min=m+'-01';date.max=m+'-'+new Date(+m.slice(0,4),+m.slice(5),0).getDate();date.value=obToday().startsWith(m)?obToday():date.min;dirty=false}
+ extraView();if(!dirty)load();else cash()
  const btn=(a,i,label)=>'<button class="btn-ghost btn-sm" data-action="'+a+'" data-index="'+i+'">'+label+'</button>'
  $('itemsFin').innerHTML=local.length?table(['Date','Entry','Category','Mode','Amount','Note',''],local.map((r,i)=>[esc(r.date),esc(r.type),esc(r.category),esc(r.mode),r.amount,esc(r.note),btn('edit',i,'Edit')+btn('remove',i,'Delete')])):'No manual entries'
  $('review').innerHTML=bills.length?table(['Date','Type','Category','Mode','Amount','Profit'],bills.map((r,i)=>[esc(r.date),esc(r.type),esc(r.category),esc(r.mode),r.amount,btn('include',i,included(x,r)?'Included · remove':'Include')])):'No imported expenses'
@@ -961,20 +989,30 @@ date.onchange=()=>{if(!date.value||!date.validity.valid)date.value=date.min;load
 op.oninput=ac.oninput=()=>{dirty=true;cash()}
 $('closeDay').onsubmit=e=>{
  e.preventDefault();cash()
+ if(date.value===date.min&&x.startFin&&x.startFin.cash!==cents(op)&&!x.closes?.[date.value])return alert('Change first day cash in Opening balances first.')
  if(x.closes?.[date.value]&&!confirm('Replace this day’s saved closing?'))return
- if(store({closes:{...x.closes,[date.value]:{opening:cents(op),actual:cents(ac),expected}}})){dirty=false;showToast('Closing saved')}
+ if(store({...(date.value===date.min&&x.startFin?{startFin:{...x.startFin,cash:cents(op)}}:{}),closes:{...x.closes,[date.value]:{opening:cents(op),actual:cents(ac),expected}}})){dirty=false;showToast('Closing saved')}
 }
-$('kind').onchange=()=>{$('method').disabled=$('cat').disabled=$('kind').value!=='Expense';if($('method').disabled)$('method').value='Cash'}
-form.onreset=()=>{edit=null;$('method').disabled=$('cat').disabled=false;$('addFin').textContent='Add entry'}
+$('kind').onchange=()=>{const k=$('kind').value;$('cat').disabled=k!=='Expense';$('repeatFin').disabled=edit!==null||k!=='Expense';$('method').disabled=!['Expense','Personal withdrawal'].includes(k);if($('method').disabled)$('method').value=k==='Bank to cash'?'Bank':'Cash'}
+form.onreset=()=>{edit=null;$('repeatFin').disabled=false;$('method').disabled=$('cat').disabled=false;$('addFin').textContent='Add entry'}
 form.onsubmit=e=>{
  e.preventDefault();if(!date.reportValidity())return
  const r={id:edit||crypto.randomUUID(),date:date.value,type:$('kind').value,category:$('cat').disabled?'—':$('cat').value,mode:$('method').value,amount:cents($('valueFin')),note:$('memo').value}
  if(all.some(a=>a.id!==r.id&&a.date===r.date&&a.amount===r.amount&&a.mode===r.mode)&&!confirm('Similar amount already recorded. Save anyway?'))return
  if(edit&&!local.some(a=>a.id===edit))return alert('Entry changed. Cancel and retry.')
- if(store({entriesFin:edit?local.map(a=>a.id===edit?r:a):[...local,r]}))form.reset()
+ const old=local.find(a=>a.id===edit)
+ if(old?.plan&&r.type==='Expense')r.plan=old.plan
+ const more={}
+ if(!edit&&r.type==='Expense'&&$('repeatFin').checked){r.plan=r.id;more.plans=[...plans,r]}
+ if(store({...more,entriesFin:edit?local.map(a=>a.id===edit?r:a):[...local,r]}))form.reset()
 }
 $('ledger').onclick=e=>{
  const {action,index}=e.target.dataset,r=local[index]
+ if(action==='end'&&confirm('Stop this recurring template? Saved expenses stay unchanged.'))store({plans:plans.filter(a=>a.id!==plans[index].id)})
+ if(action==='post'&&date.reportValidity()){
+ const a=plans[index]
+ if(!local.some(row=>row.plan===a.id)&&confirm('Record '+money(a.amount)+' on '+date.value+'? Check for duplicate Billing expenses first.'))store({entriesFin:[...local,{...a,id:crypto.randomUUID(),date:date.value,plan:a.id}]})
+ }
  if(action==='include'){
  const id=billId(bills[index]),ids=new Set(x.approved||[])
  if(ids.has(id))ids.delete(id);else ids.add(id)
@@ -997,7 +1035,7 @@ return {draw,costs}
 const billingLink=(()=>{
 const origin='https://bb-billing-secure.blueinblack2025.workers.dev'
 let tab,id,timer
-const el=k=>document.getElementById(k),status=t=>el('billStatus').textContent=t
+const el=k=>document.getElementById(k),status=t=>{el('billStatus').textContent=t;el('syncFin').textContent=t}
 function stop(text='Disconnected'){tab=null;id=null;clearTimeout(timer);status(text)}
 function request(){
  if(!tab||tab.closed)return stop()
@@ -1053,6 +1091,15 @@ function obSave(e){
  try{localStorage.setItem(key,JSON.stringify(data))}catch{return alert('Could not save monthly inputs')}
  obRender();showToast('Month saved')
 }
+function calcMonth(m,extra){
+ const p=v=>Math.round((Number(v)||0)*100),sum=(list,fn)=>list.reduce((n,r)=>n+fn(r),0)
+ const rows=trBilling.filter(r=>r.month===m),sal=salaries.filter(r=>r.month===m),fuel=petrols.filter(r=>r.date?.slice(0,7)===m)
+ const sg=rows.filter(r=>r.provider==='SGSS'),mr=rows.filter(r=>r.provider==='MARUTI')
+ const travel=sum(fuel,r=>p(r.amount)),salary=sum(sal,r=>Math.max(0,p(r.basic)-p(r.leaveCut)))
+ const b=extra.sales, sales=b?.include?b.printing+b.retail:0
+ const [manualFin,billFin]=accounts.costs(extra)
+ const net=sum(sg,sgNet)+sum(mr,sgNet),income=net+sales+p(extra.income),cost=salary+travel+p(extra.cost)+manualFin+billFin
+ return [income,cost]}
 function obRender(){
  const day=obToday(),m=document.getElementById('obMonth').value||day.slice(0,7)
  document.getElementById('obMonth').value=m
@@ -1081,6 +1128,10 @@ function obRender(){
  <article><h3>Today & overdue · ${todo.length}</h3><div style="max-height:190px;overflow:auto;margin:10px 0">${todo.map(x=>line(esc(x.title),'<small>'+x.kind+' · '+(x.date===day?'Today':esc(x.date))+' '+esc(x.time)+'</small>')).join('')||'<small>No outstanding tasks or reminders due today.</small>'}</div>${link('tasks','Tasks')} ${link('reminders','Reminders')}</article>
  <article><h3>Monthly income</h3>${money('Billing included · ex GST',sales)+money('Pathanamthitta · F119',sum(sg.filter(x=>x.branch==='F119'),sgNet))+money('Anappara · F738',sum(sg.filter(x=>x.branch==='F738'),sgNet))+money('Shree Maruti · Support − invoice',sum(mr,sgNet))+money('Other income',p(extra.income))}${link('trbilling','Commission')}</article>
  <article><h3>Monthly expenses</h3>${money('Salaries after leave deductions',salary)+money('Petrol allowance',travel)+money('Manual entries',manualFin)+money('Billing expenses',billFin)+money('Other expenses',p(extra.cost))}<small>Salary advances are part of wages and counted once.</small><br>${link('salary','Salary')} ${link('petrol','Petrol')}</article></div>`
+ document.getElementById('amonth').value=m
+ const cards=document.querySelector('#obView .obGrid')
+ document.getElementById('accSales').replaceChildren(...Array.from(cards.children).slice(2,4),...Array.from(cards.children).slice(6))
+ cards.insertAdjacentHTML('afterend','<button class="btn" onclick="obGo(\'accounts\')">Open accounts →</button>')
  accounts.draw(m,extra,[['Printing & retail included',sales],['Courier settlements',net],['Other income',p(extra.income)],['Total income',income],['Payroll',salary],['Petrol',travel],['Other monthly costs',p(extra.cost)],['Manual expenses',manualFin],['Approved Billing costs',billFin],['Total expenses',cost],['Estimated profit / loss',income-cost]])
 }
 window.addEventListener('popstate',e=>{
@@ -1090,7 +1141,7 @@ window.addEventListener('popstate',e=>{
 })
 function switchTab(name, btn,back=false) {
  if(!back&&!btn.classList.contains('active'))history.pushState({obTab:name,obDepth:(history.state?.obDepth||0)+1},'',location.pathname+location.search+'#'+name)
- if(name==='owner')obRender()
+ if(name==='owner'||name==='accounts')obRender()
  window.scrollTo(0,0)
  
       document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));

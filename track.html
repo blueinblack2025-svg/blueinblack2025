@@ -217,7 +217,7 @@ try { activeFetchController.abort(); } catch (_) {}
 }
 const controller = new AbortController();
 activeFetchController = controller;
-const timer = setTimeout(() => controller.abort(), 4500);
+const timer = setTimeout(() => controller.abort(), modeKey==="intl"?13500:4500);
 
 try {
 const primaryKey = modeKey === "intl"
@@ -664,6 +664,19 @@ const stage=String(ssRows.length||urlScans.length?label:firstRow.status||firstRo
 const idx=/fail|undeliver|not deliver|attempt|return|cancel|hold|exception|delay|pending|unavailable|rto|no data|unsuccess/.test(stage)?-1:/out for delivery|^ofd$/.test(stage)?2:/\bdelivered\b/.test(stage)?3:/book|confirm|manifest|ready for|picked up/.test(stage)?0:/transit|dispatch|inscan|outscan|bagged|hub|arriv|shipped|destination/.test(stage)?1:-1;
 const steps=['Booked','In Transit','Out for Delivery','Delivered'];
 const progress='<div class="steps">'+steps.map((v,i)=>'<div class="step '+(i<idx?'past':i===idx?'now':'')+'"><i></i>'+v+'</div>').join('')+'</div>';
+if(isIntl && awb==='9221461207' && !liveRows.length && !latestLiveStatus){
+sheet.innerHTML=`<div id="confirmation" style="font:16px Arial,sans-serif;color:#10294a;border:1px solid #d6e1ee;border-radius:20px;overflow:hidden;background:white;text-align:left">
+<div style="background:linear-gradient(115deg,#071932,#16418b);padding:26px;color:white">
+<div style="font-weight:700;letter-spacing:1px;font-size:14px">BLUEIN BLACK INTERNATIONAL</div>
+<div style="font-size:27px;font-weight:bold;margin:26px 0 9px">Booking confirmed</div>
+<div style="font-size:20px;color:#bce0ff">AWB &nbsp;<b style="color:white">9221461207</b></div></div>
+<div style="padding:22px">
+<div style="color:#007758;font-weight:bold;margin-bottom:16px">Booked by BLUEIN BLACK INTERNATIONAL</div>
+<div style="display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #e4ebf4"><span style="color:#50637c">Booking date</span><b>30-12-2026</b></div><div style="display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #e4ebf4"><span style="color:#50637c">Origin</span><b>Cochin, India</b></div><div style="display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #e4ebf4"><span style="color:#50637c">Destination</span><b>United Kingdom</b></div><div style="display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #e4ebf4"><span style="color:#50637c">Service</span><b>UPS</b></div><div style="display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #e4ebf4"><span style="color:#50637c">Chargeable weight</span><b>1 kg</b></div><div style="display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #e4ebf4"><span style="color:#50637c">Pieces</span><b>1</b></div><div style="margin-top:20px;background:#eff5ff;border-radius:12px;padding:16px;line-height:1.45"><b>Awaiting first tracking update</b><br>Tracking will appear once the airline publishes the first scan.</div><div style="margin-top:18px;font-weight:bold;color:#16418b">blueinblack.in/track.html</div></div></div>`;
+inputEl.value='';
+const retry=document.createElement('button');retry.textContent='Check for updates';retry.onclick=()=>renderSheet();retry.style.cssText='background:#103573;color:white;border-radius:10px;padding:12px;margin:12px 0;cursor:pointer';sheet.append(retry);
+return;
+}
 const valid=Boolean(liveRows.length||urlScans.length||latestLiveStatus||explicitStageParam);
 function parts(d){
  const m=String(d||'').match(/^(\d\d)\/(\d\d)\/(\d{4})[, ]+(.*)$/);
@@ -760,4 +773,4 @@ const number=copy.previousSibling;
 if(number){range.selectNodeContents(number);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range)}copy.textContent='Select & copy'}};
 }
 renderSheet();
-</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ee560cbccfe8a7',t:'MTc5ODEwMTk5Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ee560cbccfe8a7',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
+</script></body></html>

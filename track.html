@@ -484,7 +484,7 @@ const brandName = isIntl ? INTL_BRAND : DOMESTIC_BRAND;
 const ref24=new URLSearchParams(location.hash.slice(1)).get('bb')
 const lookup24=/^[a-f0-9]{32}$/.test(ref24||'')?fetch('https://bb-billing-secure.blueinblack2025.workers.dev/shipment-name',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:new URLSearchParams({awb,ref:ref24}),signal:AbortSignal.timeout(4500)}).then(r=>r.ok?r.json():null).catch(()=>null):null
 const directCode25=isIndiaPost?awb.toUpperCase():awb
-const direct25=(isIntl&&/^\d{6,18}$/.test(awb)||isIndiaPost&&/^[A-Z]{2}\d{9}IN$/.test(directCode25))?fetch('https://bb-billing-secure.blueinblack2025.workers.dev/carrier-scan?awb='+encodeURIComponent(directCode25),{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(11500)}).then(r=>r.ok?r.json():null).catch(()=>null):null
+const direct25=(isIntl&&/^\d{6,18}$/.test(awb)||isIndiaPost&&/^[A-Z]{2}\d{9}IN$/.test(directCode25))?fetch((isIndiaPost?'https://bb-post.blueinblack2025.workers.dev/carrier-scan?awb=':'https://bb-billing-secure.blueinblack2025.workers.dev/carrier-scan?awb=')+encodeURIComponent(directCode25),{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(11500)}).then(r=>r.ok?r.json():null).catch(()=>null):null
 lookup24?.then(r=>{if(r?.booking&&seq===revision)sheet.innerHTML='<section><h2>Booking confirmed</h2>AWB '+esc(awb)+' · Checking courier scans…</section>'})
 const [stored24,direct24,record24]=await Promise.all([fetchLiveData(modeKey,awb,Boolean(rawPartner)),direct25,lookup24])
 if(seq!==revision)return
@@ -775,7 +775,7 @@ post24()
 if(isIndiaPost||isIntl){
  const panel=document.createElement('div');panel.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0;color:#183963'
  const text=document.createElement('strong')
- text.textContent=current25?(isIndiaPost?'India Post · via Daakia':'International · Atlantic Courier'):(packet?.saved24?'Saved tracking update · Latest scan not verified':valid?'Courier tracking':'No confirmed scan available')
+ text.textContent=current25?(isIndiaPost?(direct24.saved?'Saved India Post update · Not live':'India Post · via Daakia'):'International · Atlantic Courier'):(packet?.saved24?'Saved tracking update · Latest scan not verified':valid?'Courier tracking':'No confirmed scan available')
  const refresh=document.createElement('button');refresh.textContent='Check for updates';refresh.className='btn-track-main';refresh.onclick=()=>renderSheet(true)
  panel.append(text,refresh);sheet.prepend(panel)
 }

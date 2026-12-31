@@ -57,9 +57,9 @@ const INTL_BRAND = "BLUE IN BLACK INTERNATIONAL";
 const INTL_FIXED_ORIGIN = "Pathanamthitta";
 
 
-const SESSION_CACHE_MS = 180000;
+const SESSION_CACHE_MS = 30000;
 
-let activeFetchController = null;
+let activeFetchController = null;let lastDirect25=null;
 
 function cleanText(val) {
 return String(val ?? "")
@@ -136,6 +136,8 @@ dateObj = new Date(val);
 } else {
 const str = String(val).trim();
 if (!str || str === "-") return "-";
+const local25=str.match(/^(\d{2})[-/](\d{2})[-/](\d{4})[ ,]+(\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM)?)$/i)
+if(local25)return local25[1]+'/'+local25[2]+'/'+local25[3]+' '+local25[4]
 const normalized = str.replace(/^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})/, "$1T$2");
 const parsed = new Date(normalized);
 if (!Number.isNaN(parsed.getTime())) {
@@ -163,6 +165,8 @@ const p = String(rawPartner || "").toLowerCase().trim();
 const code = String(awb || "").trim();
 const dest = String(toVal || "").toLowerCase().trim();
 
+if(p.includes('maruti'))return 'shreemaruti'
+if(p.includes('speed')||p.includes('gokulam')||p.includes('safe'))return 'speedandsafe'
 if (p.includes("delhivery")) return "delhivery";
 if (p.includes("india") || p.includes("post")) return "indiapost";
 if (/^[A-Z]{2}\d{9}[A-Z]{2}$/i.test(code)) return "indiapost";
@@ -203,21 +207,26 @@ if (!res.ok) throw new Error("HTTP " + res.status);
 const json = await res.json();
 if (!json || json.ok === false) throw new Error("Not found");
 const payload = json.data || json.result || json;
-if(payload && typeof payload==='object'){return {bbCarrier:partnerKey,rows:payload}}
+if(payload && typeof payload==='object'){
+ const hasEvents=extractScanRows(payload).length
+ const status=payload.status||payload.currentStatus||payload.Data?.lastStatus||payload.ShipmentData?.[0]?.Shipment?.Status?.Status
+ if(json.source==='portal'||json.source==='unavailable'||(!hasEvents&&(!status||/not found|no record|unavailable|no data|live speed post/i.test(status))))throw Error('No scans')
+ return {bbCarrier:partnerKey,rows:payload,saved24:['kv','saved','cache'].includes(json.source)}
+}
 throw new Error("Empty payload");
 }
 
 async function fetchLiveData(modeKey, awb, hasExplicitPartner) {
-const cacheKey = `BIB_TRK_SS2_${modeKey}_${awb}`;
+const cacheKey = `BIB_TRK_V24_${modeKey}_${awb}`;
 const cached = getSessionCache(cacheKey);
-if (cached) return cached;
+if (cached && modeKey!=="intl" && !cached.saved24) return cached;
 
 if (activeFetchController) {
 try { activeFetchController.abort(); } catch (_) {}
 }
 const controller = new AbortController();
 activeFetchController = controller;
-const timer = setTimeout(() => controller.abort(), modeKey==="intl"?13500:4500);
+const timer = setTimeout(() => controller.abort(), modeKey==="intl"?13500:9000);
 
 try {
 const primaryKey = modeKey === "intl"
@@ -434,7 +443,7 @@ const partnerSelectEl = document.getElementById("separatePartnerSelect");
 
 document.getElementById("separateTrackForm").addEventListener("submit", (e) => {
 e.preventDefault();
-const enteredAwb = inputEl.value.trim();
+const enteredAwb = inputEl.value.trim().toUpperCase();
 const chosenPartner = partnerSelectEl.value;
 if (!enteredAwb) return;
 const nextUrl = new URL(window.location.href);
@@ -467,11 +476,22 @@ sheet.innerHTML = `
 const toParam = params.get("to") || params.get("dest") || params.get("destination") || "";
 const fromParam = params.get("from") || params.get("origin") || params.get("booking_point") || "";
 const modeKey = detectMode(rawPartner, awb, toParam);
+if(submitted)try{sessionStorage.removeItem('BIB_TRK_V24_'+modeKey+'_'+awb)}catch{}
 const isIntl = modeKey === "intl";
 const isIndiaPost = modeKey === "indiapost";
 const brandName = isIntl ? INTL_BRAND : DOMESTIC_BRAND;
 
-const packet=await fetchLiveData(modeKey, awb, Boolean(rawPartner))
+const ref24=new URLSearchParams(location.hash.slice(1)).get('bb')
+const lookup24=/^[a-f0-9]{32}$/.test(ref24||'')?fetch('https://bb-billing-secure.blueinblack2025.workers.dev/shipment-name',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:new URLSearchParams({awb,ref:ref24}),signal:AbortSignal.timeout(4500)}).then(r=>r.ok?r.json():null).catch(()=>null):null
+const directCode25=isIndiaPost?awb.toUpperCase():awb
+const direct25=(isIntl&&/^\d{6,18}$/.test(awb)||isIndiaPost&&/^[A-Z]{2}\d{9}IN$/.test(directCode25))?fetch('https://bb-billing-secure.blueinblack2025.workers.dev/carrier-scan?awb='+encodeURIComponent(directCode25),{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(11500)}).then(r=>r.ok?r.json():null).catch(()=>null):null
+lookup24?.then(r=>{if(r?.booking&&seq===revision)sheet.innerHTML='<section><h2>Booking confirmed</h2>AWB '+esc(awb)+' · Checking courier scans…</section>'})
+const [stored24,direct24,record24]=await Promise.all([fetchLiveData(modeKey,awb,Boolean(rawPartner)),direct25,lookup24])
+if(seq!==revision)return
+const current25=direct24?.awb===directCode25&&direct24.scans?.length
+let packet=current25?{bbCarrier:isIndiaPost?'indiapost':'atlantics',rows:{bookingDate:stored24?.rows?.bookingDate,destination:stored24?.rows?.destination,...direct24}}:stored24
+if(current25)lastDirect25={modeKey,awb,rows:packet.rows}
+else if(lastDirect25?.awb===awb&&lastDirect25.modeKey===modeKey&&(!packet||packet.saved24))packet={...packet,rows:lastDirect25.rows,saved24:true}
 const live=packet?.rows
 const sg=packet?.bbCarrier==='speedandsafe'
 const dlvData = live?.Data || null;
@@ -537,33 +557,9 @@ kvData?.sender ||
 
 const consignorName = isIntl ? "BB HOLDING" : cleanText(rawSender || "Sender");
 
-let billingReceiver = "";
+const billingReceiver=record24?.receiver||''
+const booking24=record24?.booking
 
-try {
-  const ref = new URLSearchParams(
-    window.location.hash.slice(1)
-  ).get("bb");
-
-  if (/^[a-f0-9]{32}$/.test(ref || "")) {
-    const response = await fetch(
-      "https://bb-billing-secure.blueinblack2025.workers.dev/shipment-name",
-      {
-        method: "POST",
-        credentials: "omit",
-        referrerPolicy: "no-referrer",
-        body: new URLSearchParams({ awb, ref }),
-        signal: AbortSignal.timeout(3500)
-      }
-    );
-
-    if (response.ok) {
-      const result = await response.json();
-      billingReceiver = result.receiver || "";
-    }
-  }
-} catch (_) {
-  billingReceiver = "";
-}
 
 const rawConsignee =
 billingReceiver ||
@@ -603,7 +599,7 @@ const travelModeVal = rawModeParam
 ? cleanText(rawModeParam)
 : cleanText(firstRow.travelmode || kvData?.travelmode || (isIntl ? "Air" : "Surface"));
 
-const explicitStageParam = (params.get("stage") || params.get("status") || "").trim();
+const explicitStageParam = (isIntl||isIndiaPost)?"": (params.get("stage") || params.get("status") || "").trim();
 const latestLiveStatus =
 dlvData?.lastStatus ||
 dlvShipment?.Status?.Status ||
@@ -622,7 +618,7 @@ orderInfo?.createdAt ||
 "-"
 );
 const statusDisplay = buildRowStatusText(firstRow, latestStatusRaw);
-const urlScans = parseUrlScans(params.get("scans") || params.get("history") || "", fromLocation, franchiseeAddress, statusDisplay, fallbackDate, "");
+const urlScans = (isIntl||isIndiaPost)?[]:parseUrlScans(params.get("scans") || params.get("history") || "", fromLocation, franchiseeAddress, statusDisplay, fallbackDate, "");
 
 const displayRows = ssRows.length ? ssRows : urlScans.length
 ? urlScans
@@ -664,7 +660,20 @@ const stage=String(ssRows.length||urlScans.length?label:firstRow.status||firstRo
 const idx=/fail|undeliver|not deliver|attempt|return|cancel|hold|exception|delay|pending|unavailable|rto|no data|unsuccess/.test(stage)?-1:/out for delivery|^ofd$/.test(stage)?2:/\bdelivered\b/.test(stage)?3:/book|confirm|manifest|ready for|picked up/.test(stage)?0:/transit|dispatch|inscan|outscan|bagged|hub|arriv|shipped|destination/.test(stage)?1:-1;
 const steps=['Booked','In Transit','Out for Delivery','Delivered'];
 const progress='<div class="steps">'+steps.map((v,i)=>'<div class="step '+(i<idx?'past':i===idx?'now':'')+'"><i></i>'+v+'</div>').join('')+'</div>';
-if(isIntl && awb==='9221461207' && !liveRows.length && !latestLiveStatus){
+function post24(){
+ if(!isIndiaPost)return
+ const a=document.createElement('a');a.href='https://www.indiapost.gov.in/';a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open India Post · Track Consignment';a.style.cssText='display:block;margin:15px 0;font-weight:bold;color:#16418b';sheet.append(a)
+}
+if(booking24&&!liveRows.length&&!latestLiveStatus){
+ const intl=booking24.provider==='BB INTERNATIONAL'||(!booking24.provider&&isIntl)
+ const speed=booking24.provider==='SGSS'||(!booking24.provider&&modeKey==='speedandsafe')
+ const brand=intl?'BLUEIN BLACK INTERNATIONAL':'BLUEIN BLACK LOGISTICS'
+ const detail=(label,value)=>value?'<div style="display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid #dbe3ef"><span>'+label+'</span><b>'+esc(String(value))+'</b></div>':''
+ sheet.innerHTML='<section id="confirmation" style="text-align:left;line-height:1.6"><div style="padding:22px;background:#102956;color:white;border-radius:15px"><b>Booked by '+brand+'</b><div style="font-size:26px;font-weight:700">Booking confirmed</div>AWB &nbsp; '+esc(awb)+'</div>'+detail('Booking date',booking24.date?.split('-').reverse().join('-'))+detail('Destination',booking24.destination)+detail('Chargeable weight',booking24.kg?booking24.kg+' kg':'')+'<div style="padding:16px;margin:15px 0;background:#edf4ff;border-radius:12px"><b>'+(speed?'Awaiting manifest update':'Awaiting first tracking update')+'</b><br>'+(speed?'Tracking will appear after the courier publishes the manifest or first scan.':intl?'Tracking will appear once the airline or courier publishes the first scan.':'Carrier scans have not been retrieved yet. Check again shortly.')+'</div></section>'
+ inputEl.value=''
+ const retry=document.createElement('button');retry.className='btn-track-main';retry.textContent='Check for updates';retry.onclick=()=>renderSheet(true);sheet.append(retry);post24();return
+}
+if(isIntl && !ref24 && !record24?.booking && awb==='9221461207' && !liveRows.length && !latestLiveStatus){
 sheet.innerHTML=`<div id="confirmation" style="font:16px Arial,sans-serif;color:#10294a;border:1px solid #d6e1ee;border-radius:20px;overflow:hidden;background:white;text-align:left">
 <div style="background:linear-gradient(115deg,#071932,#16418b);padding:26px;color:white">
 <div style="font-weight:700;letter-spacing:1px;font-size:14px">BLUEIN BLACK INTERNATIONAL</div>
@@ -694,7 +703,7 @@ const journey=displayRows.map(r=>{
  return heading+'<article><b>'+esc(r.status)+'</b><div>'+esc(loc)+'</div></article>';
 }).join('');
 const booked=displayRows.find(r=>/booked|shipment confirmed|booking confirmed|order confirmed/i.test(r.status));
-const bookDate=booked?.date||formatIstDateTime(kvData?.bookingDate||orderInfo?.createdAt||'');
+const bookDate=booked?.date||formatIstDateTime(kvData?.bookingDate||orderInfo?.createdAt||booking24?.date||'');
 const [delDay,delTime]=idx===3?parts(liveRows.length||urlScans.length?lastUpdationRow.date:formatIstDateTime(dlvData?.lastStatusDate||kvData?.deliveryDate||'')):['',''];
 function field(k,v){
 
@@ -762,6 +771,15 @@ ${recent?.agent?field('Delivered by',recent.agent):''}${recent?.drs?field('DRS r
 ${field('Delivery date',delDay)}${field('Delivery time',delTime)}
 </dl><details><summary>More shipment details</summary><dl>${field('Sender',consignorName)}${field('Booking',sg?ssPrivate(bookingDetails):bookingDetails)}${field('Quantity',qtyVal)}${field('Type',docTypeVal)}${field('Mode',travelModeVal)}${sg&&firstRow.chargedweight!=null?field('Weight',firstRow.chargedweight):''}</dl></details></section></div>`:`<section>${billingReceiver?'<b>Receiver · '+esc(billingReceiver)+'</b><br>':''}No tracking updates available. Check the AWB number and courier, or try again later.</section>`}
 `;
+post24()
+if(isIndiaPost||isIntl){
+ const panel=document.createElement('div');panel.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0;color:#183963'
+ const text=document.createElement('strong')
+ text.textContent=current25?(isIndiaPost?'India Post · via Daakia':'International · Atlantic Courier'):(packet?.saved24?'Saved tracking update · Latest scan not verified':valid?'Courier tracking':'No confirmed scan available')
+ const refresh=document.createElement('button');refresh.textContent='Check for updates';refresh.className='btn-track-main';refresh.onclick=()=>renderSheet(true)
+ panel.append(text,refresh);sheet.prepend(panel)
+}
+if(packet?.saved24&&!isIndiaPost&&!isIntl){const note=document.createElement('p');note.textContent='Saved tracking update · Latest scan not verified';sheet.prepend(note)}
 const copy=document.getElementById('copyCurrent');
 if(inputEl.value.trim()===awb){
  inputEl.value='';
